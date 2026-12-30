@@ -1,11 +1,11 @@
+import {carta,grupos,mostrar,marca,guard} from '../comun/conexion.mjs';
 // Adaptación del módulo 36 de Director de Orquesta. Ver README para procedencia.
-import {dishes} from '../chef-mentalista/menu.mjs';
 function roman(index) {
     return ['I','II','III','IV','V','VI','VII','VIII','IX'][index] || String(index + 1);
   }
 const labels={
- es:['El oráculo','gastronómico','Elige una carta para descubrir qué plato te propone hoy el chef.','Carta','Descubrir mi plato','Tu carta','Elegir otra vez','English','Ver en la carta','Cambiar elección','Una sugerencia para inspirarte. Consulta los ingredientes y alérgenos antes de pedir.'],
- en:['The culinary','oracle','Choose a card to discover the chef’s suggestion for today.','Card','Reveal my dish','Your card','Play again','Español','View on menu','Change selection','A suggestion for inspiration. Check ingredients and allergens before ordering.']
+ es:['El oráculo','gastronómico','Elige una carta y descubre un plato de la casa.','Carta','Descubrir mi plato','La suerte te propone','Elegir otra vez','English','Ver en la carta','Cambiar elección','Una sugerencia para inspirarte. Consulta los ingredientes y alérgenos antes de pedir.'],
+ en:['The culinary','oracle','Choose a card to discover one of our dishes.','Card','Reveal my dish','Your lucky pick','Play again','Español','View on menu','Change selection','A suggestion for inspiration. Check ingredients and allergens before ordering.']
 };
 const symbols=[
  '<circle r="19"/>'+Array.from({length:16},(_,i)=>'<path d="M0 -25V-38" transform="rotate('+i*22.5+')"/>').join(''),
@@ -16,16 +16,10 @@ const symbols=[
  '<circle r="14"/>'+Array.from({length:6},(_,i)=>'<ellipse rx="11" ry="25" cy="-13" transform="rotate('+60*i+')"/>').join('')
 ];
 export function deal(menu){
-  if(!Array.isArray(menu)||menu.length<4||menu.length>12)throw RangeError('4–12 dishes');
-  const deck=menu.map(({id,es,en,image})=>{
-    if(![id,es,en,image].every(v=>typeof v==='string'&&v.trim()))throw TypeError('Incomplete dish');
-    const url=new URL(image,document.baseURI);
-    if(url.origin!==location.origin||!/^https?:$/.test(url.protocol)||url.username||url.password)throw Error('Local images only');
-    return {id,es,en,image:url.href};
-  });
-  for(const field of ['id','es','en','image']){
-    if(new Set(deck.map(d=>d[field].trim().normalize().toLowerCase())).size!==deck.length)throw Error('Duplicate '+field);
-  }
+  return shuffle(carta(menu,4,12));
+}
+function shuffle(items){
+  const deck=[...items];
   // Solo barajado visual. No usar para sorteos.
   for(let i=deck.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
@@ -33,9 +27,16 @@ export function deal(menu){
   }
   return deck;
 }
-export function mountOracle(host,{menu=dishes.slice(0,6),lang='es',onDish}={}){
+export function mountOracle(host,options={}){
+  let {lang='es',menu,modo}=options;
   if(!['es','en'].includes(lang))throw Error('Invalid language');
-  let oracleCards=deal(menu),selectedCard=null,state='select';
+  const piles=modo==='menu'?grupos(options,3):null;
+  if(piles)for(const g of piles)if(!g.items.length||g.items.length>12)throw Error(g[lang]+' · 1–12');
+  if(!piles&&!options.onAction&&typeof options.onDish==='function')
+    options={...options,actions:[{id:'ver',es:labels.es[8],en:labels.en[8]}],onAction:({ids})=>options.onDish(ids[0])};
+  const picks=[];
+  const blocked=guard();
+  let oracleCards=piles?shuffle(piles[0].items):deal(menu),selectedCard=null,state='select';
   const shell=document.createElement('div'),root=shell.attachShadow({mode:'open'});
   const el=tag=>document.createElement(tag),app=el('section');
   const font=new FontFace('EX02Display','url("'+new URL('../../assets/fuentes/dm-serif-display-400.woff2',import.meta.url)+'")');
@@ -52,10 +53,15 @@ export function mountOracle(host,{menu=dishes.slice(0,6),lang='es',onDish}={}){
   function draw(focus){
     const t=labels[lang],revealed=state==='reveal',index=oracleCards.indexOf(selectedCard);
     app.lang=lang;
-    app.innerHTML='<header><span class="brand">✦ FOOD STUDIO</span><nav><button data-key="lang">'+t[7]+'</button></nav></header><main></main>';
+    app.innerHTML='<header><span class="brand"></span><nav><button data-key="lang">'+t[7]+'</button></nav></header><main></main>';
+    marca(app,options.brand);
     const main=app.querySelector('main');
     if(!revealed){
       main.innerHTML='<h1 tabindex="-1">'+t[0]+' <em>'+t[1]+'</em></h1><p>'+t[2]+'</p><div class="spread"></div><button class="primary start" data-key="reveal">'+t[4]+'</button>';
+      if(piles){
+        main.querySelector('p').textContent=(picks.length+1)+'/3 · '+piles[picks.length][lang];
+        main.querySelector('.primary').textContent=lang==='es'?'Elegir carta':'Pick card';
+      }
       const group=main.querySelector('.spread');
       oracleCards.forEach((card,i)=>{
         const b=el('button');
@@ -71,8 +77,12 @@ export function mountOracle(host,{menu=dishes.slice(0,6),lang='es',onDish}={}){
       main.innerHTML='<div class="progress">✦ '+t[5]+' · '+roman(index)+' ✦</div><div class="answer"><figure class="tarot"><img alt=""></figure></div><h1 tabindex="-1"></h1><p>'+t[10]+'</p>';
       main.querySelector('h1').textContent=selectedCard[lang];
       const img=main.querySelector('img');img.onerror=()=>img.hidden=true;img.src=selectedCard.image;
-      if(onDish)main.insertAdjacentHTML('beforeend','<button class="primary start" data-key="menu">'+t[8]+'</button>');
-      main.insertAdjacentHTML('beforeend','<button data-key="again" class="'+(onDish?'text':'primary start')+'">'+t[6]+'</button>');
+      if(piles){
+        main.innerHTML='<h1 tabindex="-1"></h1>';
+        main.querySelector('h1').textContent=t[5];
+      }
+      mostrar(main,'EX02',piles?picks:[selectedCard],lang,options,!!piles);
+      main.insertAdjacentHTML('beforeend','<button data-key="again" class="'+(options.onAction?'text':'primary start')+'">'+t[6]+'</button>');
     }
     if(focus){
       app.querySelector(focus).focus({preventScroll:true});
@@ -81,16 +91,24 @@ export function mountOracle(host,{menu=dishes.slice(0,6),lang='es',onDish}={}){
   }
   app.onclick=e=>{
     const button=e.target.closest('button');
-    if(!button||button.disabled||e.detail>1)return;
+    if(!button||button.disabled)return;
     const key=button.dataset.key;
     if(key==='lang'){lang=lang==='es'?'en':'es';draw('[data-key=lang]');return}
     if(key==='pick'){
       const i=Number(button.dataset.index);
       chooseCard(oracleCards[i].id);draw('[data-index="'+i+'"]');return;
     }
-    if(key==='menu'&&state==='reveal'){onDish(selectedCard.id);return}
-    if(key==='reveal'&&state==='confirm')state='reveal';
-    else if(key==='again'){oracleCards=deal(oracleCards);selectedCard=null;state='select'}
+    if(blocked(e))return;
+    if(key==='reveal'&&state==='confirm'){
+      picks.push(selectedCard);
+      if(piles&&picks.length<3){
+        oracleCards=shuffle(piles[picks.length].items);
+        selectedCard=null;state='select';
+      }else state='reveal';
+    }else if(key==='again'){
+      picks.length=0;oracleCards=shuffle(piles?piles[0].items:oracleCards);
+      selectedCard=null;state='select';
+    }
     draw('h1');
   };
   draw();

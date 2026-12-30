@@ -25,7 +25,7 @@ const cerrar = mountOracle(contenedor, {menu, lang:'es', onDish:id=>abrirFicha(i
 cerrar();
 ```
 
-Pasar entre 4 y 12 platos disponibles de la sede, con id, es, en e image únicos y no vacíos. Imágenes del mismo origen. Omitir onDish si no hay una ficha navegable. Solo el botón «Ver en la carta» invoca el callback con el ID, sin añadir al pedido. Sin menú se usan ejemplos de laboratorio. No usar esa opción en producción. La selección aleatoria es exclusivamente lúdica, sin premios, recomendaciones nutricionales ni filtro de alérgenos. Los permisos, disponibilidad, ingredientes y ficha siguen en el anfitrión.
+Pasar entre 4 y 12 platos disponibles de la sede, con id, es, en e image únicos y no vacíos. Imágenes del mismo origen o HTTPS. Omitir onDish si no hay una ficha navegable. Solo el botón «Ver en la carta» invoca el callback con el ID, sin añadir al pedido. Solo el servidor de pruebas inyecta ejemplos. La selección aleatoria es exclusivamente lúdica, sin premios, recomendaciones nutricionales ni filtro de alérgenos. Los permisos, disponibilidad, ingredientes y ficha siguen en el anfitrión.
 
 ## Verificación y relevo
 
@@ -39,3 +39,9 @@ MOTOR=webkit FOTOS=/tmp/oraculo-wk node tests/ui.mjs
 CHROME permite indicar un binario local. Se ejecutó en Chromium y WebKit a 320, 390 y 1200 px, con movimiento reducido a 320. Pasaron los seis recorridos. Se comprobó bloqueo inicial, cambio de carta, teclado, revelación, conservación del plato al cambiar idioma, reinicio, 4–12 cartas, devolución del ID, desmontaje y rechazo de tamaños inválidos, duplicados y recursos externos. Se revisaron capturas y vídeo. Las solicitudes observadas fueron GET locales.
 
 Claude debe auditar #457 primero. Revisar navegación a la ficha real, CSP, permisos y cambio de sede, lector de pantalla y dispositivos físicos. Incluir pruebas en la CI de integración cuando se incorpore. Mantener sin montar y sin fusionar hasta autorización de Juanma. Siguiente propuesta EX03, el número imposible de Portal 1089.
+
+## Revisión de carta · EX02
+
+[Contrato común](../comun/README.md). modo menu recibe tres grupos de 1–12 platos. Se elige una carta por grupo y se comunican tres IDs en orden. En modo individual se mantiene onDish como alternativa al nuevo callback.
+
+Ensayo en Chromium de escritorio a 320, 390 y 1200 px, ES/EN. Evidencias actualizadas en [evidence](evidence/) con prefijo carta. WebKit pendiente por HTTP 403 del CDN. Pendientes dispositivo físico, lector de pantalla e integración de Claude. Las pruebas históricas de WebKit corresponden a revisiones anteriores.

@@ -4,12 +4,12 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {dishes} from '../../chef-mentalista/menu.mjs';
 const base=new URL('../',import.meta.url);
-const files=new Map(['oracle.mjs','oracle.css','../chef-mentalista/chef.css','../chef-mentalista/menu.mjs','../../assets/fuentes/dm-serif-display-400.woff2',
+const files=new Map(['../comun/conexion.mjs','oracle.mjs','oracle.css','../chef-mentalista/chef.css','../chef-mentalista/menu.mjs','../../assets/fuentes/dm-serif-display-400.woff2',
   ...dishes.map(d=>d.image)].map(path=>{
     const url=new URL(path,base);
     return ['/'+url.href.slice(new URL('../../',base).href.length),url];
   }));
-const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EX02 · Food Studio</title><body style="margin:0;background:#180f1d"><div id="lab"></div><script type="module">import {mountOracle} from "/labs/oraculo/oracle.mjs";mountOracle(document.querySelector("#lab"))</script></body></html>';
+const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EX02 · Food Studio</title><body style="margin:0;background:#180f1d"><div id="lab"></div><script type="module">import {dishes} from "/labs/chef-mentalista/menu.mjs";import {mountOracle} from "/labs/oraculo/oracle.mjs";mountOracle(document.querySelector("#lab"),{menu:dishes.slice(0,6),prediccion:dishes[0].id})</script></body></html>';
 export async function server(port=0){
   const s=createServer(async(req,res)=>{
     const path=req.url;
