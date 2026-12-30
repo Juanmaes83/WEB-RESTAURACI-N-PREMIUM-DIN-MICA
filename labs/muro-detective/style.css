@@ -6,3 +6,4 @@ ol{max-width:400px;margin:12px auto;text-align:left}
 .board li{width:93%;background:#ffe9bf;color:#412729;padding:13px;border-radius:4px;box-shadow:0 6px 12px #0004;transform:rotate(-1deg)}
 .board li:nth-child(2){justify-self:end;transform:rotate(1deg)}
 .board li:before{content:'●';color:#af3827;margin-right:10px}
+.primary{padding:9px 12px;min-height:44px}

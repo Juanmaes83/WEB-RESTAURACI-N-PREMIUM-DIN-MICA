@@ -1,6 +1,6 @@
 # EX07 · Muro detective
 
-options.puzzle contiene tres clues bilingües, choices con id, answer y dishId disponible. El ingrediente se resuelve en memoria y la ficha es opcional. Sin registros, puntuación ni premios.
+En options.puzzle indicar caso (ajo, limon, azafran, tomate, aceite o chocolate), dishId y confirmado verdadero tras comprobar el ingrediente. title opcional con es/en. También se aceptan tres clues y tres o más choices con id y answer. Se barajan al montar y reiniciar. Sin registro.
 
 Se adapta el recorrido de tres pasos de Juanmaes83/escaparates-pro e1d26c4c1263ae46f23d582347ac7b7391cd79b2 en labs/interactive-boards-source/casebook-pro-v2/index.html (story.steps y títulos). Tablero y lista comparten el mismo orden sin importar el editor ni su exportación.
 

@@ -30,7 +30,7 @@ export function mountSquare(host,options={}){
     if(grid){
       const panel=find('.selection');
       panel.replaceChildren();
-      mostrar(panel,'EX04',line.map(i=>grid.cells[i].dish),lang,options);
+      mostrar(panel,'EX04',line.map(i=>({...grid.cells[i].dish,groupLabel:lists[grid.cells[i].group][lang]})),lang,options);
       return;
     }
     find('output').textContent=line.values.join(' + ')+' = '+data.target;
@@ -48,7 +48,15 @@ export function mountSquare(host,options={}){
       grid.cells.forEach(({dish},i)=>{
         const table=find('table');
         const row=i%4?table.rows[table.rows.length-1]:table.insertRow();
-        row.insertCell().textContent=dish[lang];
+        const pick=document.createElement('button');
+        pick.textContent=dish[lang];
+        pick.title=dish[lang];
+        pick.onclick=()=>{
+          const through=grid.lines.flatMap((line,j)=>line.includes(i)?[j]:[]);
+          index=through[(through.indexOf(index)+1)%through.length];
+          highlight();
+        };
+        row.insertCell().append(pick);
       });
     }else if(!data){
       main.innerHTML='<div class="seal" aria-hidden="true">'+Array.from({length:16},(_,i)=>'<span>'+([0,5,10,15].includes(i)?'✦':'·')+'</span>').join('')+'</div>'+
@@ -59,15 +67,7 @@ export function mountSquare(host,options={}){
       input.oninput=()=>{value=input.value;bad=false;input.setAttribute('aria-invalid','false')};
       find('form').onsubmit=e=>{
         e.preventDefault();value=input.value;data=build(value);
-        if(grid){
-      main.innerHTML='<h1 tabindex="-1"></h1><table class="foods"></table><div class="lines"></div><div class="selection" aria-live="polite"></div>';
-      find('h1').textContent=lang==='es'?'Diez menús en un cuadrado':'Ten menus in a square';
-      grid.cells.forEach(({dish},i)=>{
-        const table=find('table');
-        const row=i%4?table.rows[table.rows.length-1]:table.insertRow();
-        row.insertCell().textContent=dish[lang];
-      });
-    }else if(!data){bad=true;input.setAttribute('aria-invalid','true');input.focus();return}
+        if(!data){bad=true;input.setAttribute('aria-invalid','true');input.focus();return}
         index=0;draw('h1');
       };
     }else{
@@ -81,6 +81,13 @@ export function mountSquare(host,options={}){
         const b=document.createElement('button');
         b.dataset.line=i;
         b.textContent=t[8+Math.floor(i/4)]+' '+(i%4+1);
+        b.setAttribute('aria-label',b.textContent);
+        const short=document.createElement('span');
+        short.className='compact';
+        short.textContent=b.textContent[0]+' '+(i%4+1);
+        const full=document.createElement('span');
+        full.textContent=b.textContent;
+        b.replaceChildren(short,full);
         find('.lines').append(b);
       }
       highlight();
