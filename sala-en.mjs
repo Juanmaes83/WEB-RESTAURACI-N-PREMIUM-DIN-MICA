@@ -1,6 +1,7 @@
 /* Lote E · inglés de la pantalla, los juegos, la espera y la mesa. La clave es la frase en español (dos-idiomas.js) */
 export const EN={
   'Código QR de la carta':'QR code for the menu','Pantalla completa':'Full screen','Salir de pantalla completa':'Exit full screen','Ensayo · datos ficticios':'Rehearsal · made-up data','Sin conexión desde las {h}':'Offline since {h}',
+  'Hoy, en esta casa':'Today, in this house',
   'Primeros':'Starters','Segundos':'Mains','Postre':'Dessert','agotado':'sold out','Precio del menú':'Menu price',
   'Mientras esperas':'While you wait',
   'El puzle':'The puzzle',

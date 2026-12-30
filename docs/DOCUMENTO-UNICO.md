@@ -95,7 +95,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 |---|---|---|---|
 | 0 | La cola abierta (4.1) | 5 | Claude |
 | 1 | Lo que está a medias (4.2) | 14 | Claude |
-| 2 | Eventos, E2 a E5 (4.3) | 4 | Claude. **E2 y E3, en construcción** |
+| 2 | Eventos, E2 a E5 (4.3) | 4 | Claude. **E2 y E3, construidas**; faltan E4 y E5 |
 | 3 | Bodas (4.4 y 12) | 86 ideas: 1 hecha, 34 con base o en rama y 51 sin construir | Claude, con lo que suba Codex |
 | 4 | EX14 a EX36, Table Connect y laboratorios (4.5) | 29 | Claude, con lo que suba Codex |
 | 5 | Ideas abiertas (4.6) | 7 | Claude |
@@ -141,8 +141,8 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
-| **E2** | El organizador y la llegada. **En construcción**, en `clientes/evento-organizador` | E1 | Quien organiza ve quién viene sin entrar en el Studio y sin ver alergias. El equipo marca quién llega, también sin cobertura |
-| **E3** | Unir presupuesto, pantalla, libro y tocadiscos al mismo evento. **En construcción**, detrás de la E2 | Tu fiesta, pantalla del local, libro y recuerdos | Cada pieza toma el nombre y la fecha del evento sola |
+| **E2** | El organizador y la llegada. **Construido y dormido** (30/12), en `clientes/evento-organizador`, sin fusionar | E1 | Quien organiza ve quién viene sin entrar en el Studio y sin ver alergias. El equipo marca quién llega, también sin cobertura |
+| **E3** | Unir presupuesto, pantalla, libro y tocadiscos al mismo evento. **Construido y dormido** (30/12), en la misma rama que la E2 | Tu fiesta, pantalla del local, libro y recuerdos | Cada pieza toma el nombre y la fecha del evento sola |
 | **E4** | Sorteo entre asistentes | Motor de Acciones (C30), sin hacer otro | Solo entran quienes han llegado y quieren. Premios de verdad, con la gestoría |
 | **E5** | Cámara de un solo uso, con revelado. Es la misma que B17 a B19, B39, B42, B59 y B66 | Libro y muro de fotos | Límite, permiso, revisión y retirada funcionan. Juan decide cuándo se revela y qué pasa con los menores |
 
@@ -150,9 +150,17 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 
 **Dónde está cada cosa.** El plan de las 86 ideas, en la rama `docs/bodas-86`, y copiado entero en el apartado 12. El programa del día, en `clientes/bodas-programa` (#477). La respuesta por familia, en `clientes/bodas-rsvp` (#479), que ya lleva dentro el programa. La auditoría, en `docs/auditoria-bodas`. Las #475 y #476 son versiones superadas.
 
+**Relevo de Codex (30/12, recibido).** Bodas lo sigue Claude desde `06e70736` (#479). Fuentes: `BODAS-RSVP.md` y `BODAS-PROGRAMA.md` en esa rama, y `BODAS-86.md` en `docs/bodas-86`. Las ideas 9, 10 y 11 están **a medias**:
+
+- Hecho por Codex, en ensayo: enlace por familia que se puede retirar, confirmar y cambiar, acompañantes con nombre, alergias por persona con permiso, panel de pendientes y consulta cada 30 segundos. Dice 17 comprobaciones de PostgreSQL y dos recorridos en Chromium. Sin probar en Safari.
+- Falta 1: que una familia no cuente dos veces por usar el enlace general y el suyo, reemitir un enlace sin duplicar plazas, tope de acompañantes por familia y cerrar las respuestas sin enlace propio.
+- Falta 2: permiso para la pareja y vista mínima para cocina. El enlace de quien organiza y el de la puerta (E2) ya existen: **se amplían, no se hacen otros.**
+- Falta 3: menores y tutor, accesibilidad, transporte, canción y recuperar un borrador.
+- Después: mesas y llegada. La llegada sin cobertura **ya está hecha en E2**.
+
 **Orden:**
 
-1. Corregir e integrar #477 y #479: B06, B09, B10 y B11.
+1. Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.
 2. Invitación y respuestas: B04, B08, B12, B13, B36, B37 y B38.
 3. Mesas y llegada, encima de E2: B27, B28, B29, B43 a B48, B51, B52 y B63.
 4. Fotos y recuerdos, con el motor de E5: B17 a B24, B39, B40, B42 y B54 a B59.
@@ -682,7 +690,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | Table Connect | ⬜ | El motor que une los móviles de una mesa |
 | LAB01–LAB05 | ⬜ | Investigación |
 | E1 Un evento, un enlace | 🔶 #478 | Verde y fusión |
-| E2 y E3 | 🔶 en construcción | Ver 4.3 |
+| E2 y E3 | 🔶 construidas en rama, dormidas | Ver 4.3 |
 | E4 y E5 | ⬜ | Sorteo entre asistentes y cámara |
 | Bodas, 86 ideas | 🔶 | 33 tenían base, 1 en ensayo y 52 no existían en el recuento del plan. #477 y #479 piden cambios |
 
