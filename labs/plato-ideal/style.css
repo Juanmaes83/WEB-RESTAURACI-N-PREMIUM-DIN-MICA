@@ -1,0 +1,5 @@
+@import url('../comun/escena.css');
+.deck5{display:flex;justify-content:center;margin:32px auto}
+.deck5 img{width:29%;max-width:146px;aspect-ratio:.77;object-fit:contain;background:#fff0d6;padding:6px;border-radius:12px;box-shadow:0 6px 20px #0006;outline:1px solid #ba9049;outline-offset:-5px}
+.option{display:block;width:min(100%,360px);margin:10px auto;background:#ffffff0d}
+.option:hover{background:#ffffff24}
