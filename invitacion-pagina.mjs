@@ -4,7 +4,7 @@ import {awake,h} from './celebraciones-api.mjs';
 import {MAX_EXTRA,PHOTOS,dayText,replyFrom} from './commerce/invitacion.mjs';
 import {ALLERGEN_LABELS} from './commerce/allergens.mjs';
 const I=window.RestaurantIdiomas,t=I.t,$=id=>document.getElementById(id),q=new URLSearchParams(location.search),UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-I.add({'Ensayo · datos ficticios':'Rehearsal · made-up data','No disponible.':'Not available.','Tu invitación':'Your invitation','Imagen orientativa':'For illustration only','De parte de {h}':'{h} would love to see you','Cuándo':'When','{d}, a las {h}':'{d}, at {h}','Dónde':'Where','Qué se come':'What there is to eat',
+I.add({'Programa del día':'Schedule','Preguntas frecuentes':'Frequently asked questions','Confirmar asistencia':'RSVP','Ensayo · datos ficticios':'Rehearsal · made-up data','No disponible.':'Not available.','Tu invitación':'Your invitation','Imagen orientativa':'For illustration only','De parte de {h}':'{h} would love to see you','Cuándo':'When','{d}, a las {h}':'{d}, at {h}','Dónde':'Where','Qué se come':'What there is to eat',
   '¿Vienes?':'Are you coming?','Sí, voy':'Yes, I am','No puedo':'I can’t','Tu nombre':'Your name','¿Cuántos vienen contigo?':'How many are coming with you?','Voy solo o sola':'Just me','Alergias o algo que no coméis (si quieres)':'Allergies or food you don’t eat (optional)','Por ejemplo: Marta, frutos secos.':'For example: Marta, nuts.',
   'Acepto que el restaurante vea estas alergias para preparar la comida. Si son de otra persona, me ha dado permiso.':'I agree that the restaurant may see these allergies to prepare the food. If they are someone else’s, I have their permission.','Enviar mi respuesta':'Send my answer','Guardar el cambio':'Save the change','Enviando…':'Sending…',
   'Tu respuesta la ve el restaurante, que la comparte con quien organiza. Se borra 30 días después de la celebración.':'The restaurant sees your answer and shares it with the organiser. It is deleted 30 days after the celebration.','Puedes contestar hasta el {d}.':'You can answer until {d}.',
@@ -50,10 +50,23 @@ const gate=(k,again)=>{const g=$('gate');g.replaceChildren(t(k),...(again?[' ',h
       h('p',{class:'cb-say',role:'status'},msg?t(msg):''),h('button',{type:'submit',class:'cb-main','data-enviar':''},t(saved?'Guardar el cambio':'Enviar mi respuesta')),h('p',{class:'cb-nota'},t('Tu respuesta la ve el restaurante, que la comparte con quien organiza. Se borra 30 días después de la celebración.')+' '+t('Puedes contestar hasta el {d}.',{d:dayText(d.closes,I.lang())})))};
   const hecho=()=>h('div',{class:'inv-hecho',tabIndex:-1,role:'group','aria-labelledby':'inv-ok'},h('h2',{id:'inv-ok'},t(saved.coming?'¡Te esperamos, {n}!':'Gracias por avisar, {n}.',{n:saved.name})),saved.coming?h('p',{},t(saved.extra?'Vienes tú y {n} más.':'Vienes solo o sola.',{n:saved.extra})):null,saved.diet?h('p',{},t('Alergias que has dicho: {a}',{a:saved.diet})):null,saved.coming?elegido():null,
     h('div',{class:'cb-fila'},d.open?h('button',{type:'button',class:'cb-sec','data-cambiar':'',onclick:()=>{edit=true;msg='';draw();foco('[name=coming]:checked')}},t('Cambiar mi respuesta')):null,h('button',{type:'button',class:'cb-sec','data-borrar':'',onclick:forget},t('Borrar mi respuesta'))),h('p',{class:'cb-say',role:'status'},msg?t(msg):''));
+  function guide(label,value){
+    if(!value)return null;
+    return h('details',{class:'inv-guia'},h('summary',{},t(label)),h('p',{},value));
+  }
   function draw(){
+    const guided=v.programa||v.faq;
+    const jump=()=>{
+      const f=main.querySelector('.inv-f');
+      (f.querySelector('input[name=coming]:checked')||f.querySelector('input[name=coming]')).focus({preventScroll:true});
+      f.scrollIntoView({block:'start'});
+    };
     document.title=v.title||t('Tu invitación');const when=dayText(d.event,I.lang()),dt=(a,b)=>b?h('div',{},h('dt',{},t(a)),h('dd',{},b)):null;
     main.replaceChildren(h('header',{class:'cb-bar'},h('span',{},demo?t('Ensayo · datos ficticios'):v.house),I.picker()),h('div',{class:'inv-dos'},h('div',{class:'inv-foto'},h('img',{src:'./'+(PHOTOS[v.look]||PHOTOS.comedor),alt:''}),h('small',{},t('Imagen orientativa'))),
-      h('section',{class:'inv-papel'},v.hosts?h('p',{},t('De parte de {h}',{h:v.hosts})):null,h('h1',{},v.title),h('dl',{class:'inv-cita'},dt('Cuándo',v.time?t('{d}, a las {h}',{d:when,h:v.time}):when),dt('Dónde',v.place||v.house),dt('Qué se come',v.menu)),v.note?h('p',{},v.note):null,
+      h('section',{class:'inv-papel'},v.hosts?h('p',{},t('De parte de {h}',{h:v.hosts})):null,h('h1',{},v.title),h('dl',{class:'inv-cita'},dt('Cuándo',v.time?t('{d}, a las {h}',{d:when,h:v.time}):when),dt('Dónde',v.place||v.house),guided?null:dt('Qué se come',v.menu)),
+        guided&&d.open&&edit?h('button',{class:'cb-main inv-ir',type:'button',onclick:jump},t('Confirmar asistencia')):null,
+        guide('Programa del día',v.programa),guide('Preguntas frecuentes',v.faq),
+        guided&&v.menu?h('dl',{class:'inv-cita'},dt('Qué se come',v.menu)):null,v.note?h('p',{},v.note):null,
         saved&&!edit?hecho():d.open?form():h('p',{class:'cb-say',role:'status'},t('Ya no se puede contestar desde aquí. Habla con quien te ha invitado.')),demo?h('p',{class:'cb-nota'},t('Aviso: es un ensayo. Nadie recibe esta respuesta.')):null)));
   }
   I.onChange(draw);draw();document.documentElement.dataset.celebraciones='awake';
