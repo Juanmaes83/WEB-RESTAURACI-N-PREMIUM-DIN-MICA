@@ -64,7 +64,7 @@ for(const spec of cases){
         hero:(()=>{const n=document.querySelector('[data-media-host="hero"] img');return n&&{loading:n.loading,fetchPriority:n.fetchPriority,decoding:n.decoding,width:n.getAttribute('width'),height:n.getAttribute('height')}})(),
         below:[...document.querySelectorAll('[data-media-host="origin"] img,[data-media-host="atmosphere"] img,[data-media-host="chef"] img')].map(n=>({loading:n.loading,fetchPriority:n.fetchPriority,decoding:n.decoding})),
         dish:[...document.querySelectorAll('#orbit-stage img')].map(n=>({loading:n.loading,fetchPriority:n.fetchPriority,decoding:n.decoding})),
-        fontSwap:[...document.querySelectorAll('link[href*="fonts.googleapis.com"]')].some(n=>n.href.includes('display=swap'))
+        fontSwap:[...document.styleSheets].some(s=>/assets\/fuentes\/css\//.test(s.href||'')&&[...s.cssRules].every(r=>r.style?.getPropertyValue('font-display')==='swap'))
       }
     };
   });

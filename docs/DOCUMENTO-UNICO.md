@@ -31,7 +31,7 @@
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
 | Los módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
-| Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
+| Legal y cookies | Escrito en borrador y dormido (`legal.html`, `LEGAL_TEST`) | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
 | Pruebas reales | **Nada de lo nuevo se ha visto en un móvil, tableta o televisión de verdad** | Alguien con los aparatos (apartado 5) |
 
@@ -66,7 +66,7 @@ En este orden. **[J]** lo hace Juan. **[C]** lo hace Claude. **[J→C]** Juan de
 | Código | Qué falta | Quién | Terminado cuando |
 |---|---|---|---|
 | **V1** | Nombre y dominio. Hoy conviven Food Studio, Restaurant Studio y Rubik. Mirar en la OEPM y la EUIPO que la marca esté libre | J | El dominio está comprado a su nombre |
-| **V2** | Los nueve datos legales: marca, dominio, titular, NIF, domicilio, correo, teléfono, juzgados y plazo de responsabilidad | J | Claude los puede poner en `legal-config.js` |
+| **V2** | Los nueve datos legales: marca, dominio, titular, NIF, domicilio, correo, teléfono, juzgados y plazo de responsabilidad | J | Claude los pone en `legal-datos.js` |
 | **V3** | Abogado: revisar los textos y preparar el contrato de tratamiento de datos para cada local (RGPD, artículo 28) | J | Los textos tienen su visto bueno |
 | **V4** | Publicar lo legal y el aviso de cookies. Antes, servir las letras desde casa: hoy Google recibe la dirección de cada visitante | J→C | Las páginas están publicadas sin «borrador» y la web no pide letras fuera |
 | **V5** | Local piloto: conformidad por escrito, alérgenos firmados por su cocina, de 3 a 5 fotos de su carta y sus propias imágenes | J | Hay un local con nombre y fecha de inicio |
@@ -121,7 +121,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
 | **V6 + V14** | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Construido y dormido** (30/12, #484): tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Visto bueno visual de Juan. Después, aplicar la tabla y ensayar con una copia real, con su sí |
-| **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main` | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
+| **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: hecho en borrador y dormido** (`LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
 | **C10** | Franja horaria, entrega y canje de puntos al pagar | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba |
 | **C38** | Que quien entra al club por el QR sume puntos y visitas | `reward_moves`, sellos y pedidos | Un socio del QR ve subir sus puntos y sus visitas. «Marcado a Fuego» deja de ser vista previa |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |

@@ -30,7 +30,7 @@
   async function engine(kinds){
     await model();
     /* el rótulo y la tiza se pintan en un lienzo: sin su letra a tiempo saldrían con otra. Se espera, pero no para siempre */
-    const letters=css('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Instrument+Sans:wght@400..600&display=swap',true)
+    const letters=css('assets/fuentes/css/momentos.css',true)
       .then(()=>Promise.all(['700 40px "Barlow Condensed"','600 20px "Barlow Condensed"','40px "Caveat Brush"'].map(f=>doc.fonts.load(f)))).catch(()=>{});
     await Promise.all([Promise.race([letters,new Promise(r=>setTimeout(r,3000))]),css('momentos.css',true),js('momentos.js',()=>root.Momentos?.vaho)]);
     /* los estilos, en su orden; los motores de los lotes 3 a 6 usan piezas del 2 */
