@@ -103,6 +103,7 @@ const calma=matchMedia('(prefers-reduced-motion:reduce)'),BIB='./assets/bibliote
   const marca=doc.body.dataset.marca||'';$$('[data-brand]').forEach(n=>{n.textContent=marca});doc.title=`${marca}: tus mesas llenas, sin comisiones por cubierto`;
   $$('[data-precio]').forEach(n=>{n.textContent=`${pr[n.dataset.precio]} €`});
   servicios();$$('[data-e]').forEach(n=>{n.textContent=D.estados[n.dataset.e]});
+  if(d.legal===true)$$('[data-legal]').forEach(n=>{const a=el('a','',n.textContent);a.href='legal.html#'+n.dataset.legal;n.replaceChildren(a)});
   gate.remove();home.hidden=false;doc.documentElement.dataset.home='awake';
   movil();escaparate();cuenta();repaso();dia();preguntas();
   if(location.hash)$(location.hash.replace(/[^#\w-]/g,''))?.scrollIntoView();

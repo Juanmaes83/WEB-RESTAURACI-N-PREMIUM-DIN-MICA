@@ -135,7 +135,7 @@ details[open]>summary::after{content:"–"}
 #repaso-r{padding-top:20px}#repaso-r ol{padding-left:1.3em;margin-top:10px;display:grid;gap:8px}#repaso-r p{font-weight:600}
 .hc-nota{font-size:16px;color:var(--gris);margin-top:16px}
 .hc-pie{background:var(--tinta);color:#dfe8e3;padding:52px var(--pad) calc(52px + env(safe-area-inset-bottom));display:grid;gap:16px;font-size:16px}
-.hc-pie ul{display:flex;flex-wrap:wrap;gap:8px 26px}
+.hc-pie ul{display:flex;flex-wrap:wrap;gap:8px 26px}.hc-pie a{display:inline-flex;align-items:center;min-height:44px}
 
 @media (max-width:1080px){.hc-top nav{display:none}}
 @media (max-width:820px){
