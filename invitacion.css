@@ -1,0 +1,17 @@
+/* La invitación en un enlace (C33). El papel y las letras son los de Celebraciones */
+@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(assets/fuentes/playfair-display-600.woff2) format("woff2")}
+.cb-inv :is(h1,h2){font-weight:600}
+.inv-dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+.inv-foto{position:relative;min-height:280px}.inv-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.inv-foto small{position:absolute;left:16px;bottom:12px;font-size:14px;text-shadow:0 0 6px #000,0 1px 3px #000}
+.inv-papel{padding:clamp(24px,5vw,72px);background:#fbf7ed url("./assets/biblioteca/celebraciones/hoja.webp") 0 0/420px;color:#2a231c;border-top:7px solid var(--marca,#5b2230);display:grid;align-content:center;gap:18px}
+.inv-papel p{margin:0;overflow-wrap:anywhere}.inv-papel h1{font-size:clamp(36px,4.4vw,62px);overflow-wrap:anywhere}.inv-papel h2{font-size:clamp(26px,2.6vw,34px);margin-top:10px}
+.inv-cita{margin:0;display:grid;gap:10px}.inv-cita div{display:grid;gap:2px}.inv-cita dt{font-size:15px;color:#5d5344}.inv-cita dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.inv-f{display:grid;gap:18px}.inv-f fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}.inv-f legend{padding:0;margin-bottom:8px;font-weight:600}.inv-f>label,.inv-si>label{display:grid;gap:6px;font-weight:600}.inv-si{display:grid;gap:18px}
+.inv-f :is(input[type=text],textarea,select){width:100%;min-height:48px;padding:10px 12px;border:1px solid #7a6d58;border-radius:0;background:#fff;color:#1c120b;font:400 17px/1.4 "Instrument Sans",system-ui,sans-serif}
+/* Safari dibuja su propio desplegable y no hace caso del alto mínimo: flecha propia */
+.inv-f select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231c120b' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+.inv-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}.inv-op{position:relative;cursor:pointer}.inv-op span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 16px;border:1px solid #7a6d58;font-weight:600;text-align:center}.inv-op:has(input:checked) span{background:#1c120b;color:#fbf4e6;border-color:#1c120b}
+.inv-f .inv-c{display:flex;gap:12px;align-items:flex-start;min-height:48px;font-weight:400;cursor:pointer}.inv-c input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#1c120b}
+.inv-papel .cb-main{background:#1c120b;color:#fbf4e6;min-height:52px}.inv-papel .cb-nota{margin:0;opacity:1;color:#5d5344}.inv-papel .cb-say{margin:0;color:#8a2b12}.inv-papel :is(button,a,input,textarea,select,label):focus-visible,.inv-papel label:has(input:focus-visible){outline-color:#8a5a00}
+.inv-hecho{border:2px solid #35591f;padding:18px;display:grid;gap:10px}
+@media(max-width:860px){.inv-dos{grid-template-columns:minmax(0,1fr);min-height:0}.inv-foto{min-height:0;height:min(44svh,72vw)}.inv-papel{align-content:start}}

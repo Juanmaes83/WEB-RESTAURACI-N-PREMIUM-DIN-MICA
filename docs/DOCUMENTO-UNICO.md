@@ -1,6 +1,6 @@
 # Food Studio · Documento único
 
-**Aquí está todo lo que falta. No hay otra lista.** Al día a 29/12/2026.
+**Aquí está todo lo que falta. No hay otra lista.** Al día a 30/12/2026.
 
 - Los demás documentos son anexos: explican el detalle o cuentan la historia. Si alguno choca con este, manda este.
 - Lo pendiente se apunta, se cambia y se tacha **solo aquí**, en la misma PR que lo resuelve.
@@ -10,26 +10,30 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 43 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 46 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
 | Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
 | Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
-| 43 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| 46 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
 | Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
 | Pruebas reales | **Nada de lo nuevo se ha visto en un móvil, tableta o televisión de verdad** | Alguien con los aparatos (apartado 5) |
 
-**Abierto ahora en GitHub:**
+**Abierto ahora en GitHub, y en este orden (30/12):**
 
-- **C15, todo conectado.** Dormido con `ACCESOS_TEST`. Ver [`TODO-CONECTADO.md`](TODO-CONECTADO.md).
-- **C5, la tarjeta de sellos.** Dormida con `SELLOS_TEST`. Ver [`TARJETA-DE-SELLOS.md`](TARJETA-DE-SELLOS.md).
-- **Auditoría doble.** Juan recorre todo en la Preview `review/escaparates-todo` con todo encendido; Claude hace la suya con Playwright. Luego se comparan y se decide qué se mejora.
+1. **C33, confirmar asistencia.** Aprobada por Juan. Se fusiona dormida cuando todo esté en verde.
+2. **Acciones, 20 fichas (#456).** Diseño aprobado y fusión autorizada por Juan el 30/12, dormida y detrás de la C33. Las PR #425 a #447 son sus piezas sueltas: ya van dentro.
+3. **E1, un evento con un solo enlace.** Construida. Espera el visto bueno visual de Juan.
+4. **C9, pedir desde la mesa.** Construida y con el visto bueno visual. Va detrás de la E1.
+5. **Experiencias de Codex (#457 a #471).** Las doce entregadas, corregidas y validadas en Chromium. Juan autorizó el 30/12 subirlas e integrarlas, apagadas. Siguiente paso: la integración, en su propia PR.
 
-**¿Está bloqueado el proyecto? No.** Faltan cinco datos de Juan y ahora no puede darlos (29/12). Frenan la venta, no la construcción. El reparto completo está en el apartado 4.4.
+**Auditoría doble.** Juan recorre todo en la Preview `review/escaparates-todo`; Claude hace la suya con Playwright. Luego se comparan y se decide qué se mejora.
+
+**¿Está bloqueado el proyecto? No.** Faltan datos de Juan y ahora no puede darlos (29/12). Frenan la venta, no la construcción. El reparto completo está en el apartado 4.4.
 
 ## 2. Qué es «terminado»
 
@@ -87,7 +91,7 @@ Por orden y de una en una.
 | **C6** | **Sorteo, ruleta y rasca y gana. Aprobados por Juan y dormidos** (29/12, `JUEGOS_TEST`). El servidor sortea; el dibujo no decide nada. Ver [`JUEGOS-DEL-CLUB.md`](JUEGOS-DEL-CLUB.md) | Falta: el visto bueno de la gestoría y aplicar su tabla en la base de ensayo | Dormido. No se enciende sin la gestoría |
 | **C7** | **Recordatorio de reserva y señal por no presentarse, simulados. Aprobado por Juan, fusionado y dormido** (30/12, #449, `RECORDATORIO_TEST`). El cliente también puede cancelar su reserva. Ver [`RECORDATORIO-DE-RESERVA.md`](RECORDATORIO-DE-RESERVA.md) | Para enviar de verdad: elegir canal, J3 y M16 | Cancelar una reserva quita su recordatorio: hecho y probado |
 | ~~C8~~ | Lector de cartas (tesseract.js) servido desde casa. **Hecho el 30/12:** #450, en `main`, dormido. También lee la etiqueta de la botella. Si se corta la red a mitad, ahora avisa; antes se quedaba pensando | Falta probarlo con una foto hecha con un móvil de verdad | No pide nada a jsDelivr |
-| **C9** | Pedir desde la mesa (M09): código y base de ensayo. **Juan decidió el 30/12 que se paga en el móvil al pedir**; no se suma a la cuenta | Sin empezar | El pedido llega a cocina con su mesa |
+| **C9** | Pedir desde la mesa (M09). **Construida y con el visto bueno visual de Juan** (30/12). Se paga en el móvil al pedir; no se suma a la cuenta | Falta su PR, detrás de la E1. Luego, tablas en la base de ensayo y cobro real (V8) | El pedido llega a cocina con su mesa |
 | **C10** | Franja horaria, entrega y canje de puntos en el pago | Sin empezar | El importe lo calcula el servidor |
 | **C11** | **Compartir un plato como imagen. Aprobado por Juan y dormido** (30/12, #452, `COMPARTIR_PLATO_TEST`). El cliente toca «Compartir» en la ficha y sale una imagen para historias o WhatsApp, con la marca del local. Sin precio, y con «Imagen orientativa» si la foto no es suya. Ver [`COMPARTIR-UN-PLATO.md`](COMPARTIR-UN-PLATO.md) | Falta probarla en un móvil de verdad | Sale una imagen lista desde el móvil |
 | ~~**C12**~~ | ~~Mirar cuánto tarda en arrancar `/api/pos`~~ | **Hecho** (30/12). Un solo corte en siete días. Nuestro código carga en unos 50 ms: no parece la causa, y Vercel no da más detalle. Un TPV puede reintentar sin duplicar, y está escrito cómo en [`INTERFAZ-TPV-56.md`](INTERFAZ-TPV-56.md) | Se conoce la causa, o un TPV puede reintentar sin duplicar |
@@ -104,12 +108,12 @@ Por orden y de una en una.
 | **C20** | `opinion.html` y `espera.html` se salen 26 px en un móvil de 320. Fallo de antes, visto el 29/12 | Páginas ya publicadas: pide el sí | Caben a 320 px |
 | **C21** | Un enlace a un local que no existe enseña LÚMINA sin avisar. Y la portada dice «LÚMINA» si el dueño solo cambia el nombre (con C14). Ver [`AUDITORIA-CLAUDE-29-12.md`](AUDITORIA-CLAUDE-29-12.md) | Cambia la web: pide el sí | Ningún cliente ve la marca de otro |
 | **C25** | **Cupones.** **Aprobada por Juan y dormida** (30/12, #455, `CUPONES_TEST`). En «Clientes»: código, cuánto descuenta y, si quiere, mínimo, fechas, usos y platos fuera. El servidor lo aplica al publicar la web. No deja crear uno que ponga el pedido a cero. Ver [`CUPONES.md`](CUPONES.md) | Se usa en la tienda, que sigue dormida | El dueño crea un cupón en menos de un minuto y el servidor lo aplica: probado |
-| **C30** | **Acciones** (AR01–AR20): promociones, sorteos y concursos, hechos por otra sesión. Auditada el 30/12, sin fusionar. Ver [`AUDITORIA-ACCIONES.md`](AUDITORIA-ACCIONES.md) | Autorizada por Juan el 30/12 en una sola PR, en borrador. No se fusiona hasta que él lo diga | Todo en main, apagado, sin perder nada de ninguna parte |
+| **C30** | **Acciones** (AR01–AR20): promociones, sorteos y concursos. **Diseño aprobado y fusión autorizada por Juan** (30/12, #456). Ver [`AUDITORIA-ACCIONES.md`](AUDITORIA-ACCIONES.md) | Se fusiona dormida detrás de la C33, en verde. Para usarla: gestoría, bases legales y sus tablas | Todo en main, apagado, sin perder nada de ninguna parte |
 | **C31** | **Carta que reacciona** (encargo «Instagram y X» del 29/12). **Aprobada por Juan y dormida** (30/12, `CARTA_REACCIONA_TEST`): lo agotado deja de pedirse sin recargar, y la ficha ofrece otro plato con su precio y sus alérgenos. Ver [`CARTA-QUE-REACCIONA.md`](CARTA-QUE-REACCIONA.md) | Rondas y dividir la cuenta van con la C9. Que baste con marcarlo, sin publicar, necesita la base | El cliente ve lo que se acaba y otra opción: probado |
 | **C32** | **Informe gratuito del local** (mismo encargo). **Aprobado por Juan y dormido** (30/12, `INFORME_LOCAL_TEST`): herramienta de visita con lo que se ve en Google y lo que contesta la IA. Ver [`INFORME-LOCAL.md`](INFORME-LOCAL.md) | Pedirlo desde la portada necesita correo y privacidad; avisar de reseñas nuevas, la conexión con Google | Informe de ejemplo, cada dato con fuente y fecha, y hueco donde falte: probado |
-| **C33** | **Confirmar asistencia en un enlace** a una celebración (mismo encargo) | Sin empezar | El invitado confirma y el local lo ve en el Studio |
-| **C34** | **Grupos y eventos — La casa llena** (30/12, en el documento común de trabajo) | Sin auditar | Por definir tras la C33 |
-| **C35** | **Experiencias de Codex (EX01–EX12), conectadas a la carta** (decisión de Juan, 30/12) | Codex las hace en laboratorio; aquí se auditan y se integran apagadas. Cada una vale como juego y de verdad: lleva a platos, pizzas o menús sorpresa reales. Antes de pedir se ven el plato, el precio y los alérgenos. Si una auditoría encuentra algo, se le da a Juan un encargo escrito para Codex. EX01–EX03 (#457, #458, #460) auditadas, con cambios pendientes | Desde cada experiencia se llega a un plato publicado y disponible. Nada se activa ni se fusiona sin el sí de Juan |
+| **C33** | **Confirmar asistencia en un enlace** (mismo encargo). **Aprobado por Juan y dormido** (30/12, `CELEBRACIONES_TEST`): el invitado dice si viene, con cuántos y sus alergias, y el local lo ve en Fiestas. Ver [`INVITACIONES.md`](INVITACIONES.md) | Falta aplicar la tabla en la base de ensayo | El invitado confirma y el local lo ve en el Studio |
+| **C34** | **Grupos y eventos — La casa llena**, en cinco lotes. **E1 construida** (30/12): un evento, un enlace y un QR, con plantillas y menú | E1: visto bueno visual de Juan. E2 a E5 necesitan su sí. Ver [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md) | Un evento de prueba completo con un solo enlace |
+| **C35** | **Experiencias de Codex (EX01–EX12), conectadas a la carta** (decisión de Juan, 30/12). Cada una vale como juego y de verdad: lleva a platos, pizzas o menús sorpresa reales. Antes de pedir se ven el plato, el precio y los alérgenos | **Las doce entregadas y auditadas en Chromium** (30/12, #457 a #471). Codex hizo los 17 y los 16 cambios pedidos, comprobados en `5ed9579e`. Falta: integrarlas apagadas y ponerlas en el Studio, Safari, un móvil real y el visto bueno visual. EX05 pide marcar cada plato (dulce o salado, caliente o frío, ligero o contundente) | Desde cada experiencia se llega a un plato publicado, una reserva o el libro, y sin callejones |
 | **C26** | **Publicar en redes y WhatsApp desde el Studio** (pedido por Juan el 29/12). Una sola sección en «Clientes», en cuatro piezas: ver [`PLAN-STUDIO.md`](PLAN-STUDIO.md), «Publicar en redes» | **Piezas A, B y C fusionadas y dormidas** (29/12, #422, `PUBLICAR_REDES_TEST`): ver [`PUBLICAR-EN-REDES.md`](PUBLICAR-EN-REDES.md). Falta: que Juan lo vea, y la pieza D (publicar solo), que pide cuentas de empresa (J5) | El dueño prepara una publicación con su foto o su vídeo, la deja en el calendario y la publica sin salir a buscar el archivo |
 | **C27** | **Que «Publicar» no confunda.** El botón negro de arriba publica la web. Con las redes al lado, tiene que decirlo: «Publicar mi web» | **Hecho y fusionado** (#422), dentro del Studio por zonas, dormido (29/12) | Nadie publica la web creyendo que sube un vídeo |
 | ~~C28~~ | Comprobaciones que se quedaban esperando. **Hecho el 30/12:** #451, en `main`. Las 113 que faltaban tienen límite. De paso, las 50 fotos del orden del Studio quedaron apuntadas en el catálogo de la biblioteca | «class7-editorial-flow» no se despierta sola: su cambio no se ha probado en GitHub | Una réplica lenta no corta ninguna comprobación |
@@ -146,7 +150,7 @@ Por orden y de una en una.
 
 | Claude puede seguir ya | Espera a Juan | Qué hace falta |
 |---|---|---|
-| C5 a C19, dormidas | Primera venta: V1, V7 a V10 | Nombre y dominio |
+| Fusionar C33, Acciones, E1 y C9; integrar las doce de Codex; C29 | Primera venta: V1, V7 a V10 | Nombre y dominio |
 | V4 y V9, terminadas en una Preview | Publicar lo legal: V2, V3 | Titular, NIF, domicilio y contacto. Un abogado |
 | V6 y V14, ensayadas con una base en memoria | Probar en un local: V5 y casi todo el apartado 5 | Un local piloto |
 | Manual de una página para el local (V11) | Conector del TPV: J1 | Qué TPV y qué versión usan los dos locales |
@@ -214,7 +218,7 @@ Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. Mu
 
 **V1 nombre → V2 y V3 legal → V5 local piloto → V6 publicar y retirar → V4 y V9 web comercial → V7 y V8 cobrar → módulos de uno en uno.**
 
-Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C5 a C19 y prepara V4 y V9 en una Preview. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
+Mientras Juan resuelve V1, V2, V5 y J1, Claude termina lo abierto (apartado 1), y prepara V4, V6, V9 y V14 en ensayo. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
 
 ## 9. Reglas
 
@@ -237,7 +241,7 @@ Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C5 a C19 y prepara V4 y
 1. Abrir `main` al día y leer este documento.
 2. Mirar en GitHub las PR abiertas.
 3. Decir a Juan en diez líneas cómo está todo.
-4. Seguir por C5 y el resto del apartado 4.1.
+4. Seguir por «Abierto ahora en GitHub» (apartado 1) y el resto del apartado 4.1.
 
 | Si necesitas… | Anexo |
 |---|---|
@@ -257,6 +261,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #468 (`69577d8d`), C32, informe gratuito del local. Dormida y con el sí de Juan. 73 comprobaciones en verde | 11:48 UTC, versión `69577d8d`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #462 (`bb55affd`), C31, la carta que reacciona. Dormida y con el sí de Juan. 206 comprobaciones en verde | 11:35 UTC, versión `bb55affd`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #455 (`e954f924`), C25, cupones en el Studio. Dormida y con el sí de Juan. 202 comprobaciones en verde; una se repitió con su permiso, porque GitHub falló al guardar un archivo | 11:05 UTC, versión `e954f924`: responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #454 (`a69dcc33`), C13, traducción pendiente en el Studio. Dormida y con el sí de Juan. 202 comprobaciones en verde | 09:33 UTC, versión `a69dcc33`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
