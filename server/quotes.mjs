@@ -37,13 +37,13 @@ export function pricingFromSnapshot(snapshot,{version=0,now=Date.now(),configura
     const offers=new Map((combo.enabled===false?[]:(combo.offers||[])).map(normalizeOffer).filter(Boolean)
       .map(o=>[o.id,{priceMinor:o.baseMinor,orderable:offerActive(o,day),name:o.name}]));
     catalogs.set(site.id,{revision:version,currency:site.currency,offers,configs,
-      items:new Map(cat.items.map(i=>[i.id,{priceMinor:i.priceMinor,orderable:i.orderable&&i.status==='available',name:i.name}]))});
+      items:new Map(cat.items.map(i=>[i.id,{priceMinor:i.priceMinor,orderable:i.orderable&&i.status==='available',name:i.name,...(i.hasOptions?{elegir:true}:{})}]))});
   }
   return {catalogs,sites,promos,taxPercent};
 }
 
 /* rpc(nombre,args) → jsonb (server/orders.mjs: rpcSupabase en Vercel, PGlite en pruebas) */
-export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,configurator=false,newId=()=>'q_'+randomBytes(12).toString('base64url')}){
+export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,configurator=false,mesaDe=null,newId=()=>'q_'+randomBytes(12).toString('base64url')}){
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   const clock=()=>now?now():Date.now();
   async function context(){
@@ -67,6 +67,8 @@ export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,configur
     /* POST /api/quotes */
     async create(raw){
       const body=requestBody(raw);
+      /* C9: pedido desde la mesa. El navegador manda el código del QR; el nombre de la mesa sale de la base */
+      if(raw?.mesa!=null){const mesa=mesaDe&&await mesaDe(raw.mesa);if(!mesa)return fail(404,'mesa');body.mode='pickup';delete body.address;body.mesa=mesa}
       const ctx=await context();if(!ctx)return fail(422,'not-published');
       /* M01 · R5: la web publicada no elige local (el selector solo está en ?tienda=ensayo). Con UN solo local,
          es ese; con varios no se adivina (422 location). Un local indicado nunca se cambia. */
@@ -97,7 +99,7 @@ export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,configur
       const code=nq.breakdown.applied[0]?.code||'';
       const promo=code&&ctx.promos.find(p=>p.code===code);
       return rpc('quotes_confirm',{p_restaurant:restaurantId,p_id:id,p_location:nq.locationId,p_slot:nq.slot,
-        p_capacity:site.capacityPerSlot,p_coupon:code,p_max_uses:promo?.maxUses||0,p_total:nq.breakdown.totalMinor,
+        p_capacity:e.body.mesa?1e6:site.capacityPerSlot,p_coupon:code,p_max_uses:promo?.maxUses||0,p_total:nq.breakdown.totalMinor,
         p_currency:nq.currency,p_mode:nq.mode});
     }
   };

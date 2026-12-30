@@ -2,6 +2,7 @@
    Mismo contrato que commerce/tracking.mjs: token HMAC sin datos personales (referencia, caducidad, época),
    2 h, revocable; pedido ajeno, inexistente o token inválido → la MISMA respuesta 404.
    El estado sale de cocina (FS12) y del pago (FS11), sin retroceder (advance). */
+import {esDeMesa} from '../commerce/quote.mjs';   /* C9 */
 import {LABELS,steps,advance,same,hmac,b64u,fromB64u} from '../commerce/tracking.mjs';
 
 const enc=new TextEncoder();
@@ -36,7 +37,7 @@ export function trackingService({rpc,secret,now=()=>Date.now(),ttlMs=2*3600e3}){
       const status=visibleStatus(v);
       const prog=['cancelled','awaiting_payment','payment_failed'].includes(status)?null
         :{steps:steps(v.mode).map(s=>({id:s,label:LABELS[s],done:steps(v.mode).indexOf(s)<=steps(v.mode).indexOf(status)}))};
-      return {status:200,ok:true,order:{ref:v.ref,createdAt:v.createdAt,mode:v.mode,slot:v.slot,status,label:EXTRA[status]||LABELS[status],
+      return {status:200,ok:true,order:{ref:v.ref,createdAt:v.createdAt,mode:v.mode,...(esDeMesa(v.slot)?{mesa:true}:{}),slot:v.slot,status,label:EXTRA[status]||LABELS[status],
         progress:prog,lines:v.lines,totalMinor:v.totalMinor,refundedMinor:v.refundedMinor,currency:v.currency,updatedAt:v.updatedAt}};
     }
   };

@@ -13,7 +13,8 @@ function h(tag,attrs={},...kids){
   for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);
   return n;
 }
-const put=(root,...kids)=>root.replaceChildren(...kids.flat().filter(k=>k!=null&&k!==false));
+/* la página se repinta en cada consulta: lo que no cambia se queda donde estaba. Si se cambiara todo, un toque a medias en un botón se perdería y el teclado perdería el foco */
+const put=(root,...kids)=>{const a=kids.flat().filter(k=>k!=null&&k!==false);a.forEach((n,i)=>{const o=root.childNodes[i];if(!o)root.append(n);else if(o!==n&&!o.isEqualNode(n))o.replaceWith(n)});while(root.childNodes.length>a.length)root.lastChild.remove()};
 let I=null;const T=(s,v)=>I?I.t(s,v):v?s.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m):s,loc8=()=>I?.lang()==='en'?'en-GB':'es-ES';
 const money=(m,c)=>{try{return (m/100).toLocaleString(loc8(),{style:'currency',currency:c||'EUR'})}catch{return ''}};
 const hour=iso=>{try{return new Date(iso).toLocaleTimeString(loc8(),{hour:'2-digit',minute:'2-digit'})}catch{return ''}};
@@ -25,7 +26,7 @@ export function start({root=document.getElementById('app'),fetchImpl=fetch,every
   const frag=new URLSearchParams(String(loc.hash||'').slice(1)).get('t');
   if(frag){store.set('rs-track:'+ref,frag);try{history.replaceState(null,'',loc.pathname+loc.search)}catch{}}
   const token=frag||store.get('rs-track:'+ref);
-  const cache={};let timer=0,caja=null,again=()=>{};const bar=()=>I?h('div',{class:'cv-idioma'},I.picker()):null;
+  const cache={};let timer=0,caja=null,again=()=>{};let barra=null;const bar=()=>I?barra??=h('div',{class:'cv-idioma'},I.picker()):null;
   /* F3: si está despierta, llega la caja y el inglés. Si no, la página es la de siempre y no se carga nada más */
   const cajaReady=!rid?Promise.resolve():fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:rid,action:'caja-status'})}).then(r=>r.json()).then(async j=>{
     if(j?.enabled!==true||!('name' in j))return;const m=await import('./caja.mjs');I=await m.idiomas();caja=m.create({brand:{name:j.name||'',accent:j.accent||null,logo:j.logo||null},pack:j.pack,house:j.house,site:{origin:globalThis.location?.origin||'',id:rid},I});onCaja?.(caja);I.onChange(()=>{document.title=T('Tu pedido');again()});document.title=T('Tu pedido');again()}).catch(()=>{});
@@ -33,6 +34,13 @@ export function start({root=document.getElementById('app'),fetchImpl=fetch,every
     h('p',{},T('No encontramos este pedido o el enlace ha caducado.')),
     h('p',{class:'note'},T('El enlace de seguimiento dura 2 horas. Si necesitas ayuda, contacta con el restaurante y dales tu referencia.')))};
   if(!ref||!token||!rid){gone();return cajaReady}
+  /* C9 · pedido de mesa: lo que este móvil recuerda de él (qué mesa y en qué idioma), para decirlo y para volver a pedir */
+  const mesa=(()=>{try{return (JSON.parse(localStorage.getItem('fs-mesa-pedidos:'+rid)||'[]')||[]).find(x=>x?.ref===ref)||null}catch{return null}})();
+  if(mesa?.l==='en')import('./caja.mjs').then(async m=>{I??=await m.idiomas();document.documentElement.lang='en';document.title=T('Tu pedido');again()}).catch(()=>{});
+  /* si cierra la página del pago, Stripe no avisa: el pedido se queda «sin pagar». Lo dice esta vuelta, y así se cuenta */
+  const sinPagar=o=>o.mesa&&o.status==='awaiting_payment'&&(q.get('pago')==='cancelado'||mesa?.no===true);
+  if(mesa&&q.get('pago')==='cancelado')try{localStorage.setItem('fs-mesa-pedidos:'+rid,JSON.stringify(JSON.parse(localStorage.getItem('fs-mesa-pedidos:'+rid)).map(x=>x?.ref===ref?{...x,no:true}:x)))}catch{}
+  const paso=s=>T(last?.order?.mesa&&s.id==='picked_up'?'Servido':s.label);
   let m09=false,last=null;
   const m09Ready=fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:rid,action:'m09-status'})})
     .then(r=>r.json()).then(j=>{m09=j?.enabled===true;if(m09&&last)paint(last)}).catch(()=>{});
@@ -43,20 +51,21 @@ export function start({root=document.getElementById('app'),fetchImpl=fetch,every
     if(!r.ok){put(root,bar(),h('h1',{},T('Tu pedido')),h('p',{},T('Sin conexión.')),retry());return}
     const o=r.order,cur=o.progress?.steps.filter(s=>s.done).at(-1)?.id;
     const honest=m09?statusNote(o,now(),m=>money(m,o.currency)):null;
-    caja?.set(o);
+    if(!o.mesa)caja?.set(o);   /* la caja es para llevar */
     put(root,bar(),
       h('h1',{},T('Tu pedido')),
       h('p',{class:'ref'},o.ref),
-      h('span',{class:'state','data-s':o.status},T(o.label)),
-      h('p',{class:'meta'},T(o.mode==='delivery'?'Entrega a domicilio':'Recogida en el local')+(o.slot?' · '+hour(o.slot):'')),
-      caja?caja.node:null,
-      o.progress?h('ol',{class:'steps','aria-label':T('Progreso')},o.progress.steps.map(s=>h('li',{class:(s.done?'done':'')+(s.id===cur?' now':''),...(s.id===cur?{'aria-current':'step'}:{})},T(s.label)))):null,
-      o.status==='payment_failed'?h('p',{},T('El pago no se completó. No se ha cobrado nada; puedes volver a pedir.')):null,
-      o.status==='awaiting_payment'?h('p',{},T('Estamos confirmando el pago con tu banco.')):null,
+      h('span',{class:'state','data-s':o.status},sinPagar(o)?T('Sin pagar'):paso({id:o.status,label:o.label})),
+      h('p',{class:'meta'},(o.mesa?mesa?.label?T('Te lo llevamos: {m}',{m:mesa.label}):T('Te lo llevamos a la mesa'):T(o.mode==='delivery'?'Entrega a domicilio':'Recogida en el local'))+(o.slot?' · '+hour(o.slot):'')),
+      caja&&!o.mesa?caja.node:null,
+      o.progress?h('ol',{class:'steps','aria-label':T('Progreso')},o.progress.steps.map(s=>h('li',{class:(s.done?'done':'')+(s.id===cur?' now':''),...(s.id===cur?{'aria-current':'step'}:{})},paso(s)))):null,
+      o.status==='payment_failed'||sinPagar(o)?h('p',{},T('El pago no se completó. No se ha cobrado nada; puedes volver a pedir.')):null,
+      o.status==='awaiting_payment'&&!sinPagar(o)?h('p',{},T('Estamos confirmando el pago con tu banco.')):null,
       honest?h('p',{class:'honest','data-m09-note':honest.kind,role:honest.kind==='late'?'status':null},I?noteText(honest,o):honest.text):null,
       h('div',{class:'card'},h('ul',{},o.lines.map(l=>h('li',{},h('span',{},l.qty+' × '+l.name),h('span',{},money(l.unitMinor*l.qty,o.currency))))),
         h('div',{class:'total'},h('ul',{},h('li',{},h('span',{},T('Total')),h('span',{},money(o.totalMinor,o.currency))))),
         o.refundedMinor?h('p',{class:'note'},T('Devuelto: {v}',{v:money(o.refundedMinor,o.currency)})):null),
+      o.mesa&&/^[0-9a-f]{16}$/.test(mesa?.code||'')?h('a',{class:'btn',href:`/mesa-pedir.html?r=${encodeURIComponent(rid)}&c=${mesa.code}${I?.lang()==='en'?'&l=en':''}`,'data-mesa-otra':''},T(['awaiting_payment','payment_failed'].includes(o.status)?'Volver a mi pedido':'Pedir algo más')):null,
       r.offline?[h('p',{class:'note'},T('Sin conexión. Última actualización a las {h}.',{h:hour(r.lastUpdate)})),retry()]
         :[pushButton(o.status),h('p',{class:'note'},T('Actualizado a las {h}. Esta página se actualiza sola.',{h:hour(o.updatedAt)}))]);
   }

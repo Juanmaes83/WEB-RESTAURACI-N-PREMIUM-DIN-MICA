@@ -28,6 +28,16 @@ export function serverLines(lines){
     :(!l.type||l.type==='dish')?{kind:'item',id:String(l.dishId),qty:l.qty}:null)
     .filter(l=>l&&l.id&&l.qty>0);
 }
+/* presupuesto visto → confirmar → pedido → dirección del pago. Lo usan la bolsa y la mesa (C9). Lanza con .d si el servidor dice que no */
+export async function pagar({post,quote,contact}){
+  const no=(d,paso)=>{throw Object.assign(new Error('pago'),{d,paso})};
+  const c=await post('/api/quotes',{action:'confirm',quoteId:quote.id,accept:quote.digest});
+  if(!c.ok)no(c,'confirmar');
+  const o=await post('/api/orders',{quoteId:quote.id,lines:[],contact},{'Idempotency-Key':'web-'+quote.id});
+  if(!o.url)no(o,'pedir');
+  if(o.trackingToken&&o.order?.ref)store.set('rs-track:'+o.order.ref,o.trackingToken);
+  return {url:o.url,ref:o.order?.ref||''};
+}
 export function openCheckout({restaurantId,lines,locationId,locations,codes=[],couponsEnabled=true,fetchImpl=fetch,assign=u=>location.assign(u),onClose=()=>{}}={}){
   const post=async(path,body,headers={})=>{const r=await fetchImpl(path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({restaurantId,...body})});
     return {...await r.json().catch(()=>({})),status:r.status}};
@@ -96,22 +106,16 @@ export function openCheckout({restaurantId,lines,locationId,locations,codes=[],c
     const err2=h('p',{class:'oc-err',role:'alert'});
     pay.onclick=async()=>{pay.disabled=true;pay.textContent='Abriendo el pago…';err2.textContent='';
       try{
-        const c=await post('/api/quotes',{action:'confirm',quoteId:quote.id,accept:quote.digest});
-        if(!c.ok&&c.status===409&&c.reason==='changed'&&c.quote?.digest){
+        assign((await pagar({post,quote,contact})).url);
+      }catch(e){
+        const c=e.paso==='confirmar'?e.d:{};
+        if(c.status===409&&c.reason==='changed'&&c.quote?.digest){
           review_(c.quote,contact);
           const warning=h('p',{role:'alert',tabindex:'-1'},en?'Order changed. Review the new total.':'El pedido ha cambiado. Revisa el nuevo total.');
           body.prepend(warning);warning.focus();return;
         }
-        if(!c.ok&&[409,410,422].includes(c.status)){
-          put(body,form);err.textContent=why(c);go.focus();return;
-        }
-        if(!c.ok){throw Object.assign(new Error(),{d:c})}
-        const key='web-'+quote.id;
-        const o=await post('/api/orders',{quoteId:quote.id,lines:[],contact},{'Idempotency-Key':key});
-        if(!o.url){throw Object.assign(new Error(),{d:o})}
-        if(o.trackingToken&&o.order?.ref)store.set('rs-track:'+o.order.ref,o.trackingToken);
-        assign(o.url);
-      }catch(e){pay.disabled=false;pay.textContent='Pagar '+money(b.totalMinor,quote.currency);err2.textContent=why(e.d||{status:0})}};
+        if([409,410,422].includes(c.status)){put(body,form);err.textContent=why(c);go.focus();return}
+        pay.disabled=false;pay.textContent='Pagar '+money(b.totalMinor,quote.currency);err2.textContent=why(e.d||{status:0})}};
     put(body,h('h2',{id:'oc-title'},'Tu pedido'),
       h('ul',{class:'oc-lines'},(quote.lines||[]).map(l=>h('li',{},h('span',{},l.qty+' × '+l.name),h('span',{},money(l.unitMinor*l.qty,quote.currency))))),
       b.discountMinor?h('div',{class:'oc-total',style:'font-weight:400;border:0'},h('span',{},'Descuentos'),h('span',{},'−'+money(b.discountMinor,quote.currency))):null,

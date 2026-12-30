@@ -11,6 +11,7 @@ import {reservasPublicasService,reservasPublicasEnabled} from './reservas-public
 import {siteService,storageSigner} from './site.mjs';
 import {qrService,qrEnabled} from './qr.mjs';
 import {tableService} from './table-calls.mjs';
+import {pedirMesaEnabled,pedirMesaStatus,mesaCarta,mesaDe} from './pedir-mesa.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
 import {moduleOn} from './encendido.mjs';   /* donde más abajo dice «nunca en Producción»: desde el 29/12, salvo en el local que nombre MODULES_BY_RESTAURANT */
 import {quotesService} from './quotes.mjs';
@@ -116,7 +117,8 @@ export async function quotes(req,res){
     }
     if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
-    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,configurator:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId)});
+    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,configurator:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId),
+      mesaDe:pedirMesaEnabled(process.env,p.body.restaurantId)?mesaDe({rpc:p.rpc,restaurantId:p.body.restaurantId}):null});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
     /* Hoja de visita con precio provisional (Lote C, 22/12): dormida salvo VISITA_TEST, nunca en Producción */
@@ -192,8 +194,11 @@ export async function quotes(req,res){
       return send(res,{...r,...(r.ok&&clubJoinEnabled(process.env,p.body.restaurantId)?{club:{join:true}}:{}),...(r.ok&&sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{})})}
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
+    /* C9 · pedir desde la mesa y pagar en el móvil (30/12): dormido salvo PEDIR_MESA_TEST */
+    if(p.body.action==='pedir-mesa-status')return send(res,await pedirMesaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,cobro:!stripeGate()}));
+    if(p.body.action==='mesa-carta')return send(res,await mesaCarta({rpc:p.rpc,restaurantId:p.body.restaurantId,code:p.body.code,solo:p.body.solo===true,cobro:!stripeGate(),sign:signerFactory()}));
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
-    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok?{...r,...(sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{}),...(experienciasEnabled(process.env,p.body.restaurantId)?{experiencias:true}:{})}:r)}
+    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok?{...r,...(sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{}),...(experienciasEnabled(process.env,p.body.restaurantId)?{experiencias:true}:{}),...(pedirMesaEnabled(process.env,p.body.restaurantId)?{pedir:true}:{})}:r)}
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='salaCarta')return send(res,salaEnabled(process.env,p.body.restaurantId)?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
@@ -515,7 +520,7 @@ export async function kitchen(req,res){
       const r=await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')});
       /* recogido o entregado → petición de opinión, solo si el cliente la aceptó */
       if(r.ok&&['picked_up','delivered'].includes(r.order?.status))await notify(p.rpc).review(r.order.ref).catch(()=>null);
-      if(r.ok)await pushStatus({rpc:p.rpc,push:push(),ref:r.order.ref,status:r.order.status,
+      if(r.ok)await pushStatus({rpc:p.rpc,push:push(),ref:r.order.ref,status:r.order.status,mesa:!!r.order.mesa,
         url:`/seguimiento.html?r=${encodeURIComponent(b.restaurantId)}&pedido=${encodeURIComponent(r.order.ref)}`}).catch(()=>null);
       return send(res,r);
     }
