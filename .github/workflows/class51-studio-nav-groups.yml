@@ -9,6 +9,7 @@ on:
       - 'styles-v4.css'
       - 'styles-v5.css'
       - 'studio-cupones.mjs'
+      - 'studio-entrega.*'
       - 'studio-experiencias.mjs'
       - 'studio-noches.mjs'
       - 'tests/class51-studio-nav-groups-e2e.mjs'
