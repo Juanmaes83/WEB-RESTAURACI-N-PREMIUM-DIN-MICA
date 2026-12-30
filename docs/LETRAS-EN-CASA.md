@@ -1,6 +1,6 @@
 # Las letras, servidas desde casa (V4)
 
-Hasta el 30/12/2026, cada visita pedía las letras a Google, y Google recibía la dirección de esa persona. Ahora están en `assets/fuentes`. **Ninguna página pide nada a Google para escribir.**
+Hasta el 30/12/2026, cada visita pedía las letras a Google, y Google recibía la dirección de esa persona. Ahora están en `assets/fuentes`. **Ninguna página de la web pide nada a Google para escribir, salvo una experiencia que queda pendiente** (abajo).
 
 - **La web se ve igual.** Son los mismos archivos, con los mismos pesos. Comparado antes y después en ocho pantallas: los textos miden lo mismo.
 - **Cada letra lleva su licencia** (`OFL.txt`). Todas permiten guardarlas y usarlas en una web comercial.
@@ -18,4 +18,5 @@ Una línea en `HOJAS`, dentro de `scripts/letras-en-casa.py`; ejecutar `python3 
 
 ## Lo que sigue saliendo fuera
 
-Las fotos de muestra de LÚMINA (cloudfront). Está en [`PRIVACIDAD-04.md`](PRIVACIDAD-04.md).
+- **El carril de platos** (`experiences/cinematic-product-rail`) aún pide sus letras a Google. Una guarda antigua, `project11-cinematic-product-rail.yml`, no deja cambiarlo junto a otros archivos. Cambiar esa guarda lo decide Juan; después son dos líneas.
+- Las fotos de muestra de LÚMINA (cloudfront). Está en [`PRIVACIDAD-04.md`](PRIVACIDAD-04.md).
