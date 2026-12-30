@@ -8,6 +8,12 @@ const copy={
 export function mountPortal(host,options={}){
   let {lang='es',menu,modo}=options;
   if(!['es','en'].includes(lang))throw Error('Unknown language');
+  const lists=modo==='menu'?grupos(options,3):null;
+  const ids=[options.prediccion].flat();
+  const dishes=lists?[]:carta(menu);
+  const chosen=lists?[]:ids.map(id=>dishes.find(d=>d.id===id));
+  if(!lists&&(!chosen.length||chosen.includes(undefined)))throw Error('Predicción no disponible');
+  if(lists&&(!lists.some(g=>g.items.length)||lists.some(g=>g.items.length>10)))throw Error('Revisa los grupos disponibles (1–10)');
   const shell=document.createElement('div'),root=shell.attachShadow({mode:'open'});
   const app=document.createElement('section'),style=document.createElement('link');
   const font=new FontFace('EX03Display','url("'+new URL('../../assets/fuentes/dm-serif-display-400.woff2',import.meta.url)+'")');
@@ -15,12 +21,6 @@ export function mountPortal(host,options={}){
   style.rel='stylesheet';style.href=new URL('./portal.css',import.meta.url);
   app.hidden=true;style.onload=style.onerror=()=>{app.hidden=false};
   root.append(style,app);host.append(shell);
-  const lists=modo==='menu'?grupos(options,3):null;
-  const ids=[options.prediccion].flat();
-  const dishes=lists?[]:carta(menu);
-  const chosen=lists?[]:ids.map(id=>dishes.find(d=>d.id===id));
-  if(!lists&&(!chosen.length||chosen.includes(undefined)))throw Error('Predicción no disponible');
-  if(lists&&(!lists.some(g=>g.items.length)||lists.some(g=>g.items.length>10)))throw Error('Revisa los grupos disponibles (1–10)');
   const blocked=guard();
   let seed='',result=null,step=-1,invalid=false;
   function draw(focus){

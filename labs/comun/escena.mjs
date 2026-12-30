@@ -1,4 +1,4 @@
-import {marca,mostrar} from './conexion.mjs';
+import {marca,mostrar,guard} from './conexion.mjs';
 
 export function node(parent,tag,text='',cls=''){
   const el=document.createElement(tag);
@@ -9,6 +9,9 @@ export function node(parent,tag,text='',cls=''){
 }
 
 export function escena(host,options,id,css,render){
+  const block=guard();
+  const font=new FontFace('ExperienciasDisplay','url('+new URL('../../assets/fuentes/dm-serif-display-400.woff2',import.meta.url)+')');
+  document.fonts.add(font);font.load().catch(()=>{});
   const shell=node(host,'div'),root=shell.attachShadow({mode:'open'});
   const style=node(root,'link');
   style.rel='stylesheet';style.href=css;
@@ -21,7 +24,7 @@ export function escena(host,options,id,css,render){
     const t=(es,en)=>lang==='es'?es:en;
     function button(parent,label,click,cls=''){
       const b=node(parent,'button',label,cls);
-      b.type='button';b.onclick=click;return b;
+      b.type='button';b.onclick=e=>{if(!block(e))click(e)};return b;
     }
     const header=node(app,'header');
     node(header,'span','','brand');marca(app,options.brand);
@@ -36,6 +39,6 @@ export function escena(host,options,id,css,render){
     heading.tabIndex=-1;
     if(focus)heading.focus();
   }
-  try{draw(false)}catch(e){shell.remove();throw e}
-  return ()=>{dispose?.();shell.remove()};
+  try{draw(false)}catch(e){document.fonts.delete(font);shell.remove();throw e}
+  return ()=>{dispose?.();document.fonts.delete(font);shell.remove()};
 }

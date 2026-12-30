@@ -91,8 +91,8 @@ export function mountChef(host,options={}){
     const el=document.createElement('figure');
     el.className=variant;
     const img=document.createElement('img'),label=document.createElement('figcaption');
-    img.alt='';img.onerror=()=>img.hidden=true;img.src=item.image;
-    label.textContent=item[lang];el.append(img,label);
+    img.alt='';img.onerror=()=>img.hidden=true;if(item.image)img.src=item.image;else img.hidden=true;
+    label.textContent=item[lang];label.title=item[lang];el.append(img,label);
     return el;
   }
   function draw(focus='h1'){
