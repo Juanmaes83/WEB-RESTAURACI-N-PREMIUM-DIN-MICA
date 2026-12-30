@@ -29,12 +29,12 @@ export function mount(host,options){
       node(main,'h1',t('Para tu mesa','For your table'));
       for(const {dish,flags,known} of pool){
         const reasons=flags.map((f,j)=>{
-          if(f==='any')return '';
+          if(f==='any'||f==='yes')return '';
           const label=t(...questions[j].find(c=>c[0]===answers[j]).slice(1));
-          return label+' · '+(f==='yes'?t('coincide','matches'):f==='no'?t('no coincide','different'):t('no lo sabemos','unknown'));
+          return (f==='no'?t('No es ','It isn’t '):t('Preguntad si es ','Ask if it’s '))+label.toLowerCase()+'.';
         }).filter(Boolean);
-        if(!known&&!reasons.length)reasons.push(t('Preferencias: no lo sabemos','Preferences unknown'));
-        node(main,'p',reasons.join(' / ')||t('Por orden de carta','By menu order'));
+        if(!known&&!reasons.length)reasons.push(t('Preguntad al equipo cómo es.','Ask the team about this dish.'));
+        node(main,'p',reasons.join(' ')||t('Justo lo que pedías.','Just what you asked for.'));
         result([dish]);
       }
       button(main,t('Empezar de nuevo','Start again'),()=>{answers.length=0;draw()},'primary');
