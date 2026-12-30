@@ -25,6 +25,7 @@ import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
 import {sellosService,sellosStatus} from './sellos.mjs';
 import {juegosService,juegosStatus} from './juegos.mjs';
+import {recordatorioService,recordatorioEnabled} from './recordatorio.mjs';
 import {accesos} from './accesos.mjs';
 import {marcaStatus} from './marca.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
@@ -187,6 +188,9 @@ export async function quotes(req,res){
       if(!entradaCuerdaEnabled(process.env,p.body.restaurantId)||!reservasPublicasEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'reservas'});
       return send(res,await reservasPublicasService({rpc:p.rpc}).ticket(p.body.restaurantId,p.body));
     }
+    /* C7 · el recordatorio de la reserva (30/12): dormido salvo RECORDATORIO_TEST. No envía nada; el cliente puede cancelar la suya */
+    if(p.body.action==='recordatorio-status')return send(res,{status:200,ok:true,enabled:recordatorioEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='reservaCancel')return send(res,await recordatorioService({rpc:p.rpc,restaurantId:p.body.restaurantId}).cancel(p.body));
     if(p.body.action==='reservaSlots')return send(res,await reservasPublicasService({rpc:p.rpc}).slots(p.body.restaurantId,p.body));
     if(p.body.action==='reservaBook')return send(res,await reservasPublicasService({rpc:p.rpc}).book(p.body.restaurantId,p.body));
     if(p.body.action==='reservaLookup')return send(res,await reservasPublicasService({rpc:p.rpc}).lookup(p.body.restaurantId,p.body));
@@ -350,6 +354,11 @@ export async function kitchen(req,res){
     if(p.body.action==='reservations-status')return send(res,{status:200,ok:true,enabled:reservationsBookEnabled(process.env,p.body.restaurantId)});
     /* M17 · ajustes de la reserva pública en el Studio (26/12): mismo interruptor, con sesión */
     if(p.body.action==='reservas-publicas-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled(process.env,p.body.restaurantId)});
+    /* C7 · el recordatorio en el Studio (30/12): solo el dueño, simulado, dormido salvo RECORDATORIO_TEST */
+    if(p.body.action==='recordatorio'||p.body.action==='recordatorio-guardar'){
+      const c=recordatorioService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+      return send(res,p.body.action==='recordatorio'?await c.panel(user):await c.save(user,p.body));
+    }
     /* Momentos · Pizarra en vivo (27/12): leer y escribir el menú de hoy, con sesión y rol; mismo interruptor */
     if(p.body.action==='pizarra-leer'||p.body.action==='pizarra-guardar'){
       if(!heroesEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'pizarra'});
