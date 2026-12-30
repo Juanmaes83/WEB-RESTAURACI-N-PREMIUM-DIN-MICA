@@ -44,6 +44,7 @@ Los 43 están en `server/encendido.mjs`, en `FLAGS`. Un interruptor nuevo se añ
 |---|---|
 | `TALLER_TEST` | Se decidió «solo Preview» en [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) |
 | `HOME_COMERCIAL_TEST` | Es la portada de Food Studio, no de un restaurante |
+| `INFORME_LOCAL_TEST` | Es un informe comercial para una visita, no un módulo de un restaurante |
 | `VISITA_TEST` | Hoja comercial con precios provisionales |
 | `RESERVAS_ENSAYO_TEST` | Páginas de ensayo con datos inventados |
 | `SERVICIOS_TEST` | Fichas «En desarrollo» de la plataforma. Falta su texto de privacidad |

@@ -16,6 +16,7 @@ export const FLAGS=Object.freeze(['ACCESOS_TEST','ARCHIVO_ETIQUETAS_TEST','ATENC
 export const CLOSED=Object.freeze({
   ATTENTION_SYNC_TEST:'une la base con un solo local de prueba de Atención 24/7; no distingue locales',
   HOME_COMERCIAL_TEST:'es la portada comercial de Food Studio, no un módulo de un restaurante',
+  INFORME_LOCAL_TEST:'informe comercial de Food Studio para una visita, no un módulo de un restaurante',
   RESERVAS_ENSAYO_TEST:'páginas de ensayo con datos inventados',
   SERVICIOS_TEST:'fichas «En desarrollo» de la plataforma; falta su texto de privacidad',
   TALLER_TEST:'solo Preview, decidido así en docs/TALLER-DE-ANIMACIONES.md',
