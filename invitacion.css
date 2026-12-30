@@ -114,3 +114,6 @@
   .e-jardin .inv-portada:has(.inv-confirmar) .inv-foto{height:25svh}
   .e-jardin .inv-portada:has(.inv-confirmar) .inv-rama{width:37svh}
 }
+.inv-f .inv-acom{display:grid;min-width:0;gap:12px;padding:14px;margin:16px 0;border:1px solid currentColor}
+.inv-f .inv-acom legend{padding:0 6px;font-weight:650}
+.inv-f .inv-acom input{min-width:0;width:100%;min-height:44px}

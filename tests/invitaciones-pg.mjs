@@ -53,8 +53,32 @@ await ok('fechas y aforo imposibles no se guardan',async()=>{const s=x=>own(OWNE
 await ok('con el enlace se ve la invitación, no quién viene ni cuánto cabe; otro local no la ve',async()=>{
   const r=await call(R1,'invitacionVer',{invitation:id});assert.deepEqual(Object.keys(r).sort(),['closes','event','invitation','mine','ok','open','status']);assert.equal(r.invitation.title,'Bodas de plata');assert.equal(r.event,D30);assert.equal(r.open,true);assert.equal(r.mine,null);
   assert.equal((await call(R2,'invitacionVer',{invitation:id})).status,404);assert.equal((await call(R1,'invitacionVer',{invitation:"x' or 1=1"})).status,404)});
+await ok('RSVP familiar · dos homónimos, edición, privacidad, revocación y baja',async()=>{
+  const a='x'.repeat(43),b='y'.repeat(43);
+  const issue=(key,user=OWNER)=>own(user,'unit',{p_project:R1,p_id:id,p_label:'Alex',p_hash:'p'+createHash('sha256').update(key).digest('hex')});
+  const read=key=>call(R1,'invitacionVer',{invitation:id,key});
+  assert.equal(await issue(a,OTHER),null);
+  for(const k of [a,b])assert.ok((await issue(k)).ok);
+  assert.equal((await read(a)).unit,'Alex');
+  assert.equal((await read('z'.repeat(43))).status,404);
+  const guests=[{name:'Sol',diet:'Nueces'}];
+  assert.equal((await yes(a,{guests})).field,'consent');
+  assert.equal((await yes(a,{guests,consent:true})).status,200);
+  assert.deepEqual((await read(a)).mine.guests,guests);
+  assert.equal((await read(b)).mine,null);
+  const u=(await row()).units.find(x=>x.answer===true);
+  assert.ok(u&&!u.key_hash);
+  assert.ok((await own(OWNER,'unit',{p_project:R1,p_id:id,p_revoke:u.id})).ok);
+  assert.equal((await read(a)).status,404);
+  assert.equal((await yes(a)).status,404);
+  await own(OWNER,'manage',{p_project:R1,p_id:id,p_what:'reply',p_reply:(await row()).replies[0].id});
+  await yes(b,{guests,consent:true});
+  await yes(b,{coming:false});
+  assert.deepEqual((await read(b)).mine.guests,[]);
+  await call(R1,'invitacionBorrar',{invitation:id,key:b});
+});
 await ok('contestar, volver y ver lo suyo; de la llave solo queda la huella; las alergias, con permiso',async()=>{
-  assert.equal((await yes(K('a'),{diet:'frutos secos'})).field,'consent');assert.equal((await yes(K('a'),{diet:'frutos secos',consent:true})).status,200);const r=await call(R1,'invitacionVer',{invitation:id,key:K('a')});assert.deepEqual(r.mine,{name:'Marta',coming:true,extra:1,diet:'frutos secos',picks:[]});
+  assert.equal((await yes(K('a'),{diet:'frutos secos'})).field,'consent');assert.equal((await yes(K('a'),{diet:'frutos secos',consent:true})).status,200);const r=await call(R1,'invitacionVer',{invitation:id,key:K('a')});assert.deepEqual(r.mine,{name:'Marta',coming:true,extra:1,diet:'frutos secos',guests:[],picks:[]});
   assert.equal((await call(R1,'invitacionVer',{invitation:id,key:K('z')})).mine,null);const q=(await db.query('select * from public.restaurant_invitation_replies')).rows[0];assert.equal(q.key_hash,createHash('sha256').update(K('a')).digest('hex'));assert.ok(q.diet_consent_at);assert.ok(!JSON.stringify(q).includes(K('a')));assert.equal((await yes('corta')).field,'key')});
 await ok('la base también exige el permiso, aunque el servidor fallase',async()=>{const r=await server('restaurant_invitation_reply',{p_restaurant:R1,p_id:id,p_key_hash:'f'.repeat(64),p_name:'X',p_coming:true,p_extra:0,p_diet:'gluten',p_consent:false});assert.equal(r.error,'consent')});
 await ok('el aforo cuenta acompañantes, y cambiar lo propio no se cuenta dos veces',async()=>{
