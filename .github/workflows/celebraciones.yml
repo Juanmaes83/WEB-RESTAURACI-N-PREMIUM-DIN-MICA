@@ -20,6 +20,12 @@ on:
       - 'commerce/invitacion.mjs'
       - 'supabase/candidates/restaurant_invitations.sql'
       - 'tests/invitaciones-*.mjs'
+      # E2 y E3 · el día del evento: quien organiza, la puerta y lo que va unido
+      - 'evento*'
+      - 'studio-evento.mjs'
+      - 'commerce/evento.mjs'
+      - 'supabase/candidates/restaurant_invitation_day.sql'
+      - 'tests/evento-*.mjs'
       - 'commerce/fiesta.mjs'
       - 'commerce/configurator.mjs'
       - 'server/celebraciones.mjs'
@@ -56,6 +62,9 @@ jobs:
           - {parte: invitacion-base, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-pg, pruebas: ''}
           - {parte: invitacion, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-e2e, pruebas: invitado panel}
           - {parte: invitacion-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-e2e, pruebas: invitado panel}
+          - {parte: evento-base, maquina: ubuntu-24.04, motor: chromium, archivo: evento-pg, pruebas: ''}
+          - {parte: evento, maquina: ubuntu-24.04, motor: chromium, archivo: evento-e2e, pruebas: organiza puerta panel}
+          - {parte: evento-motor-de-safari, maquina: macos-15, motor: webkit, archivo: evento-e2e, pruebas: organiza puerta panel}
     name: celebraciones (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4

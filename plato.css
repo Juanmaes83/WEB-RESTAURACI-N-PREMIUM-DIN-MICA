@@ -1,0 +1,54 @@
+/* C43 · la página de un plato. Los colores y la letra son los del local (los pone plato.mjs) */
+*{box-sizing:border-box}
+html{background:var(--bg,#ece6da);color:var(--fg,#111)}
+body{margin:0;min-height:100dvh;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg,#ece6da);color:var(--fg,#111);overflow-x:clip}
+main{position:relative;width:min(100%,68rem);margin:0 auto;padding:0 0 calc(32px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0}
+.pl-espera{padding:40vh 24px 0;text-align:center}
+.pl-cab{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:max(16px,env(safe-area-inset-top)) 20px 0}
+.pl-cab p{font:var(--w) 1.35rem/1.1 var(--serif);overflow-wrap:anywhere;min-width:0}
+.pl-cab .idiomas{margin:0;flex:none}
+.idiomas button{border-color:var(--edge)!important;color:var(--fg)!important;background:var(--bg)!important}
+.idiomas button[aria-pressed=true]{background:var(--fg)!important;color:var(--bg)!important}
+.pl-foto{position:relative;margin:12px 0 0;height:min(92vw,56dvh);display:flex;justify-content:center}
+/* plato recortado: más grande que la pantalla, como si lo tuvieras delante */
+.pl-foto[data-modo=plato]::before{content:"";position:absolute;inset:14% 0 26%;background:var(--marca)}
+.pl-foto img{position:relative;display:block;max-width:none}
+.pl-foto[data-modo=plato] img{height:112%;width:auto;filter:drop-shadow(0 22px 26px rgba(0,0,0,.34))}
+.pl-foto[data-modo=foto] img{width:100%;height:100%;object-fit:cover}
+.pl-foto[data-modo=nada]{height:16px;background:var(--marca);margin-top:20px}
+.pl-t{padding:52px 20px 0;display:grid;gap:14px}
+.pl-foto[data-modo=foto]+.pl-t,.pl-foto[data-modo=nada]+.pl-t{padding-top:28px}
+h1{font:var(--w) clamp(2.5rem,12.5vw,4.6rem)/.98 var(--serif);letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:balance}
+h1:focus{outline:0}
+.pl-p{font:var(--w) 1.9rem/1 var(--serif)}
+.pl-no{display:inline-block;justify-self:start;padding:8px 14px;border-radius:6px;background:var(--fg);color:var(--bg);font-weight:650}
+.pl-s{font-size:1.15rem;max-width:34ch}
+.pl-d{display:grid;gap:14px;margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}
+.pl-d dt{font-weight:650}
+.pl-d dd{color:var(--mute);max-width:46ch}
+.pl-a{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:52px;padding:12px 24px;border-radius:10px;border:2px solid var(--marca-b);background:var(--marca);color:var(--on);font-weight:650;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.pl-mas{padding:44px 20px 0}
+.pl-mas h2{font:var(--w) 1.6rem/1.1 var(--serif);margin:0 0 14px}
+.pl-mas ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pl-mas a{display:grid;gap:8px;color:inherit;text-decoration:none;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.pl-mas span.f{display:grid;place-items:center;aspect-ratio:1;font:var(--w) 2rem/1 var(--serif);background:var(--field);border-radius:10px;overflow:hidden}
+.pl-mas img{width:100%;height:100%;object-fit:cover}
+.pl-mas b{font-weight:650}
+@media (max-width:359px){.pl-mas ul{grid-template-columns:1fr}.pl-mas a{grid-template-columns:72px 1fr;align-items:center}}
+@media (min-width:760px){
+  main{min-height:100dvh}
+  .pl-hoja{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;min-height:min(78dvh,640px)}
+  .pl-foto{height:min(46vw,560px);margin:0}
+  .pl-foto[data-modo=plato]::before{inset:0 14% 0 -50vw}
+  .pl-foto[data-modo=plato] img{height:92%;align-self:center}
+  .pl-foto[data-modo=nada]{height:min(46vw,420px)}
+  .pl-t,.pl-foto+.pl-t{padding:20px 32px!important}
+  .pl-mas ul{max-width:560px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pl-foto[data-modo=plato] img{animation:pl-sirve .9s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pl-sirve{from{transform:translateY(-38%) rotate(-24deg)}}
+}
+@media (max-width:759px){.pl-hoja{overflow-x:clip}}

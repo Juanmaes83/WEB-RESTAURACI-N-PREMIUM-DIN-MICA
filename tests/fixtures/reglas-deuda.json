@@ -14,6 +14,7 @@
    "entrada-cuerda.html",
    "espera-ensayo.html",
    "espera.html",
+   "evento.html",
    "experiencias.html",
    "hamburguesa-ensayo.html",
    "hero-portada.html",
@@ -46,8 +47,10 @@
    "pantalla.html",
    "pasillo-ensayo.html",
    "pizarra.html",
+   "plato.html",
    "prepago.html",
    "q.html",
+   "qr-plato-ensayo.html",
    "reservar.html",
    "reservas.html",
    "rueda-anos.html",
@@ -60,6 +63,7 @@
    "tocadiscos-noches.html",
    "tu-fiesta.html",
    "tu-semana.html",
+   "versiones-ensayo.html",
    "video-platos.html",
    "visita.html"
   ],
@@ -180,6 +184,7 @@
    "PASILLO_TEST",
    "PEDIR_MESA_TEST",
    "PUBLICAR_REDES_TEST",
+   "QR_PLATO_TEST",
    "REACTIVATION_TEST",
    "RECORDATORIO_TEST",
    "RESERVAS_PUBLICAS_TEST",
@@ -200,6 +205,7 @@
    "TPV_PAREJAS_TEST",
    "TRADUCCIONES_TEST",
    "VIDEO_PLATOS_TEST",
+   "VUELTA_ATRAS_TEST",
    "WAITLIST_TEST",
    "WEEK_SUMMARY_TEST"
   ]
