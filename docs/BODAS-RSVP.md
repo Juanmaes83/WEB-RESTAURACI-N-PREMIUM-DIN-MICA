@@ -35,7 +35,7 @@ Esto cierra los tres puntos de «Siguiente corte», salvo lo que se dice al fina
 
 Código: `studio-familias.mjs`, `invitacion-pagina.mjs`, `evento-pagina.mjs` (vista `cocina`) y las dos candidatas SQL. Sin comprobar: dispositivos físicos y una base real.
 
-## Lote 2 · Quién se sienta dónde (30/12/2026, en rama, dormido)
+## Lote 2 · Quién se sienta dónde (30/12/2026, en rama, dormido, con el visto bueno visual de Juan)
 - **En el Studio**, dentro de cada invitación: «Las mesas». Se abre a pantalla completa. Se toca a una persona y luego su silla, o se arrastra con el ratón. «Colocar a todos» sienta a cada familia junta y no mueve a quien ya tenía silla.
 - **Nadie ocupa dos sillas ni una silla tiene a dos.** Lo comprueba también la base. Si la silla está ocupada, se cambian el sitio.
 - **Quien cancela o borra su respuesta suelta la silla sola**, y si añade gente, los nuevos salen en «Por sentar».

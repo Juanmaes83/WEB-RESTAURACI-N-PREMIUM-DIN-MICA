@@ -113,7 +113,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 1 | ~~**E1, un evento con un solo enlace** (#478)~~ | Fusionada dormida el 30/12 | Nada |
 | 2 | ~~**C9, pedir desde la mesa** (#480)~~ | Fusionada dormida el 30/12 | Nada |
 | 3 | ~~**EX13 y Memory Maker** (#481)~~ | Fusionada dormida el 30/12 | Nada |
-| 4 | **EX06, EX08, EX11 y EX12** (`experiencias/segunda-parte`) | Auditadas, conectadas y aprobadas. [Informe](AUDITORIA-CODEX-SEGUNDA-PARTE.md) | Su PR, abierta el 30/12 |
+| 4 | ~~**EX06, EX08, EX11 y EX12** (#482)~~ | Fusionadas dormidas el 30/12. [Informe](AUDITORIA-CODEX-SEGUNDA-PARTE.md) | Nada |
 | 5 | **Bodas: programa y respuesta por familia** (#477 y #479) | Auditadas: piden cambios. **Las termina Claude**, cuando Codex haya subido lo suyo | Corregirlas (lista en `docs/auditoria-bodas`) e integrarlas dentro del taller de la E1 |
 
 ### 4.2 Tanda 1 · Lo que está a medias
@@ -433,6 +433,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #482 (`3163dc09`), la carta del premio, el muro de fotos, las dedicatorias y las próximas noches. Dormidas y con el sí de Juan. 80 flujos y 246 comprobaciones en verde | 19:03 UTC, versión `3163dc09`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #481 (`fc48dcd2`), EX13, la portada de tu noche, y los juegos con la marca del local. Dormida y con el sí de Juan. 80 comprobaciones en verde | 17:59 UTC, versión `fc48dcd2`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #480 (`b50a10c6`), C9, pedir desde la mesa y pagar en el móvil. Dormida y con el sí de Juan. 239 comprobaciones en verde | 17:29 UTC, versión `b50a10c6`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #478 (`98ee6aca`), E1, un evento con un solo enlace. Dormida y con el sí de Juan. 240 comprobaciones en verde | 17:17 UTC, versión `98ee6aca`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
@@ -686,7 +687,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | FS19 Asistente | ⬜ solo contrato | Decidir si se hace |
 | AR01–AR20 Acciones | 🌙 (#456) | Conexiones reales con redes, reloj de la cola, borrado por plazo, freno a abusos, gestoría |
 | EX01–EX05 y EX07 | 🌙 (#473, 30/12) | Un móvil real |
-| EX06, EX08, EX11 y EX12 | 🔶 en rama | Su PR, abierta el 30/12 |
+| EX06, EX08, EX11 y EX12 | 🌙 fusionadas dormidas (#482) | Encenderlas, cuando Juan diga |
 | EX09 y EX10 | 🔶 guardadas sin conectar | Decisión: repiten el tocadiscos |
 | EX13 y Memory Maker | 🌙 fusionada dormida (#481) | Encenderla, cuando Juan diga |
 | EX14–EX36 | ⬜ | 23 piezas. Codex da el relevo y sigue Claude (4.5) |
