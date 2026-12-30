@@ -10,15 +10,36 @@
 
 ## E1 · Un solo evento (30/12/2026)
 
-Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llave. **Hecho y dormido. Falta el OK visual de Juan.**
+Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llave. **Juan rechazó el primer diseño («formularios simples»). Este es el segundo, rehecho entero. Hecho y dormido. Falta su OK visual.**
 
-- **Plantillas:** boda, cumpleaños, comida de empresa y cata. Ponen la foto y unas palabras. No pisan lo que el dueño ya haya escrito.
-- **Cada persona elige su plato:** el dueño trae los apartados de sus menús para grupos («Para montar») o los escribe, uno por línea. Hasta 3 apartados de 10 platos. El invitado elige por él y por sus acompañantes, o dice «Aún no lo sé».
-- **Cocina** ve cuántos hay de cada plato y cuántos faltan por elegir, y puede copiar la lista.
-- **Tarjeta con QR:** un PNG para imprimir o mandar. Se dibuja en el navegador del dueño. La prueba lee el QR y comprueba que lleva a esa invitación.
-- **Alérgenos del plato:** se enseñan los que el local confirmó. Si no hay ninguno marcado, el invitado lee «pregunta al restaurante». Nunca se dice «sin alérgenos».
-- **Suplementos:** si un plato del menú lleva suplemento, se avisa al dueño. El invitado no ve precios.
+### El invitado
+
+- **La abre como un regalo**, con motores que ya teníamos: la caja (`caja.mjs`) impresa con el nombre de la fiesta, la carta plegada con el nombre a mano, el sobre lacrado, la campana de plata, o directa.
+- **Cinco estilos:** papel, noche, cartel, jardín y mantel. Seis letras y colores a elegir.
+- **Unas palabras escritas a mano**, palabra a palabra, y la **firma del anfitrión** trazo a trazo.
+- **Se sienta a la mesa:** añade sillas y cada persona elige sus platos con foto, o en la Carta Viva (`carta-pop.js`).
+
+### El local, en Studio → Fiestas
+
+- **Taller a pantalla completa** (`studio-invitacion-taller.mjs`). Se empieza por cuatro invitaciones ya vestidas: boda, cumpleaños, empresa y cata. Todo se cambia viéndolo en móvil o en ordenador, y «Ver cómo se abre» repite la apertura.
+- **Pestañas:** Estilo, Foto, Al abrirla, A mano, Platos, Día y sitio. La firma se dibuja con el dedo o el ratón (reutiliza el trazo de `labs/dedicatorias/engine.mjs`).
+- **Platos:** se traen los de sus menús para grupos, o se buscan en la biblioteca y en su carta. Hasta 3 apartados de 10.
+- **La lista** enseña el cartel de cada fiesta, las sillas ocupadas, los platos para cocina con foto y número, las alergias y quién ha contestado.
+- **Tarjeta con QR** en PNG. La prueba lee el QR y comprueba que lleva a esa invitación.
+- **«Mandar por WhatsApp»** abre el WhatsApp del dueño con el enlace escrito. La plataforma no envía nada.
+
+### Lo que no cambia
+
+- **Alérgenos:** se enseñan los que el local confirmó. Si no hay, «pregunta al restaurante». Nunca «sin alérgenos». Si se cambia el nombre de un plato, sus alérgenos y su suplemento se quitan.
+- **Suplementos:** se avisa al dueño. El invitado no ve precios.
 - Si el dueño cambia el nombre de un plato ya elegido, esas elecciones pasan a «sin elegir».
+
+### Límites de hoy
+
+- El dueño elige fotos de nuestra biblioteca. **Todavía no puede subir la suya.**
+- Las fotos de los platos son orientativas y se dice. Sin foto, sale una campana de plata.
+- El motor de Safari, un móvil de verdad y un lector de pantalla están **sin probar** con este diseño.
+- La PR #475 (bodas, B01) se hizo sobre el diseño antiguo. Hay que rehacerla encima de este.
 
 ## Reglas
 
@@ -32,7 +53,7 @@ Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llav
 
 ## Archivos
 
-`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `invitacion-tarjeta.mjs`, `studio-invitaciones.mjs`, `commerce/invitacion.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
+`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `invitacion-tarjeta.mjs`, `studio-invitaciones.mjs`, `studio-invitacion-taller.mjs`, `commerce/invitacion.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
 
 ## Pruebas
 
@@ -42,6 +63,6 @@ Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llav
 
 ## Falta
 
-1. El OK visual de Juan al E1. El de la C33 lo dio el 30/12.
+1. El OK visual de Juan al segundo diseño del E1. El de la C33 lo dio el 30/12.
 2. Permiso y acceso para aplicar la tabla en la base de ensayo.
 3. Antes de usarla con gente real: revisar el texto de privacidad de las alergias con el abogado.
