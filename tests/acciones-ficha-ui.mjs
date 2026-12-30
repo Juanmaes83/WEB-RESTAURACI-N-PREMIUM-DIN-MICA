@@ -46,7 +46,8 @@ try{
     if(fotos)await p.screenshot({path:fotos+'/ficha-'+width+'.png'});
   }
   // En un Mac, Safari solo llega a los botones con Alt+Tab. Se comprueba que el foco está en el botón antes de pulsar.
-  for(let i=0;i<4&&await p.evaluate(()=>document.activeElement.id)!=='lang';i++){await p.keyboard.press(process.env.MOTOR==='webkit'?'Alt+Tab':'Tab');await p.waitForTimeout(150)}
+  await p.locator('#brand').click();
+  for(let i=0;i<4&&await p.evaluate(()=>document.activeElement.id)!=='lang';i++){await p.keyboard.press(MOTOR==='webkit'?'Alt+Tab':'Tab');await p.waitForTimeout(150)}
   assert.equal(await p.evaluate(()=>document.activeElement.id),'lang');await p.keyboard.press('Enter');
   await p.getByText('Full terms').waitFor();
   assert.equal(calls.length,1);
