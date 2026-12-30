@@ -1,6 +1,6 @@
 /* El Libro de tu Celebración · lote D (28/12/2026). Un álbum de tapa de tela con las fotos y dedicatorias de una fiesta.
      LibroCelebracion.create(caja,{book,brand,photo,base,onPage}) → {ready,next,prev,go,state,close,destroy}
-       book: {title,date,place,house,photos:{id:{alt}},pages:[{photos:[id,id],caption}],dedications:[{text,author}]}
+       book: {title,date,place,house,photos:{id:{alt}},pages:[{photos:[id,id],caption}],dedications:[{text,author,firma?}]}
        photo(id) → Promise<url|null>. Null: esa foto ya no está, y la página lo dice.
    · Libro en 3D propio (WebGL2, sin bibliotecas): la hoja se dobla, la sombra cae sobre la página de debajo y la hoja sigue al dedo.
    · Pantalla ancha: dos páginas. Estrecha: una página cada vez, y la cámara pasa de una a otra.
@@ -29,7 +29,7 @@
       const n=l?l+' '+word:word;if(x.measureText(n).width>w){out.push(l);l=word}else l=n}out.push(l)}
     return out;
   }
-  const SIZE=66,STEP=80,TEXTW=770;
+  const SIGN=150,SIZE=66,STEP=80,TEXTW=770;
   function layout(book){
     const x=cv(8,8).getContext('2d');x.font=`${SIZE}px ${HAND}`;
     const f=[{k:'end'},{k:'title'}];
@@ -38,9 +38,9 @@
     let page=null,left=0;const fresh=()=>{page={k:'words',blocks:[]};f.push(page);left=1000};
     for(const d of book.dedications||[]){
       let ls=lines(x,d.text,TEXTW),first=true;if(!ls.join('').trim())continue;
-      const tall=ls.length*STEP+(d.author?92:30);if(!page||(left<tall&&page.blocks.length))fresh();
-      while(ls.length){const room=Math.floor((left-(d.author?92:30))/STEP),take=ls.slice(0,Math.max(1,room)),rest=ls.slice(take.length);
-        page.blocks.push({lines:take,author:rest.length?'':d.author||'',more:rest.length>0,first,whole:first?d:null});left-=take.length*STEP+(rest.length?0:d.author?92:30)+58;ls=rest;first=false;if(rest.length)fresh()}
+      const mark=d.firma?SIGN:0,tall=ls.length*STEP+(d.author?92:30)+mark;if(!page||(left<tall&&page.blocks.length))fresh();
+      while(ls.length){const room=Math.floor((left-(d.author?92:30)-mark)/STEP),take=ls.slice(0,Math.max(1,room)),rest=ls.slice(take.length);
+        page.blocks.push({lines:take,author:rest.length?'':d.author||'',firma:rest.length?'':d.firma||'',more:rest.length>0,first,whole:first?d:null});left-=take.length*STEP+(rest.length?0:(d.author?92:30)+mark)+58;ls=rest;first=false;if(rest.length)fresh()}
     }
     f.push({k:'thanks'});if(f.length%2===0)f.push({k:'blank'});f.push({k:'end'});return f;
   }
@@ -71,6 +71,8 @@
       for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){x.save();x.scale(sx,sy);x.translate(-w/2-20,-h/2-20);x.shadowColor='rgba(40,26,12,.35)';x.shadowBlur=5;x.shadowOffsetY=2;x.fillStyle='#ded2b8';x.beginPath();x.moveTo(0,0);x.lineTo(74,0);x.lineTo(0,74);x.fill();x.shadowColor='transparent';x.strokeStyle='rgba(90,70,40,.28)';x.lineWidth=1.4;x.beginPath();x.moveTo(66,4);x.lineTo(4,66);x.stroke();x.restore()}
       x.restore();return {w,h};
     }
+    /* la firma hecha con el dedo, tal cual, arrimada a la derecha */
+    const sign=(x,s,R,Y,w,h)=>{const l=s.split('|').map(k=>k.split(' ').map(p=>p.split(',').map(Number))),a=l.flat(),X=a.map(p=>p[0]),Z=a.map(p=>p[1]),x0=Math.min(...X),y0=Math.min(...Z),W=Math.max(...X)-x0||1,H2=Math.max(...Z)-y0||1,k=Math.min(w/W,(h-20)/H2,1.2);x.save();x.translate(R-W*k,Y+(h-H2*k)/2);x.strokeStyle='#2a2a4a';x.lineWidth=5;x.lineCap=x.lineJoin='round';for(const q of l){x.beginPath();q.forEach((p,i)=>x[i?'lineTo':'moveTo']((p[0]-x0)*k,(p[1]-y0)*k));if(q.length<2)x.lineTo((q[0][0]-x0)*k+.1,(q[0][1]-y0)*k);x.stroke()}x.restore()};
     const hand=(x,s,y,w=780,size=62)=>{const b=block(x,s,w,size,40,HAND,3);x.fillStyle=INK;x.textAlign='center';b.ls.forEach((l,i)=>x.fillText(l,U/2,y+i*b.size*1.12))};
     return {
       cover(){const c=cv(U,V);cover(c.getContext('2d'));return c},
@@ -88,6 +90,7 @@
         if(f.k==='words'){
           let y=170;x.textAlign='left';
           for(const b of f.blocks){x.fillStyle=INK;x.font=`${SIZE}px ${HAND}`;b.lines.forEach((l,k)=>x.fillText(l,116+(k%3)*2,y+k*STEP));y+=b.lines.length*STEP;
+            if(b.firma){sign(x,b.firma,U-116,y-36,340,SIGN);y+=SIGN}
             if(b.author){x.textAlign='right';x.fillStyle='#5a4320';fitText(x,'— '+b.author,TEXTW,58,34,HAND);x.fillText('— '+b.author,U-116,y+12);x.textAlign='left';y+=92}else y+=30;
             if(b.more){x.textAlign='right';x.font=`italic 32px ${SERIF}`;x.fillStyle='#6b5f4e';x.fillText(t('sigue…'),U-116,V-78);x.textAlign='left'}y+=58}
         }

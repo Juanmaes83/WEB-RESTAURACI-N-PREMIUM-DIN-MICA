@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Próximas noches</title>
+  <!-- Próximas noches (dormido con NOCHES_TEST, nunca en Producción sin la lista). Se llega desde la web, desde un enlace compartido o con ?ensayo=1. Ver docs/PROXIMAS-NOCHES.md -->
+  <link rel="stylesheet" href="./experiencias.css" />
+  <link rel="stylesheet" href="./noches.css" />
+</head>
+<body>
+  <main id="app"><p class="ex-aviso">Cargando…</p></main>
+  <script src="./dos-idiomas.js"></script>
+  <script type="module">
+    import {start} from './noches.mjs';
+    start();
+  </script>
+<script src="./accesos-volver.js" defer></script>
+<script type="module" src="./marca-local.mjs"></script>
+</body>
+</html>

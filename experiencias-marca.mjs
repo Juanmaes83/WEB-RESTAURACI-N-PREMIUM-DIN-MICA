@@ -33,9 +33,9 @@ ul.board{background:linear-gradient(90deg,transparent 49%,${p.brandEdge} 49% 50%
 }
 /* la letra se declara en la página: dentro de una escena, @font-face no vale */
 function letra(marca,doc){const {f}=escenaDe(marca);if(!f.file||doc.getElementById('ex-letra'))return;const s=doc.createElement('style');s.id='ex-letra';s.textContent=face(f,'/');doc.head.append(s)}
-export function vestir(sitio,marca,doc=document){
+export function vestir(sitio,marca,doc=document,extra=''){
   const raiz=sitio.firstElementChild?.shadowRoot;if(!raiz||!marca)return;
-  letra(marca,doc);const s=doc.createElement('style');s.dataset.marca='';s.textContent=hoja(marca);raiz.append(s);
+  letra(marca,doc);const s=doc.createElement('style');s.dataset.marca='';s.textContent=hoja(marca)+extra;raiz.append(s);
 }
 /* la lista de juegos, en el tono que el local ha elegido para sus páginas */
 export function vestirPagina(marca,doc=document){

@@ -42,6 +42,6 @@ await ok('sin las tablas dice «base»; si no se puede leer la publicación, un 
 await ok('la ruta de verdad contesta lo mismo, y no da datos del local ni de clientes',async()=>{
   Object.assign(process.env,TODO,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'});H.setRpcFactory(()=>rpc);
   const res={setHeader(){},end(b){this.body=b}};await H.quotes(Object.assign(Readable.from([Buffer.from(JSON.stringify({restaurantId:A,action:'accesos-status'}))]),{method:'POST',headers:{}}),res);
-  const d=JSON.parse(res.body);assert.equal(d.enabled,true);assert.equal(d.services.length,9);for(const s of d.services)assert.deepEqual(Object.keys(s).filter(k=>!['id','ready','why'].includes(k)),[]);
+  const d=JSON.parse(res.body);assert.equal(d.enabled,true);assert.equal(d.services.length,SERVICES.length);for(const s of d.services)assert.deepEqual(Object.keys(s).filter(k=>!['id','ready','why'].includes(k)),[]);
 });
 console.log(`accesos-pg: ${n} pruebas`);await db.close?.();process.exit(0);

@@ -1,0 +1,14 @@
+/* Próximas noches · la cartelera. Encima de experiencias.css: mismos colores, letra y botones de la casa */
+.no-lista{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:22px}
+.no-c{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--no-campo,#171411);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(0,0,0,.28)}
+.no-foto{display:block;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,var(--no-c,#7c3a26),transparent 72%),var(--no-campo,#171411)}.no-foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.no-txt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:18px 18px 20px;align-items:center;flex:1}
+/* el día, en grande, como en un cartel */
+.no-dia{grid-row:span 2;align-self:start;min-width:72px;padding:10px 8px 9px;border-radius:12px;background:var(--no-c,#7c3a26);color:var(--no-on,#fff);text-align:center;font:var(--ex-peso,600) 2.4rem/1 var(--serif)}.no-dia small{display:block;margin-top:3px;font:600 15px/1.1 system-ui,sans-serif}
+.no-c b{font:var(--ex-peso,600) 1.5rem/1.12 var(--serif);text-wrap:balance;overflow-wrap:anywhere}.no-c .no-hora{font-size:1rem;color:var(--mute)}
+.no-est{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:99px;background:var(--bg);color:var(--fg);font:600 15px/1.2 system-ui,sans-serif}
+/* la primera es la que viene: ocupa el ancho en pantallas grandes */
+@media(min-width:760px){.no-lista li:first-child:not(:only-child){grid-column:1/-1}.no-lista li:first-child:not(:only-child) .no-c{display:grid;grid-template-columns:1.25fr 1fr}.no-lista li:first-child:not(:only-child) .no-foto{aspect-ratio:auto;min-height:320px}.no-lista li:first-child:not(:only-child) .no-txt{align-content:center;padding:32px}.no-lista li:first-child:not(:only-child) b{font-size:2.3rem}}
+@media(hover:hover){.no-c:hover .no-foto img{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.no-foto img{transition:none}}
+html[data-experiencias=jugando] .no-barra-c{margin-left:auto}

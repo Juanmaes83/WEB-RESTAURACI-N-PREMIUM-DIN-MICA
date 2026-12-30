@@ -8,12 +8,12 @@ El problema es otro: **algunas repiten lo que Food Studio ya tiene.** La regla d
 
 | Pieza | Veredicto | Qué existe ya | Dónde va |
 |---|---|---|---|
-| **EX06** Cartas de premios | Apta | Ruleta, rasca y sorteo del club | Otra forma de descubrir el premio en «Juegos del club». El azar sigue en el servidor. Pide un tipo de juego más en su base candidata |
-| **EX08** Muro de fotos | Apta | Galería de concursos (AR12), con fotos aprobadas | «Ver como muro» en la galería. Sin tablas nuevas |
+| **EX06** Cartas de premios | Apta | Ruleta, rasca y sorteo del club | Otra forma de descubrir el premio en «Juegos del club». El azar sigue en el servidor. **Conectada y dormida** (`JUEGOS_TEST`): «La carta del premio», un juego más del club. Se redibujó con el oro, el papel y la mesa de los otros tres. No hizo falta tocar la base candidata |
+| **EX08** Muro de fotos | Apta. **Conectada y dormida**: botón «Ver como muro» en la galería de un concurso (`accion-muro.mjs`) | Galería de concursos (AR12), con fotos aprobadas | «Ver como muro» en la galería. Sin tablas nuevas |
 | **EX09** Paisajes sonoros | Apta, **repite** | El tocadiscos, con las mismas tres músicas | No conectarla aparte: sería el segundo reproductor |
 | **EX10** Recuerdos sonoros | Apta, **repite** | El pasillo de los recuerdos y el tocadiscos | No conectarla aparte: enseñan los mismos recuerdos |
-| **EX11** Dedicatorias | Apta, corregida | El taller de invitaciones ya usa su trazo. El libro lo rellena el local | Que el invitado deje su dedicatoria en el libro. Pide un buzón con revisión del local: base nueva |
-| **EX12** Campañas y eventos | Apta | Invitaciones privadas (C33 y E1) | Cartel **público** de una noche, con programa y platos. Los datos los pone el local |
+| **EX11** Dedicatorias | Apta, corregida | El taller de invitaciones ya usa su trazo | **Hecho el 30/12:** el invitado deja su dedicatoria en el libro, con su firma, y el local la acepta o la quita. Dormido; la base es una candidata sin aplicar. Ver `CELEBRACIONES.md` |
+| **EX12** Campañas y eventos | Apta. **Conectada y dormida** ([`PROXIMAS-NOCHES.md`](PROXIMAS-NOCHES.md)) | Invitaciones privadas (C33 y E1) | Cartel **público** de una noche, con programa y platos. Los datos los pone el local |
 
 ## La música
 
@@ -25,7 +25,7 @@ Al volver a «Editar», o al cambiar de idioma, se podía mandar la misma dedica
 
 ## Detalles menores, sin corregir
 
-- EX08: al volver del detalle, el foco va al título y no a la foto que se abrió.
+- ~~EX08: al volver del detalle, el foco va al título y no a la foto que se abrió.~~ Corregido.
 - EX10: una zona horaria mal escrita impide abrirla. Tiene que comprobarla quien la monte.
 
 ## La marca

@@ -1,4 +1,4 @@
-/* C6 · Los dibujos de los juegos (29/12/2026): ruleta de nogal y latón, rasca de cartulina con su plata, y papeleta de sorteo. Todo dibujado aquí, sin fotos.
+/* C6 · Los dibujos de los juegos (29/12/2026): ruleta de nogal y latón, rasca de cartulina con su plata, carta de lámina dorada (la idea de EX06) y papeleta de sorteo. Todo dibujado aquí, sin fotos.
    Solo enseñan un resultado que ya está decidido y escrito en la base. En la ruleta, lo que ocupa cada premio es su probabilidad. */
 import {canvas,rnd,paper,fit,press,inkOf,letters,SERIF} from './sellos-tarjeta.mjs';
 /* por defecto, el dibujo se está quieto si la persona ha pedido menos movimiento */
@@ -135,6 +135,48 @@ function scratch(host,{accent,brand,words}){
     finish,destroy(){ok=null;cancelAnimationFrame(raf);c.remove()}};
 }
 
+/* ---------- carta del premio: se toca y se da la vuelta ---------- */
+export const NW=760,NH=1060;
+const naipe=x=>{x.beginPath();x.roundRect(8,8,NW-16,NH-16,44)},oro=(x,a=0,b=0,c=NW,d=NH)=>{const g=x.createLinearGradient(a,b,c,d);[[0,'#8d6a2a'],[.2,'#f7e3a4'],[.38,'#b98f3f'],[.55,'#fff2c4'],[.74,'#a37c34'],[1,'#e8cd86']].forEach(s=>g.addColorStop(...s));return g};
+const estrella=(x,X,Y,r,n=8,k=.4)=>{x.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r*k:r;x.lineTo(X+Math.cos(a)*q,Y+Math.sin(a)*q)}x.closePath()};
+/* parte un texto en las líneas que hagan falta; si aun así no cabe, encoge la letra */
+function lineas(x,s,max,size,min,most){for(;;size-=4){x.font=`600 ${size}px ${SERIF}`;const out=[];for(const w of String(s).split(' ')){const l=out.length?out.at(-1)+' '+w:w;if(out.length&&x.measureText(l).width<=max)out[out.length-1]=l;else out.push(w)}if(size<=min||out.length<=most&&out.every(l=>x.measureText(l).width<=max))return {out:out.slice(0,most).map(l=>fit(x,l,max,size,18)),size}}}
+function reverso(accent,brand,cover){
+  const [c,x]=canvas(NW,NH),m=NW/2,M=NH/2-46,ink=inkOf(accent),R=rnd(41);x.save();naipe(x);x.clip();
+  const g=x.createRadialGradient(m,M,40,m,M,760);g.addColorStop(0,css(mix(ink,[255,255,255],.2)));g.addColorStop(.5,css(ink));g.addColorStop(1,css(mix(ink,[0,0,0],.55)));x.fillStyle=g;x.fillRect(0,0,NW,NH);
+  /* guilloché de rayos y aros, en oro */
+  x.strokeStyle=oro(x);x.globalAlpha=.42;x.lineWidth=1.6;for(let i=0;i<72;i++){const a=i/72*TAU;x.beginPath();x.moveTo(m+Math.cos(a)*176,M+Math.sin(a)*176);x.lineTo(m+Math.cos(a)*900,M+Math.sin(a)*900);x.stroke()}
+  x.globalAlpha=.3;for(let q=214;q<760;q+=34){x.beginPath();for(let i=0;i<=180;i++){const a=i/180*TAU,s=q+Math.sin(a*18)*9;x.lineTo(m+Math.cos(a)*s,M+Math.sin(a)*s)}x.stroke()}x.globalAlpha=1;
+  x.fillStyle=css(mix(ink,[0,0,0],.35));x.beginPath();x.arc(m,M,172,0,TAU);x.fill();x.strokeStyle=oro(x,m-170,M-170,m+170,M+170);x.lineWidth=9;x.stroke();x.lineWidth=2.5;x.beginPath();x.arc(m,M,152,0,TAU);x.stroke();
+  x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=14;x.shadowOffsetY=7;estrella(x,m,M,132);x.fillStyle=oro(x,m-120,M-120,m+120,M+120);x.fill();x.restore();estrella(x,m,M,66,8,.55);x.fillStyle=css(mix(ink,[0,0,0],.3));x.fill();
+  /* cartela con el nombre del local */
+  x.fillStyle=css(mix(ink,[0,0,0],.5));x.beginPath();x.roundRect(86,NH-270,NW-172,154,18);x.fill();x.strokeStyle=oro(x,86,0,NW-86,0);x.lineWidth=4;x.stroke();x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fbe9b8';const l=lineas(x,brand||'',NW-220,54,34,1).size>40?lineas(x,brand||'',NW-220,54,34,1):lineas(x,brand||'',NW-240,40,30,2);l.out.forEach((s,i)=>x.fillText(s,m,NH-(l.out.length>1?238:218)+i*l.size*1.05));x.fillStyle='#fff6df';x.fillText(fit(x,cover,NW-230,l.out.length>1?30:38,24),m,NH-(l.out.length>1?143:155));
+  x.globalAlpha=.06;for(let i=0;i<1500;i++){x.fillStyle=R()<.5?'#fff':'#000';x.fillRect(R()*NW,R()*NH,1.6,1.6)}x.globalAlpha=1;x.restore();
+  x.strokeStyle=oro(x);x.lineWidth=12;naipe(x);x.stroke();x.lineWidth=3;x.beginPath();x.roundRect(36,36,NW-72,NH-72,26);x.stroke();return c;
+}
+function anverso(accent,brand,w){
+  const [c,x]=canvas(NW,NH),m=NW/2,ink=css(inkOf(accent));x.save();naipe(x);x.clip();x.translate(NW,0);x.rotate(Math.PI/2);x.drawImage(paper(),0,0,NH,NW);x.restore();
+  x.strokeStyle=oro(x);x.lineWidth=12;naipe(x);x.stroke();x.strokeStyle=ink;x.lineWidth=3;x.beginPath();x.roundRect(38,38,NW-76,NH-76,24);x.stroke();x.lineWidth=1.2;x.beginPath();x.roundRect(50,50,NW-100,NH-100,18);x.stroke();
+  x.textAlign='center';x.textBaseline='middle';press(x,fit(x,brand||'',NW-190,46,24),m,122,ink);for(const [X,Y] of [[92,92],[NW-92,92],[92,NH-92],[NW-92,NH-92]]){estrella(x,X,Y,20);x.fillStyle=ink;x.fill()}
+  x.save();x.shadowColor='rgba(70,45,18,.45)';x.shadowBlur=10;x.shadowOffsetY=5;estrella(x,m,296,w.won?92:58);x.fillStyle=w.won?oro(x,m-90,210,m+90,390):css(inkOf(accent),.35);x.fill();x.restore();
+  press(x,fit(x,w.top,NW-190,50,28),m,458,ink);const {out,size}=lineas(x,w.main,NW-170,92,44,4),alto=size*1.12;out.forEach((l,i)=>press(x,l,m,672+(i-(out.length-1)/2)*alto,ink));
+  const f=lineas(x,w.foot,NW-230,32,26,2);f.out.forEach((l,i)=>press(x,l,m,NH-150+(i-(f.out.length-1)/2)*40,'#4a3f30'));return c;
+}
+function card(host,{accent,brand,words}){
+  const [c,x]=canvas(NW,NH);host.replaceChildren(c);let result,back=null,front=null,key='',raf=0,busy=false,open=false,ok=null,k=0,luz=.32;
+  const faces=()=>{const w={...words(result),won:!!result},n=JSON.stringify(w);if(back&&n===key)return;key=n;back=reverso(accent,brand,w.cover);front=anverso(accent,brand,w)};
+  /* k va de 0 (boca abajo) a 1 (boca arriba): se estrecha, se levanta un poco y el brillo la cruza */
+  function paint(){faces();const s=Math.abs(Math.cos(k*Math.PI)),up=Math.sin(k*Math.PI),face=k>=.5?front:back;x.clearRect(0,0,NW,NH);x.save();x.translate(NW/2,NH/2);x.scale(Math.max(.012,s)*(1-up*.04),1-up*.04);x.translate(-NW/2,-NH/2);x.drawImage(face,0,0);
+    naipe(x);x.clip();const b=(k<.5?luz:luz*.0+.2)+up*.7,g=x.createLinearGradient(NW*(b-.35),0,NW*(b+.35),NH*.5);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,`rgba(255,255,255,${k<.5?.3:.1+up*.4})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,NW,NH);x.restore()}
+  const end=()=>{cancelAnimationFrame(raf);k=1;busy=false;open=true;c.style.cursor='';paint();const f=ok;ok=null;f?.()};
+  function finish(){if(!ok||busy)return;if(quiet())return end();busy=true;let t0=0;const step=t=>{t0||=t;const p=Math.min(1,(t-t0)/900);k=p<.5?4*p**3:1-(-2*p+2)**3/2;paint();p<1?raf=requestAnimationFrame(step):end()};raf=requestAnimationFrame(step)}
+  c.onclick=finish;c.onpointermove=e=>{if(busy||open||quiet())return;const b=c.getBoundingClientRect();luz=(e.clientX-b.left)/b.width;paint()};
+  paint();return {c,again(){if(!busy)paint()},busy:()=>busy,
+    /* la deja boca abajo, lista para tocarla; se cumple al terminar de girar. calm: la enseña ya vuelta */
+    show(r,{calm=quiet()}={}){result=r;open=false;k=0;if(calm){k=1;open=true;paint();return Promise.resolve()}paint();c.style.cursor='pointer';return new Promise(f=>{ok=f})},
+    finish,destroy(){ok=null;cancelAnimationFrame(raf);c.remove()}};
+}
+
 /* ---------- papeleta ---------- */
 export const PH=560;
 function slip(host,{accent,brand,words}){
@@ -151,4 +193,4 @@ function slip(host,{accent,brand,words}){
   }
   let now=null;paint(null);return {c,again:()=>paint(now),busy:()=>false,show(t){now=t;paint(t);return Promise.resolve()},finish(){},destroy(){c.remove()}};
 }
-export function create(host,kind,o){const a={ruleta:wheel,rasca:scratch,sorteo:slip}[kind](host,{random:Math.random,...o});a.c.setAttribute('aria-hidden','true');return a}
+export function create(host,kind,o){const a={ruleta:wheel,rasca:scratch,carta:card,sorteo:slip}[kind](host,{random:Math.random,...o});a.c.setAttribute('aria-hidden','true');return a}

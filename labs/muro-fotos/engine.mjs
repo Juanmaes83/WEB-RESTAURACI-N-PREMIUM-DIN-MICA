@@ -5,7 +5,7 @@ export function gallery(photos,restaurantId,origin){
      ![p.es,p.en,p.image].every(s=>typeof s==='string'&&s.trim()))return false;
    try{
      const u=new URL(p.image,origin);
-     return !u.username&&!u.password&&(u.protocol==='https:'||u.protocol==='http:'&&u.origin===origin);
+     return !u.username&&!u.password&&(u.protocol==='https:'||['http:','blob:'].includes(u.protocol)&&u.origin===origin);
    }catch{return false}
  }).sort((a,b)=>(a.order??0)-(b.order??0));
 }

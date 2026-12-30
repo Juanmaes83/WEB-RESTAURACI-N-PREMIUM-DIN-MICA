@@ -6,6 +6,12 @@ on:
     branches: [main]
     paths:
       - 'experiencias*'
+      - 'noches*'
+      - 'commerce/noches.mjs'
+      - 'commerce/invitacion.mjs'
+      - 'commerce/acciones-fechas.mjs'
+      - 'server/noches.mjs'
+      - 'studio-noches.mjs'
       - 'commerce/experiencias.mjs'
       - 'server/experiencias.mjs'
       - 'server/marca.mjs'
@@ -22,6 +28,7 @@ on:
       - 'class32-order-model.js'
       - 'assets/fuentes/**'
       - 'tests/experiencias*.mjs'
+      - 'tests/noches*.mjs'
       - '.github/workflows/experiencias.yml'
   workflow_dispatch:
 
@@ -45,7 +52,7 @@ jobs:
       fail-fast: false
       matrix:
         motor: [chromium, webkit]
-        parte: [web, studio, labs-1, labs-2, labs-3, labs-nuevos]
+        parte: [web, studio, noches, labs-1, labs-2, labs-3, labs-nuevos]
     name: juegos (${{ matrix.parte }}, ${{ matrix.motor }})
     steps:
       - uses: actions/checkout@v4
@@ -85,6 +92,12 @@ jobs:
         if: matrix.parte == 'studio'
         env: {MOTOR: '${{ matrix.motor }}', FOTOS: tests/screenshots/experiencias}
         run: node --import ./tests/support/local-resources.mjs tests/experiencias-e2e.mjs studio
+      - name: Próximas noches
+        if: matrix.parte == 'noches'
+        env: {MOTOR: '${{ matrix.motor }}', FOTOS: tests/screenshots/experiencias}
+        run: |
+          node --import ./tests/support/local-resources.mjs tests/noches.mjs
+          node --import ./tests/support/local-resources.mjs tests/noches-e2e.mjs
       - name: Las piezas sueltas, con sus propias pruebas
         if: startsWith(matrix.parte, 'labs')
         env: {MOTOR: '${{ matrix.motor }}'}

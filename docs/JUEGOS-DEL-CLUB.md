@@ -1,4 +1,4 @@
-# Juegos del club: ruleta, rasca y gana y sorteo (C6)
+# Juegos del club: ruleta, rasca y gana, carta del premio y sorteo (C6)
 
 29/12/2026. **Dormidos**: necesitan `JUEGOS_TEST` y no se encienden en Producción. **No se encienden en ningún local sin que lo vea la gestoría.** Dormidos, «Mi cuenta» y el panel de clientes hacen una sola pregunta al servidor («¿están encendidos?») y no descargan nada más.
 
@@ -6,7 +6,7 @@ No es lo mismo que «Juegos para la espera» (los del QR de la mesa): aquellos n
 
 ## Qué hacen
 
-- **El cliente**, en «Mi cuenta», gira una ruleta, rasca una tarjeta o recibe una papeleta. Antes de jugar ve los premios, la probabilidad de cada uno, cuántos quedan y las bases. Marca que tiene 18 años o más y que acepta las bases.
+- **El cliente**, en «Mi cuenta», gira una ruleta, rasca una tarjeta, da la vuelta a una carta o recibe una papeleta. Antes de jugar ve los premios, la probabilidad de cada uno, cuántos quedan y las bases. Marca que tiene 18 años o más y que acepta las bases.
 - Si gana, el premio queda en «Tus premios» con su fecha límite. Pulsa «Enseñar mi código» y sale un QR, el mismo de la tarjeta de sellos.
 - **El local**, en Clientes, puntos y sellos (ordenador o móvil), lee ese código, ve los premios y los entrega con confirmación. También ve cuánta gente ha jugado, qué ha salido y cuánto valen los premios entregados.
 - **Los ajustes** están en el Studio del ordenador: qué juego, quién puede jugar, fechas, hasta 6 premios y las bases, con un borrador que se rellena solo. Se ven al publicar la web.
@@ -14,7 +14,7 @@ No es lo mismo que «Juegos para la espera» (los del QR de la mesa): aquellos n
 ## Las reglas
 
 - Jugar es gratis.
-- Ruleta y rasca: una jugada por cada día de visita o pedido, o una al día para cualquiera del club. Lo elige el local.
+- Ruleta, rasca y carta: una jugada por cada día de visita o pedido, o una al día para cualquiera del club. Lo elige el local.
 - Sorteo: una papeleta por persona. El local sortea cuando acaba el plazo, una sola vez.
 - **Con la primera jugada, las reglas quedan cerradas.** Lo que el local cambie después vale para un juego nuevo. Apagarlo sí se puede; los premios ganados se siguen viendo y entregando.
 - Si un premio se agota, deja de salir y desaparece de la ruleta. Su hueco pasa a «sin premio»: no sube la probabilidad de los demás.
@@ -66,4 +66,4 @@ node --import ./tests/support/local-resources.mjs tests/juegos.mjs
 node --import ./tests/support/local-resources.mjs tests/juegos-e2e.mjs
 ```
 
-Página de ensayo: `juegos-ensayo.html`. Admite `?juego=ruleta`, `rasca` o `sorteo`; `?toca=p1` o `nada`; `?dias=3`; `?ganado=1`; `?hecho=1` (sorteo ya hecho); `?sellos=1`; `?vacio=1`; `?color=1f6b4a` y `?local=Nombre`.
+Página de ensayo: `juegos-ensayo.html`. Admite `?juego=ruleta`, `rasca`, `carta` o `sorteo`; `?toca=p1` o `nada`; `?dias=3`; `?ganado=1`; `?hecho=1` (sorteo ya hecho); `?sellos=1`; `?vacio=1`; `?color=1f6b4a` y `?local=Nombre`.

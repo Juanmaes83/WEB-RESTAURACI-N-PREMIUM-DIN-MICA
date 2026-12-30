@@ -2,6 +2,7 @@
    D1 · El Libro de tu Celebración (candidata supabase/candidates/restaurant_celebrations.sql):
      POST /api/quotes {restaurantId, action:'libroAbrir', book, code}        → el libro y un pase de 2 horas
      POST /api/quotes {restaurantId, action:'libroFoto', book, pass, photo}  → una foto. Sin photo: solo si el pase sigue valiendo
+     POST /api/quotes {restaurantId, action:'libroDedicar', book, pass, text, author, firma, consent} → deja una dedicatoria a la espera del dueño (candidata restaurant_celebration_notes.sql)
      El enlace solo no abre nada. El código y el pase nunca se guardan: solo su huella. Cerrar el libro corta los pases en el acto.
    D2 · Tu fiesta, antes de pagarla (candidata restaurant_party_quotes.sql):
      {action:'fiestaCarta'} → salas y menús publicados · {action:'fiestaCalcular', …} → importe de ahora, sin guardar
@@ -14,10 +15,10 @@ import {moduleOn} from './encendido.mjs';
 import {createRequire} from 'node:module';
 import {createHash,randomBytes} from 'node:crypto';
 import {partyFrom,partyQuote,standing} from '../commerce/fiesta.mjs';
-import {contentFrom,replyFrom} from '../commerce/invitacion.mjs';
+import {contentFrom,firmaFrom,replyFrom} from '../commerce/invitacion.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
 export const celebracionesEnabled=(e=process.env,id)=>moduleOn('CELEBRACIONES_TEST',id,e);
-export const ACTIONS=['libroAbrir','libroFoto','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar'];
+export const ACTIONS=['libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar'];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,PASS=/^[A-Za-z0-9_-]{32}$/,SLOT=/^[a-z0-9]{1,12}$/,hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
 export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64url')}){
@@ -34,6 +35,13 @@ export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64ur
       const r=await rpc('restaurant_celebration_photo',{p_restaurant:restaurantId,p_id:book,p_pass_hash:hash(pass),p_slot:photo??null});
       if(!r||r.error)return fail(r?.error==='photo'?404:403,r?.error||'pass');
       return photo==null?{status:200,ok:true}:{status:200,ok:true,mime:r.mime,data:r.data};
+    },
+    async leave(restaurantId,{book,pass,text,author,firma,consent}){
+      if(!UUID.test(String(book||''))||!PASS.test(String(pass||'')))return fail(403,'pass');if(consent!==true)return fail(422,'consent');
+      const words=typeof text==='string'?text.replace(/\r/g,'').replace(/[^\S\n]+/g,' ').replace(/\n{3,}/g,'\n\n').trim():'',who=typeof author==='string'?author.replace(/\s+/g,' ').trim():'',line=firmaFrom(firma);
+      if(!words||words.length>600||!who||who.length>60||/[\0-\x09\x0b-\x1f]/.test(words+who)||(firma&&!line))return fail(422,'form');
+      const r=await rpc('restaurant_celebration_note_leave',{p_restaurant:restaurantId,p_id:book,p_pass_hash:hash(pass),p_body:words,p_author:who,p_firma:line,p_consent:true});
+      return r?.left?{status:201,ok:true}:fail({pass:403,off:403,many:429,form:422}[r?.error]||503,r?.error||'net');
     }
   };
 }
@@ -67,5 +75,5 @@ export function fiestaService({rpc,now=()=>Date.now(),newId=()=>'f_'+randomBytes
 }
 export async function celebraciones({rpc},id,body){
   const L=libroService({rpc}),F=fiestaService({rpc}),V=invitacionService({rpc});
-  switch(body.action){case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
+  switch(body.action){case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
 }

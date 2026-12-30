@@ -109,6 +109,7 @@ Todas son recortes pequeños (354 KB en total) de imágenes que ya eran del proy
 | `momentos` | `assets/momentos/persiana.webp` |
 | `movimiento` | `assets/carta-viva/autor-cacao.webp` |
 | `muro` | `assets/menu-wall/marea/calamar.webp` |
+| `noches` | `assets/biblioteca/momentos-oficio/terraza-olivo.webp` |
 | `pantalla` | `assets/biblioteca/carta-pantalla/hamburguesa-se-monta.webp` |
 | `paseo` | `assets/immersive-visit/fachada.webp` |
 | `pasos` | `assets/process-story/lumina/04-montar.webp` |

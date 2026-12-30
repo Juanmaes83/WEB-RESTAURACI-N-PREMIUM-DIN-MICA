@@ -6,6 +6,8 @@ on:
       - 'accion.html'
       - 'commerce/cupones-studio.mjs'
       - 'marca-local.mjs'
+      - 'experiencias-marca.mjs'
+      - 'labs/muro-fotos/**'
       - 'studio-acciones*.mjs'
       - 'commerce/acciones*.mjs'
       - 'server/acciones*.mjs'

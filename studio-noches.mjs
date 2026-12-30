@@ -1,0 +1,85 @@
+/* Próximas noches, en el Studio (zona «Mi web»). El dueño anuncia sus noches especiales y ve el cartel mientras lo escribe.
+   · Las cuentas son las del servidor (commerce/noches.mjs): lo que aquí sale «Listo» es lo que verá el cliente al publicar.
+   · Guarda en `modules.noches` con RestaurantStudioConfig.set (deshacer y autoguardado incluidos). Una noche nueva nace sin enseñar.
+   DORMIDO: lo carga class4-runtime-guard.js con noches-status encendido (NOCHES_TEST). Ver docs/PROXIMAS-NOCHES.md */
+import {ajustes,revisa,zonaDe,FOTOS,TOPE,nombreLocal} from './commerce/noches.mjs';
+import {aLocal,aGuardar,cuando} from './commerce/acciones-fechas.mjs';
+import {normalize} from './marca-datos.mjs';
+import {cartel} from './noches-cartel.mjs';
+const D=document,W=window,I=W.RestaurantIdiomas,t=(s,v)=>I.t(s,v),C=()=>W.RestaurantStudioConfig,K='modules.noches',Q='#studio .noc';
+I.add({'Próximas noches':'Coming up','Música, catas y cenas especiales: cada una con su cartel.':'Live music, tastings and special dinners: each with its own poster.','Se ven en tu web y en un enlace para compartir, cuando publiques. Cuando pasan, se quitan solas.':'They show on your website and in a link to share once you publish. When they are over, they disappear by themselves.',
+  'Anunciar una noche':'Announce a night','Ver un ejemplo':'See an example','Todavía no has anunciado ninguna noche.':'You have not announced any nights yet.','Noche sin nombre':'Untitled night','Enseñarla en mi web':'Show it on my website','Se ve al publicar':'Shows once you publish','Guardada, sin enseñar':'Saved, not showing',
+  'Falta el nombre.':'The name is missing.','Falta el día y la hora.':'The day and time are missing.','Esa noche ya ha pasado.':'That night is already over.','Nombre':'Name','Nombre en inglés':'Name in English','Si lo dejas vacío, sale en español.':'If you leave it empty, it shows in Spanish.','Día y hora':'Day and time','Foto':'Photo','La de un plato':'One of the dishes','Sin foto':'No photo','Comedor':'Dining room','Salón de noche':'Evening room','Jardín':'Garden','Tarta':'Cake','Copas':'Wine glasses',
+  '«La de un plato» es la foto del primero que elijas abajo.':'“One of the dishes” is the photo of the first one you choose below.','Programa':'Programme','Hora':'Time','Qué pasa':'What happens','En inglés':'In English','Añadir un momento':'Add a moment','Quitar este momento':'Remove this moment','Platos de esa noche':'Dishes for that night','Hasta {n}. Salen con su precio y sus alérgenos.':'Up to {n}. They show with their price and allergens.','Tu carta todavía no tiene platos.':'Your menu has no dishes yet.','Está completo':'It is full','Sale «Completo» y se quita el botón de reservar.':'It says “Sold out” and the booking button goes away.','Quitar esta noche':'Remove this night','Noche quitada. Puedes deshacerlo.':'Night removed. You can undo it.','Guardado. Se ve al publicar tu web.':'Saved. It shows once you publish your website.','Así queda el cartel':'This is how the poster looks','Pon nombre y día, y verás aquí el cartel.':'Add a name and a day and the poster will show here.','Ya tienes {n} noches. Quita una para anunciar otra.':'You already have {n} nights. Remove one to announce another.'});
+const h=(tag,a={},...kids)=>{const n=D.createElement(tag);for(const [k,v] of Object.entries(a)){if(v==null||v===false)continue;if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}n.append(...kids.flat().filter(x=>x!=null&&x!==false&&x!==''));return n};
+D.head.append(h('style',{},`${Q}{font:16px/1.45 system-ui;color:#17140f;max-width:1040px;padding-bottom:40px;container-type:inline-size}${Q} *{box-sizing:border-box}${Q} p{margin:0 0 10px;font:16px/1.45 system-ui;color:inherit;max-width:62ch}
+${Q} ul{list-style:none;margin:14px 0 0;padding:0}${Q} .noc-n{padding:16px 0;border-top:1px solid #d6cfc1}${Q} .noc-cab{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;min-height:76px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+${Q} .noc-mini{display:block;width:76px;height:76px;border-radius:10px;object-fit:cover;background:#e3dccd}${Q} .noc-cab b{display:block;font:600 19px/1.25 system-ui;overflow-wrap:anywhere}${Q} .noc-cab small{display:block;font:16px/1.4 system-ui;color:#4c463b}${Q} .noc-cab small.no{color:#8f2a18;font-weight:600}${Q} .noc-cab small.si{color:#1f5c35;font-weight:600}${Q} .noc-cab i{font:24px/1 system-ui;width:24px;text-align:center}
+${Q} .noc-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;margin-top:16px}${Q} .noc-ver{position:sticky;top:12px;align-self:start;min-width:0}${Q} .noc-ver>div{border-radius:14px;overflow:hidden}${Q} .noc-ver>p{font-weight:600}
+${Q} label,${Q} legend{display:flex;flex-direction:column;gap:5px;margin:0;font:600 16px/1.35 system-ui;letter-spacing:0;text-transform:none;color:inherit;min-width:0}${Q} label small,${Q} .noc-nota{font:15px/1.4 system-ui;color:#4c463b}
+${Q} :is(input:not([type=checkbox],[type=radio]),select){width:100%;min-width:0;min-height:48px;margin:0;padding:10px;border:1px solid #17140f;border-radius:0;color:#17140f;font:16px/1.4 system-ui;background:#fff}
+${Q} fieldset{border:0;margin:0;padding:0;min-width:0}${Q} legend{padding:0;margin:0 0 8px}${Q} .noc-f{display:grid;gap:18px;align-content:start}${Q} .noc-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+${Q} .noc-c{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px;align-items:center;min-height:44px;cursor:pointer}${Q} .noc-c small{grid-column:2}${Q} input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:#17140f}
+${Q} .noc-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}${Q} .noc-fotos label{position:relative;cursor:pointer;font:15px/1.25 system-ui;gap:6px}${Q} .noc-fotos input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}${Q} .noc-fotos :is(img,span){display:grid;place-items:center;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#e3dccd;font:26px/1 system-ui}${Q} .noc-fotos input:checked+*{outline:3px solid #17140f;outline-offset:2px}${Q} .noc-fotos input:focus-visible+*{outline:3px solid #1f5fd0;outline-offset:2px}
+${Q} .noc-p{display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end;margin:0 0 10px}${Q} .noc-x{min-width:44px;min-height:48px;border:1px solid #17140f;background:#fffdf8;color:#17140f;font:20px/1 system-ui;cursor:pointer}
+${Q} .noc-platos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:4px 14px;max-height:330px;overflow:auto;padding:4px}${Q} .noc-platos label{display:grid;grid-template-columns:24px 44px minmax(0,1fr);gap:10px;align-items:center;min-height:52px;font:16px/1.3 system-ui;cursor:pointer;overflow-wrap:anywhere}${Q} .noc-platos img{width:44px;height:44px;border-radius:50%;object-fit:cover}${Q} .noc-platos label:not(:has(img)){grid-template-columns:24px minmax(0,1fr)}
+${Q} .noc-b{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;margin:0 10px 10px 0;border:1px solid #17140f;background:#fffdf8;color:#17140f;font:600 16px/1.25 system-ui;text-decoration:none}${Q} .noc-b.lleno{background:#17140f;color:#fffdf8}${Q} .noc-b[disabled]{opacity:.55;cursor:default}
+${Q} :is(input,select,a,button):focus-visible{outline:3px solid #1f5fd0;outline-offset:2px}${Q} .noc-di:not(:empty){padding:10px 12px;border-left:3px solid #17140f;background:#fff}
+@container(max-width:820px){${Q} .noc-d{grid-template-columns:minmax(0,1fr)}${Q} .noc-ver{position:static;order:-1;max-width:420px}}@container(max-width:620px){${Q} .noc-p{grid-template-columns:minmax(0,1fr) 44px}${Q} .noc-p label:nth-child(1){grid-column:1}${Q} .noc-p .noc-x{grid-column:2;grid-row:1}${Q} .noc-p label:nth-child(n+2){grid-column:1/-1}}`));
+
+let host=null,panel=null,btn=null,abierta='',cierra=null,reloj=0;
+const lee=()=>ajustes(C().get(K)).lista,conf=()=>({dishes:C().get('dishes'),i18n:C().get('i18n'),brand:C().get('brand'),modules:{order:C().get('modules.order'),storefront:C().get('modules.storefront'),brandKit:C().get('modules.brandKit'),noches:C().get(K)}}),mira=()=>revisa(conf(),{base:location.href,modelo:W.RestaurantOrderModel});
+const di=x=>{const d=host.querySelector('.noc-di');d.textContent='';setTimeout(()=>{d.textContent=t(x)},30)};
+function guarda(l,dice='Guardado. Se ve al publicar tu web.'){C().set(K,{...(C().get(K)||{}),lista:l});di(dice)}
+/* cambiar un campo no redibuja la ficha: quien escribe no pierde el sitio */
+const cambia=(id,f,todo)=>{const l=lee(),n=l.find(x=>x.id===id);if(!n)return;f(n);guarda(l);todo?pinta():(cabecera(id),pronto(id))};
+const FALTA={nombre:'Falta el nombre.',fecha:'Falta el día y la hora.',pasada:'Esa noche ya ha pasado.'};
+const NOMBRES={comedor:'Comedor',salon:'Salón de noche',jardin:'Jardín',tarta:'Tarta',cata:'Copas'};
+function resumen(x){
+  const e=x.evento,l=I.lang()==='en'?'en':'es',ver=x.on&&!x.falta;
+  const m=e.image?h('img',{class:'noc-mini',alt:'',src:e.image}):h('span',{class:'noc-mini'});m.onerror=()=>m.removeAttribute('src');
+  return [m,h('span',{},h('b',{},e[l]||t('Noche sin nombre')),e.fecha?h('small',{},cuando(e.fecha,e.zona,l)):null,h('small',{class:x.falta?'no':ver?'si':''},t(x.falta?FALTA[x.falta]:ver?'Se ve al publicar':'Guardada, sin enseñar'))),h('i',{'aria-hidden':'true'},abierta===e.id?'–':'+')];
+}
+function cabecera(id){const x=mira().noches.find(n=>n.evento.id===id),c=host.querySelector(`[data-noche="${id}"] .noc-cab`);if(x&&c)c.replaceChildren(...resumen(x))}
+const pronto=id=>{clearTimeout(reloj);reloj=setTimeout(()=>muestra(id),350)};
+function muestra(id){
+  const v=host?.querySelector('.noc-ver');if(!v||abierta!==id)return;const r=mira(),x=r.noches.find(n=>n.evento.id===id);cierra?.();cierra=null;
+  if(!x||x.falta==='nombre'||x.falta==='fecha'){v.replaceChildren(h('p',{},t('Pon nombre y día, y verás aquí el cartel.')));return}
+  const s=h('div',{inert:true,'aria-hidden':'true'});v.replaceChildren(h('p',{},t('Así queda el cartel')),s);
+  const b=normalize(C().get('brand'),C().get('modules.brandKit'));
+  cierra=cartel(s,{evento:x.evento,menu:r.menu,marca:b,lang:I.lang()==='en'?'en':'es',brand:nombreLocal(conf()),onAction:()=>{},extra:'section{min-height:0!important;padding-bottom:20px}article .cover{height:220px}article h1{font-size:36px}header nav{display:none}'});
+}
+const campo=(nombre,valor,pon,{nota,...a}={})=>{const i=h('input',{type:'text',...a});i.value=valor;i.addEventListener('input',()=>pon(i.value));return h('label',{},t(nombre),i,nota&&h('small',{},t(nota)))};
+function ficha(n,r){
+  const id=n.id,z=zonaDe(conf()),k=s=>`${id}:${s}`,fotos=[['',t('Sin foto'),null],['plato',t('La de un plato'),null],...Object.entries(FOTOS).map(([f,src])=>[f,t(NOMBRES[f]||f),src])];
+  const linea=(l,i)=>h('div',{class:'noc-p'},campo('Hora',l.hora,v=>cambia(id,x=>{x.programa[i].hora=v}),{type:'time','data-noc':k('hora'+i)}),campo('Qué pasa',l.es,v=>cambia(id,x=>{x.programa[i].es=v}),{maxlength:90,'data-noc':k('que'+i)}),campo('En inglés',l.en,v=>cambia(id,x=>{x.programa[i].en=v}),{maxlength:90,lang:'en','data-noc':k('en'+i)}),
+    h('button',{class:'noc-x',type:'button','aria-label':t('Quitar este momento'),'data-noc':k('quita'+i),onclick:()=>{cambia(id,x=>{x.programa.splice(i,1)},true);host.querySelector(`[data-noc="${k('mas')}"]`)?.focus()}},'×'));
+  const tope=()=>{const c=[...host.querySelectorAll(`[data-noche="${id}"] .noc-platos input`)],lleno=c.filter(x=>x.checked).length>=TOPE.platos;for(const x of c)x.disabled=lleno&&!x.checked};
+  const nodo=h('div',{class:'noc-d'},h('div',{class:'noc-f'},
+    h('label',{class:'noc-c'},Object.assign(h('input',{type:'checkbox','data-noc':k('on'),onchange:e=>cambia(id,x=>{x.on=e.target.checked})}),{checked:n.on}),t('Enseñarla en mi web')),
+    h('div',{class:'noc-2'},campo('Nombre',n.es,v=>cambia(id,x=>{x.es=v}),{maxlength:80,'data-noc':k('es')}),campo('Nombre en inglés',n.en,v=>cambia(id,x=>{x.en=v}),{maxlength:80,lang:'en',nota:'Si lo dejas vacío, sale en español.','data-noc':k('en')})),
+    campo('Día y hora',aLocal(n.fecha,z),v=>cambia(id,x=>{x.fecha=aGuardar(v,z,x.fecha)}),{type:'datetime-local','data-noc':k('fecha')}),
+    h('fieldset',{},h('legend',{},t('Foto')),h('div',{class:'noc-fotos'},fotos.map(([f,nom,src])=>h('label',{},Object.assign(h('input',{type:'radio',name:'noc-foto-'+id,value:f,'data-noc':k('foto'+f),onchange:()=>cambia(id,x=>{x.foto=f})}),{checked:n.foto===f}),src?h('img',{alt:'',src,loading:'lazy'}):h('span',{'aria-hidden':'true'},f?'◉':'—'),nom))),h('p',{class:'noc-nota'},t('«La de un plato» es la foto del primero que elijas abajo.'))),
+    h('fieldset',{},h('legend',{},t('Programa')),n.programa.map(linea),n.programa.length<TOPE.programa?h('button',{class:'noc-b',type:'button','data-noc':k('mas'),onclick:()=>{cambia(id,x=>{x.programa.push({hora:'',es:'',en:''})},true);host.querySelector(`[data-noc="${k('hora'+n.programa.length)}"]`)?.focus()}},t('Añadir un momento')):null),
+    h('fieldset',{},h('legend',{},t('Platos de esa noche')),r.menu.length?[h('p',{class:'noc-nota'},t('Hasta {n}. Salen con su precio y sus alérgenos.',{n:TOPE.platos})),h('div',{class:'noc-platos'},r.menu.map(d=>{const m=d.image?h('img',{alt:'',src:d.image,loading:'lazy'}):null;if(m)m.onerror=()=>m.remove();return h('label',{},Object.assign(h('input',{type:'checkbox','data-noc':k('plato:'+d.id),onchange:e=>{cambia(id,x=>{x.ids=e.target.checked?[...x.ids,d.id]:x.ids.filter(q=>q!==d.id)});tope()}}),{checked:n.ids.includes(d.id),disabled:!n.ids.includes(d.id)&&n.ids.length>=TOPE.platos}),m,h('span',{},I.lang()==='en'?d.en:d.es))}))]:h('p',{},t('Tu carta todavía no tiene platos.'))),
+    h('label',{class:'noc-c'},Object.assign(h('input',{type:'checkbox','data-noc':k('completo'),onchange:e=>cambia(id,x=>{x.completo=e.target.checked})}),{checked:n.completo}),t('Está completo'),h('small',{},t('Sale «Completo» y se quita el botón de reservar.'))),
+    h('div',{},h('button',{class:'noc-b',type:'button','data-noc':k('fuera'),onclick:()=>{abierta='';guarda(lee().filter(x=>x.id!==id),'Noche quitada. Puedes deshacerlo.');pinta();host.querySelector('[data-noc=nueva]')?.focus()}},t('Quitar esta noche')))),h('div',{class:'noc-ver'}));
+  return nodo;
+}
+function pinta(){
+  if(!host)return;const foco=host.contains(D.activeElement)?D.activeElement.dataset.noc:null,aviso=host.querySelector('.noc-di')||h('p',{class:'noc-di',role:'status'}),l=lee(),r=mira();cierra?.();cierra=null;
+  host.replaceChildren(h('p',{},t('Se ven en tu web y en un enlace para compartir, cuando publiques. Cuando pasan, se quitan solas.')),
+    h('div',{},h('button',{class:'noc-b lleno',type:'button','data-noc':'nueva',disabled:l.length>=TOPE.noches,onclick:()=>{const id='n'+Date.now().toString(36);abierta=id;guarda([...lee(),{id,on:false,es:'',en:'',fecha:'',foto:'salon',completo:false,programa:[],ids:[]}]);pinta();host.querySelector(`[data-noc="${id}:es"]`)?.focus()}},t('Anunciar una noche')),h('a',{class:'noc-b',href:'noches.html?ensayo=1',target:'_blank',rel:'noopener'},t('Ver un ejemplo'))),
+    l.length>=TOPE.noches?h('p',{},t('Ya tienes {n} noches. Quita una para anunciar otra.',{n:TOPE.noches})):'',aviso,l.length?h('ul',{},r.noches.map((x,i)=>{const id=x.evento.id;return h('li',{class:'noc-n','data-noche':id},h('button',{class:'noc-cab',type:'button','aria-expanded':String(abierta===id),'data-noc':id+':abre',onclick:()=>{abierta=abierta===id?'':id;pinta()}},resumen(x)),abierta===id?ficha(l[i],r):null)})):h('p',{},t('Todavía no has anunciado ninguna noche.')));
+  if(foco)host.querySelector(`[data-noc="${CSS.escape(foco)}"]`)?.focus({preventScroll:true});if(abierta)muestra(abierta);
+}
+function show(){D.querySelectorAll('#studio .studio-nav button').forEach(b=>b.classList.toggle('active',b===btn));D.querySelectorAll('#studio .studio-panel').forEach(x=>{x.hidden=x!==panel});host??=panel.querySelector('.noc');pinta();const s=D.querySelector('#studio-scroll');if(s)s.scrollTop=0}
+function install(){
+  const nav=D.querySelector('#studio .studio-nav'),scroll=D.querySelector('#studio-scroll');if(!nav||!scroll||btn)return !!btn;
+  const h3=h('h3'),p=h('p');panel=h('section',{class:'studio-panel','data-panel':'noches',hidden:true},h('div',{class:'panel-intro'},h3,p),h('div',{class:'noc'}));btn=h('button',{type:'button','data-panel':'noches',onclick:show});
+  const dice=()=>{h3.textContent=btn.textContent=t('Próximas noches');p.textContent=t('Música, catas y cenas especiales: cada una con su cartel.')};dice();I.onChange(()=>{dice();pinta()});
+  scroll.append(panel);nav.append(btn);D.documentElement.dataset.nochesStudio='listo';return true;
+}
+if(!install())new MutationObserver((l,o)=>{if(install())o.disconnect()}).observe(D.documentElement,{childList:true,subtree:true});
+D.addEventListener('restaurant:config-applied',()=>{if(panel&&!panel.hidden&&!host?.contains(D.activeElement))pinta()});
+W.RestaurantNochesStudio=Object.freeze({show});
