@@ -1,7 +1,7 @@
 /* Lote E · une los juegos con la lista de espera (espera.mjs) y con la mesa (mesa-screen.mjs), sin que estas dependan de ellos.
    Solo aquí se cargan el inglés, los estilos y los juegos, y solo si el servidor los tiene despiertos y el local los quiere. */
 import {awake,h,script} from './sala-api.mjs';
-const FONTS='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Sans:wght@400..600&family=Playfair+Display:wght@400..700&display=swap';
+const FONTS='assets/fuentes/css/enlace.css';
 async function prepare(rid,sala,again){
   if(!await awake(rid))return null;await script('dos-idiomas.js','RestaurantIdiomas');const G=await import('./mientras-esperas.mjs'),room=await G.waitingRoom(rid,sala);if(!room)return null;
   for(const u of [FONTS,'./sala.css'])if(!document.querySelector(`link[href="${u}"]`))document.head.append(h('link',{rel:'stylesheet',href:u}));

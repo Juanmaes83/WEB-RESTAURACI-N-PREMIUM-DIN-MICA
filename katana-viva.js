@@ -275,7 +275,7 @@
   const serverOn=(force=false)=>!force&&isLocal()?Promise.resolve(false):statusPromise??=ask();
   const sheet=(href,wait)=>new Promise(r=>{const l=doc.createElement('link');l.rel='stylesheet';l.href=href;l.dataset.katana='1';if(wait)l.onload=l.onerror=()=>r();else r();doc.head.append(l)});
   /* la hoja propia va antes que las letras: WebKit no aplica una hasta tener la anterior */
-  const styles=()=>stylePromise??=(sheet('katana-viva.css',true).then(async()=>{for(let i=0;i<40&&!doc.querySelector('link[href="katana-viva.css"]')?.sheet;i++)await new Promise(r=>setTimeout(r,25));sheet('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap')}));
+  const styles=()=>stylePromise??=(sheet('katana-viva.css',true).then(async()=>{for(let i=0;i<40&&!doc.querySelector('link[href="katana-viva.css"]')?.sheet;i++)await new Promise(r=>setTimeout(r,25));sheet('assets/fuentes/css/katana.css')}));
   let menuPromise=null;const withMenu=()=>root.CartaPop?Promise.resolve():menuPromise??=new Promise((r,x)=>{const n=doc.createElement('script');n.src='carta-pop.js';n.onload=()=>r();n.onerror=()=>{menuPromise=null;n.remove();x(new Error('carta-pop.js'))};doc.head.append(n)});
   const cfg=k=>root.RestaurantStudioConfig?.get?.(k);let H=null,CA=null,key='',busy=null,again=false;
   function restore(){

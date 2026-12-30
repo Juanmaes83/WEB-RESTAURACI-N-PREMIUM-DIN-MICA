@@ -75,7 +75,7 @@
   /* ───────── texto ───────── */
   const FONTS={rotunda:{name:'Rotunda',css:'"Barlow Condensed","Arial Narrow",sans-serif',load:'"Barlow Condensed"',w:700,lh:1},marca:{name:'La de tu web',css:'Georgia,serif',load:'',w:400,lh:1.08}};
   /* la hoja de letras tiene que haber llegado antes de medir: si no, el primer vídeo saldría con otra letra */
-  let sheet=null;const letters=()=>sheet??=Promise.race([new Promise(ok=>{const l=doc.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Sans:wght@400..600&display=swap';l.onload=l.onerror=ok;doc.head.append(l)}),new Promise(r=>setTimeout(r,4000))]);
+  let sheet=null;const letters=()=>sheet??=Promise.race([new Promise(ok=>{const l=doc.createElement('link');l.rel='stylesheet';l.href='assets/fuentes/css/cocina.css';l.onload=l.onerror=ok;doc.head.append(l)}),new Promise(r=>setTimeout(r,4000))]);
   function wrap(x,text,max){const lines=[];let l='';for(const w of text.split(' ')){const n=l?l+' '+w:w;if(l&&x.measureText(n).width>max){lines.push(l);l=w}else l=n}if(l)lines.push(l);return lines}
   function fit(x,S,text,max,size,rows,min=34){let s=size,lines;for(;;){x.font=`${S.font.w} ${s}px ${S.font.css}`;lines=wrap(x,text,max);if(lines.length<=rows&&lines.every(l=>x.measureText(l).width<=max)||s<=min*S.u)break;s*=.94}return {s,lines}}
   const small=(S,s)=>`500 ${s*S.u}px "Instrument Sans",system-ui,sans-serif`;

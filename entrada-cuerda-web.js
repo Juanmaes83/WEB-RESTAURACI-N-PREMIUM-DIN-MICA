@@ -10,7 +10,7 @@
   const doc=root.document,cfg=k=>root.RestaurantStudioConfig?.get?.(k),txt=v=>String(v??'').replace(/\s+/g,' ').trim(),got={};
   const js=(src,ready)=>got[src]??=ready()?Promise.resolve():new Promise((ok,ko)=>{const n=doc.createElement('script');n.src=src;n.onload=()=>ok();n.onerror=()=>{delete got[src];n.remove();ko(new Error(src))};doc.head.append(n)});
   const css=href=>got[href]??=new Promise(ok=>{const l=doc.createElement('link');l.rel='stylesheet';l.href=href;l.onload=l.onerror=()=>ok();doc.head.append(l)});
-  const FONTS='https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Playfair+Display:wght@600;800&display=swap';
+  const FONTS='assets/fuentes/css/entrada.css';
   const words=()=>js('dos-idiomas.js',()=>root.RestaurantIdiomas).then(()=>root.RestaurantIdiomas.add({
     'La Cuerda de la Casa':'The House Line','Cuelga estos mismos recuerdos de una cuerda, con pinzas. Si la quitas, vuelve la presentación elegida arriba.':'Hang these same memories on a line, with pegs. Turn it off and the layout chosen above comes back.',
     'Ejemplo. Todavía no tienes recuerdos: así se verán los tuyos. Esto no sale en tu web.':'Example. You have no memories yet: this is how yours will look. This does not show on your website.',
