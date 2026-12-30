@@ -18,6 +18,7 @@ on:
       - 'carta-pop.js'
       - 'labs/dedicatorias/engine.mjs'
       - 'studio-familias.mjs'
+      - 'studio-mesas.mjs'
       - 'commerce/invitacion.mjs'
       # Bodas · el programa del día
       - 'commerce/programa-evento.mjs'
@@ -68,6 +69,9 @@ jobs:
           - {parte: invitacion-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-e2e, pruebas: invitado panel}
           - {parte: familias, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-familias-e2e, pruebas: ''}
           - {parte: familias-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-familias-e2e, pruebas: ''}
+          - {parte: mesas-reglas, maquina: ubuntu-24.04, motor: chromium, archivo: evento-mesas, pruebas: ''}
+          - {parte: mesas, maquina: ubuntu-24.04, motor: chromium, archivo: evento-mesas-e2e, pruebas: ''}
+          - {parte: mesas-motor-de-safari, maquina: macos-15, motor: webkit, archivo: evento-mesas-e2e, pruebas: ''}
           - {parte: programa-reglas, maquina: ubuntu-24.04, motor: chromium, archivo: programa-evento, pruebas: ''}
           - {parte: programa, maquina: ubuntu-24.04, motor: chromium, archivo: programa-evento-e2e, pruebas: ''}
           - {parte: programa-motor-de-safari, maquina: macos-15, motor: webkit, archivo: programa-evento-e2e, pruebas: ''}

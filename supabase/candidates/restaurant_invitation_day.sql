@@ -43,7 +43,7 @@ returns jsonb language plpgsql volatile security definer set search_path = '' as
 begin
   if not public.restaurant_invitation_owner(p_project) then return null; end if;
   perform public.restaurant_invitation_purge(p_project);
-  return coalesce((select jsonb_agg(jsonb_build_object('id', i.id, 'content', i.content, 'event', i.event_on, 'closes', i.closes_on, 'capacity', i.capacity, 'status', i.status, 'personal', i.personal_only, 'links', i.links,
+  return coalesce((select jsonb_agg(jsonb_build_object('id', i.id, 'content', i.content, 'event', i.event_on, 'closes', i.closes_on, 'capacity', i.capacity, 'status', i.status, 'personal', i.personal_only, 'links', i.links, 'seating', i.seating,
       'keys', (select coalesce(jsonb_object_agg(k.role, true), '{}'::jsonb) from public.restaurant_invitation_keys k where k.invitation_id = i.id),
       'units', (select coalesce(jsonb_agg(jsonb_build_object('id', u.id, 'label', u.label, 'seats', u.seats, 'revoked', u.revoked, 'answer', a.coming, 'people', case when a.coming then 1 + a.extra end) order by u.label, u.id), '[]'::jsonb)
         from public.restaurant_invitation_units u left join public.restaurant_invitation_replies a on a.invitation_id = u.invitation_id and a.key_hash = u.key_hash where u.invitation_id = i.id),
@@ -99,10 +99,10 @@ begin
     'units', case p_role when 'organizer' then (select coalesce(jsonb_agg(jsonb_build_object('label', u.label, 'seats', u.seats, 'answer', a.coming) order by u.label), '[]'::jsonb)
       from public.restaurant_invitation_units u left join public.restaurant_invitation_replies a on a.invitation_id = u.invitation_id and a.key_hash = u.key_hash where u.invitation_id = i.id and (not u.revoked or a.coming is not null)) else '[]'::jsonb end,
     'replies', (select coalesce(jsonb_agg(case p_role
-        when 'door' then jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'arrived', r.arrived, 'at', (extract(epoch from r.arrived_at) * 1000)::bigint, 'door', r.door, 'alert', r.diet <> '' or exists (select 1 from jsonb_array_elements(r.guests) g where g->>'diet' <> ''))
-        when 'kitchen' then jsonb_build_object('name', case when r.diet <> '' or exists (select 1 from jsonb_array_elements(r.guests) g where g->>'diet' <> '') then r.name else '' end, 'coming', true, 'extra', r.extra, 'diet', r.diet, 'picks', r.picks,
+        when 'door' then jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'arrived', r.arrived, 'tables', case when r.coming then public.restaurant_invitation_tables(i.seating, r.id, r.extra) else '[]'::jsonb end, 'at', (extract(epoch from r.arrived_at) * 1000)::bigint, 'door', r.door, 'alert', r.diet <> '' or exists (select 1 from jsonb_array_elements(r.guests) g where g->>'diet' <> ''))
+        when 'kitchen' then jsonb_build_object('name', case when r.diet <> '' or exists (select 1 from jsonb_array_elements(r.guests) g where g->>'diet' <> '') then r.name else '' end, 'tables', case when r.coming then public.restaurant_invitation_tables(i.seating, r.id, r.extra) else '[]'::jsonb end, 'coming', true, 'extra', r.extra, 'diet', r.diet, 'picks', r.picks,
           'guests', (select coalesce(jsonb_agg(case when g->>'diet' <> '' then g else g - 'name' || '{"name":""}'::jsonb end order by n), '[]'::jsonb) from jsonb_array_elements(r.guests) with ordinality x(g, n)))
-        else jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'picks', r.picks, 'arrived', r.arrived, 'door', r.door, 'ride', r.ride, 'song', r.song,
+        else jsonb_build_object('id', r.id, 'tables', case when r.coming then public.restaurant_invitation_tables(i.seating, r.id, r.extra) else '[]'::jsonb end, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'picks', r.picks, 'arrived', r.arrived, 'door', r.door, 'ride', r.ride, 'song', r.song,
           'guests', (select coalesce(jsonb_agg(g - 'diet' order by n), '[]'::jsonb) from jsonb_array_elements(r.guests) with ordinality x(g, n))) end order by r.created_at), '[]'::jsonb)
       from public.restaurant_invitation_replies r where r.invitation_id = i.id and (p_role <> 'kitchen' or (r.coming and not r.door))));
 end $$;
