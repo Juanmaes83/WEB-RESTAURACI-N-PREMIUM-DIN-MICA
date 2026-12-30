@@ -1,5 +1,6 @@
 /* La invitación en un enlace (C33): las reglas que comparten el servidor, la página del invitado, el Studio y el ensayo. Sin red y sin página.
    Quién viene y sus alergias solo lo ve el dueño del local. Ver docs/INVITACIONES.md */
+import {guiaPublica} from './programa-evento.mjs';
 import {VENUES} from './fiesta.mjs';
 import {ALLERGEN_KEYS} from './allergens.mjs';
 const B='assets/biblioteca/celebraciones/';
@@ -31,15 +32,18 @@ export function picksFrom(raw,people){const l=Array.isArray(raw)?raw:[];if(!l.so
 export function tally(replies,choose){const y=(Array.isArray(replies)?replies:[]).filter(r=>r.coming);return (choose||[]).map(s=>{const n=new Map(s.options.map(o=>[o.id,0]));let none=0;
   for(const r of y)for(let i=0;i<=(r.extra||0);i++){const v=r.picks?.[i]?.[s.id];if(n.has(v))n.set(v,n.get(v)+1);else none++}return {id:s.id,label:s.label,options:s.options.map(o=>({...o,n:n.get(o.id)})),none}})}
 /* lo que se enseña con el enlace: solo estos campos, recortados */
-export function contentFrom(raw){const c=raw&&typeof raw==='object'?raw:{};return {title:text(c.title,80),hosts:text(c.hosts,80),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(c.time||'')?c.time:'',place:text(c.place,120),note:text(c.note,400),menu:text(c.menu,400),
+export function contentFrom(raw){const c=raw&&typeof raw==='object'?raw:{};return {...guiaPublica(c),title:text(c.title,80),hosts:text(c.hosts,80),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(c.time||'')?c.time:'',place:text(c.place,120),note:text(c.note,400),menu:text(c.menu,400),
   look:LOOKS.includes(c.look)?c.look:'comedor',kind:KINDS.includes(c.kind)?c.kind:'',choose:chooseFrom(c.choose),house:text(c.house,80),brand:HEX.test(c.brand||'')?c.brand:null,
-  style:STYLES.includes(c.style)?c.style:'papel',open:OPENINGS.includes(c.open)?c.open:'no',font:Object.hasOwn(FONTS,c.font||'')?c.font:'playfair',color:HEX.test(c.color||'')?c.color:'',photo:photoFrom(c.photo),seal:text(c.seal,3),carta:SKINS.includes(c.carta)?c.carta:'no',mano:c.mano===true,firma:firmaFrom(c.firma)}}
+  style:STYLES.includes(c.style)?c.style:'papel',open:OPENINGS.includes(c.open)?c.open:c.lacre?'sobre':'no',font:Object.hasOwn(FONTS,c.font||'')?c.font:'playfair',color:HEX.test(c.color||'')?c.color:'',photo:photoFrom(c.photo),seal:text(c.seal||c.iniciales,3),carta:SKINS.includes(c.carta)?c.carta:'no',mano:c.mano===true,firma:firmaFrom(c.firma)}}
 /* la respuesta de un invitado → {ok, reply} o {ok:false, field}. Quien no viene no lleva acompañantes ni alergias */
 export function replyFrom(b){
   const name=text(b?.name,60),coming=b?.coming,extra=coming?Number(b?.extra??0):0,diet=coming?text(b?.diet,300):'';
   if(typeof coming!=='boolean')return {ok:false,field:'coming'};if(!name)return {ok:false,field:'name'};
-  if(!Number.isInteger(extra)||extra<0||extra>MAX_EXTRA)return {ok:false,field:'extra'};if(diet&&b?.consent!==true)return {ok:false,field:'consent'};
-  return {ok:true,reply:{name,coming,extra,diet,consent:!!diet,picks:coming?picksFrom(b?.picks,1+extra):[]}};
+  if(!Number.isInteger(extra)||extra<0||extra>MAX_EXTRA)return {ok:false,field:'extra'};
+  const guests=coming&&Array.isArray(b.guests)?b.guests.slice(0,extra).map(g=>({name:text(g?.name,60),diet:text(g?.diet,150)})):[];
+  const sensitive=!!diet||guests.some(g=>g.diet);
+  if(sensitive&&b?.consent!==true)return {ok:false,field:'consent'};
+  return {ok:true,reply:{name,coming,extra,diet,...(guests.length?{guests}:{}),consent:sensitive,picks:coming?picksFrom(b?.picks,1+extra):[]}};
 }
 /* a quien se apuntó en la puerta no se le cuenta como respuesta */
-export function summary(replies){const l=(Array.isArray(replies)?replies:[]).filter(r=>!r.door),y=l.filter(r=>r.coming);return {people:y.reduce((n,r)=>n+1+(r.extra||0),0),yes:y.length,no:l.length-y.length,diets:y.filter(r=>r.diet)}}
+export function summary(replies){const l=(Array.isArray(replies)?replies:[]).filter(r=>!r.door),y=l.filter(r=>r.coming);return {people:y.reduce((n,r)=>n+1+(r.extra||0),0),yes:y.length,no:l.length-y.length,diets:y.flatMap(r=>[r,...(r.guests||[]).map((g,i)=>({...g,name:r.name+' · '+(g.name||'#'+(i+2))}))].filter(g=>g.diet))}}

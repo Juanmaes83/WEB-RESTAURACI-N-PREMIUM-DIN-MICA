@@ -3,6 +3,8 @@
    Dormido salvo CELEBRACIONES_TEST. No envía nada: el enlace lo comparte quien organiza. Ver docs/INVITACIONES.md */
 import {awake as enabled,h} from './celebraciones-api.mjs';
 import {MAX_OPTIONS,contentFrom,dayText,isDay,summary,tally} from './commerce/invitacion.mjs';
+import {horario} from './commerce/programa-evento.mjs';
+import {avisos} from './invitacion-programa.mjs';
 import {EN as EN2,TIPO,letras,mini,taller} from './studio-invitacion-taller.mjs';
 import {EN as EN3,css as CSS3,evento} from './studio-evento.mjs';
 import {templatesFrom} from './commerce/configurator.mjs';
@@ -23,6 +25,7 @@ const EN={'La invitación, en un enlace':'The invitation, in a link','Para una b
 const MUESTRA=['boda','cumple','empresa','cata'].map(k=>({...TIPO[k].d,title:TIPO[k].ejemplo}));
 const need=(src,key)=>new Promise((ok,no)=>{if(window[key])return ok();const s=document.createElement('script');s.src='./'+src;s.onload=ok;s.onerror=no;document.head.append(s)});
 const css=()=>{if(document.getElementById('inv-css'))return;const s=document.createElement('style');s.id='inv-css';s.textContent=`.inv-g{display:grid;gap:14px;margin:14px 0}.inv-g label{display:grid;gap:5px;font-size:16px;letter-spacing:normal;text-transform:none;color:inherit}.inv-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}.inv-g :is(input,textarea,select){box-sizing:border-box;width:100%;min-width:0;min-height:48px;padding:9px 11px;border:1px solid #8d8678;border-radius:0;font:inherit;font-size:16px;background:#fff;color:#171714}
+[data-unidades]{padding:12px 0;overflow-wrap:anywhere}[data-unidades] label{display:grid;gap:6px;max-width:100%}[data-unidad]{min-width:0;width:100%;min-height:46px;padding:8px;font:inherit;border:1px solid #827462;border-radius:6px}[data-unidades] li button{margin:6px 10px}[data-invitaciones] label:has([data-auto]){display:flex;align-items:center;gap:8px;min-height:48px;white-space:normal}
 .inv-l{list-style:none;margin:16px 0 0;padding:0}.inv-l>li{padding:16px 0;border-top:1px solid #cfc7b7}.inv-l h4{margin:0;font-size:19px;line-height:1.3;letter-spacing:normal;text-transform:none}.inv-l p{margin:4px 0}.inv-k{border:0;margin:0;padding:0;min-width:0}.inv-k legend{padding:0;margin-bottom:8px;font-size:16px}.inv-ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px}[data-invitaciones] .inv-k .rs-bill__note{margin-top:8px}.inv-g .inv-ks label{position:relative;display:block;cursor:pointer}.inv-g .inv-ks input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.inv-ks span{display:flex;align-items:center;min-height:48px;padding:8px 12px;border:1px solid #8d8678;background:#fff;color:#171714}.inv-ks input:checked+span{background:#171714;color:#fff}.inv-ks input:focus-visible+span{outline:3px solid #171714;outline-offset:2px}
 .inv-e{display:grid;gap:12px;padding:14px;border:1px solid #cfc7b7}.inv-e h4,.inv-c h4{margin:0;font-size:18px;line-height:1.3;letter-spacing:normal;text-transform:none}.inv-e p,.inv-c p{margin:0}.inv-ap{display:grid;gap:10px;padding-top:12px;border-top:1px solid #cfc7b7}.inv-c{margin:12px 0;padding:12px 14px;border:1px solid #8d8678}.inv-c dl{margin:6px 0 0;display:grid;gap:8px}.inv-c dt{font-weight:600}.inv-c dd{margin:0;display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted #8d8678;overflow-wrap:anywhere}.inv-q small{display:block;font-size:14px;line-height:1.4}.inv-tj{margin-top:14px;display:grid;gap:10px;justify-items:start}.inv-tj img{display:block;width:min(100%,320px);height:auto;border:1px solid #cfc7b7}
 .inv-n{font-size:24px;font-weight:650;line-height:1.3}.inv-r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}[data-invitaciones] button,[data-invitaciones] a.rs-bill__ghost,[data-invitaciones] summary{min-height:44px;font-size:16px}[data-invitaciones] a.rs-bill__ghost{display:inline-flex;align-items:center;text-decoration:none}[data-invitaciones] .inv-r>*{margin:0;align-self:center;min-height:48px}[data-invitaciones] summary{display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px}
@@ -36,7 +39,7 @@ const css=()=>{if(document.getElementById('inv-css'))return;const s=document.cre
 .inv-ini{flex:none;width:44px;height:44px;border-radius:50%;background:#35591f;color:#fff;display:grid;place-items:center}.inv-ini.no{background:#fff;color:#575045;box-shadow:inset 0 0 0 2px #8d8678}[data-invitaciones] .inv-q li{flex-wrap:nowrap}.inv-q li>span{flex:1}@media(min-width:760px){.inv-cab{grid-template-columns:210px minmax(0,1fr)!important;align-items:center;gap:28px}.inv-tj{grid-template-columns:320px minmax(0,1fr);column-gap:24px;align-items:start}.inv-tj img{grid-row:1/4}}`+CSS3;document.head.append(s)};
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
 export async function mount(panel,{request,projectId,origin=location.origin}){
-  if(!panel||panel.querySelector('[data-invitaciones]'))return;await need('dos-idiomas.js','RestaurantIdiomas');const I=window.RestaurantIdiomas,t=I.t;I.add({...EN3,...EN2,...EN});letras();css();
+  if(!panel||panel.querySelector('[data-invitaciones]'))return;await need('dos-idiomas.js','RestaurantIdiomas');const I=window.RestaurantIdiomas,t=I.t;I.add({'Sin conexión. Se conserva la última lista.':'Offline. Showing the last list.','Actualizar cada 30 segundos':'Refresh every 30 seconds','Enlaces personales':'Personal links','Pendientes':'Pending','Nombre o familia':'Name or family','Crear y copiar':'Create and copy','Revocar':'Revoke','Revocado':'Revoked','Pendiente':'Pending','Sí':'Yes','¿Revocar el enlace y conservar la respuesta?':'Revoke this link and keep the response?','Solo para la familia destinataria. Quien tenga el enlace podrá leer y editar su respuesta.':'For the intended family only. Anyone with the link can read and edit their response.',...EN3,...EN2,...EN});letras();css();
   const rpc=(n,b)=>request('/rest/v1/rpc/restaurant_invitation_'+n,{method:'POST',body:{p_project:projectId,...b}}),box=h('section',{class:'rs-bill','data-invitaciones':'','aria-labelledby':'inv-t'}),snap=()=>window.RestaurantStudioConfig?.snapshot?.()||{};
   let rows=null,why='',D=null,say='',busy=false,T=null;const abiertas=new Set();
   const B=(k,fn,x={})=>h('button',{type:'button',class:'rs-bill__ghost',onclick:fn,...x},t(k)),tell=(k,v)=>{say=k;const p=box.querySelector('[data-inv-dice]');if(p)p.textContent=k?t(k,v):''};
@@ -49,6 +52,8 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
     if(busy)return;const cap=String(D.capacity).trim(),n=Number(cap),mal=(k,c,v,sel)=>{ir(c,sel);tell(k,v)};
     if(!D.title.trim())return mal('Escribe qué se celebra.','title');if(!isDay(D.event)||(!D.id&&D.event<today()))return mal('Elige un día que no haya pasado.','event');
     if(!isDay(D.closes)||D.closes>D.event)return mal('El último día para contestar no puede ser después de la celebración.','closes');if(cap&&(!Number.isInteger(n)||n<1||n>2000))return mal('Escribe un número de personas entre 1 y 2000.','capacity');
+    const check=horario(D,D.event);
+    if(check.error)return mal(avisos[check.error],'event',null,check.error==='zona'?'[data-inv=zona]':'[data-momento="'+check.indice+'"] input');
     for(const [i,a] of elegir().entries()){const f=new Set(a.options.map(o=>o.label.trim().toLowerCase()));if(!a.label.trim())return mal('Cada apartado necesita un nombre y al menos dos platos.','platos',null,`[data-inv-aparte="${i}"]`);if(f.size<2)return mal('Cada apartado necesita un nombre y al menos dos platos.','platos',null,`[data-inv-platos="${i}"] input`);if(f.size>MAX_OPTIONS)return mal('Como mucho, {n} platos por apartado.','platos',{n:MAX_OPTIONS})}
     busy=true;tell('Guardando…');try{const s=await rpc('save',{p_id:D.id,p_content:contentFrom({...D,choose:elegir()}),p_event:D.event,p_closes:D.closes,p_capacity:cap?n:null});if(!s||s.error)throw 0;const id=s.id;D=null;busy=false;fuera();say='Invitación guardada. Copia el enlace y compártelo.';await load();box.querySelector(`[data-inv-copia="${id}"]`)?.focus()}
     catch{busy=false;tell('No se pudo guardar. Lo que has escrito sigue aquí: prueba otra vez.')}
@@ -66,6 +71,34 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
   const suyo=(x,ch)=>x.coming&&ch?.length?Array.from({length:1+x.extra},(_,i)=>h('small',{},(x.extra?(i?t('Acompañante {n}',{n:i}):x.name)+': ':'')+ch.map(s=>s.options.find(o=>o.id===x.picks?.[i]?.[s.id])?.label||`${s.label}, ${t('sin elegir')}`).join(' · '))):null;
   /* el aforo, silla a silla; con muchas personas, en una barra */
   const aforo=(n,cap)=>{const total=cap||Math.max(n,8);return total<=60?h('p',{class:'inv-sillas','aria-hidden':'true'},Array.from({length:Math.max(total,n)},(_,i)=>h('i',{class:i<n?'si':''}))):h('p',{class:'inv-barra','aria-hidden':'true'},h('i',{style:`width:${Math.min(100,n/total*100)}%`}))};
+  function unidades(r,url,off){
+    const units=r.units||[],pending=units.filter(u=>!u.revoked&&u.answer==null);
+    const label=h('input',{maxlength:60,'data-unidad':'',autocomplete:'off'});
+    const issue=async e=>{
+      if(!label.value.trim())return label.focus();
+      const btn=e.currentTarget;btn.disabled=true;
+      try{
+        const token=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+        const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+        const hash='p'+Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+        const result=await rpc('unit',{p_id:r.id,p_label:label.value.trim(),p_hash:hash});
+        if(!result?.ok)throw Error();
+        await load();
+        await copy(url+'#unidad='+token);
+      }catch{btn.disabled=false;tell('No se pudo cambiar.')}
+    };
+    const revoke=async u=>{
+      if(!confirm(t('¿Revocar el enlace y conservar la respuesta?')))return;
+      try{
+        if(!(await rpc('unit',{p_id:r.id,p_revoke:u.id}))?.ok)throw Error();
+        await load();
+      }catch{tell('No se pudo cambiar.')}
+    };
+    return h('details',{'data-unidades':''},h('summary',{},t('Enlaces personales')+' · '+t('Pendientes')+' '+pending.length),
+      h('p',{},t('Solo para la familia destinataria. Quien tenga el enlace podrá leer y editar su respuesta.')),
+      off?null:h('div',{class:'inv-r'},h('label',{},t('Nombre o familia'),label),B('Crear y copiar',issue)),
+      h('ul',{},units.map(u=>h('li',{},u.label+' · '+t(u.revoked?'Revocado':u.answer==null?'Pendiente':u.answer?'Sí':'No'),u.revoked?null:B('Revocar',()=>revoke(u))))));
+  }
   function fila(r){
     const s=summary(r.replies),c=contentFrom(r.content),url=inviteUrl(origin,projectId,r.id),off=r.status!=='open'||r.closes<today(),dia=dayText(r.event,I.lang())+(c.time?', '+c.time:''),wa='https://wa.me/?text='+encodeURIComponent(`${c.title}. ${dia}. ${t('Dinos si vienes:')} ${url}`);
     return h('li',{'data-inv-id':r.id},h('div',{class:'inv-cab'},h('button',{type:'button',class:'inv-poster','aria-label':t('Editar')+': '+c.title,onclick:()=>start(r)},mini(c)),h('div',{},h('h4',{},c.title),h('p',{},dia),off?h('p',{},h('strong',{},t('No recibe respuestas'))):null,
@@ -75,12 +108,34 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
       (c.choose.length&&s.yes)||s.diets.length?h('div',{class:'inv-par'},c.choose.length&&s.yes?h('div',{class:'inv-c','data-inv-cocina':''},h('h4',{},t('Platos para cocina')),tally(r.replies,c.choose).map(x=>h('div',{class:'inv-pase-c'},h('h5',{},x.label),h('ul',{},x.options.map(o=>h('li',{class:o.n?'':'cero'},h('img',{src:'./'+(o.photo||'assets/biblioteca/momentos-volver/campana-plata.webp'),alt:''}),h('strong',{},String(o.n)),h('span',{},o.label))),x.none?h('li',{class:'falta'},h('span',{class:'hueco','aria-hidden':'true'}),h('strong',{},String(x.none)),h('span',{},t('Sin elegir'))):null))),h('div',{class:'inv-r'},B('Copiar para cocina',()=>copy(cocina(r,s))))):null,
       s.diets.length?h('div',{class:'inv-a'},h('strong',{},t('Alergias para cocina')),h('ul',{},s.diets.map(x=>h('li',{},h('strong',{},x.name+': '),x.diet))),h('p',{},t('Las ha escrito cada invitado. Confírmalas antes de cocinar.'))):null):null,
       EV.bloque(r),
-      r.replies.length?h('details',{open:abiertas.has(r.id),ontoggle:e=>{abiertas[e.target.open?'add':'delete'](r.id)}},h('summary',{},t('Ver quién ha contestado')),h('ul',{class:'inv-q'},r.replies.map(x=>h('li',{},h('b',{class:x.coming?'inv-ini':'inv-ini no','aria-hidden':'true'},[...x.name][0]?.toUpperCase()),h('span',{},h('strong',{},x.name),' · ',t(x.door?'Apuntado en la puerta':!x.coming?'No viene':x.extra?'Viene, con {n} más':'Viene',{n:x.extra}),suyo(x,c.choose)),B('Quitar',()=>{if(confirm(t('¿Quitar la respuesta de {n}?',{n:x.name})))act(r,{p_what:'reply',p_reply:x.id},'Guardado.')},{'aria-label':t('Quitar la respuesta de {n}',{n:x.name})}))))):null,
+      r.replies.length?h('details',{open:abiertas.has(r.id),ontoggle:e=>{abiertas[e.target.open?'add':'delete'](r.id)}},h('summary',{},t('Ver quién ha contestado')),h('ul',{class:'inv-q'},r.replies.map(x=>h('li',{},h('b',{class:x.coming?'inv-ini':'inv-ini no','aria-hidden':'true'},[...x.name][0]?.toUpperCase()),h('span',{},h('strong',{},x.name),' · ',t(x.door?'Apuntado en la puerta':!x.coming?'No viene':x.extra?'Viene, con {n} más':'Viene',{n:x.extra}),(x.guests||[]).map(g=>g.name?h('span',{},' · '+g.name):null),suyo(x,c.choose)),B('Quitar',()=>{if(confirm(t('¿Quitar la respuesta de {n}?',{n:x.name})))act(r,{p_what:'reply',p_reply:x.id},'Guardado.')},{'aria-label':t('Quitar la respuesta de {n}',{n:x.name})}))))):null,
+      unidades(r,url,off),
       h('details',{class:'inv-mas',open:abiertas.has('+'+r.id),ontoggle:e=>{abiertas[e.target.open?'add':'delete']('+'+r.id)}},h('summary',{},t('Más opciones')),h('div',{class:'inv-r'},h('a',{class:'rs-bill__ghost',href:url,target:'_blank',rel:'noopener'},t('Ver la invitación')),r.status==='open'?B('Dejar de recibir respuestas',()=>act(r,{p_what:'close'},'Guardado.')):B('Volver a recibir respuestas',()=>act(r,{p_what:'reopen'},'Guardado.')),B('Borrar',()=>{if(confirm(t('¿Borrar «{t}» y todas sus respuestas? No se puede deshacer.',{t:c.title})))act(r,{p_what:'delete'},'Borrada.')}))));
+  }
+  let timer=null,refreshing=false;
+  const paused=()=>!timer||document.hidden||!box.getClientRects().length||D||busy||
+    box.querySelector('[data-unidades][open],input:not([data-auto]):focus')||!rows;
+  async function refresh(){
+    if(!box.isConnected){clearInterval(timer);timer=null;return}
+    if(paused()||refreshing)return;
+    const before=rows;
+    refreshing=true;
+    try{
+      const latest=await rpc('list',{});
+      if(paused()||rows!==before)return;
+      if(!latest){clearInterval(timer);timer=null;rows=null;why='Solo el dueño del local puede preparar invitaciones.';draw();return}
+      if(JSON.stringify(latest)!==JSON.stringify(rows)){
+        rows=latest;say='Actualizado.';draw();
+      }else if(say==='Sin conexión. Se conserva la última lista.')tell('Actualizado.');
+    }catch{if(rows===before)tell('Sin conexión. Se conserva la última lista.')}
+    finally{refreshing=false}
   }
   function draw(){
     box.replaceChildren(...[h('h3',{id:'inv-t'},t('La invitación, en un enlace')),h('p',{class:'rs-bill__note'},t('Para una boda, un cumpleaños o una comida de empresa. Compartes un enlace y cada invitado dice si viene, con cuántos y sus alergias. No se envía nada solo.')),
-      why?h('p',{class:'rs-bill__lead'},t(why)):[rows?.length?null:h('ul',{class:'inv-vacio','aria-hidden':'true'},MUESTRA.map(x=>h('li',{},mini({...x,title:t(x.title)})))),h('div',{class:'inv-r'},B('Preparar una invitación',()=>start(null),{'data-inv-nueva':'',class:'rs-bill__cta'}),rows?.length?B('Actualizar',async()=>{say='Actualizado.';await load()},{'data-inv-actualiza':''}):null),rows?.length?h('ul',{class:'inv-l'},rows.map(fila)):null,rows?.length?h('p',{class:'rs-bill__note'},t('Las respuestas se borran 30 días después de la celebración.')):null],
+      why?h('p',{class:'rs-bill__lead'},t(why)):[rows?.length?null:h('ul',{class:'inv-vacio','aria-hidden':'true'},MUESTRA.map(x=>h('li',{},mini({...x,title:t(x.title)})))),h('div',{class:'inv-r'},B('Preparar una invitación',()=>start(null),{'data-inv-nueva':'',class:'rs-bill__cta'}),rows?.length?h('label',{class:'rs-bill__ghost'},h('input',{type:'checkbox',checked:!!timer,'data-auto':'',onchange:e=>{
+        clearInterval(timer);timer=e.target.checked?setInterval(refresh,30000):null;
+        if(timer)refresh();
+      }}),t('Actualizar cada 30 segundos')):null,rows?.length?B('Actualizar',async()=>{say='Actualizado.';await load()},{'data-inv-actualiza':''}):null),rows?.length?h('ul',{class:'inv-l'},rows.map(fila)):null,rows?.length?h('p',{class:'rs-bill__note'},t('Las respuestas se borran 30 días después de la celebración.')):null],
       h('p',{class:'rs-bill__note',role:'status','data-inv-dice':''},say?t(say):'')].flat().filter(Boolean));
   }
   panel.append(box);I.onChange(draw);await load();

@@ -26,10 +26,12 @@ create table public.restaurant_invitation_keys (
 alter table public.restaurant_invitation_keys enable row level security;
 revoke all on public.restaurant_invitation_keys from public, anon, authenticated;
 
-/* lo mismo que antes, y además las llaves de esos eventos */
+/* lo mismo que antes (respuestas y enlaces de familia), y además las llaves de esos eventos */
 create or replace function public.restaurant_invitation_purge(p_project uuid) returns void language sql volatile security definer set search_path = '' as $$
   delete from public.restaurant_invitation_replies r using public.restaurant_invitations i
    where i.id = r.invitation_id and i.project_id = p_project and i.event_on < public.restaurant_invitation_today() - 30;
+  delete from public.restaurant_invitation_units u using public.restaurant_invitations i
+   where i.id = u.invitation_id and i.project_id = p_project and i.event_on < public.restaurant_invitation_today() - 30;
   delete from public.restaurant_invitation_keys k using public.restaurant_invitations i
    where i.id = k.invitation_id and i.project_id = p_project and i.event_on < public.restaurant_invitation_today() - 30;
 $$;
@@ -42,7 +44,9 @@ begin
   perform public.restaurant_invitation_purge(p_project);
   return coalesce((select jsonb_agg(jsonb_build_object('id', i.id, 'content', i.content, 'event', i.event_on, 'closes', i.closes_on, 'capacity', i.capacity, 'status', i.status, 'links', i.links,
       'keys', (select coalesce(jsonb_object_agg(k.role, true), '{}'::jsonb) from public.restaurant_invitation_keys k where k.invitation_id = i.id),
-      'replies', (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'picks', r.picks, 'arrived', r.arrived, 'door', r.door) order by r.created_at), '[]'::jsonb)
+      'units', (select coalesce(jsonb_agg(jsonb_build_object('id', u.id, 'label', u.label, 'revoked', u.revoked, 'answer', a.coming) order by u.label, u.id), '[]'::jsonb)
+        from public.restaurant_invitation_units u left join public.restaurant_invitation_replies a on a.invitation_id = u.invitation_id and a.key_hash = u.key_hash where u.invitation_id = i.id),
+      'replies', (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'guests', r.guests, 'picks', r.picks, 'arrived', r.arrived, 'door', r.door) order by r.created_at), '[]'::jsonb)
         from public.restaurant_invitation_replies r where r.invitation_id = i.id)) order by i.event_on desc, i.created_at desc)
     from public.restaurant_invitations i where i.project_id = p_project), '[]'::jsonb);
 end $$;
@@ -90,7 +94,7 @@ begin
     'open', i.status = 'open' and i.closes_on >= hoy, 'day', case when hoy < i.event_on then 'before' when hoy <= i.event_on + 1 then 'open' else 'after' end,
     'links', case p_role when 'organizer' then i.links else '{}'::jsonb end,
     'replies', (select coalesce(jsonb_agg(case p_role
-        when 'door' then jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'arrived', r.arrived, 'at', (extract(epoch from r.arrived_at) * 1000)::bigint, 'door', r.door, 'alert', r.diet <> '')
+        when 'door' then jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'arrived', r.arrived, 'at', (extract(epoch from r.arrived_at) * 1000)::bigint, 'door', r.door, 'alert', r.diet <> '' or exists (select 1 from jsonb_array_elements(r.guests) g where g->>'diet' <> ''))
         else jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'picks', r.picks, 'arrived', r.arrived, 'door', r.door) end order by r.created_at), '[]'::jsonb)
       from public.restaurant_invitation_replies r where r.invitation_id = i.id));
 end $$;

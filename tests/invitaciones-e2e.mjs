@@ -37,16 +37,58 @@ if(part('invitado')){
   await ok('E1 · la carta en grande: el nombre se transforma en su plato y se elige ahí mismo, para quien está en la silla',async()=>{const p=await page(D,{w:390,h:844});await si(p);await p.click('[data-carta]');await p.waitForSelector('.inv-viva .cp-row');await p.locator('.cp-row').nth(1).click();const b=p.getByRole('button',{name:'Elegir para mí'}).first();await b.waitFor({timeout:12000});await b.click();await say(p,/Elegido: Carrillera/,'.inv-viva-b p');await p.click('[data-vuelve]');assert.equal(await p.locator('[name="p0-plato-principal"][value="carrillera-al-vino-tinto"]').isChecked(),true);assert.equal(await p.locator('.inv-viva').count(),0);await end(p)});
   await ok('E1 · los cinco estilos caben a 320 y a 1280, y el nombre se ve sin bajar',async()=>{for(const [w,h] of [[320,640],[1280,800]]){const p=await page(D,{w,h});for(const e of ['papel','noche','cartel','jardin','mantel']){await p.goto(B+D+'&estilo='+e);await p.waitForSelector('html[data-celebraciones] h1');await p.evaluate(()=>document.fonts.ready);assert.ok(await wide(p)<=0,e+w);if(w>1000){const b=await p.locator('h1').boundingBox();assert.ok(b.y+b.height<=h,`${e}: el nombre acaba en ${b.y+b.height}`)}}await end(p)}});
 }
-if(part('panel')){
+if(only.includes('familia')){
+  await ok('unidad en móvil · nombre, alergia, permiso y enlace limpio',async()=>{
+    const key='t'.repeat(43);
+    const api=j=>j.action==='invitacionVer'?{ok:true,unit:'Alex',invitation:{title:'Ensayo',open:'no'},open:true,event:'2027-03-01',closes:'2027-02-20'}:{ok:true,mine:j};
+    const p=await page('/invitacion.html?r=11111111-2222-4333-8444-555555555555&i=99999999-2222-4333-8444-555555555555#unidad='+key,{api,w:390,h:844,reducedMotion:'reduce'});
+    await si(p);assert.ok(!p.url().includes(key));assert.equal(await p.inputValue('[name=name]'),'Alex');
+    await mas(p,'mas');await p.fill('[name=guest0]','Sol');await p.fill('[name=diet0]','Nueces');
+    await p.click('[data-enviar]');await say(p,/Marca la casilla/);
+    await shot(p,'familia');await p.check('[name=consent]');await p.click('[data-enviar]');
+    await p.waitForSelector('.inv-hecho');assert.match(await p.textContent('.inv-hecho'),/Sol · Nueces/);
+    assert.equal(p.posts.at(-1).key,key);assert.equal(await wide(p),0);await end(p);
+  });
+}
+if(part('panel')||part('unidades')){
   const p=await page('/invitacion.html');let answer=true;p.on('dialog',d=>answer?d.accept():d.dismiss());await p.route(B+'/panel-inv.html',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/styles-restaurant-cloud-preview.css"><body style="font:16px system-ui;background:#f3efe6"><main id="panel"></main></body></html>'}));await p.goto(B+'/panel-inv.html');
   /* base simulada con la forma de la candidata, que se prueba de verdad en invitaciones-pg.mjs */
-  await p.evaluate(async()=>{const {PARTY_MENU}=await import('/celebraciones-datos.mjs');window.RestaurantStudioConfig={snapshot:()=>({brand:{name:'Casa Prueba',accent:'#5b2230'},modules:{configurator:{enabled:true,templates:PARTY_MENU}}})};const L=window.L=[];window.calls=[];window.fail=0;const request=async(path,{body:b})=>{const f=path.split('restaurant_invitation_')[1];calls.push(f);if(fail){fail--;throw new Error('500')}const r=L.find(x=>x.id===b.p_id);
+  await p.evaluate(async seed=>{const {PARTY_MENU}=await import('/celebraciones-datos.mjs');window.RestaurantStudioConfig={snapshot:()=>({brand:{name:'Casa Prueba',accent:'#5b2230'},modules:{configurator:{enabled:true,templates:PARTY_MENU}}})};const L=window.L=[];if(seed)      L.push({id:'i1',event:'2028-01-01',closes:'2027-12-01',status:'open',content:{title:'Evento de prueba'},replies:[{name:'Alex',extra:1,coming:true,guests:[{name:'Sol',diet:'Nueces'}]}]});window.calls=[];window.fail=0;const request=async(path,{body:b})=>{const f=path.split('restaurant_invitation_')[1];calls.push(f);if(fail){fail--;throw new Error('500')}const r=L.find(x=>x.id===b.p_id);
+      if(f==='unit'){
+        if(b.p_revoke)r.units[0].revoked=true;
+        else r.units=[{label:b.p_label,id:'uid'}];
+        return {ok:true};
+      }
       if(f==='list')return structuredClone(L);if(f==='save'){const x=r||{id:'i'+(L.length+1),status:'open',replies:[]};if(!r)L.unshift(x);Object.assign(x,{content:b.p_content,event:b.p_event,closes:b.p_closes,capacity:b.p_capacity});return {id:x.id}}
       if(b.p_what==='delete')L.splice(L.indexOf(r),1);else if(b.p_what==='reply')r.replies=r.replies.filter(x=>x.id!==b.p_reply);else r.status=b.p_what==='close'?'closed':'open';return {done:1}};
-    const m=await import('/studio-invitaciones.mjs');await m.mount(document.getElementById('panel'),{request,projectId:'11111111-2222-4333-8444-555555555555'})});
+    const m=await import('/studio-invitaciones.mjs');await m.mount(document.getElementById('panel'),{request,projectId:'11111111-2222-4333-8444-555555555555'})},only.includes('unidades'));
   const T='[data-inv-taller]',tab=k=>p.click(`${T} [data-tab=${k}]`),nueva=async k=>{await btn('Preparar una invitación').click();await p.click(`[data-inv-tipo=${k}]`)},vista=()=>p.frameLocator(T+' iframe'),btn=t=>p.locator('[data-invitaciones] button',{hasText:t}).first(),dice=re=>p.waitForFunction(r=>new RegExp(r).test([...document.querySelectorAll('[data-inv-dice]')].at(-1)?.textContent||''),re.source,{timeout:8000}),f=k=>`[data-inv=${k}]`,day=k=>new Date(Date.now()+k*864e5).toISOString().slice(0,10);
+  if(only.includes('unidades')){
+    await p.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:async x=>window.copied=x}});});
+
+    await p.click('[data-unidades] summary');
+    await p.fill('[data-unidad]','Alex');await btn('Crear y copiar').click();
+    await p.waitForFunction(()=>window.copied?.includes('#unidad='));
+    await p.click('[data-unidades] summary');assert.match(await p.textContent('[data-unidades]'),/Pendientes 1/);
+    assert.match(await p.textContent('.inv-a'),/Sol: Nueces/);await shot(p,'unidades');
+    await btn('Revocar').click();await p.waitForFunction(()=>window.L[0].units[0].revoked);
+    await p.waitForFunction(()=>document.querySelector('[data-unidades]').textContent.includes('Revocado'));
+    await p.evaluate(()=>L[0].replies[0].name='Modificado');
+    await p.check('[data-auto]');await p.waitForFunction(()=>document.querySelector('.inv-a').textContent.includes('Modificado'));
+    await end(p);n++;console.log('PASS panel de unidades, actualización y cocina');
+  }else{
   await ok('crear: avisa de lo que falta, propone el último día y, si falla, no pierde lo escrito',async()=>{await nueva('boda');await p.click('[data-inv-guardar]');await dice(/qué se celebra/);assert.equal(await p.evaluate(()=>document.activeElement.dataset.inv),'title');await p.fill(f('title'),'Bodas de plata');await p.click('[data-inv-guardar]');await dice(/Elige un día/);await p.fill(f('event'),day(40));assert.equal(await p.inputValue(f('closes')),day(33));
-    await p.fill(f('closes'),day(41));await p.click('[data-inv-guardar]');await dice(/no puede ser después/);await p.fill(f('closes'),day(30));await p.fill(f('capacity'),'cien');await p.click('[data-inv-guardar]');await dice(/entre 1 y 2000/);await p.fill(f('capacity'),'60');await p.fill(f('time'),'14:00');await p.evaluate(()=>{fail=1});await p.click('[data-inv-guardar]');await dice(/No se pudo guardar/);assert.equal(await p.inputValue(f('title')),'Bodas de plata');await shot(p,'panel-crear');await p.click('[data-inv-guardar]');await dice(/Invitación guardada/);assert.match(await p.textContent('.inv-l'),/Aún no ha contestado nadie/);assert.equal(await p.evaluate(()=>L[0].content.house),'Casa Prueba')});
+    await p.fill(f('closes'),day(41));await p.click('[data-inv-guardar]');await dice(/no puede ser después/);await p.fill(f('closes'),day(30));await p.fill(f('capacity'),'cien');await p.click('[data-inv-guardar]');await dice(/entre 1 y 2000/);await p.fill(f('capacity'),'60');await p.fill(f('time'),'14:00');
+    await p.fill(f('faq'),'¿Hay parking? Sí.');
+    await p.click('[data-agrega]');
+    await p.fill('[data-acto=titulo]','Banquete');
+    await p.fill('[data-acto=inicio]','14:00');
+    await p.fill('[data-acto=fin]','13:00');
+    await p.click('[data-inv-guardar]');await dice(/solapamientos/);await shot(p,'programa-error');
+    await p.fill('[data-acto=fin]','15:00');
+    await p.locator('[data-acto=titulo]').scrollIntoViewIfNeeded();
+    await shot(p,'programa-taller');
+    await p.evaluate(()=>{fail=1});await p.click('[data-inv-guardar]');await dice(/No se pudo guardar/);assert.equal(await p.inputValue(f('title')),'Bodas de plata');await shot(p,'panel-crear');await p.click('[data-inv-guardar]');await dice(/Invitación guardada/);assert.match(await p.textContent('.inv-l'),/Aún no ha contestado nadie/);assert.equal(await p.evaluate(()=>L[0].content.actos[0].titulo),'Banquete');assert.equal(await p.evaluate(()=>L[0].content.house),'Casa Prueba')});
   await ok('quién viene: total con acompañantes, alergias para cocina y la lista',async()=>{await p.evaluate(()=>{L[0].replies=[{id:'r1',name:'Marta',coming:true,extra:2,diet:'Leo, frutos secos'},{id:'r2',name:'Luis',coming:true,extra:0,diet:''},{id:'r3',name:'<i>Ana</i>',coming:false,extra:0,diet:''}]});await btn('Actualizar').click();await dice(/Actualizado/);const t=await p.textContent('.inv-l');assert.match(t,/Vienen 4 personas de 60/);assert.match(t,/2 que sí y 1 que no/);assert.match(await p.textContent('.inv-a'),/Marta: Leo, frutos secos/);await p.locator('[data-invitaciones] summary').first().click();assert.match(await p.textContent('.inv-q'),/<i>Ana<\/i> · No viene/);await shot(p,'panel-quien')});
   await ok('quitar una respuesta pide confirmación y la lista sigue abierta; cerrar y volver a abrir',async()=>{answer=false;await btn('Quitar').click();assert.equal(await p.evaluate(()=>L[0].replies.length),3);answer=true;await btn('Quitar').click();await dice(/Guardado/);assert.equal(await p.locator('.inv-q li').count(),2);assert.equal(await p.evaluate(()=>document.querySelector('[data-invitaciones] details').open),true);
     await p.click('.inv-mas summary');await btn('Dejar de recibir').click();await p.waitForSelector('text=No recibe respuestas');await btn('Volver a recibir').click();await btn('Dejar de recibir').waitFor();const wa=decodeURIComponent(await p.getAttribute('[data-inv-wa]','href'));assert.match(wa,/^https:\/\/wa\.me\/\?text=Bodas de plata\. .*Dinos si vienes: http.*i=i1$/);assert.match(await p.getAttribute('.inv-mas a','href'),/invitacion\.html\?r=11111111.*&i=i1$/)});
@@ -70,5 +112,6 @@ if(part('panel')){
     await p.click('[data-inv-qr]');assert.equal(await p.locator('.inv-tj').count(),0);await p.evaluate(()=>{L[0].content.title='Quincuagésimo aniversario de la peña gastronómica de San Bartolomé de la Sierra';L[0].content.hosts='W'.repeat(80)});await btn('Actualizar').click();await dice(/Actualizado/);await p.click('[data-inv-qr]');await p.waitForSelector('.inv-tj img');assert.equal(await lee(),href);if(shots)await p.locator('.inv-tj img').screenshot({path:`${shots}/${motor}-tarjeta-larga.png`})});
   await ok('en inglés y a 320 px, sin salirse; botones grandes; sin frases a medias',async()=>{await p.setViewportSize({width:320,height:700});await p.evaluate(()=>{document.documentElement.lang='en'});await btn('Edit').click();for(const k of ['estilo','foto','abre','palabras','platos','datos']){await tab(k);assert.equal(await p.evaluate(()=>{const x=document.querySelector('[data-panel]');return x.scrollWidth-x.clientWidth}),0,k);assert.deepEqual(await small(p,T),[],k)}assert.deepEqual(await p.evaluate(()=>RestaurantIdiomas.missing()),[]);await shot(p,'taller-320');await p.click('[data-tl-salir]');assert.equal(await wide(p),0);assert.deepEqual(await small(p,'[data-invitaciones]'),[]);assert.deepEqual(await p.evaluate(()=>RestaurantIdiomas.missing()),[]);await shot(p,'panel-320');await p.locator('.inv-mas summary').first().click();await btn('Delete').click();await dice(/Deleted/);assert.deepEqual(await p.evaluate(()=>L.map(x=>x.id)),['i2','i1'])});
   await end(p);
+}
 }
 console.log(`invitaciones-e2e (${motor}): ${n} en verde`);await b.close();server.close();process.exit(0);

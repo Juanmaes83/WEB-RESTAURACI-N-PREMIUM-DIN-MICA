@@ -18,6 +18,9 @@ on:
       - 'carta-pop.js'
       - 'labs/dedicatorias/engine.mjs'
       - 'commerce/invitacion.mjs'
+      # Bodas · el programa del día
+      - 'commerce/programa-evento.mjs'
+      - 'tests/programa-evento*.mjs'
       - 'supabase/candidates/restaurant_invitations.sql'
       - 'tests/invitaciones-*.mjs'
       # E2 y E3 · el día del evento: quien organiza, la puerta y lo que va unido
@@ -62,6 +65,9 @@ jobs:
           - {parte: invitacion-base, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-pg, pruebas: ''}
           - {parte: invitacion, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-e2e, pruebas: invitado panel}
           - {parte: invitacion-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-e2e, pruebas: invitado panel}
+          - {parte: programa-reglas, maquina: ubuntu-24.04, motor: chromium, archivo: programa-evento, pruebas: ''}
+          - {parte: programa, maquina: ubuntu-24.04, motor: chromium, archivo: programa-evento-e2e, pruebas: ''}
+          - {parte: programa-motor-de-safari, maquina: macos-15, motor: webkit, archivo: programa-evento-e2e, pruebas: ''}
           - {parte: evento-base, maquina: ubuntu-24.04, motor: chromium, archivo: evento-pg, pruebas: ''}
           - {parte: evento, maquina: ubuntu-24.04, motor: chromium, archivo: evento-e2e, pruebas: organiza puerta panel}
           - {parte: evento-motor-de-safari, maquina: macos-15, motor: webkit, archivo: evento-e2e, pruebas: organiza puerta panel}
