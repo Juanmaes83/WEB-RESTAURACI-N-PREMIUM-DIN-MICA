@@ -6,7 +6,7 @@ export function reveal(receipt,restaurantId,menu=[]){
  const {prize}=receipt;
  if(prize===null)return {state:'empty'};
  if(![prize?.es,prize?.en].every(v=>typeof v==='string'&&v.trim()))return invalid;
- const dish=prize.dishId&&menu.find(d=>d?.id===prize.dishId);
+ const dish=prize.dishId&&Array.isArray(menu)&&menu.find(d=>d?.id===prize.dishId);
  return {state:'won',prize:{...prize,image:foto(prize.image)||foto(dish?.image)||null},
    unavailable:dish?.available===false,allergens:Array.isArray(dish?.allergens)?dish.allergens:null};
 }
