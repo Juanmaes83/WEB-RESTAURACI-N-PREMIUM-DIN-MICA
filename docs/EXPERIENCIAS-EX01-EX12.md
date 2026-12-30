@@ -8,7 +8,7 @@ Convertir la carta, las historias y los recuerdos autorizados de cada restaurant
 
 ## Punto de partida verificable
 
-**6 de 12 desarrolladas en laboratorio. Siguiente EX07. Guía en PR #459.** Los controles en verde de una PR no acreditan integración. Ninguna de estas entregas se considera activada. Los identificadores EX son independientes de AR01–20. Claude mantiene [la integración AR #456](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/456) y [C25 #455](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/455). No retomar la antigua cadena AR desde AR08.
+**7 de 12 desarrolladas en laboratorio. Siguiente EX08. Guía en PR #459.** Los controles en verde de una PR no acreditan integración. Ninguna de estas entregas se considera activada. Los identificadores EX son independientes de AR01–20. Claude mantiene [la integración AR #456](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/456) y [C25 #455](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/455). No retomar la antigua cadena AR desde AR08.
 
 | Ficha | Código, estado y dependencias | Validación observada |
 |---|---|---|
@@ -77,3 +77,7 @@ Borrador codex/plato-ideal sobre codex/cuadrado-magico. [Contrato, procedencia y
 ### [EX06 · Cartas de premios](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/464)
 
 Borrador codex/cartas-premios sobre codex/plato-ideal. [Contrato, procedencia y pruebas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/cbe92747e461f00165baf14fe31a1a9b10e64143/labs/cartas-premios/README.md) en `cbe92747e461f00165baf14fe31a1a9b10e64143`. En labs/cartas-premios se incluyen index.mjs, engine.mjs, style.css, tests y [evidencias](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/cbe92747e461f00165baf14fe31a1a9b10e64143/labs/cartas-premios/evidence/partida.webm). Motor y Chromium a tres anchos correctos. Pendiente WebKit (403), móvil físico y auditoría de Claude. Juanma revisa el resultado visual. Sin integrar ni activar. Continuar con EX07 según la tabla de contratos y comprobar primero el hilo #456.
+
+### [EX07 · Muro detective](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/465)
+
+Borrador codex/muro-detective sobre codex/cartas-premios. [Contrato, procedencia y pruebas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/39ffe9da7cd84772597ad4b0a33a7131ed25123b/labs/muro-detective/README.md) en `39ffe9da7cd84772597ad4b0a33a7131ed25123b`. En labs/muro-detective se incluyen index.mjs, engine.mjs, style.css, tests y [evidencias](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/39ffe9da7cd84772597ad4b0a33a7131ed25123b/labs/muro-detective/evidence/partida.webm). Motor y Chromium a tres anchos correctos. Pendiente WebKit (403), móvil físico y auditoría de Claude. Juanma revisa el resultado visual. Sin integrar ni activar. Continuar con EX08 según la tabla de contratos y comprobar primero el hilo #456.
