@@ -1,6 +1,6 @@
 /* Memory Maker · las cuentas, sin navegador.   node labs/memory-maker/tests/calculo.mjs */
 import assert from 'node:assert/strict';import {readFileSync,readdirSync} from 'node:fs';
-import * as C from '../calculo.mjs';import {LIMITES,cabecera,mira} from '../foto.mjs';import {marcaDe} from '../marca.mjs';import {nombreArchivo} from '../entrega.mjs';import {contrast} from '../../../marca-datos.mjs';
+import * as C from '../calculo.mjs';import {LIMITES,cabecera,mira} from '../foto.mjs';import {marcaDe} from '../marca.mjs';import {nombreArchivo,sinDatos} from '../entrega.mjs';import {contrast} from '../../../marca-datos.mjs';
 let n=0;const ok=async(t,f)=>{await f();n++;console.log('PASS',t)},cerca=(a,b,e=1e-6)=>assert.ok(Math.abs(a-b)<=e,`${a} ≠ ${b}`);
 const azar=(s=>()=>(s=s*16807%2147483647)/2147483647)(42);
 
@@ -34,6 +34,12 @@ await ok('foto: se reconoce por dentro, no por el nombre',async()=>{
 await ok('foto: mil cabeceras rotas no cuelgan ni rompen nada',()=>{for(let i=0;i<1000;i++){const b=Uint8Array.from({length:azar()*400|0},()=>azar()*256|0);if(i%2&&b.length>3)b.set([0xff,0xd8,0xff]);try{cabecera(b)}catch(e){assert.ok(e instanceof RangeError)}}});
 await ok('marca: sin nombre no hay recuerdo; el archivo no lleva tildes ni rarezas',()=>{
   assert.throws(()=>marcaDe({}),RangeError);assert.equal(marcaDe(null,'Casa Ejemplo').nombre,'Casa Ejemplo');assert.equal(nombreArchivo('portada','La Brasa de Tomás','historia'),'portada-la-brasa-de-tomas-historia.jpg');assert.equal(nombreArchivo('../../','日本'),'recuerdo.jpg')});
+await ok('privacidad: al JPEG se le quita lo que le añade el sistema, y la imagen queda igual',()=>{
+  const seg=(m,t)=>[0xff,m,t.length+2>>8,t.length+2&255,...[...t].map(c=>c.charCodeAt(0))],ini=[0xff,0xd8],base=[...seg(0xe0,'JFIF'),...seg(0xe2,'ICC_PROFILE'),...seg(0xdb,'tabla')],img=[...seg(0xda,'x'),1,2,0xff,0,0xff,0xe1,3,0xff,0xd9];
+  assert.deepEqual([...sinDatos(Uint8Array.from([...ini,...seg(0xe1,'Exif lugar'),...base,...seg(0xe1,'http://ns.adobe'),...seg(0xed,'Photoshop'),...seg(0xfe,'nota'),...img]))],[...ini,...base,...img]);
+  const limpio=Uint8Array.from([...ini,...base,...img]);assert.deepEqual(sinDatos(limpio),limpio);
+  for(const roto of [[],[1,2,3],[0xff,0xd8],[0xff,0xd8,0xff,0xe1,0xff,0xff,1]])assert.deepEqual([...sinDatos(Uint8Array.from(roto))],roto);
+  for(let i=0;i<1000;i++){const b=Uint8Array.from({length:azar()*300|0},()=>azar()*256|0);b.set([0xff,0xd8,0xff].slice(0,b.length));assert.ok(sinDatos(b).length<=b.length)}});
 await ok('privacidad: el código no guarda, no envía y no pide cámara; la única petición es el logotipo del local',()=>{
   for(const d of ['../','../../portada-noche/'])for(const f of readdirSync(new URL(d,import.meta.url)).filter(f=>f.endsWith('.mjs'))){const s=readFileSync(new URL(d+f,import.meta.url),'utf8');
     for(const x of [/\b(local|session)Storage\b/,/indexedDB/,/sendBeacon|XMLHttpRequest|WebSocket/,/getUserMedia/,/innerHTML|insertAdjacentHTML/,/document\.cookie/,/capture=/])assert.ok(!x.test(s),`${f}: ${x}`);assert.equal((s.match(/\bfetch\(/g)||[]).length,f==='marca.mjs'?1:0,f)}});
