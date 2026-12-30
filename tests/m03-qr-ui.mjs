@@ -157,6 +157,26 @@ try{
     assert.ok(await page.evaluate(()=>window.__db.codes[0].retired_at));
     assert.deepEqual(errors,[]);
   });
+  await ok('AR06 · solo una mesa puede elegir una ficha del restaurante',async()=>{
+    assert.equal(await box.locator('option[value^="accion:"]').count(),0);
+    await page.evaluate(async ({R,C,slug})=>{
+      const panel=document.createElement('div');panel.id='fichas';document.body.append(panel);
+      const m=await import('/studio-qr.mjs');
+      await m.enabled({projectId:R,fetchImpl:async()=>({ok:true,json:async()=>({ok:true,enabled:true,fichas:true})})});
+      const request=async (path,opts={})=>{
+        if(path.endsWith('/acciones_qr_opciones')&&opts.body.p_restaurant===R)return [{slug,titulo:'Una cena',sede:'Centro'}];
+        if(opts.method==='PATCH'){window.__destino=opts.body.destination;return}
+        if(path.includes('restaurant_qr_codes'))return [{label:'Terraza',code:C}];
+        return [];
+      };
+      m.mount(panel,{projectId:R,request});
+    },{R,C,slug:OTHER});
+    const fichas=page.locator('#fichas');
+    await fichas.getByLabel('A dónde lleva el QR de Terraza').selectOption({label:'Acción · Una cena · Centro'});
+    assert.equal(await page.evaluate(()=>window.__destino),'accion:'+OTHER);
+    assert.equal(await fichas.locator('option[value^="accion:"]').count(),1);
+    assert.deepEqual(errors,[]);
+  });
   await ok('panel · sin tablas en el entorno: aviso y Studio sigue',async()=>{
     await page.evaluate(async ()=>{const p=document.createElement('div');document.body.append(p);
       const m=await import('/studio-qr.mjs');m.mount(p,{request:async()=>{throw new Error('404')},projectId:'x'});

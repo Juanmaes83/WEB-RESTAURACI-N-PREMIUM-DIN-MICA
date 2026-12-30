@@ -23,6 +23,19 @@ const STATUS={'accesos':'ACCESOS','archivo-etiquetas':'ARCHIVO_ETIQUETAS','bol':
 const NEVER=['home','reservas-ensayo','servicios','taller','visita'];
 
 if(part('servidor')){
+  await ok('Acciones exige ambos módulos en el mismo local y reserva el prefijo',async()=>{
+    for(const flags of ['', 'acciones', 'publicar-redes', 'acciones,publicar-redes']){
+      await withEnv({...ALL,...LIVE,MODULES_BY_RESTAURANT:A+':'+flags},async()=>{
+        for(const restaurantId of [A,B]){
+          const on=restaurantId===A&&flags.includes(',');
+          assert.deepEqual(await run({restaurantId,action:'acciones-status'}),{status:200,ok:true,enabled:on,tipos:on?['promo','sorteo','concurso']:[]});
+          const n=rpcs.length;
+          for(const fn of ['quotes','orders'])assert.equal((await run({restaurantId,action:'acciones-inventada'},fn)).status,422);
+          assert.equal(rpcs.length,n);
+        }
+      });
+    }
+  });
   await ok('el catálogo tiene los interruptores que usa el servidor, ni uno más ni uno menos',()=>{
     const dir=new URL('../server/',import.meta.url),used=new Set();for(const f of readdirSync(dir))if(f.endsWith('.mjs'))for(const m of readFileSync(new URL(f,dir),'utf8').replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/\b[A-Z][A-Z0-9_]*_TEST\b/g))used.add(m[0]);
     assert.deepEqual([...used].sort(),[...FLAGS,...Object.keys(CLOSED)].sort());assert.equal(new Set(FLAGS.map(moduleName)).size,FLAGS.length)});

@@ -1,6 +1,7 @@
 {
  "hay": {
   "paginas": [
+   "accion.html",
    "archivo-etiquetas-ensayo.html",
    "bol-ensayo.html",
    "caja-ensayo.html",
@@ -61,6 +62,7 @@
   ],
   "secciones": [
    "accesos",
+   "acciones",
    "alergenos",
    "armar",
    "bebidas",
@@ -130,6 +132,17 @@
   ],
   "modulos": [
    "ACCESOS_TEST",
+   "ACCIONES_ATENCION_TEST",
+   "ACCIONES_FICHA_TEST",
+   "ACCIONES_FOTOS_TEST",
+   "ACCIONES_FUENTES_TEST",
+   "ACCIONES_JUEGO_TEST",
+   "ACCIONES_MENSAJES_TEST",
+   "ACCIONES_PARADA_TEST",
+   "ACCIONES_PARTICIPAR_TEST",
+   "ACCIONES_PUBLICAR_TEST",
+   "ACCIONES_REFERIDOS_TEST",
+   "ACCIONES_TEST",
    "ARCHIVO_ETIQUETAS_TEST",
    "ATENCION_RESPUESTAS_TEST",
    "BODEGA_MOVIL_TEST",
