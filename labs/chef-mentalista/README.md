@@ -29,7 +29,7 @@ const desmontar = mountChef(contenedor, {menu, lang:'es'});
 desmontar();
 ```
 
-Pasar una lista curada de 8 a 21 objetos `{id, es, en, image}` con ID de texto y nombres únicos (hasta 60 caracteres por idioma), imágenes distintas del mismo origen o HTTPS y autorizadas para el restaurante y la sede. Con 8–20 usa todos en rápido. Con 21 usa los primeros 15 en rápido y todos en clásico. Solo el servidor de ensayo inyecta ejemplos. No montar jamás con un menú de producción ausente o inválido. La aplicación anfitriona debe proporcionar los datos públicos y los permisos. Solo vive el historial de respuestas en memoria. No hay persistencia, tracking ni resultados compartidos.
+Pasar una lista curada de 8 a 21 objetos `{id, es, en, image}` con ID de texto y nombres únicos, imágenes opcionales del mismo origen o HTTPS y autorizadas para el restaurante y la sede. Con 8–20 usa todos en rápido. Con 21 usa los primeros 15 en rápido y todos en clásico. Solo el servidor de ensayo inyecta ejemplos. No montar jamás con un menú de producción ausente o inválido. La aplicación anfitriona debe proporcionar los datos públicos y los permisos. Solo vive el historial de respuestas en memoria. No hay persistencia, tracking ni resultados compartidos.
 
 ### Auditoría antes de integrar
 

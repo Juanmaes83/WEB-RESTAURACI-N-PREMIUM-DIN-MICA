@@ -6,7 +6,7 @@ const root=new URL('../../../',import.meta.url);
 export function laboratorio(script,port,extras=[]){
   const dir=new URL('../',script).href.slice(root.href.length);
   const paths=['index.mjs','engine.mjs','style.css','tests/demo.mjs'].map(f=>dir+f);
-  const allowed=new Set([...paths,...extras,'labs/comun/escena.css','labs/comun/escena.mjs','labs/comun/conexion.mjs',
+  const allowed=new Set([...paths,...extras,'assets/fuentes/dm-serif-display-400.woff2','labs/comun/escena.css','labs/comun/escena.mjs','labs/comun/conexion.mjs',
     'labs/chef-mentalista/chef.css','labs/chef-mentalista/menu.mjs','labs/oraculo/oracle.css',
     ...dishes.map(d=>d.image.slice(root.href.length))]);
   async function server(){
@@ -17,7 +17,7 @@ export function laboratorio(script,port,extras=[]){
       if(!allowed.has(path)){res.writeHead(404);return res.end()}
       try{
         const data=await readFile(new URL(path,root));
-        res.setHeader('content-type',({mjs:'text/javascript',css:'text/css',webp:'image/webp',mp3:'audio/mpeg'})[path.split('.').pop()]);
+        res.setHeader('content-type',({mjs:'text/javascript',css:'text/css',webp:'image/webp',woff2:'font/woff2',mp3:'audio/mpeg'})[path.split('.').pop()]);
         res.end(data);
       }catch{res.writeHead(404);res.end()}
     });

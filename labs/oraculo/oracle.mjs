@@ -76,7 +76,7 @@ export function mountOracle(host,options={}){
     }else{
       main.innerHTML='<div class="progress">✦ '+t[5]+' · '+roman(index)+' ✦</div><div class="answer"><figure class="tarot"><img alt=""></figure></div><h1 tabindex="-1"></h1><p>'+t[10]+'</p>';
       main.querySelector('h1').textContent=selectedCard[lang];
-      const img=main.querySelector('img');img.onerror=()=>img.hidden=true;img.src=selectedCard.image;
+      const img=main.querySelector('img');img.onerror=()=>img.hidden=true;if(selectedCard.image)img.src=selectedCard.image;else img.closest('figure').textContent=selectedCard[lang];
       if(piles){
         main.innerHTML='<h1 tabindex="-1"></h1>';
         main.querySelector('h1').textContent=t[5];

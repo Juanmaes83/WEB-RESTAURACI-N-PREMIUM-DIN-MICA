@@ -1,5 +1,5 @@
 @import url('../oraculo/oracle.css');
-:host{--face:Georgia,serif}
+:host{--face:ExperienciasDisplay,Georgia,serif}
 section{overflow-wrap:anywhere;min-height:100svh;background:radial-gradient(ellipse at 50% 12%,var(--glow,#235a52),transparent 68%),var(--ink,#081e21)}
 main{max-width:620px}
 main h1{font-size:clamp(30px,5vw,54px);color:var(--gold);line-height:1.04}
