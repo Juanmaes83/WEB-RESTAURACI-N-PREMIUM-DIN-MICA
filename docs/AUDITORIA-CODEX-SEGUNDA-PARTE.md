@@ -8,7 +8,7 @@ El problema es otro: **algunas repiten lo que Food Studio ya tiene.** La regla d
 
 | Pieza | Veredicto | Qué existe ya | Dónde va |
 |---|---|---|---|
-| **EX06** Cartas de premios | Apta | Ruleta, rasca y sorteo del club | Otra forma de descubrir el premio en «Juegos del club». El azar sigue en el servidor. Pide un tipo de juego más en su base candidata |
+| **EX06** Cartas de premios | Apta | Ruleta, rasca y sorteo del club | Otra forma de descubrir el premio en «Juegos del club». El azar sigue en el servidor. **Conectada y dormida** (`JUEGOS_TEST`): «La carta del premio», un juego más del club. Se redibujó con el oro, el papel y la mesa de los otros tres. No hizo falta tocar la base candidata |
 | **EX08** Muro de fotos | Apta. **Conectada y dormida**: botón «Ver como muro» en la galería de un concurso (`accion-muro.mjs`) | Galería de concursos (AR12), con fotos aprobadas | «Ver como muro» en la galería. Sin tablas nuevas |
 | **EX09** Paisajes sonoros | Apta, **repite** | El tocadiscos, con las mismas tres músicas | No conectarla aparte: sería el segundo reproductor |
 | **EX10** Recuerdos sonoros | Apta, **repite** | El pasillo de los recuerdos y el tocadiscos | No conectarla aparte: enseñan los mismos recuerdos |

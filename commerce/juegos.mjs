@@ -5,7 +5,7 @@
    modules.juegos = {enabled, id, kind, when, from, until, days, prizes:[{id,name,nameEn,chance,stock,valueMinor}], terms, termsEn} */
 import {localDay} from './sellos.mjs';
 export {localDay};
-export const KINDS=Object.freeze(['ruleta','rasca','sorteo']),WHENS=Object.freeze(['visita','dia']),MAX_PRIZES=6,MAX_DAYS=92,ROLLS=10000;
+export const KINDS=Object.freeze(['ruleta','rasca','carta','sorteo']),WHENS=Object.freeze(['visita','dia']),MAX_PRIZES=6,MAX_DAYS=92,ROLLS=10000;
 const DAY=864e5,text=(v,n)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n),long=(v,n)=>String(v??'').replace(/\r/g,'').replace(/[^\S\n]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,n);
 const int=(v,lo,hi,d)=>{const n=Number(v);return v!==''&&v!=null&&Number.isInteger(n)&&n>=lo&&n<=hi?n:d};
 const isDay=v=>{const s=String(v||'');return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s};
