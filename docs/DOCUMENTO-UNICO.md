@@ -131,6 +131,7 @@ Por orden y de una en una.
 | **P5** | Cualquier cambio en la web pública | Lo ve un cliente |
 | **P6** | Programar la ronda del TPV en Vercel | Manda correos y puede tener coste |
 | **P7** | Bajar el gasto de comprobaciones y borrar las 315 ramas ya fusionadas (`DEUDA-26-12.md`) | Cambia las comprobaciones de todas las PR, y borra ramas |
+| **P8** | **La ficha del plato da un salto en el móvil.** Al abrir un plato, la foto vuela 0,8 s sin reservar su hueco. Al aterrizar empuja el texto unos 270 px, y un toque hecho en ese momento cae en otro sitio. Es de antes, no de Acciones. Arreglo: reservar el hueco desde el principio (`class6-product.js` y `app-v4.js`) | Cambia la web pública |
 
 ### 4.3 Espera un dato o una decisión de Juan
 

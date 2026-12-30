@@ -45,7 +45,9 @@ try{
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     if(fotos)await p.screenshot({path:fotos+'/ficha-'+width+'.png'});
   }
-  await p.keyboard.press('Tab');await p.keyboard.press('Enter');
+  // Safari tarda en dar el foco a la página tras cambiar de tamaño: se comprueba que el tabulador llega al botón antes de pulsar.
+  for(let i=0;i<4&&await p.evaluate(()=>document.activeElement.id)!=='lang';i++){await p.keyboard.press('Tab');await p.waitForTimeout(150)}
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'lang');await p.keyboard.press('Enter');
   await p.getByText('Full terms').waitFor();
   assert.equal(calls.length,1);
   assert.deepEqual(calls[0].origen,{source:'instagram',content:'aviso'});
