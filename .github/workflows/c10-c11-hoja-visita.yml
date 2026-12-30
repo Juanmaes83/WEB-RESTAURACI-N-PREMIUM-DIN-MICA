@@ -45,6 +45,7 @@ jobs:
           npm install --no-save playwright@1.55.0
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          timeout 150 npx playwright install-deps chromium || echo "::warning::sin las tipografías extra del sistema"
       - run: for f in private/hoja-visita.mjs server/sales-tools.mjs studio-herramientas.mjs api/kitchen.js; do node --check "$f"; done
       - run: node tests/c10-c11-hoja-visita.mjs
