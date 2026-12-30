@@ -1,6 +1,6 @@
 # EX06 · Cartas de premios
 
-El anfitrión pasa restaurantId y receipt con id, restaurantId, dishId, authorized y revoked opcional. Presenta el resultado recibido sin elegir, adjudicar ni canjear. El anfitrión debe verificarlo en servidor, mantener estable la asignación por ID y desmontar ante retirada. El booleano de la muestra no autoriza operaciones. Claude conectará AR09/10 y revisará las reglas de docs/JUEGOS-DEL-CLUB.md.
+El servidor aporta receipt con id, restaurantId, authorized, revoked opcional y prize. Un prize nulo indica sin premio. Un objeto con es, en y opcionalmente expires (texto de fecha validado por el anfitrión), image y dishId garantiza la presentación aunque no haya carta. La acción codigo comunica el ID del recibo al anfitrión, que debe verificarlo y mostrar el código según docs/JUEGOS-DEL-CLUB.md. El laboratorio no emite códigos ni decide vigencia, premios o entregas.
 
 Juanmaes83/escaparates-pro e1d26c4c1263ae46f23d582347ac7b7391cd79b2, js/effects/3d-perspective/card-flip-3d.js y js/effects/glassmorphism/holographic-card.js. Se adapta el giro Y y reflejo a CSS sin Three.js, conservando el soporte de movimiento reducido de EX02.
 
