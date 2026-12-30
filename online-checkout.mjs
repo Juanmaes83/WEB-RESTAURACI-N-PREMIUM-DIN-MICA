@@ -2,6 +2,10 @@
    salida «online» elegida en Studio → Pedido. Flujo: datos y permisos → presupuesto del SERVIDOR (precios de la carta
    publicada; si difiere de la bolsa, se enseña antes) → confirmar → pedido → pago en Stripe (cuenta del restaurante).
    El enlace de seguimiento se guarda en este navegador para seguir el pedido al volver. */
+import {codeOf,REASONS} from './commerce/promotions.mjs';
+import {normalizeSites} from './commerce/locations.mjs';
+const reasonsEn={unknown:'Code not found.',expired:'Code expired.',early:'Code not active yet.',location:'Code unavailable at this location.',
+  min:'Minimum subtotal not reached.',used:'Code already used.',empty:'No eligible items.',stack:'Codes cannot be combined.'};
 function h(tag,attrs={},...kids){
   const n=document.createElement(tag);
   for(const [k,v] of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n[k]=v;else n.setAttribute(k,v)}
@@ -26,15 +30,15 @@ export function serverLines(lines){
 }
 /* presupuesto visto → confirmar → pedido → dirección del pago. Lo usan la bolsa y la mesa (C9). Lanza con .d si el servidor dice que no */
 export async function pagar({post,quote,contact}){
-  const no=d=>{throw Object.assign(new Error('pago'),{d})};
+  const no=(d,paso)=>{throw Object.assign(new Error('pago'),{d,paso})};
   const c=await post('/api/quotes',{action:'confirm',quoteId:quote.id,accept:quote.digest});
-  if(!c.ok)no(c);
+  if(!c.ok)no(c,'confirmar');
   const o=await post('/api/orders',{quoteId:quote.id,lines:[],contact},{'Idempotency-Key':'web-'+quote.id});
-  if(!o.url)no(o);
+  if(!o.url)no(o,'pedir');
   if(o.trackingToken&&o.order?.ref)store.set('rs-track:'+o.order.ref,o.trackingToken);
   return {url:o.url,ref:o.order?.ref||''};
 }
-export function openCheckout({restaurantId,lines,locationId,fetchImpl=fetch,assign=u=>location.assign(u),onClose=()=>{}}={}){
+export function openCheckout({restaurantId,lines,locationId,locations,codes=[],couponsEnabled=true,fetchImpl=fetch,assign=u=>location.assign(u),onClose=()=>{}}={}){
   const post=async(path,body,headers={})=>{const r=await fetchImpl(path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({restaurantId,...body})});
     return {...await r.json().catch(()=>({})),status:r.status}};
   const dlg=h('dialog',{class:'oc-dialog','aria-labelledby':'oc-title'});
@@ -43,14 +47,16 @@ export function openCheckout({restaurantId,lines,locationId,fetchImpl=fetch,assi
   dlg.append(close,body);document.body.append(dlg);
   const style=h('style',{},`.oc-dialog{border:0;border-radius:16px;padding:0;width:min(30rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#f6f1e7;color:#1d1a16;font:16px/1.5 system-ui,sans-serif}
 .oc-dialog::backdrop{background:rgba(0,0,0,.55)}.oc-body{padding:20px;display:grid;gap:10px}.oc-close{position:absolute;right:10px;top:8px;border:0;background:none;font-size:28px;min-width:44px;min-height:44px;cursor:pointer}
-.oc-body h2{margin:0 0 4px;font-size:1.3rem}.oc-body label{display:grid;gap:4px}.oc-body input[type=text],.oc-body input[type=email],.oc-body input[type=tel],.oc-body select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #b9b1a3;background:#fff}
+.oc-body form,.oc-body label,.oc-body input,.oc-body select{min-width:0;max-width:100%;box-sizing:border-box}.oc-body select,.oc-body input[type=text]{min-height:44px}.oc-body h2{margin:0 0 4px;font-size:1.3rem}.oc-body label{display:grid;gap:4px}.oc-body input[type=text],.oc-body input[type=email],.oc-body input[type=tel],.oc-body select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #b9b1a3;background:#fff}
 .oc-check{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-size:.92rem}.oc-check input{width:22px;height:22px;margin-top:2px}
 .oc-pay{min-height:52px;border-radius:999px;border:0;background:#1d1a16;color:#f6f1e7;font:inherit;font-weight:700;cursor:pointer}.oc-pay[disabled]{opacity:.5}
 .oc-err{color:#a3261b;min-height:1.4em;margin:0}.oc-lines{list-style:none;padding:0;margin:0}.oc-lines li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
 .oc-total{display:flex;justify-content:space-between;font-weight:700;border-top:1px solid #b9b1a3;padding-top:6px}.oc-note{font-size:.85rem;color:#5c554b}`);
   dlg.append(style);
   const err=h('p',{class:'oc-err',role:'alert'});
-  const why=d=>MSG[d.reason]||(d.status===0?'Sin conexión. Inténtalo de nuevo.':'No se pudo continuar. Inténtalo de nuevo.');
+  const en=window.RestaurantIdiomas?.lang()==='en';
+  const why=d=>d.reason==='coupon'?((en?reasonsEn:REASONS)[d.detail?.reason]||(en?'Check the code.':'Revisa el código.')):
+    d.reason==='coupon-used'?(en?reasonsEn.used:REASONS.used):d.status===410?(en?'Quote expired. Review again.':'El presupuesto ha caducado. Vuelve a consultar el total.'):MSG[d.reason]||(d.status===0?'Sin conexión. Inténtalo de nuevo.':'No se pudo continuar. Inténtalo de nuevo.');
 
   /* paso 1: datos, modo y permisos */
   const name=h('input',{type:'text',id:'oc-name',autocomplete:'name',maxlength:'80',required:''});
@@ -59,8 +65,21 @@ export function openCheckout({restaurantId,lines,locationId,fetchImpl=fetch,assi
   const review=h('input',{type:'checkbox',id:'oc-review'});
   const terms=h('input',{type:'checkbox',id:'oc-terms',required:''});
   const go=h('button',{type:'submit',class:'oc-pay'},'Ver el total');
+  const sites=normalizeSites(locations);
+  const site=h('select',{id:'oc-site'},h('option',{value:''},en?'Choose location':'Elige una sede'),
+    sites.map(s=>h('option',{value:s.id},s.name)));
+  site.value=sites.length===1?sites[0].id:locationId||'';
+  const choices=[...new Set(codes.map(codeOf).filter(Boolean))];
+  const coupon=h('input',{id:'oc-coupon',type:'text',autocomplete:'off',maxlength:64});
+  if(choices.length===1)coupon.value=choices[0];
+  const choose=h('select',{id:'oc-choose'},h('option',{value:''},en?'Choose one code':'Elige un código'),
+    choices.map(code=>h('option',{value:code},code)),h('option',{value:'-'},en?'Other or none':'Otro o ninguno'));
+  choose.onchange=()=>{coupon.value=choose.value==='-'?'':choose.value;coupon.focus()};
   const form=h('form',{novalidate:''},h('h2',{id:'oc-title'},'Tus datos'),
     h('label',{for:'oc-name'},'Nombre',name),h('label',{for:'oc-email'},'Correo (para el recibo y el seguimiento)',email),h('label',{for:'oc-phone'},'Teléfono (opcional)',phone),
+    sites.length>1?h('label',{for:'oc-site'},en?'Pickup location':'Sede de recogida',site):null,
+    choices.length>1?h('label',{for:'oc-choose'},en?'One coupon per order':'Un cupón por pedido',choose):null,
+    couponsEnabled||choices.length?h('label',{for:'oc-coupon'},en?'Coupon (optional)':'Cupón (opcional)',coupon):null,
     h('label',{class:'oc-check',for:'oc-terms'},terms,h('span',{},'Acepto que el restaurante use estos datos para preparar y entregar mi pedido.')),
     h('label',{class:'oc-check',for:'oc-review'},review,h('span',{},'Opcional: pedidme opinión por correo cuando reciba el pedido.')),
     err,go,h('p',{class:'oc-note'},'Pago seguro con Stripe en la cuenta del restaurante. Recogida en el local.'));
@@ -68,9 +87,14 @@ export function openCheckout({restaurantId,lines,locationId,fetchImpl=fetch,assi
     if(!name.value.trim()||!(email.value.trim()||phone.value.trim())){err.textContent=MSG.contact;return}
     if(email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){err.textContent='Revisa el correo.';email.focus();return}
     if(!terms.checked){err.textContent='Marca la casilla para poder preparar tu pedido.';terms.focus();return}
+    if(go.disabled)return;
+    if(sites.length>1&&!site.value){err.textContent=en?'Choose a location.':'Elige una sede.';site.focus();return}
+    if(choices.length>1&&!choose.value){err.textContent=en?'Choose one coupon.':'Elige un cupón o ninguno.';choose.focus();return}
+    const selected=sites.length?site.value:locationId;
+    const code=codeOf(coupon.value);
     go.disabled=true;go.textContent='Calculando…';
     const contact={name:name.value.trim(),...(email.value.trim()?{email:email.value.trim()}:{}),...(phone.value.trim()?{phone:phone.value.trim()}:{}),...(review.checked?{reviewConsent:true}:{})};
-    let q;try{q=await post('/api/quotes',{action:'create',...(locationId?{locationId}:{}),mode:'pickup',lines:serverLines(lines),contact})}catch{q={status:0}}
+    let q;try{q=await post('/api/quotes',{action:'create',...(selected?{locationId:selected}:{}),...(code?{coupon:code}:{}),mode:'pickup',lines:serverLines(lines),contact})}catch{q={status:0}}
     go.disabled=false;go.textContent='Ver el total';
     if(q.status!==201||!q.quote){err.textContent=why(q);return}
     review_(q.quote,contact);
@@ -83,7 +107,15 @@ export function openCheckout({restaurantId,lines,locationId,fetchImpl=fetch,assi
     pay.onclick=async()=>{pay.disabled=true;pay.textContent='Abriendo el pago…';err2.textContent='';
       try{
         assign((await pagar({post,quote,contact})).url);
-      }catch(e){pay.disabled=false;pay.textContent='Pagar '+money(b.totalMinor,quote.currency);err2.textContent=why(e.d||{status:0})}};
+      }catch(e){
+        const c=e.paso==='confirmar'?e.d:{};
+        if(c.status===409&&c.reason==='changed'&&c.quote?.digest){
+          review_(c.quote,contact);
+          const warning=h('p',{role:'alert',tabindex:'-1'},en?'Order changed. Review the new total.':'El pedido ha cambiado. Revisa el nuevo total.');
+          body.prepend(warning);warning.focus();return;
+        }
+        if([409,410,422].includes(c.status)){put(body,form);err.textContent=why(c);go.focus();return}
+        pay.disabled=false;pay.textContent='Pagar '+money(b.totalMinor,quote.currency);err2.textContent=why(e.d||{status:0})}};
     put(body,h('h2',{id:'oc-title'},'Tu pedido'),
       h('ul',{class:'oc-lines'},(quote.lines||[]).map(l=>h('li',{},h('span',{},l.qty+' × '+l.name),h('span',{},money(l.unitMinor*l.qty,quote.currency))))),
       b.discountMinor?h('div',{class:'oc-total',style:'font-weight:400;border:0'},h('span',{},'Descuentos'),h('span',{},'−'+money(b.discountMinor,quote.currency))):null,

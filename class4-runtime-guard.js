@@ -896,6 +896,18 @@ window.RestaurantLocal=Object.freeze({id(){
     await import(new URL('./studio-cupones.mjs',document.baseURI).href);
   })().catch(()=>{cuponesPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadCupones()},true);
+  /* Juegos con tu carta (30/12): los que hizo Codex, conectados a la carta. DORMIDOS: se pregunta al abrir el Studio (EXPERIENCIAS_TEST). En localhost no se pregunta. Ver docs/JUEGOS-CON-TU-CARTA.md */
+  let juegosPromise=null;
+  const loadExperiencias=()=>juegosPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'experiencias-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await window.RestaurantProgressiveRuntime?.loadOrder?.();   /* precios y agotados: el modelo del Pedido */
+    await import(new URL('./studio-experiencias.mjs',document.baseURI).href);
+  })().catch(()=>{juegosPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadExperiencias()},true);
   /* la ventana de entrar sale antes que el Studio */
   if(new URLSearchParams(location.search).get('cloud')==='1'){loadStudioLegible();loadStudioPalabras()}
 

@@ -5,13 +5,22 @@ import {ALLERGEN_KEYS} from './allergens.mjs';
 const B='assets/biblioteca/celebraciones/';
 export const PHOTOS=Object.freeze({...Object.fromEntries(Object.entries(VENUES).map(([k,v])=>[k,v.photo])),tarta:B+'tarta-en-barra.webp',cata:B+'tres-copas.webp'});
 export const MAX_EXTRA=12,MAX_STEPS=3,MAX_OPTIONS=10,LOOKS=Object.freeze(Object.keys(PHOTOS)),KINDS=Object.freeze(['boda','cumple','empresa','cata']);
+/* el diseño (E1): cinco papeles, cuatro maneras de abrirla, seis letras de la casa y la carta con una de las pieles de Carta Viva. Una foto solo puede ser de nuestra biblioteca */
+export const STYLES=Object.freeze(['papel','noche','cartel','jardin','mantel']),OPENINGS=Object.freeze(['caja','carta','sobre','campana','no']),SKINS=Object.freeze(['gourmet','noir','atelier','editorial','clasico','no']),FONTS=Object.freeze({playfair:'Playfair Display',fraunces:'Fraunces',italiana:'Italiana',serif:'DM Serif Display',bebas:'Bebas Neue',mano:'Caveat'});
+const FOTO=/^assets\/(?:[\w-]+\/)+[\w-]+\.(?:webp|jpg|png)$/,HEX=/^#[0-9a-f]{6}$/i;
+export const photoFrom=v=>typeof v==='string'&&v.length<=140&&FOTO.test(v)?v:'';
+/* negro o blanco, el que más se lea sobre ese color */
+export const inkOn=hex=>{const l=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4),y=.2126*l[0]+.7152*l[1]+.0722*l[2];return 1.05/(y+.05)>=(y+.05)/.0563?'#ffffff':'#171210'};
+/* la firma hecha con el dedo: trazos en una hoja de 900 × 450, «x,y x,y|x,y…» */
+export const firmaFrom=v=>typeof v==='string'&&v.length<=3600&&/^(?:\d{1,3},\d{1,3}(?: \d{1,3},\d{1,3})*)(?:\|\d{1,3},\d{1,3}(?: \d{1,3},\d{1,3})*)*$/.test(v)?v:'';
+export const initials=c=>text(c?.seal,3)||text(c?.hosts||c?.title,80).split(/\s+y\s+|\s+/i).filter(w=>/^\p{Lu}/u.test(w)).slice(0,2).map(w=>[...w][0]).join('')||'·';
 const text=(v,n)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n),DAY=/^\d{4}-\d{2}-\d{2}$/,ID=/^[a-z0-9-]{1,40}$/;
 const slug=s=>text(s,60).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,34),suyo=(v,vistos)=>{const b=slug(v)||'x';let id=b,n=2;while(vistos.has(id))id=b+'-'+n++;vistos.add(id);return id};
 export const isDay=v=>DAY.test(v||'')&&!Number.isNaN(Date.parse(v+'T12:00:00Z'))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
 export const dayText=(d,lang='es')=>isDay(d)?new Date(d+'T12:00:00Z').toLocaleDateString(lang==='en'?'en-GB':'es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'';
 /* lo que elige cada persona (E1): hasta tres apartados con sus platos. `allergens` es una lista confirmada por el local, o null si no lo ha dicho: nunca se da por bueno «sin alérgenos» */
 export function chooseFrom(raw){const ids=new Set();return (Array.isArray(raw)?raw:[]).map(s=>{const label=text(s?.label,60),vistos=new Set(),nombres=new Set();
-  const options=(Array.isArray(s?.options)?s.options:[]).map(o=>({label:text(o?.label,60),allergens:Array.isArray(o?.allergens)?ALLERGEN_KEYS.filter(k=>o.allergens.includes(k)):null})).filter(o=>o.label&&!nombres.has(o.label.toLowerCase())&&nombres.add(o.label.toLowerCase())).slice(0,MAX_OPTIONS).map(o=>({id:suyo(o.label,vistos),...o}));
+  const options=(Array.isArray(s?.options)?s.options:[]).map(o=>({label:text(o?.label,60),allergens:Array.isArray(o?.allergens)?ALLERGEN_KEYS.filter(k=>o.allergens.includes(k)):null,...(photoFrom(o?.photo)?{photo:o.photo}:{})})).filter(o=>o.label&&!nombres.has(o.label.toLowerCase())&&nombres.add(o.label.toLowerCase())).slice(0,MAX_OPTIONS).map(o=>({id:suyo(o.label,vistos),...o}));
   return label&&options.length>1?{id:suyo(label,ids),label,options}:null}).filter(Boolean).slice(0,MAX_STEPS)}
 /* de un menú para grupos del Studio (M13), lo que se elige de uno en uno. El suplemento no viaja al invitado: se le dice al dueño */
 export const chooseFromMenu=t=>(t?.steps||[]).filter(s=>s.max===1&&s.options.length>1).slice(0,MAX_STEPS).map(s=>({label:s.label,options:s.options.filter(o=>!o.soldOut).slice(0,MAX_OPTIONS).map(o=>({label:o.label,allergens:o.confirmed?[...o.allergens]:null,deltaMinor:o.deltaMinor}))}));
@@ -23,7 +32,8 @@ export function tally(replies,choose){const y=(Array.isArray(replies)?replies:[]
   for(const r of y)for(let i=0;i<=(r.extra||0);i++){const v=r.picks?.[i]?.[s.id];if(n.has(v))n.set(v,n.get(v)+1);else none++}return {id:s.id,label:s.label,options:s.options.map(o=>({...o,n:n.get(o.id)})),none}})}
 /* lo que se enseña con el enlace: solo estos campos, recortados */
 export function contentFrom(raw){const c=raw&&typeof raw==='object'?raw:{};return {title:text(c.title,80),hosts:text(c.hosts,80),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(c.time||'')?c.time:'',place:text(c.place,120),note:text(c.note,400),menu:text(c.menu,400),
-  look:LOOKS.includes(c.look)?c.look:'comedor',kind:KINDS.includes(c.kind)?c.kind:'',choose:chooseFrom(c.choose),house:text(c.house,80),brand:/^#[0-9a-f]{6}$/i.test(c.brand||'')?c.brand:null}}
+  look:LOOKS.includes(c.look)?c.look:'comedor',kind:KINDS.includes(c.kind)?c.kind:'',choose:chooseFrom(c.choose),house:text(c.house,80),brand:HEX.test(c.brand||'')?c.brand:null,
+  style:STYLES.includes(c.style)?c.style:'papel',open:OPENINGS.includes(c.open)?c.open:'no',font:Object.hasOwn(FONTS,c.font||'')?c.font:'playfair',color:HEX.test(c.color||'')?c.color:'',photo:photoFrom(c.photo),seal:text(c.seal,3),carta:SKINS.includes(c.carta)?c.carta:'no',mano:c.mano===true,firma:firmaFrom(c.firma)}}
 /* la respuesta de un invitado → {ok, reply} o {ok:false, field}. Quien no viene no lleva acompañantes ni alergias */
 export function replyFrom(b){
   const name=text(b?.name,60),coming=b?.coming,extra=coming?Number(b?.extra??0):0,diet=coming?text(b?.diet,300):'';

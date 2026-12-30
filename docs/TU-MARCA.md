@@ -4,7 +4,7 @@
 
 ## Qué cambia
 
-- **Las páginas del cliente dejan de ser todas iguales.** Reservar, espera, cuenta, opinión, pedido, mesa, pedir desde la mesa, sumiller y fiesta salen con el logotipo, los colores y la letra del local.
+- **Las páginas del cliente dejan de ser todas iguales.** Reservar, espera, cuenta, opinión, pedido, mesa, pedir desde la mesa, sumiller, fiesta y la página de una acción salen con el logotipo, los colores y la letra del local.
 - **La web** usa la letra elegida en los titulares. «Reservar» se lee siempre, sea cual sea el color.
 - **La hoja de los QR** lleva el nombre del local y una raya de su color. El código sigue negro sobre blanco: así lo leen todos los móviles.
 - **Sellos, carné y envases** ya usaban el color y el logotipo. No se han tocado.

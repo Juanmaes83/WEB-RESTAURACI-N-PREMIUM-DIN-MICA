@@ -1,0 +1,57 @@
+@import url('../chef-mentalista/chef.css');
+:host{--face:EX04Display,Georgia,serif;--gold:#ffda8b}
+section{background:radial-gradient(ellipse at 50% 20%,#363968,transparent 65%),#0e122c}
+main{max-width:560px;padding-top:14px}
+h1{font-size:clamp(30px,5vw,46px)}
+em{display:inline}
+.seal{display:grid;grid-template-columns:repeat(4,1fr);width:min(35vw,145px);aspect-ratio:1;margin:38px auto 28px;color:var(--gold);transform:rotate(-8deg);box-shadow:0 10px 24px #07092155;border:1px solid}
+.seal span{border:1px solid #efcc7d55;display:grid;place-items:center;font-size:21px}
+form{display:grid;gap:14px;justify-items:center}
+input{width:180px;background:#121633;color:var(--gold);font:38px var(--face);text-align:center;padding:8px;border:1px solid var(--gold);border-radius:14px}
+input:focus{outline:2px solid white;outline-offset:3px}
+input[aria-invalid=true]{border:3px solid #ffa798}
+input[aria-invalid=true]+small{color:#ffb5a2;font-weight:bold}
+table{width:min(100%,372px);margin:auto;table-layout:fixed;border-spacing:5px;font:clamp(20px,5vw,28px) var(--face)}
+td{background:#ffffff0d;border:1px solid #ffffff3d;border-radius:10px;height:clamp(38px,6vh,60px)}
+.lit,.lines button[aria-pressed=true]{color:#141435;background:var(--gold);font-weight:bold}
+.which{color:var(--gold);margin:14px 0 4px;font-size:14px}
+output{font:clamp(16px,4vw,25px) var(--face);display:block}
+.lines{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:14px auto;max-width:410px}
+.lines button{font-size:clamp(14px,3vw,14px);padding:3px;border-radius:10px}
+.lines button:nth-last-child(-n+2){grid-column:span 2}
+p{margin:8px auto 14px}
+.foods{font:14px/1.1 system-ui;overflow-wrap:anywhere;border-spacing:2px}
+.lit{outline:2px solid currentColor;outline-offset:-4px}
+.lines button{min-width:0;overflow-wrap:anywhere}
+@media(max-height:700px){.foods td{height:30px}.lines{margin:5px auto}main h1{font-size:24px}}
+@media(max-height:700px){
+ .selection .resultado{line-height:1.08}
+ .selection .resultado img{width:38px;height:38px}
+ .selection .resultado>div{margin:2px auto}
+ .selection .primary,.lines button{min-height:44px;padding-block:2px}
+ .foods{line-height:1}
+ .foods td{padding:1px;hyphens:auto}
+}
+@media(max-height:700px){
+ .foods+.lines{grid-template-columns:repeat(5,1fr);gap:2px}
+ .foods+.lines button{grid-column:auto;padding:0;line-height:1.04}
+ .foods+.lines button:nth-last-child(-n+2){grid-column:auto}
+ .selection .resultado strong{margin-right:5px}
+ .selection .resultado strong+div{display:inline}
+}
+.compact{display:none}
+.lines button{white-space:nowrap;overflow-wrap:normal}
+.foods td{padding:0}
+.foods button{width:100%;height:44px;min-height:44px;padding:2px 4px;display:block;font:14px/1.1 system-ui;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:none;border-radius:8px}
+.foods button:focus-visible{outline-offset:-3px}
+@media(max-width:480px),(max-height:700px){
+ .lines .compact{display:inline}
+ .lines .compact+span{display:none}
+ .foods+.lines button{min-height:44px}
+ .selection .resultado>div{line-height:1.04}
+ .selection .resultado>div>div{flex:1}
+ .selection .resultado>div>div>span{color:var(--gold)}
+ .selection .resultado>div>div>div:last-child{display:inline}
+ .selection .resultado>div>div>div:last-child:before{content:' '}
+ .selection .resultado img{width:36px;height:36px}
+}

@@ -59,6 +59,10 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   let wine=false;
   const sommelier=async()=>{if(wine)return;wine=true;try{const d=await api({action:'sumiller'});if(!d.ok||!d.enabled||!(d.wines?.length>1))return;
     const a=h('a',{className:'menu',href:`/sumiller.html?r=${enc}&c=${code}`,dataset:{sumiller:'1'}},'¿Qué vino pido? El sumiller te ayuda',h('small',{lang:'en',textContent:'Which wine? Let the sommelier help'}));a.lastChild.style.cssText='display:block;color:var(--mute)';root.insertBefore(a,root.querySelector('.opinion'))}catch{wine=false}};
+  /* los juegos con la carta (dormidos con EXPERIENCIAS_TEST): mismo trato que el sumiller, y solo si el local tiene alguno listo */
+  let games=false;
+  const juegos=async()=>{if(games)return;games=true;try{const d=await api({action:'experiencias'});if(!d.ok||!d.enabled||!d.juegos?.length)return;
+    const a=h('a',{className:'menu',href:`/experiencias.html?r=${enc}&c=${code}`,dataset:{juegos:'1'}},'Juega con la carta mientras esperas',h('small',{lang:'en',textContent:'Play with the menu while you wait'}));a.lastChild.style.cssText='display:block;color:var(--mute)';root.insertBefore(a,root.querySelector('.opinion'))}catch{games=false}};
   /* antes de confirmar: un mensaje, nunca los botones */
   const notice=(text,retry)=>{
     const kids=[h('p',{className:'live',textContent:text})];
@@ -80,6 +84,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
       if(!built){if(d.pedir===true)pedir=await Promise.race([api({action:'mesa-carta',solo:true}).then(x=>x.ok&&x.listo===true,()=>false),new Promise(f=>setTimeout(f,3000,false))]);build()}
       if(d.label)title.textContent=label=d.label;
       if(d.sumiller===true)sommelier();
+      if(d.experiencias===true)juegos();
       const open=Object.fromEntries((d.calls||[]).map(c=>[c.kind,c]));
       for(const k of ['camarero','cuenta'])state[k]=open[k]?{...open[k],fresh:false,repeat:false,reminded:state[k]?.reminded||false}:null;
       paint();
