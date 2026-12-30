@@ -1,0 +1,20 @@
+@import url('../comun/escena.css');
+:host{--glow:#303154;--ink:#12132b}
+article{border:1px solid #e8c48390;border-radius:100px 100px 16px 16px;padding:32px 16px 22px;background:radial-gradient(ellipse at 50% 110%,#a94835,transparent 70%),repeating-conic-gradient(from 0deg at 50% 120%,#ebc98e0a 0 7deg,transparent 7deg 14deg);outline:1px solid #e8c48350;outline-offset:-7px}
+article h1{font-size:clamp(36px,6vw,65px);margin:18px auto}
+.zone{margin-top:5px;font-size:14px}
+h2{font:24px var(--face);color:var(--gold);margin:15px auto 8px}
+ol{padding:0;max-width:430px;margin:auto}
+li{display:flex;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+li strong{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){article{animation:rise .75s ease-out}@keyframes rise{from{transform:translateY(12px);opacity:.2}}}
+@media(max-height:860px){
+ article{padding:21px 14px 14px;border-radius:48px 48px 14px 14px}
+ article h1{font-size:30px;margin:9px auto}
+ main .resultado img{width:64px;height:64px}
+ main .resultado strong{font-size:20px;margin-bottom:3px}
+ main .resultado>div:first-child{padding:6px}
+ h2{margin:8px auto 4px;font-size:21px}
+}
+article .resultado>div[role=status]{background:none;border:0;padding:0}
+article .cover{display:block;width:90%;height:min(22vh,210px);object-fit:contain;margin:10px auto 0;border-radius:12px}

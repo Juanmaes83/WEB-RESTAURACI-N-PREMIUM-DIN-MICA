@@ -1,0 +1,5 @@
+@import url('../comun/escena.css');
+:host{--glow:#76445b;--ink:#221321}
+figure{max-width:330px;margin:20px auto;padding:14px;transform:rotate(-2deg);box-shadow:0 12px 30px #13081277}
+figure img{height:min(32vh,265px);object-fit:contain}
+figcaption{font:24px var(--face)}
