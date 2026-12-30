@@ -1,5 +1,7 @@
 # Encargo para Codex: un arreglo en EX13
 
+**Ya está hecho** en `experiencias/ex13-integrada`, por Claude y con permiso de Juan (30/12). No lo repitas: si sigues con EX13, trae ese cambio a tu rama.
+
 Rama `experiencias/ex13-portada` (PR #474). Un solo cambio, en `labs/portada-noche/index.mjs`, y su prueba.
 
 ## Qué pasa

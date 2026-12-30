@@ -135,7 +135,7 @@ export function mount(host,opciones={}){
       barra.addEventListener('keydown',e=>{const i=T3.findIndex(x=>x[0]===pestana),j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:2}[e.key];if(j==null)return;e.preventDefault();abrePanel(T3[(j+3)%3][0],true)});
 
       m.append(n('div',{class:'dos'},n('div',{class:'vista'},capa,ayuda),n('div',{class:'lado'},n('h1',{class:'chico',text:t('Haz tu portada','Make your cover')}),barra,dentro,aviso,boton(t('Ver mi portada','See my cover'),()=>va('final'),{class:'si','data-k':'hacer'}),estado,quita())));
-      abrePanel(pestana);aviso.textContent=avisoFoto;todo();v.ya();repinta=()=>v.ya();refresca=()=>{todo();pintaMinis()};limpiaPaso=()=>{finPanel();v.fin();D.clear()};
+      abrePanel(pestana);aviso.textContent=avisoFoto;todo();v.ya();repinta=()=>v.ya();refresca=()=>{todo();pintaMinis()};limpiaPaso=()=>{finPanel();finPanel=pintaMinis=()=>{};v.fin();D.clear()};
     },
 
     final(m){

@@ -96,6 +96,8 @@ async averias(){let p=await abre('',{antes:()=>{const f=HTMLCanvasElement.protot
 
 async cierre(){const p=await abre('?quieto'),queda=()=>p.evaluate(()=>[window.lienzos.filter(c=>c.width*c.height>9e4).length,document.fonts.size]);await p.evaluate(()=>window.montar());await K(p,'elegir').waitFor();await p.waitForTimeout(200);
   for(let i=0;i<2;i++){await pon(p,i?VELA:BARRA);await p.locator('#t-estilo').click();await hecha(p);await K(p,'volver').click()}await hecha(p);await p.evaluate(()=>window.cerrar());assert.deepEqual(await queda(),[0,0],'lienzos o letras vivos');assert.equal(await p.evaluate(()=>window.vivas.size),0,'direcciones vivas');assert.equal(await p.evaluate(()=>document.querySelector('#lab').childElementCount),0);await p.evaluate(()=>window.cerrar());
+  /* «Estilo» y «Ver mi portada» en el mismo fotograma: las miniaturas pendientes no se pintan después */
+  await p.evaluate(()=>window.montar());await K(p,'elegir').waitFor();await pon(p,BARRA);await p.evaluate(()=>{const r=document.querySelector('#lab').firstElementChild.shadowRoot;r.querySelector('#t-estilo').click();r.querySelector('[data-k=hacer]').click()});await p.locator('[data-imagen=lista]').waitFor();await p.waitForTimeout(200);await p.evaluate(()=>window.cerrar());assert.deepEqual(await queda(),[0,0],'miniaturas pintadas tarde');
   /* cerrar mientras se abre la foto: no vuelve */
   await p.evaluate(()=>window.montar());await K(p,'elegir').waitFor();await p.locator('input[type=file]').setInputFiles(BARRA);await p.evaluate(()=>window.cerrar());await p.waitForTimeout(400);assert.deepEqual(await queda(),[0,0]);
   /* salir de la página borra la foto: «atrás» no la enseña a la mesa siguiente */
