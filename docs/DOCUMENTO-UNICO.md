@@ -95,7 +95,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 |---|---|---|---|
 | 0 | La cola abierta (4.1) | 5 | Claude |
 | 1 | Lo que está a medias (4.2) | 14 | Claude |
-| 2 | Eventos, E2 a E5 (4.3) | 4 | Claude. **E2 y E3, construidas**; faltan E4 y E5 |
+| 2 | Eventos, E2 a E5 (4.3) | 4 | Claude. **E2 y E3, en `main`, dormidas**; faltan E4 y E5 |
 | 3 | Bodas (4.4 y 12) | 86 ideas: 1 hecha, 34 con base o en rama y 51 sin construir | Claude, con lo que suba Codex |
 | 4 | EX14 a EX36, Table Connect y laboratorios (4.5) | 29 | Claude, con lo que suba Codex |
 | 5 | Ideas abiertas (4.6) | 7 | Claude |
@@ -120,14 +120,14 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
-| **V6 + V14** | Vuelta atrás en un minuto, y copia de seguridad ensayada | `restaurant_public_release.sql` y #196: escrito, sin usar | En una base en memoria, un error se retira y un local se recupera sin tocar a otro. Producción, con el sí de Juan |
+| ~~**V6 + V14**~~ | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Fusionado dormido** (30/12, #484), con el sí de Juan: tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Falta aplicar la tabla y ensayar con una copia real, con su sí |
 | **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main` | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
 | **C10** | Franja horaria, entrega y canje de puntos al pagar | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba |
 | **C38** | Que quien entra al club por el QR sume puntos y visitas | `reward_moves`, sellos y pedidos | Un socio del QR ve subir sus puntos y sus visitas. «Marcado a Fuego» deja de ser vista previa |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |
-| **C43** | QR propio de cada plato (ficha 08) | QR de mesa y de carta | El QR abre su plato y no caduca al cambiar el precio |
+| **C43** | QR propio de cada plato (ficha 08). **Construido y dormido** (30/12): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
 | **C40** | Acciones: freno a altas y mensajes abusivos, y borrado por plazo. Después, reloj de la cola y redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
-| **C37** | Rescatar dos pruebas: permisos con sesión anónima, y restaurar un local sin tocar a otro | `codex/02-sesiones-revocacion` y `codex/03-consistencia-copia` | Corren en `main` |
+| ~~**C37**~~ | **Hecho.** Las dos pruebas ya corren en `main`, ampliadas: permisos con sesión anónima y restaurar un local sin tocar a otro | `supabase/checks/restaurant_project_roles.sql` y `tests/restaurant-recovery.mjs` | Nada |
 | **C44** | Marca del local y aviso de traducción también en el Studio del móvil | C13 y C17 | Lo mismo que en el ordenador |
 | **C45** | «Quién ve qué»: que el equipo entre en el Studio del ordenador, cada uno con lo suyo | Roles que ya usa el móvil | Probado en memoria. Aplicarlo pide P2 |
 | **V9 + V11** | Portada comercial terminada en Preview, y manual de una página para el local | Portada dormida | Juan las ve antes de publicar nada |
@@ -141,8 +141,8 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
-| **E2** | El organizador y la llegada. **Construido y dormido** (30/12), en `clientes/evento-organizador`, sin fusionar | E1 | Quien organiza ve quién viene sin entrar en el Studio y sin ver alergias. El equipo marca quién llega, también sin cobertura |
-| **E3** | Unir presupuesto, pantalla, libro y tocadiscos al mismo evento. **Construido y dormido** (30/12), en la misma rama que la E2 | Tu fiesta, pantalla del local, libro y recuerdos | Cada pieza toma el nombre y la fecha del evento sola |
+| ~~**E2**~~ | El organizador y la llegada. **Fusionado dormido** (30/12, #483) | E1 | Quien organiza ve quién viene sin entrar en el Studio y sin ver alergias. El equipo marca quién llega, también sin cobertura |
+| ~~**E3**~~ | Unir presupuesto, pantalla, libro y tocadiscos al mismo evento. **Fusionado dormido** (30/12, #483) | Tu fiesta, pantalla del local, libro y recuerdos | Cada pieza toma el nombre y la fecha del evento sola |
 | **E4** | Sorteo entre asistentes | Motor de Acciones (C30), sin hacer otro | Solo entran quienes han llegado y quieren. Premios de verdad, con la gestoría |
 | **E5** | Cámara de un solo uso, con revelado. Es la misma que B17 a B19, B39, B42, B59 y B66 | Libro y muro de fotos | Límite, permiso, revisión y retirada funcionan. Juan decide cuándo se revela y qué pasa con los menores |
 
@@ -433,6 +433,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #484 (`19e9a8c0`), V6 y V14, volver a una versión anterior de la web. Dormida y con el sí de Juan. 230 comprobaciones en verde. Su tabla sigue sin aplicar | 20:49 UTC, versión `19e9a8c0`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
+| 30/12 | #483 (`2c5d46ef`), E2 y E3, el día del evento: quien organiza, la puerta y cocina. Dormida y con el sí de Juan. 81 comprobaciones en verde | 20:47 UTC, versión `2c5d46ef`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #482 (`3163dc09`), la carta del premio, el muro de fotos, las dedicatorias y las próximas noches. Dormidas y con el sí de Juan. 80 flujos y 246 comprobaciones en verde | 19:03 UTC, versión `3163dc09`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #481 (`fc48dcd2`), EX13, la portada de tu noche, y los juegos con la marca del local. Dormida y con el sí de Juan. 80 comprobaciones en verde | 17:59 UTC, versión `fc48dcd2`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #480 (`b50a10c6`), C9, pedir desde la mesa y pagar en el móvil. Dormida y con el sí de Juan. 239 comprobaciones en verde | 17:29 UTC, versión `b50a10c6`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
@@ -694,7 +696,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | Table Connect | ⬜ | El motor que une los móviles de una mesa |
 | LAB01–LAB05 | ⬜ | Investigación |
 | E1 Un evento, un enlace | ✅ #478, fusionada dormida | Nada |
-| E2 y E3 | 🔶 construidas en rama, dormidas | Ver 4.3 |
+| E2 y E3 | 🔶 en `main`, dormidas | Ver 4.3 |
 | E4 y E5 | ⬜ | Sorteo entre asistentes y cámara |
 | Bodas, 86 ideas | 🔶 | 33 tenían base, 1 en ensayo y 52 no existían en el recuento del plan. #477 y #479 piden cambios |
 
