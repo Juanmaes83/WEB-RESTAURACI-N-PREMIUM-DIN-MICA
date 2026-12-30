@@ -112,8 +112,8 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 |---|---|---|---|
 | 1 | ~~**E1, un evento con un solo enlace** (#478)~~ | Fusionada dormida el 30/12 | Nada |
 | 2 | ~~**C9, pedir desde la mesa** (#480)~~ | Fusionada dormida el 30/12 | Nada |
-| 3 | **EX13 y Memory Maker** (`experiencias/ex13-integrada`) | Auditada, conectada y aprobada | Su PR, abierta el 30/12 |
-| 4 | **EX06, EX08, EX11 y EX12** (`experiencias/segunda-parte`) | Auditadas, conectadas y aprobadas. [Informe](AUDITORIA-CODEX-SEGUNDA-PARTE.md) | Su PR, detrás de la anterior |
+| 3 | ~~**EX13 y Memory Maker** (#481)~~ | Fusionada dormida el 30/12 | Nada |
+| 4 | **EX06, EX08, EX11 y EX12** (`experiencias/segunda-parte`) | Auditadas, conectadas y aprobadas. [Informe](AUDITORIA-CODEX-SEGUNDA-PARTE.md) | Su PR, abierta el 30/12 |
 | 5 | **Bodas: programa y respuesta por familia** (#477 y #479) | Auditadas: piden cambios. **Las termina Claude**, cuando Codex haya subido lo suyo | Corregirlas (lista en `docs/auditoria-bodas`) e integrarlas dentro del taller de la E1 |
 
 ### 4.2 Tanda 1 · Lo que está a medias
@@ -317,7 +317,7 @@ Ya está hecho. Aquí queda lo que se decidió y lo que falta para usarlo con cl
 | **C36** | **Segunda generación de Codex (EX13–EX36)**, con Memory Maker y Table Connect (misión de Juan, 30/12). Lo que construyó Codex está en `labs/`; desde el relevo del 30/12 sigue Claude. Acuerdos: [`COORDINACION-EX13-EX36.md`](COORDINACION-EX13-EX36.md) | Memory Maker y EX13, «La portada de tu noche» (#474): **auditada, APTO PARA INTEGRACIÓN** en `60c464eb` ([auditoría](AUDITORIA-EX13.md)). **Conectada y dormida** en `experiencias/ex13-integrada`, detrás de la C9. Un cierre que fallaba, corregido (ver la auditoría). Visto bueno visual de Juan a las tres portadas (30/12). Table Connect espera una sola sesión de mesa, común con la C9 | Cada pieza, auditada con su SHA e integrada dormida |
 | **C26** | **Publicar en redes y WhatsApp desde el Studio** (pedido por Juan el 29/12). Una sola sección en «Clientes», en cuatro piezas: ver [`PLAN-STUDIO.md`](PLAN-STUDIO.md), «Publicar en redes» | **Piezas A, B y C fusionadas y dormidas** (29/12, #422, `PUBLICAR_REDES_TEST`): ver [`PUBLICAR-EN-REDES.md`](PUBLICAR-EN-REDES.md). Visto bueno visual de Juan, en imágenes (30/12). Falta: la pieza D (publicar solo), que pide cuentas de empresa (J5) | El dueño prepara una publicación con su foto o su vídeo, la deja en el calendario y la publica sin salir a buscar el archivo |
 | **C27** | **Que «Publicar» no confunda.** El botón negro de arriba publica la web. Con las redes al lado, tiene que decirlo: «Publicar mi web» | **Hecho y fusionado** (#422), dentro del Studio por zonas, dormido (29/12) | Nadie publica la web creyendo que sube un vídeo |
-| **EX13** | **La portada de tu noche, y el motor Memory Maker** (30/12). El cliente pone su foto y sale en la portada de la revista del restaurante, en historia (1080 × 1920) y publicación (1080 × 1350). El motor sirve para otras piezas (EX15, EX29) | **Construida y sin conectar a nada**, en PR en borrador (rama `experiencias/ex13-portada`). Probada en Chromium y WebKit. Falta: el visto bueno visual de Juan, un móvil real y conectarla a `experiencias.html` con `EXPERIENCIAS_TEST`. Cómo: [`labs/portada-noche/README.md`](../labs/portada-noche/README.md) | El cliente se lleva su portada, y su foto no sale del móvil |
+| **EX13** | **La portada de tu noche, y el motor Memory Maker** (30/12). El cliente pone su foto y sale en la portada de la revista del restaurante, en historia (1080 × 1920) y publicación (1080 × 1350). El motor sirve para otras piezas (EX15, EX29) | **Fusionada dormida el 30/12 (#481)**, conectada a los juegos con `EXPERIENCIAS_TEST` y con el visto bueno visual de Juan. Probada en Chromium y WebKit. Falta: un móvil real. Cómo: [`labs/portada-noche/README.md`](../labs/portada-noche/README.md) | El cliente se lleva su portada, y su foto no sale del móvil |
 | ~~C1~~ | Ronda de reintentos y correo al dueño (TPV) | **Hecho el 29/12:** #411, en `main` | Apagada y sin programar. Programarla es P6 |
 | ~~C2~~ | Guardar las respuestas de Open Food Facts | **Hecho el 29/12:** #412, en `main` | Funciona cuando su tabla esté aplicada (P1). El contacto de empresa es J4 |
 | ~~C3~~ | Dominio propio de un local | **Hecho el 29/12:** #414, en `main` | Dormido. Falta probarlo con un dominio de verdad (R11) |
@@ -433,6 +433,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #481 (`fc48dcd2`), EX13, la portada de tu noche, y los juegos con la marca del local. Dormida y con el sí de Juan. 80 comprobaciones en verde | 17:59 UTC, versión `fc48dcd2`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #480 (`b50a10c6`), C9, pedir desde la mesa y pagar en el móvil. Dormida y con el sí de Juan. 239 comprobaciones en verde | 17:29 UTC, versión `b50a10c6`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #478 (`98ee6aca`), E1, un evento con un solo enlace. Dormida y con el sí de Juan. 240 comprobaciones en verde | 17:17 UTC, versión `98ee6aca`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #473 (`79257485`), C35, juegos con tu carta. Dormida y con el sí de Juan. 234 comprobaciones en verde | 16:28 UTC, versión `79257485`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
@@ -687,7 +688,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | EX01–EX05 y EX07 | 🌙 (#473, 30/12) | Un móvil real |
 | EX06, EX08, EX11 y EX12 | 🔶 en rama | Su PR, abierta el 30/12 |
 | EX09 y EX10 | 🔶 guardadas sin conectar | Decisión: repiten el tocadiscos |
-| EX13 y Memory Maker | 🔶 en rama | Su PR, abierta el 30/12 |
+| EX13 y Memory Maker | 🌙 fusionada dormida (#481) | Encenderla, cuando Juan diga |
 | EX14–EX36 | ⬜ | 23 piezas. Codex da el relevo y sigue Claude (4.5) |
 | Table Connect | ⬜ | El motor que une los móviles de una mesa |
 | LAB01–LAB05 | ⬜ | Investigación |
