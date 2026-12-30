@@ -12,7 +12,7 @@ await recorrer(server,async(p,press,shot)=>{
    await p.mouse.up();
  }
  await heart();await press('Deshacer');
- assert.ok(await p.getByText('Vista previa').isDisabled());
+ assert.ok(await p.getByRole('button',{name:'Vista previa'}).isDisabled());
  await heart();await p.locator('textarea').fill('¡Por muchas sobremesas más!');
  await press('Vista previa');await shot('previa');
  assert.ok(await p.locator('canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,900,450).data.some(x=>x)));
