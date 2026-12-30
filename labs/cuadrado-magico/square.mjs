@@ -1,0 +1,68 @@
+import {build} from './engine.mjs';
+const labels={
+ es:['El cuadrado','mágico','Elige un número y el chef lo esconderá en diez sumas distintas.','Tu número','Escribe un entero del 34 al 9999, sin ceros iniciales.','Crear mi cuadrado','English','Todas suman','Fila','Columna','Diagonal','Otra suma','Otro número','Elige una línea para comprobarla.'],
+ en:['The magic','square','Pick a number and the chef will hide it in ten different sums.','Your number','Enter a whole number from 34 to 9999, without leading zeros.','Create my square','Español','They all add up to','Row','Column','Diagonal','Next sum','New number','Choose a line to check its sum.']
+};
+export function mountSquare(host,{lang='es'}={}){
+  if(!['es','en'].includes(lang))throw Error('Unknown language');
+  const shell=document.createElement('div'),root=shell.attachShadow({mode:'open'});
+  const app=document.createElement('section'),style=document.createElement('link');
+  const font=new FontFace('EX04Display','url("'+new URL('../../assets/fuentes/dm-serif-display-400.woff2',import.meta.url)+'")');
+  document.fonts.add(font);font.load().catch(()=>{});
+  style.rel='stylesheet';style.href=new URL('./square.css',import.meta.url);
+  app.hidden=true;style.onload=style.onerror=()=>{app.hidden=false};
+  root.append(style,app);host.append(shell);
+  let value='',data=null,index=0,bad=false;
+  const find=s=>app.querySelector(s);
+  function highlight(){
+    const t=labels[lang],line=data.checks[index];
+    app.querySelectorAll('td').forEach(cell=>cell.classList.toggle('lit',line.values.includes(Number(cell.textContent))));
+    app.querySelectorAll('[data-line]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+    find('output').textContent=line.values.join(' + ')+' = '+data.target;
+    find('.which').textContent=t[8+Math.floor(index/4)]+' '+(line.index+1)+' · '+(index+1)+'/10';
+  }
+  function draw(focus){
+    const t=labels[lang];
+    app.lang=lang;
+    app.innerHTML='<header><span class="brand">✦ FOOD STUDIO</span><nav><button data-key="lang">'+t[6]+'</button></nav></header><main></main>';
+    const main=find('main');
+    if(!data){
+      main.innerHTML='<div class="seal" aria-hidden="true">'+Array.from({length:16},(_,i)=>'<span>'+([0,5,10,15].includes(i)?'✦':'·')+'</span>').join('')+'</div>'+
+        '<h1>'+t[0]+' <em>'+t[1]+'</em></h1><p>'+t[2]+'</p><form><label for="num">'+t[3]+'</label><input id="num" autocomplete="off" placeholder="34" inputmode="numeric" aria-describedby="hint"><small id="hint" role="alert">'+t[4]+'</small><button class="primary start" data-key="start">'+t[5]+'</button></form>';
+      const input=find('input');
+      input.value=value;
+      input.setAttribute('aria-invalid',String(bad));
+      input.oninput=()=>{value=input.value;bad=false;input.setAttribute('aria-invalid','false')};
+      find('form').onsubmit=e=>{
+        e.preventDefault();value=input.value;data=build(value);
+        if(!data){bad=true;input.setAttribute('aria-invalid','true');input.focus();return}
+        index=0;draw('h1');
+      };
+    }else{
+      main.innerHTML='<h1 tabindex="-1">'+t[7]+' <em>'+data.target+'</em></h1><p>'+t[13]+'</p>'+
+        '<table aria-label="'+t[0]+' '+t[1]+'"><tbody>'+data.square.map(row=>'<tr>'+row.map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+
+        '<div aria-live="polite" aria-atomic="true"><div class="which"></div><output></output></div><div class="lines"></div>'+
+        '<button class="primary start" data-key="next">'+t[11]+'</button><button class="text" data-key="again">'+t[12]+'</button>';
+      for(let i=0;i<10;i++){
+        const b=document.createElement('button');
+        b.dataset.line=i;
+        b.textContent=t[8+Math.floor(i/4)]+' '+(i%4+1);
+        find('.lines').append(b);
+      }
+      highlight();
+    }
+    if(focus)find(focus).focus();
+  }
+  app.onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.dataset.key==='lang'){lang=lang==='es'?'en':'es';draw('[data-key=lang]')}
+    else if(b.dataset.key==='again'){value='';data=null;draw('input')}
+    else if(b.dataset.key==='next'||b.dataset.line!=null){
+      index=b.dataset.line!=null?Number(b.dataset.line):(index+1)%10;
+      highlight();
+    }
+  };
+  draw();
+  return ()=>{app.onclick=null;shell.remove();document.fonts.delete(font)};
+}

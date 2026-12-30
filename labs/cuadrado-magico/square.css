@@ -1,0 +1,22 @@
+@import url('../chef-mentalista/chef.css');
+:host{--face:EX04Display,Georgia,serif;--gold:#ffda8b}
+section{background:radial-gradient(ellipse at 50% 20%,#363968,transparent 65%),#0e122c}
+main{max-width:560px;padding-top:12px}
+h1{font-size:clamp(30px,5vw,46px)}
+em{display:inline}
+.seal{display:grid;grid-template-columns:repeat(4,1fr);width:min(35vw,145px);aspect-ratio:1;margin:38px auto 28px;color:var(--gold);transform:rotate(-8deg);box-shadow:0 10px 24px #07092155;border:1px solid}
+.seal span{border:1px solid #efcc7d55;display:grid;place-items:center;font-size:21px}
+form{display:grid;gap:14px;justify-items:center}
+input{width:180px;background:#121633;color:var(--gold);font:38px var(--face);text-align:center;padding:8px;border:1px solid var(--gold);border-radius:14px}
+input:focus{outline:2px solid white;outline-offset:3px}
+input[aria-invalid=true]{border:3px solid #ffa798}
+input[aria-invalid=true]+small{color:#ffb5a2;font-weight:bold}
+table{width:min(100%,372px);margin:auto;table-layout:fixed;border-spacing:5px;font:clamp(20px,5vw,28px) var(--face)}
+td{background:#ffffff0d;border:1px solid #ffffff3d;border-radius:10px;height:clamp(38px,6vh,60px)}
+.lit,.lines button[aria-pressed=true]{color:#141435;background:var(--gold);font-weight:bold}
+.which{color:var(--gold);margin:12px 0 4px;font-size:14px}
+output{font:clamp(16px,4vw,25px) var(--face);display:block}
+.lines{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:14px auto;max-width:410px}
+.lines button{font-size:clamp(11px,3vw,14px);padding:3px;border-radius:10px}
+.lines button:nth-last-child(-n+2){grid-column:span 2}
+p{margin:8px auto 12px}
