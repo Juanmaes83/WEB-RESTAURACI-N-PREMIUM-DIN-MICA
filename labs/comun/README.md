@@ -18,3 +18,6 @@ Sin callback o sin acciones no hay botones comerciales. Hasta dos acciones. Un e
 
 ## Comprobación previa
 Usar revisarCarta(menu,{min:8,max:21,experience:'EX01'}) con los límites de la modalidad. Devuelve platos, apartados con index/id/motivo, avisos y puedeMontar según cantidad. Verificar por separado grupos, predicciones y confirmaciones de cada modalidad. EX05 avisa por debajo de seis fichas etiquetadas. Se permiten nombres largos, imágenes repetidas y fichas sin imagen. Los alérgenos admiten texto o pares {es,en}.
+
+## Referencia opcional
+Si el anfitrión pasa options.ref, los avisos conservan esa referencia junto a experience, action e ids. Sin referencia se conserva el formato anterior. En EX12 se genera ref con tipo evento e id del evento. Las acciones independientes de la carta envían ids vacío. El anfitrión debe verificar la referencia y los permisos antes de actuar.

@@ -1,0 +1,13 @@
+@import url('../oraculo/oracle.css');
+:host{--face:ExperienciasDisplay,Georgia,serif}
+section{overflow-wrap:anywhere;min-height:100svh;background:radial-gradient(ellipse at 50% 12%,var(--glow,#235a52),transparent 68%),var(--ink,#081e21)}
+main{max-width:620px}
+main h1{font-size:clamp(30px,5vw,54px);color:var(--gold);line-height:1.04}
+button{font-size:16px;min-width:44px;min-height:44px}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+main>button{margin:5px}
+main .resultado{font-size:16px}
+main .resultado img{width:min(35vw,160px);height:min(35vw,160px)}
+.resultado>div:first-child{background:#ffffff0d;padding:12px;border:1px solid var(--line);border-radius:18px}
+.resultado strong{display:block;color:var(--gold);font:24px/1.1 var(--face);margin-bottom:8px}
+@media(max-height:700px){main{padding-top:8px}header{padding:3px 0}}
