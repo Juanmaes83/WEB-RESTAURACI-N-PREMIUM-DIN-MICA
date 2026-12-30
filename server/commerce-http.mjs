@@ -128,6 +128,9 @@ export async function quotes(req,res){
       return send(res,await serviceDemand({rpc:p.rpc,userResolver}).handle(p.body,{authorization:req.headers.authorization}));
     }
     if(p.body.action==='reservas-ensayo-status')return send(res,{status:200,ok:true,enabled:env('RESERVAS_ENSAYO_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    /* La carta que reacciona (C31): lo que se ha acabado en la última carta publicada. Dormida: CARTA_REACCIONA_TEST */
+    if(p.body.action==='reacciona-status')return send(res,{status:200,ok:true,enabled:moduleOn('CARTA_REACCIONA_TEST',p.body.restaurantId)});
+    if(p.body.action==='agotados')return send(res,moduleOn('CARTA_REACCIONA_TEST',p.body.restaurantId)?await siteService({rpc:p.rpc}).agotados(p.body.restaurantId):{status:404,ok:false,reason:'reacciona'});
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
     if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled(process.env,p.body.restaurantId)});

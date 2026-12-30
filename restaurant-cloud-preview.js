@@ -261,6 +261,7 @@
       if (data.accesos === true) document.documentElement.dataset.accesos = 'on';
       if (data.marca === true) document.documentElement.dataset.marca = 'on';
       if (data.compartir === true) document.documentElement.dataset.compartir = 'on';
+      if (data.reacciona === true) document.documentElement.dataset.reacciona = 'on';
       for (const [ref, url] of Object.entries(data.media || {})) if (/^https:\/\//.test(url)) mediaUrls.set(ref, url);
       const config=model.toRuntime(data.snapshot).config;
       if(data.projectId?.toLowerCase()===site.toLowerCase()&&Number.isSafeInteger(data.version)&&data.version>0
