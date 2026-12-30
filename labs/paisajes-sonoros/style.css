@@ -1,0 +1,6 @@
+@import url('../comun/escena.css');
+:host{--glow:#8b4232;--ink:#22131c}
+.disc{display:grid;place-items:center;margin:15px auto;width:min(34vh,64vw);aspect-ratio:1;border-radius:50%;box-shadow:0 10px 24px #0007;font:32px Georgia;background:radial-gradient(circle,#a53832 26%,transparent 27%),conic-gradient(#111c,#7779,#111c,#8889,#111c),repeating-radial-gradient(#131216 0 2px,#534f59 3px)}
+.spaces button{margin:4px;padding:8px}
+.spaces [aria-pressed=true]{border:2px solid var(--gold);text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){.playing .disc{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
