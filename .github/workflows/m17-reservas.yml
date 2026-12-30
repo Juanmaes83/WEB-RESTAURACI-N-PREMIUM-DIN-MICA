@@ -23,6 +23,8 @@ on:
       - 'reservar.html'
       - 'reservar.mjs'
       - 'studio-reservas-publicas.mjs'
+      - 'studio-recordatorio.mjs'
+      - 'server/recordatorio.mjs'
       - 'server/reservas-publicas.mjs'
       - 'supabase/candidates/restaurant_reservations_public.sql'
       - 'tests/m17-reserva-publica-*.mjs'

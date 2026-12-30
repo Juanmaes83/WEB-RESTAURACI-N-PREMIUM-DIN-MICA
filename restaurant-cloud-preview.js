@@ -451,7 +451,7 @@
       .catch(() => { /* sin lista de espera, el Studio funciona igual */ });
     import('./studio-reservations.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin libro de reservas, el Studio funciona igual */ });
-    import('./studio-reservas-publicas.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
+    import('./studio-reservas-publicas.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, token, projectId:draft.id}); })
       .catch(() => { /* sin reservas desde la web, el Studio funciona igual */ });
     /* Lote E · la pantalla del local y los juegos de la espera: dormido salvo SALA_TEST; sin él no se monta nada */
     import('./studio-sala.mjs').then(async m => { if (await m.enabled(draft.id)) await m.mount(panel, {projectId:draft.id}); })
