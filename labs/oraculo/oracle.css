@@ -16,3 +16,4 @@ p{color:#cce1da}
 .primary:disabled{opacity:.55;cursor:default}
 .text{display:block;margin:auto}
 @media(max-width:480px){em{display:block}.spread{margin:20px auto}.spread button{font-size:14px}}
+h1,.answer .tarot{overflow-wrap:anywhere}.answer .tarot:not(:has(img)){height:auto;min-height:110px;width:min(240px,95%);aspect-ratio:auto}
