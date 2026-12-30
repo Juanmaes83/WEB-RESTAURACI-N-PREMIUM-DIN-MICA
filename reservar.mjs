@@ -28,6 +28,8 @@ I()?.add({
   'Indica cuántas personas sois.':'Tell us how many of you there are.','Para grupos de más de {n} personas, llama al local.':'For groups of more than {n}, please call the restaurant.','Enviando…':'Sending…','Solicitud enviada.':'Request sent.',
   'Ya teníamos tu solicitud: no se ha duplicado.':'We already had your request: it has not been duplicated.','Sin conexión. Vuelve a pulsar «Pedir mesa»: no se duplicará.':'No connection. Press “Request a table” again: it will not be duplicated.',
   'No se pudo enviar. Inténtalo otra vez.':'It could not be sent. Please try again.','Elige día, personas y una hora libre. El local confirma cada reserva.':'Choose a day, the number of guests and a free time. The restaurant confirms each booking.',
+  'Cancelar mi reserva':'Cancel my booking','¿Cancelar esta reserva? La mesa quedará libre para otros.':'Cancel this booking? The table will be free for others.','Sí, cancelar la reserva':'Yes, cancel the booking','No, la mantengo':'No, keep it','Cancelando…':'Cancelling…',
+  'Reserva cancelada. Gracias por avisar.':'Booking cancelled. Thank you for letting us know.','Esta reserva ya no se puede cancelar aquí. Llama al local.':'This booking can no longer be cancelled here. Please call the restaurant.','Has cancelado la reserva.':'You cancelled this booking.','No se ha podido cancelar: la reserva sigue en pie. Inténtalo otra vez.':'It could not be cancelled: your booking still stands. Please try again.',
   'Comprobar de nuevo':'Check again','Pedir otra mesa':'Request another table','{n} persona':'{n} guest','{n} personas':'{n} guests','Referencia: ':'Reference: ','Reintentar':'Try again','Sin conexión: inténtalo otra vez.':'No connection: please try again.',
   'Las reservas en línea no están disponibles ahora. Llama o escribe al local.':'Online bookings are not available right now. Call or write to the restaurant.'
 });
@@ -129,6 +131,24 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
       h('p',{},t('Elige día, personas y una hora libre. El local confirma cada reserva.')),f,status);
     return loadSlots();
   }
+  /* C7 (30/12): cancelar la propia reserva. Dormido salvo RECORDATORIO_TEST: se pregunta una vez y, sin un sí claro, no sale */
+  let canCancel=null;
+  function offerCancel(r,choices){
+    const key=saved?.key;if(!key||!['pending','confirmed'].includes(r.status))return;
+    (canCancel??=api({action:'recordatorio-status'}).then(d=>d?.ok===true&&d.enabled===true?true:(canCancel=null,false))).then(on=>{
+      if(!on||!choices.isConnected)return;
+      const ask=h('button',{class:'btn ghost',type:'button','data-reserva-cancelar':''},t('Cancelar mi reserva')),
+        yes=h('button',{class:'btn primary',type:'button','data-reserva-cancelar-si':''},t('Sí, cancelar la reserva')),no=h('button',{class:'btn ghost',type:'button'},t('No, la mantengo')),
+        sure=h('div',{class:'choices',role:'group','aria-label':t('Cancelar mi reserva')},h('p',{},t('¿Cancelar esta reserva? La mesa quedará libre para otros.')),yes,no);
+      ask.onclick=()=>{ask.replaceWith(sure);say('');no.focus()};
+      no.onclick=()=>{sure.replaceWith(ask);say('');ask.focus()};
+      yes.onclick=async()=>{yes.disabled=no.disabled=true;say(t('Cancelando…'));
+        const d=await api({action:'reservaCancel',key});if(!choices.isConnected)return;
+        if(d.ok&&d.reservation?.status==='cancelled'){show(d.reservation,'Reserva cancelada. Gracias por avisar.');root.querySelector('[data-reserva-status]').textContent=t('Has cancelado la reserva.');return}
+        yes.disabled=no.disabled=false;say(t(d.reason==='inactive'?'Esta reserva ya no se puede cancelar aquí. Llama al local.':'No se ha podido cancelar: la reserva sigue en pie. Inténtalo otra vez.'),true)};
+      choices.append(ask);
+    });
+  }
   function show(r,message){
     view=()=>show(r);
     const again=h('button',{class:'btn ghost',type:'button'},t('Comprobar de nuevo'));
@@ -143,6 +163,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
         h('p',{class:'note'},t('Referencia: '),h('strong',{'data-reserva-ref':''},r.ref))),
       h('p',{class:'note'},r.status==='pending'?t('Por ahora no enviamos avisos: vuelve a esta página para ver si está confirmada.'):''),
       h('div',{class:'choices'},again,other),status);
+    offerCancel(r,root.querySelector('.choices'));
     ticket?.destroy();ticket=null;const card=root.querySelector('.card');
     const key=saved?.key;
     loadTicket(api).then(async on=>{

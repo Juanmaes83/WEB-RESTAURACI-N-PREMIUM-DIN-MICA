@@ -49,7 +49,7 @@ Pedidos, reservas y sala: lo de cada servicio. A todo el ancho. La vista previa 
 | Nombre nuevo | Hoy | Clave | Lleva dentro (módulo) |
 |---|---|---|---|
 | Pedidos y cobros | Pedidos y cobros | `negocio-pedidos` | Bandeja de pedidos; Cobros; Repetir el último pedido (`M09_TEST`); Parejas de productos con tu TPV (`TPV_PAREJAS_TEST`); Envío al TPV (`TPV_ENVIO_TEST`) |
-| Reservas · «Libro» | Reservas y espera | `negocio-reservas` | Libro de reservas (`RESERVATIONS_BOOK_TEST`); Reservas desde la web (`RESERVAS_PUBLICAS_TEST`); Lista de espera (`WAITLIST_TEST`) |
+| Reservas · «Libro» | Reservas y espera | `negocio-reservas` | Libro de reservas (`RESERVATIONS_BOOK_TEST`); Reservas desde la web (`RESERVAS_PUBLICAS_TEST`), con el recordatorio (`RECORDATORIO_TEST`); Lista de espera (`WAITLIST_TEST`) |
 | Reservas · «Plano y horarios» | Reservas | `reservations` | Zonas, mesas y tiempos |
 | Reservas · «La entrada» | Reservas, al final | `reservations, una parte` | La entrada de la reserva (`ENTRADA_CUERDA_TEST`) |
 | Sala | Mesa y sala | `negocio-mesa` | QR de cada mesa y sus avisos (`RESTAURANT_QR_TEST`); Pantalla del local y juegos para la espera (`SALA_TEST`) |
