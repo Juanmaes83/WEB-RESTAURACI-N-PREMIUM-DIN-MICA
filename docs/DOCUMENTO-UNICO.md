@@ -89,7 +89,7 @@ Por orden y de una en una.
 | **C8** | **Lector de cartas (tesseract.js) servido desde casa. Hecho, en borrador** (30/12). También lee la etiqueta de la botella. Si se corta la red a mitad, ahora avisa; antes se quedaba pensando | Falta: fusionar y una foto con un móvil de verdad | No pide nada a jsDelivr |
 | **C9** | Pedir desde la mesa (M09): código y base de ensayo | Sin empezar | El pedido llega a cocina con su mesa |
 | **C10** | Franja horaria, entrega y canje de puntos en el pago | Sin empezar | El importe lo calcula el servidor |
-| **C11** | Compartir una tarjeta de la web como imagen para historias y WhatsApp | Sin empezar | Sale una imagen lista desde el móvil |
+| **C11** | **Compartir un plato como imagen.** **Hecho, dormido y en borrador** (30/12, `COMPARTIR_PLATO_TEST`). El cliente toca «Compartir» en la ficha y sale una imagen para historias o WhatsApp, con la marca del local. Sin precio, y con «Imagen orientativa» si la foto no es suya. Ver [`COMPARTIR-UN-PLATO.md`](COMPARTIR-UN-PLATO.md) | Falta el OK visual de Juan y probarla en un móvil de verdad | Sale una imagen lista desde el móvil |
 | **C12** | Mirar cuánto tarda en arrancar `/api/pos`: una vez Vercel lo cortó | Visto el 29/12 | Se conoce la causa, o un TPV puede reintentar sin duplicar |
 | **C13** | En un local creado desde la plantilla MAREA, el inglés de un texto cambiado sigue siendo el de la plantilla. Avisar en el Studio de «traducción pendiente» | Visto el 29/12, tras V16 | El dueño sabe qué le falta por traducir |
 | **C14** | Repasar los textos de muestra que quedan en el código: «Demo académica», «después del sol», el teléfono de ejemplo y «prototipo educativo» | Visto el 29/12 | Ningún local puede publicar un texto de LÚMINA. Cambia la web: pide el sí |

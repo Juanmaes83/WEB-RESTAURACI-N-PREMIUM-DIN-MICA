@@ -177,6 +177,8 @@ export async function quotes(req,res){
     if(p.body.action==='entrada-status')return send(res,{status:200,ok:true,enabled:entradaCuerdaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='taller-status')return send(res,{status:200,ok:true,enabled:tallerEnabled()});
     /* Publicar en redes (C26, 29/12): pestaña del Studio; dormida salvo PUBLICAR_REDES_TEST. No manda ni publica nada */
+    /* Compartir un plato (C11, 30/12): botón de la ficha; dormido salvo COMPARTIR_PLATO_TEST. La web pública lo sabe por la publicación */
+    if(p.body.action==='compartir-status')return send(res,{status:200,ok:true,enabled:moduleOn('COMPARTIR_PLATO_TEST',p.body.restaurantId)});
     if(p.body.action==='redes-status')return send(res,{status:200,ok:true,enabled:moduleOn('PUBLICAR_REDES_TEST',p.body.restaurantId)});
     if(p.body.action==='video-status')return send(res,{status:200,ok:true,enabled:videoPlatosEnabled(process.env,p.body.restaurantId)});
     if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'espera'});
