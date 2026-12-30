@@ -35,7 +35,9 @@ try{
         actions:[{id:'ver',es:'Ver en la carta',en:'View on menu'}],
         onAction:e=>{events.push(e);if(events.length===1)return Promise.reject(Error('offline'))}});
     },{dir,module,fn,experience});
+    await p.locator('section').waitFor({state:'visible'});
     if(experience==='EX02'){
+      await p.locator('[data-key=pick]').first().waitFor({state:'visible'});
       for(let i=0;i<3;i++){
         await p.locator('[data-key=pick]').nth(i).press('Enter');
         await p.waitForTimeout(300);
