@@ -23,6 +23,7 @@ on:
       - 'menu-audit.js'
       - 'tests/m04-*.mjs'
       - 'tests/fixtures/m04-cartas/**'
+      - 'tests/fixtures/lector/**'
       - 'assets/m04-cartas/**'
       - '.github/workflows/m04-borrador.yml'
   workflow_dispatch:
