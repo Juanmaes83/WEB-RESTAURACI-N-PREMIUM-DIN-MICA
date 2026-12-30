@@ -34,3 +34,5 @@ Juanma puede revisar la lectura de 9999 en móvil y el ritmo al avanzar. Claude 
 [Contrato común](../comun/README.md). modo menu requiere cuatro grupos de cuatro platos distintos. Las diez líneas devuelven un plato por grupo en orden. El modo numérico sigue disponible sin carta. Ejecutar node tests/menus.mjs para repetir los tres modos de menú de EX02–04.
 
 Ensayo en Chromium de escritorio a 320, 390 y 1200 px, ES/EN. Evidencias actualizadas en [evidence](evidence/) con prefijo carta. WebKit pendiente por HTTP 403 del CDN. Pendientes dispositivo físico, lector de pantalla e integración de Claude. Las pruebas históricas de WebKit corresponden a revisiones anteriores.
+
+En móvil F/C/D indican fila, columna y diagonal (R/C/D en inglés). El nombre accesible es completo. Pulsar una celda recorre sus líneas. El resumen conserva grupo, nombre entero y alérgenos.

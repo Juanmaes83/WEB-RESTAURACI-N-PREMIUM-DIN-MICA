@@ -2,7 +2,7 @@
 
 Adaptación de Juanmaes83/Rubik-Sota-Director-de-Orquesta en dcf4b7ac9cd3b52008667effe47b47748b7dd4da, gesture-lab/zoltan/style-oracle/app.js. Conserva fases, abanico y revelación. Sustituye la selección binaria por el filtrado explícito del patrón commerce/sumiller.mjs de Food Studio (e954f924). Reutiliza carta de EX01, estilos de EX02 y añade escena compartida con Shadow DOM, idioma y pruebas en labs/comun.
 
-Cada plato lleva tags con una o varias opciones de cada par salty/sweet, hot/cold y light/rich. Sin preferencia se omite el filtro. Gana la primera coincidencia según el orden editorial. Si no queda ninguna se permite volver o reiniciar. Sin inferencias alimentarias.
+Cada plato lleva tags con una o varias opciones de cada par salty/sweet, hot/cold y light/rich. Sin preferencia se omite el filtro. Se muestran hasta tres platos por coincidencia de sabor, temperatura y contundencia, en ese orden. Desempata el orden de carta. Los desconocidos se explican y las fichas sin etiquetas van detrás. Sin inferencias alimentarias.
 
 ## Ensayo y relevo
 Desde labs/plato-ideal con Node 24 y Playwright en el directorio superior del clon, ejecutar `node tests/server.mjs` (127.0.0.1:4177), `node --test tests/*.test.mjs` y `FOTOS=/tmp/plato-ideal node tests/ui.mjs`. CHROME admite un ejecutable alternativo. Para WebKit usar MOTOR=webkit.
