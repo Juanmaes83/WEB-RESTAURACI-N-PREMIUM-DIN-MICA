@@ -1,5 +1,5 @@
-/* M04 · Medición del lector REAL (tesseract.js 7.0.0 desde jsDelivr) sobre el banco SINTÉTICO de assets/m04-cartas/.
-   En local, con red; no va en CI. Las cartas son imágenes generadas (Higgsfield, gpt_image_2) con platos y precios
+/* M04 · Medición del lector REAL (tesseract.js 7.0.0, desde vendor/tesseract) sobre el banco SINTÉTICO de assets/m04-cartas/.
+   En local; no va en CI. Las cartas son imágenes generadas (Higgsfield, gpt_image_2) con platos y precios
    ficticios: NO sustituyen a las cartas reales del piloto (pendiente en docs/M04-ALTA-DESDE-FOTO.md).
      node tests/m04-banco-medir.mjs                → mide y escribe la tabla en consola
      GRABAR=1 node tests/m04-banco-medir.mjs       → además guarda el texto leído en tests/fixtures/m04-cartas/<carta>.lectura.json,
