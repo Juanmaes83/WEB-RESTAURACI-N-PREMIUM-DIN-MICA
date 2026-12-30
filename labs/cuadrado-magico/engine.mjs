@@ -49,3 +49,14 @@ export function build(value){
     throw Error('Invalid magic square');
   return {target,square,checks};
 }
+
+export function menuGrid(groups){
+  const cells='ABCDCDABDCBABADC'.split('').map((letter,i)=>{
+    const group='ABCD'.indexOf(letter);
+    return {group,dish:groups[group].items[Math.floor(i/4)]};
+  });
+  if(new Set(cells.map(c=>c.dish.id)).size!==16)throw Error('Se necesitan 16 platos distintos');
+  const four=[0,1,2,3];
+  const lines=[...four.map(i=>four.map(j=>4*i+j)),...four.map(i=>four.map(j=>4*j+i)),[0,5,10,15],[3,6,9,12]];
+  return {cells,lines:lines.map(line=>line.sort((a,b)=>cells[a].group-cells[b].group))};
+}

@@ -20,3 +20,10 @@ test('Límites y fallo de integridad',()=>{
  square[0][0]++;
  assert.equal(validateMagicSquare(square,34).ok,false);
 });
+import {menuGrid} from '../engine.mjs';
+test('Diez menús completos, en orden, sin repetir platos en la tabla',()=>{
+  const {cells,lines}=menuGrid([0,1,2,3].map(g=>({items:[0,1,2,3].map(i=>({id:g*4+i}))})));
+  assert.equal(new Set(cells.map(c=>c.dish.id)).size,16);
+  assert.equal(lines.length,10);
+  for(const line of lines)assert.deepEqual(line.map(i=>cells[i].group),[0,1,2,3]);
+});
