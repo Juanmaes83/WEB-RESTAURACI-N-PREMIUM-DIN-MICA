@@ -175,6 +175,7 @@
   }
   /* ───────── lote 5 ───────── */
   function fuego(box,p){
+    if(p.fuego.card)return void box.append(el('p','mos-note','El premio y el número de visitas son los de tu tarjeta de sellos. Se cambian en «Clientes, puntos y sellos».'));
     const s=p.settings.fuego;
     box.append(row(field('goal','Visitas para el premio','number',s.goal,v=>save('fuego',{goal:+v}),{min:'5',max:'10',step:'1'}),field('prize','Premio','text',s.prize,v=>save('fuego',{prize:v}),{maxLength:60,placeholder:'Postre de la casa para dos'}),field('how','Cómo se recoge','text',s.how,v=>save('fuego',{how:v}),{maxLength:80,placeholder:'Enséñala en el local.'})));
   }
@@ -231,11 +232,11 @@
   function render(){
     if(!panel||!L())return;
     const p=L().plan(project()),tabs=panel.querySelector('.mos-tabs'),box=panel.querySelector('.mos-form'),live=panel.querySelector('.mos-live'),act=document.activeElement?.dataset?.mos;
-    const state=id=>p[id].soon?'Solo vista previa':!p[id].on?'Sin poner':!p[id].ready?(id==='pizarra'?'Sale los días que la escribas':'Puesta, pero le faltan datos'):id==='vela'?'Sale cuando alguien reserva':id==='conserva'?'Sale con el código de la mesa':'En tu web';
+    const state=id=>p[id].soon?'Solo vista previa':!p[id].on?'Sin poner':!p[id].ready?(id==='pizarra'?'Sale los días que la escribas':'Puesta, pero le faltan datos'):id==='vela'?'Sale cuando alguien reserva':id==='conserva'?'Sale con el código de la mesa':id==='fuego'?'Sale a quien tiene sellos':'En tu web';
     const tab=id=>{const name=PIECES.find(x=>x[0]===id)[1],b=el('button','mos-btn mos-tab',name);b.type='button';b.dataset.mos='t-'+id;b.setAttribute('aria-pressed',String(id===piece));b.append(el('small','',state(id)));b.addEventListener('click',()=>{piece=id;render();preview()});return b};
     tabs.replaceChildren(...GROUPS.flatMap(([t,ids])=>[el('p','mos-group',t),...ids.map(tab)]));
     const [id,,text]=PIECES.find(x=>x[0]===piece);
-    box.replaceChildren(el('p','',text),p[id].soon?el('p','mos-note','Aún no se puede poner en tu web: falta que tu club cuente visitas. Puedes prepararla y verla aquí.'):check('on',`Enseñar ${THE[id]} en mi web`,p[id].on,v=>save(id,{enabled:v})));
+    box.replaceChildren(el('p','',text),p[id].soon?el('p','mos-note','Aún no se puede poner en tu web: falta que tu club cuente visitas. Enciende la tarjeta de sellos en «Clientes, puntos y sellos». Mientras, puedes prepararla y verla aquí.'):check('on',`Enseñar ${THE[id]} en mi web`,p[id].on,v=>save(id,{enabled:v})));
     ({persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye,horas,mantel,cuantos,fuego,conserva,retorno,cuchara,mundo,barra})[id](box,p);
     const ul=el('ul','mos-notes');p[id].notes.forEach(n=>{const li=el('li','',n.text);li.dataset.ok=n.ok?'1':'0';ul.append(li)});box.append(el('h4','','Qué es tuyo y qué falta'),ul);
     /* el formulario en vivo no se repinta con cada tecla: se perdería lo que se está escribiendo */

@@ -8,9 +8,10 @@
    · estudio: pestaña, guardado, vista previa, horario y qué falta;  · dueno: entrar, guardar, repetir, conflicto, sesión caducada.
    · lotes, hambre, noche, cita, movil2 y estudio2: las siete piezas de los lotes 2 y 3 con la carta, la reserva y el pedido del local.
    · datos4, horas4, grupos, movil4 y estudio4: Las Horas, el Tirón y ¿Cuántos Sois? (lote 4) con lo que el dueño ha escrito.
-   · datos5, tarro5, retorno5, movil5 y estudio5: Marcado a Fuego (solo vista previa), La Conserva y El Retorno (lote 5).
+   · datos5, fuego5 (C38: la tabla con los sellos de verdad), tarro5, retorno5, movil5 y estudio5: Marcado a Fuego (solo vista previa), La Conserva y El Retorno (lote 5).
    · datos6, marca6, movil6 y estudio6: La Cuchara, Mundo en Miniatura y Una Barra, Cien Años (lote 6).
    Se navega por http://momentos.test (→127.0.0.1): en localhost no se pregunta al servidor. Capturas en tests/screenshots/momentos-studio/. */
+import {textos} from './support/textos.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -60,13 +61,14 @@ function memory(){let b=null;const at=()=>new Date().toISOString();return {get:(
   if(b&&b.day===p.p_day&&JSON.stringify(b.menu)===JSON.stringify(p.p_menu))return {result:'same',...b};
   if((b?.revision||0)!==p.p_expected)return {result:'conflict',...b};
   b={day:p.p_day,tz:p.p_tz,menu:p.p_menu,revision:(b?.revision||0)+1,updatedAt:at()};return {result:'saved',...b}}}}
-async function open({w=1440,h=900,enabled=true,fail=false,reduced=false,db=memory()}={}){
+async function open({w=1440,h=900,enabled=true,fail=false,reduced=false,db=memory(),club=null}={}){
   const ctx=await browser.newContext({viewport:{width:w,height:h},reducedMotion:reduced?'reduce':'no-preference',isMobile:w<600,hasTouch:w<600,locale:'es-ES'});
   const page=await ctx.newPage(),errors=[],requests=[],asked=[],net={down:false,token:'bueno'};
   page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load|ERR_/.test(m.text()))errors.push(m.text())});
   page.on('dialog',d=>d.accept().catch(()=>{}));page.on('request',r=>requests.push(new URL(r.url()).pathname.replace(/^\//,'')));
   const json=(route,o)=>route.fulfill({status:o.status||200,contentType:'application/json',body:JSON.stringify(o)});
   await ctx.route('**/api/quotes',async route=>{const b=JSON.parse(route.request().postData()||'{}');asked.push(b.action);if(net.down)return route.abort();if(fail)return route.fulfill({status:500,body:'x'});
+    if(b.action==='socio-tarjeta')return json(route,club?club(b):{status:404,ok:false,reason:'socios'});
     if(b.action==='pizarra')return json(route,await pizarraService({rpc:db.rpc,restaurantId:b.restaurantId}).today());
     return json(route,{ok:true,enabled:b.action==='heroes-status'?enabled:false})});
   await ctx.route('**/api/kitchen',async route=>{const b=JSON.parse(route.request().postData()||'{}'),a=route.request().headers().authorization;asked.push(b.action);if(net.down)return route.abort();
@@ -429,7 +431,26 @@ const parts={
       const back=L.plan({...base({retorno:{...L5.retorno,returns:{dish:'cord',from:'2027-01-15'}}}),dishes:DISHES5.map(d=>d.id==='cord'?{...d,enabled:true}:d)},{now:NOW}).retorno;assert.ok(back.items.some(d=>d.id==='cord'));assert.deepEqual(back.opts.returns,{dish:'cord',from:'2027-01-15'})});
     await ok('datos · El Retorno: pasado el último día, la votación está cerrada en la hora del local',()=>{
       const late=new Date('2026-12-31T23:30:00Z');assert.match(txt(r({ends:'2026-12-31'},{},late).notes),/La votación está cerrada/);assert.doesNotMatch(txt(r({ends:'2026-12-31'},{},NOW).notes),/está cerrada/);assert.equal(r({ends:'2026-02-31'}).opts.ends,null)});
+    await ok('C38 · datos · con la tarjeta de sellos, Marcado a Fuego se puede poner: el premio y el número son los de la tarjeta',()=>{
+      const with5=(sellos,on=true)=>{const b=base({fuego:{enabled:on,goal:8,prize:'Otro premio'}});b.modules.sellos=sellos;return L.plan(b).fuego},card={enabled:true,goal:6,prize:'un café',since:'2026-01-01'};
+      const p=with5(card);assert.deepEqual([p.on,p.soon,p.ready,p.opts.goal,p.opts.prize],[true,undefined,true,6,'un café']);assert.match(txt(p.notes),/Premio a las 6 visitas: un café/);assert.equal(with5(card,false).on,false);
+      const q=with5({...card,goal:12});assert.equal(q.ready,false);assert.match(txt(q.notes),/sitio para 10 marcas y tu tarjeta pide 12/);for(const bad of [{...card,enabled:false},{...card,prize:''},{...card,since:'x'},5,null])assert.equal(with5(bad).soon,true)});
     await ok('datos · basura en lo guardado del lote 5 no rompe nada',()=>{for(const m of [{fuego:5,conserva:'x',retorno:[]},{fuego:{goal:'x',prize:{}},conserva:{enabled:'sí',offer:[]},retorno:{enabled:true,dishes:{},until:'x',votes:[1],returns:5,contact:{}}},{retorno:{enabled:true,dishes:[null,{},'__proto__'],votes:{rabo:-3,cord:1.5,mous:'9e9'},ends:'mañana'}}]){const p=L.plan(base(m),{now:NOW});assert.equal(p.fuego.on,false);assert.equal(p.conserva.on,false);assert.equal(p.retorno.ready,false);assert.equal(p.retorno.opts.votes,null);assert.equal(p.fuego.opts.goal,10)}});
+  },
+  async fuego5(){
+    /* C38 · Marcado a Fuego en la web: las visitas las cuenta el servidor y se piden con el código de socio que guarda este móvil */
+    const dayOf=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);let days=[dayOf(20),dayOf(9),dayOf(2)],linked=false;const club=b=>b.code!=='AB12CD34EF56'?{status:404,ok:false,reason:'no-member'}:linked?{ok:true,linked:true}:{ok:true,name:'Hugo',card:{stamps:days.length,goal:5},visits:days},CARD={'modules.sellos':{enabled:true,goal:5,prize:'un postre de la casa',since:'2026-01-01'}};
+    const o=await open({w:390,h:844,club}),{page}=o,set=()=>lotes(page,L5,{dishes:DISHES5,...CARD}),T=()=>page.locator('#mo-fuego').innerText(),st=()=>page.evaluate(()=>window.MomentosWeb.inst.fuego.state()),marks=()=>page.evaluate(k=>localStorage.getItem(k),'club-qr-marcas:'+ID),go=async()=>{await boot(page);await set();await awake(page);await page.waitForFunction(()=>window.MomentosWeb?.inst.retorno,null,{timeout:45000})};
+    await go();await ok('C38 · quien no es socio no ve la tabla, no se descarga y no se pregunta nada',async()=>{assert.equal(await page.locator('#mo-fuego').count(),0);assert.ok(!o.asked.includes('socio-tarjeta'));assert.ok(!o.requests.some(r=>/hierro-marcar/.test(r)))});
+    await page.evaluate(k=>localStorage.setItem(k,'{"code":"AB12CD34EF56"}'),'club-qr:'+ID);await go();await page.waitForFunction(()=>window.MomentosWeb.inst.fuego?.state,null,{timeout:45000});await page.evaluate(()=>window.MomentosWeb.inst.fuego.ready);await see(page,'#mo-fuego');await shot(page,'x-10-fuego');
+    await ok('C38 · el socio ve sus tres visitas de verdad: dos ya marcadas y la última por marcar; nada dice «de ejemplo»',async()=>{const s=await st();assert.deepEqual([s.total,s.burnt,s.pending],[3,2,1]);const t=await T();assert.match(t,/de 5 visitas/);assert.ok(!/ejemplo|undefined|NaN/i.test(t));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);assert.deepEqual(await textos(page,'#mo-fuego'),[]);assert.equal(o.asked.filter(a=>a==='socio-tarjeta').length,1);assert.equal(await marks(),null)});
+    await page.locator('#mo-fuego').getByRole('button',{name:'Marcarla a fuego'}).click();await page.waitForFunction(()=>window.MomentosWeb.inst.fuego.state().burnt===3,null,{timeout:30000});await page.waitForTimeout(400);await shot(page,'x-11-fuego-marcada');
+    await ok('C38 · marcar solo se recuerda en este móvil; al servidor no va nada',async()=>{assert.equal(await marks(),dayOf(2));assert.deepEqual([...new Set(o.asked)].filter(a=>/socio|sello/.test(a||'')),['socio-tarjeta'])});
+    days=[dayOf(20),dayOf(9),dayOf(2),dayOf(1),dayOf(0)];await go();await page.waitForFunction(()=>window.MomentosWeb.inst.fuego?.state,null,{timeout:45000});await page.evaluate(()=>window.MomentosWeb.inst.fuego.ready);
+    await ok('C38 · al volver, lo marcado sigue marcado y las dos visitas nuevas esperan',async()=>{const s=await st();assert.deepEqual([s.total,s.burnt,s.pending],[5,3,2])});
+    linked=true;await go();await page.waitForTimeout(600);await ok('C38 · si ya pasó sus visitas a su cuenta y no ha entrado, no se enseña nada',async()=>assert.equal(await page.locator('#mo-fuego').count(),0));
+    await page.evaluate(k=>localStorage.setItem(k,'{"code":"000000000000"}'),'club-qr:'+ID);await go();await page.waitForTimeout(600);await ok('C38 · un código que ya no existe no enseña nada ni rompe la web',async()=>{assert.equal(await page.locator('#mo-fuego').count(),0);assert.deepEqual(o.errors,[])});
+    await o.ctx.close();
   },
   async tarro5(){
     const o=await open(),{page}=o,KEY='momentos-conserva:'+ID,set=(m=L5)=>lotes(page,m,{dishes:DISHES5}),T=()=>page.locator('#mo-conserva').innerText(),kept=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
@@ -490,6 +511,10 @@ const parts={
     await F('t-conserva').click();await F('on').check();await view('conserva');
     await ok('estudio · La Conserva: propuesta, y sin sesión no se inventa un código de mesa',async()=>{assert.match(await F('t-conserva').innerText(),/Sale con el código de la mesa/);await write('offer','Si vuelves este mes, la mesa de la ventana es tuya');assert.equal(await get('.conserva.offer'),'Si vuelves este mes, la mesa de la ventana es tuya');assert.match(await P.innerText(),/Aquí no hay sesión/);assert.equal(await P.locator('.mos-qr').count(),0)});
     await F('look').selectOption('abierto');await says('Hace un año');await ok('estudio · se ve el tarro un año después con su propuesta; no se guarda nada en el navegador',async()=>{assert.match(await V(),/la mesa de la ventana es tuya\./);assert.match(await V(),/Visita de ejemplo\. Imagen orientativa/);assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('momentos-conserva')).length),0)});await pic('z-02-conserva');
+    await ok('C38 · estudio · al encender la tarjeta de sellos se puede poner en la web, con el premio de la tarjeta; al quitarla, vuelve a ser solo vista previa',async()=>{
+      const put=on=>page.evaluate(on=>{window.RestaurantStudioConfig.patch({'modules.sellos':{enabled:on,goal:6,prize:'un café con dulce',since:'2026-01-01'}});document.dispatchEvent(new CustomEvent('restaurant:config-applied'))},on);
+      await F('t-conserva').click();await put(true);await F('t-fuego').click();await F('on').waitFor();assert.match(await P.innerText(),/El premio y el número de visitas son los de tu tarjeta de sellos/);assert.match(await P.innerText(),/Premio a las 6 visitas: un café con dulce/);assert.equal(await P.locator('[data-mos=prize]').count(),0);await F('on').setChecked(true);assert.match(await F('t-fuego').innerText(),/Sale a quien tiene sellos/);await says('un café con dulce');await pic('z-01b-fuego-sellos');
+      await F('t-conserva').click();await put(false);await F('t-fuego').click();assert.equal(await F('on').count(),0)});
     await page.evaluate(id=>{window.__c=window.RestaurantCloudPreview;Object.defineProperty(window,'RestaurantCloudPreview',{configurable:true,value:{projectId:()=>id,token:'ficticio'}})},ID);await F('t-fuego').click();await F('t-conserva').click();
     await ok('estudio · con sesión, el enlace y el código QR de la mesa abren su web con #tarro',async()=>{const h=await P.locator('.mos-link').getAttribute('href');assert.equal(h,`${BASE}/?restaurantSite=${ID}#tarro`);await P.getByText('Enseñar el código de la mesa').click();await P.locator('.mos-qr svg').waitFor({timeout:15000})});
     await P.locator('.mos-qr').evaluate(n=>n.scrollIntoView({block:'center'}));await shot(page,'z-03-conserva-codigo');

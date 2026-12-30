@@ -39,6 +39,7 @@ const CSS=`.cq{max-width:26rem;margin:0 auto;text-align:left;display:grid;gap:.9
 .cq .cq-m16{font-size:.85rem;border:1px dashed #8a7f6a;border-radius:.5rem;padding:.5rem .6rem;color:#c8bca6}
 .cq .cq-row{display:flex;gap:.6rem;flex-wrap:wrap}
 .cq button{font:inherit;font-weight:600;padding:.75rem 1.1rem;border-radius:999px;border:1px solid #f4efe6;background:#f4efe6;color:#080807;cursor:pointer;min-height:2.75rem}
+.cq .cq-a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:2.75rem;padding:.75rem 1.1rem;line-height:normal;border-radius:999px;border:1px solid #f4efe6;color:#f4efe6;font-weight:600;text-decoration:none}
 .cq button.cq-ghost{background:transparent;color:#f4efe6}
 .cq button:disabled{opacity:.6;cursor:progress}
 .cq .cq-code{font:600 1.4rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#f4efe6}
@@ -74,9 +75,11 @@ export function offerClub({doc=document,root,r,code,fetchImpl=fetch,session,loca
     const finish=(how,msg,memberCode,shown='')=>{
       const kids=[el('h1',{id:'cq-t',text:msg})];
       if(memberCode)kids.push(el('p',{text:'Tu código de socio:'}),el('p',{className:'cq-code',text:formatCode(memberCode)}),el('p',{text:'Queda guardado en este navegador.'}));
-      const go=el('button',{type:'button',text:'Seguir'});go.addEventListener('click',()=>done(how));
-      const box=el('div',{className:'cq',role:'status'},[...kids,el('div',{className:'cq-row'},[go])]);
+      const go=el('button',{type:'button',text:'Seguir'}),row=el('div',{className:'cq-row'},[go]);go.addEventListener('click',()=>done(how));
+      const box=el('div',{className:'cq',role:'status'},[...kids,row]);
       root.replaceChildren(box);go.focus();
+      /* C38 · su tarjeta de sellos, si el local la ofrece también a los socios. «Seguir» no espera por ella */
+      if(memberCode)fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:r,action:'sellos-status'})}).then(x=>x.json()).then(j=>{if(j?.ready===true&&j.socios===true&&box.isConnected)row.append(el('a',{className:'cq-ghost cq-a',href:'./cuenta.html?r='+encodeURIComponent(r),text:'Ver mi tarjeta de sellos'}))}).catch(()=>{});
       /* F2 · el carné con su código, si está despierto (CARNE_TEST). «Seguir» no espera por él y, si falla, queda el código escrito */
       if(memberCode)import('./carne.mjs').then(async m=>{const brand=await m.ask(r,fetchImpl);if(!brand)return;const I=await m.idiomas();if(!box.isConnected)return;const spot=el('div');box.querySelector('.cq-code').after(spot);const card=m.mount(spot,{brand,name:shown,code:formatCode(memberCode),I});go.addEventListener('click',()=>card.destroy())}).catch(()=>{});
     };
