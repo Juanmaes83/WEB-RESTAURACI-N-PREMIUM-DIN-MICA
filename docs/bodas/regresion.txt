@@ -1,0 +1,16 @@
+PASS dormida: no enseña nada
+PASS dice lo que falta y pone el foco ahí; las alergias piden permiso
+PASS cerrada, llena, sin red y la que no existe dicen lo que pasa y no pierden lo escrito
+PASS en inglés, con teclado y a 320 px, sin salirse y sin nada a medias
+PASS con un local de verdad: la llave viaja al servidor, nunca en la dirección; al volver, se reconoce
+PASS E1 · cada persona elige su plato; añadir acompañantes no borra lo elegido; al volver se recuerda
+PASS crear: avisa de lo que falta, propone el último día y, si falla, no pierde lo escrito
+PASS quién viene: total con acompañantes, alergias para cocina y la lista
+PASS quitar una respuesta pide confirmación y la lista sigue abierta; cerrar y volver a abrir
+PASS E1 · la plantilla rellena sin pisar lo escrito
+PASS E1 · el menú para grupos se trae hecho, avisa del suplemento y exige dos platos
+PASS E1 · platos para cocina, con lo que falta por elegir y qué toma cada uno
+PASS E1 · la tarjeta con QR se lee y lleva a la invitación, también con un nombre muy largo
+PASS en inglés y a 320 px, sin salirse; botones grandes; sin frases a medias
+invitaciones-e2e (chromium): 14 en verde
+[recursos locales] GSAP 3.13.0 de npm: 0 · fotos locales: 0 · fuentes vacías: 0 · fotos sin fixture: 0

@@ -1,0 +1,4 @@
+PASS chromium 390
+PASS chromium 1440
+PASS chromium 320
+[recursos locales] GSAP 3.13.0 de npm: 0 · fotos locales: 0 · fuentes vacías: 0 · fotos sin fixture: 0

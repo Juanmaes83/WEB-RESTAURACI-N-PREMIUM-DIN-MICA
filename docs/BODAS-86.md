@@ -3,6 +3,63 @@
 
 Una pareja prepara un enlace. Cada invitado confirma desde el móvil, encuentra su mesa y, si quiere, aporta un recuerdo. El restaurante organiza el servicio con datos autorizados. Después, volver a la casa es una elección independiente.
 
+[Matriz de las 86 ideas](#matriz-de-ejecución) · [Cantera REA](#cantera-rea-y-sculpt) · [Evidencia](#evidencia-del-ensayo-de-b02) · [Siguiente lote](#próximo-lote-recomendado)
+
+## Cómo continuar en desarrollo
+
+**Leer antes de abrir otra rama.** La matriz conserva el diagnóstico de partida. Este registro distingue lo añadido en ensayo de las partes de la idea que siguen abiertas. La numeración B01–B02 sigue las ideas 1 y 2 de Juan y no cambia la numeración C33, C34 ni E1–E5 del plan general.
+
+|Revisión|Qué se ha cambiado|Qué queda abierto|
+|---|---|---|
+|[B01 · PR #475](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/475) sobre E1|El dueño puede guardar dos bloques opcionales de 600 caracteres. En el enlace se despliegan el programa y las preguntas. Un botón lleva al primer control de asistencia y respeta el cierre.|La agenda es texto común. Faltan hora actual y retrasos, mapa protegido, cuenta atrás, fecha de actualización, portada personal y delegación de pareja.|
+|[B02 · PR #476](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/476) sobre B01|Apertura directa por defecto. Opciones de lacre burdeos y oliva, iniciales editables, apertura por teclado o toque, salto y repetición. Movimiento reducido abre la invitación directamente.|El lacre es una simulación CSS con papel de algodón de biblioteca. No hay sonido, nombre individual en el sobre ni selector de texturas. Requiere revisión de acabado y prueba física.|
+
+### Del editor al móvil
+
+1. Abrir **Studio → Fiestas → Preparar una invitación** con el dueño ficticio. [studio-invitaciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/studio-invitaciones.mjs) carga el borrador con `start`, crea los campos con `form` y llama a la RPC de guardado de E1. Programa y preguntas son visibles para cualquiera con el enlace. No escribir allí alergias, teléfonos ni nombres privados.
+2. En [commerce/invitacion.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/commerce/invitacion.mjs) revisar `publicLines` y `contentFrom`. El contenido se guarda en el JSON de [restaurant_invitation_save](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/supabase/candidates/restaurant_invitations.sql). El límite total sigue siendo inferior a 16 000 bytes. Al añadir más campos, probar el menú máximo y el texto multibyte. No se modificó el esquema ni se aplicó la candidata a ningún servidor remoto.
+3. [server/celebraciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/server/celebraciones.mjs) proyecta los campos al leer `invitacionVer`. [invitacion-pagina.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/invitacion-pagina.mjs) usa texto mediante `h`, conserva `invitacionResponder` y `invitacionBorrar`, y no crea otra URL. Sin programa ni preguntas se conserva el flujo previo. Los controles se traducen con RestaurantIdiomas. Los textos del anfitrión se mantienen en el idioma escrito.
+4. [invitacion-sobre.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/invitacion-sobre.mjs) se carga después de validar la invitación y solo si está abierta, con lacre y sin respuesta guardada. El navegador conserva una marca de apertura, independiente de la respuesta. Si el almacenamiento está bloqueado, la primera visita puede repetirse. El efecto se define en [invitacion.css](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/invitacion.css). Para desactivarlo en una invitación elegir «Directa». Para apagar el conjunto comprobar tanto CELEBRACIONES_TEST como la lista del local. No desactivar otros módulos para probar.
+5. La demostración usa la [terraza de la biblioteca](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/assets/biblioteca/momentos-oficio/PROVENANCE.json#L60) con rótulo orientativo y [hoja.webp](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/assets/biblioteca/celebraciones/PROVENANCE.md). No se ha incorporado ninguna fotografía externa ni imagen de personas. El relieve, las dos mitades de cera y la solapa son estilos propios.
+
+### Reproducción local
+
+El último corte de código incluye ambas piezas. Para revisarlo antes de integrar, desde un directorio de ensayo vacío instalar dependencias en el padre del clon. Mantener el proyecto sin credenciales. Para repetir después de una integración, usar el commit fijado en los enlaces anteriores.
+
+```bash
+npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+./node_modules/.bin/playwright install chromium
+git clone --branch clientes/bodas-b02 https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA.git food
+cd food
+node tests/invitaciones-pg.mjs
+node --import ./tests/support/local-resources.mjs tests/invitaciones-e2e.mjs invitado panel
+FOTOS=../evidencia node --import ./tests/support/local-resources.mjs tests/bodas-e2e.mjs
+../node_modules/.bin/playwright show-trace ../evidencia/recorrido-390.zip
+```
+
+[El ensayo nuevo](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/tests/bodas-e2e.mjs) usa servidor estático local, intercepta la consulta de disponibilidad y llama a [invitacion-demo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/invitacion-demo.mjs) con datos ficticios. Dentro de esa prueba `/invitacion.html?guia&sobre` muestra ambos cambios. Quitar `sobre` prueba la variante directa. Añadir `&estado=cerrada` cierra la respuesta. Esos parámetros sin la puerta de ensayo no habilitan nada. [El panel](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/tests/invitaciones-e2e.mjs) usa una RPC simulada. [La candidata SQL](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/tests/invitaciones-pg.mjs) se prueba aparte con PGlite. Ningún ensayo equivale a una boda real.
+
+### Próximo lote recomendado
+
+1. Comparar el estado de E1, #475 y #476. Revisar en ese orden. Si siguen en borrador, empezar desde el último corte de B02 en otra rama. Evitar fusionar E1 y sus cambios dos veces.
+2. Continuar el núcleo antes de añadir más efectos. Para la **idea 6** mantener `programa` como lectura heredada. Añadir bloques con ID estable, inicio, fin opcional, zona IANA, título y lugar público. Separar las notas internas fuera de `content`. Probar dos bloques contiguos, dos solapados, horario repetido, hora inexistente y retraso aprobado. Con reloj de prueba justo en el límite solo puede haber un bloque actual.
+3. Para **9–11 y 30**, construir la delegación E2 sobre la candidata. Vincular cada unidad al evento y separar el permiso de contestar del permiso de consultar datos operativos. Probar dos unidades con igual nombre, dos locales, un acceso revocado en mitad de la sesión y una autorización retirada para cocina. Solo entonces asignar puestos y registrar llegadas.
+4. Antes de vender, resolver la retención de datos, la revisión de bases de premios, las reglas sobre menores y los permisos de contenidos. No emitir pagos, notificaciones ni campañas desde el entorno de ensayo.
+
+## Evidencia del ensayo de B02
+
+|Prueba local|Resultado observado|
+|---|---|
+|[PostgreSQL en memoria](bodas/postgres.txt)|15 comprobaciones. Acceso por local, capacidad, consentimiento, cierre, contenido y borrado.|
+|[Regresión de invitaciones](bodas/regresion.txt) y [panel ampliado](bodas/studio.txt)|14 comprobaciones en Chromium. Se repitieron 8 del panel con aserciones para los cuatro campos nuevos. No sumar los dos recuentos.|
+|[Recorrido nuevo](bodas/recorrido.txt)|Chromium de sistema con Playwright 1.55.0. Pasaron 390×844, 1440×900 y 320×720. Ocho capturas y una traza por tamaño, con red y consola. Sin errores de página en esos recorridos.|
+
+**Selección revisada.** [Sobre móvil](bodas/02-sobre-390.png) · [320 px](bodas/02-sobre-320.png) · [Invitación móvil](bodas/01-invitacion-390.png) · [Escritorio tras abrir con teclado](bodas/02-abierta-1440.png) · [Confirmación](bodas/01-confirmada-390.png). El contorno de teclado señala el sello y después el título. En el caso móvil de 390 px se ve la hora y el botón sin desplazar.
+
+**Otros estados y registros.** [Cierre](bodas/01-cerrada-390.png) · [Error](bodas/01-error-390.png) · [Movimiento reducido](bodas/02-reducido-390.png) · [Red 320](bodas/registro-320.txt) · [390](bodas/registro-390.txt) · [1440](bodas/registro-1440.txt). Las trazas completas se regeneran con el comando anterior y se conservan en el paquete local. No subir trazas de eventos reales.
+
+**Pendiente.** El CDN rechazó las descargas de Firefox y WebKit con HTTP 403. Repetir el comando de bodas con MOTOR=firefox y MOTOR=webkit en equipos con esos motores. Quedan la prueba de fallo de textura, medición de carga en red móvil, dispositivos e impresión reales, comprobación oficial de integración y revisión del acabado del lacre. La simulación gráfica no equivale a cera fotografiada. No se conectaron cuentas sociales, cobros, envíos ni bases remotas.
+
 ## Punto de partida
 Auditoría estática de main cec0be6e (#472) y de [E1](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/4722a71614a39cb5264d5df65750e79bc8659b84/docs/GRUPOS-Y-EVENTOS.md) en clientes/evento-un-enlace 4722a716. [Documento madre, C33 y C34](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/4722a71614a39cb5264d5df65750e79bc8659b84/docs/DOCUMENTO-UNICO.md#L114-L115). El documento madre adelanta E1 respecto del código de main. Verificar de nuevo antes de integrar. Nada de este inventario certifica venta, encendido ni despliegue.
 
