@@ -20,8 +20,8 @@ export function dedicar({I,send,back,brand}){
   const tell=k=>{say=k;const p=dlg.querySelector('[data-ld-dice]');if(p)p.textContent=k?t(k):''};
   const txt=()=>d.strokes.map(s=>s.map(p=>p.join(',')).join(' ')).join('|');
   function pad(){
-    const c=h('canvas',{class:'ld-pad','data-ld-firma':'',width:'900',height:'300',role:'img','aria-label':t('Tu firma')}),g=c.getContext('2d');let s=null;
-    const dib=()=>{g.clearRect(0,0,900,300);g.lineWidth=7;g.lineCap=g.lineJoin='round';g.strokeStyle='#2a2a4a';for(const k of d.strokes){g.beginPath();k.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));if(k.length<2)g.lineTo(k[0][0]+.1,k[0][1]);g.stroke()}};
+    const c=h('canvas',{class:'ld-pad','data-ld-firma':'',width:'900',height:'300',role:'img','aria-label':t('Tu firma')}),g=c.getContext('2d',{willReadFrequently:true});let s=null;/* sin tarjeta gráfica, y vaciado dándole otra vez su tamaño: con clearRect, el Chromium de Playwright 1.55 a veces dejaba en pantalla el trazo ya deshecho (30/12) */
+    const dib=()=>{c.width=900;g.lineWidth=7;g.lineCap=g.lineJoin='round';g.strokeStyle='#2a2a4a';for(const k of d.strokes){g.beginPath();k.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));if(k.length<2)g.lineTo(k[0][0]+.1,k[0][1]);g.stroke()}};
     const at=e=>{const [x,y]=point(e.clientX,e.clientY,c.getBoundingClientRect());return [Math.round(x*900),Math.round(y*300)]};
     c.onpointerdown=e=>{if(!e.isPrimary||busy)return;c.setPointerCapture(e.pointerId);s=[at(e)];d.strokes.push(s);dib()};
     c.onpointermove=e=>{if(!s)return;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const p=at(q),u=s.at(-1);if(Math.hypot(p[0]-u[0],p[1]-u[1])<9)continue;if(txt().length>3580){tell('La firma ya no admite más trazos.');s=null;return dib()}s.push(p)}dib()};
