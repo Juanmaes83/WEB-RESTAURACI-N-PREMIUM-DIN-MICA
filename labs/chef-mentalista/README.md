@@ -29,7 +29,7 @@ const desmontar = mountChef(contenedor, {menu, lang:'es'});
 desmontar();
 ```
 
-Pasar una lista curada de 8 a 21 objetos `{id, es, en, image}` con ID de texto y nombres únicos (hasta 60 caracteres por idioma), imágenes distintas HTTP(S) del mismo origen y autorizadas para el restaurante y la sede. Con 8–20 usa todos en rápido. Con 21 usa los primeros 15 en rápido y todos en clásico. Sin menú se usan los ejemplos, únicamente para este laboratorio. No montar jamás con un menú de producción ausente o inválido. La aplicación anfitriona debe proporcionar los datos públicos y los permisos. Solo vive el historial de respuestas en memoria. No hay persistencia, tracking ni resultados compartidos.
+Pasar una lista curada de 8 a 21 objetos `{id, es, en, image}` con ID de texto y nombres únicos (hasta 60 caracteres por idioma), imágenes distintas del mismo origen o HTTPS y autorizadas para el restaurante y la sede. Con 8–20 usa todos en rápido. Con 21 usa los primeros 15 en rápido y todos en clásico. Solo el servidor de ensayo inyecta ejemplos. No montar jamás con un menú de producción ausente o inválido. La aplicación anfitriona debe proporcionar los datos públicos y los permisos. Solo vive el historial de respuestas en memoria. No hay persistencia, tracking ni resultados compartidos.
 
 ### Auditoría antes de integrar
 
@@ -52,3 +52,9 @@ Para un Chromium local alternativo definir CHROME con su ruta. La prueba despier
 **Incidencias resueltas.** La primera comprobación bilingüe detectó un índice desplazado y preguntas incorrectas. Se sustituyeron los índices por claves de traducción. Se retiró la barra fija para evitar tapar la última fila en pantallas bajas. WebKit requirió instalar el motor de Playwright y extraer en el espacio temporal GTK4, Graphene, Cairo Script y LZO. Ningún binario se incorpora al repositorio.
 
 **Resultado local · 30/12/2026.** Node 24, Playwright 1.62.1. Pasaron los tres contratos de motor, 182 posiciones rápidas y las 21 clásicas. Se recorrieron todas las combinaciones de respuestas de cada tamaño, incluidas las seis incompatibles de las 27 clásicas. Chromium y WebKit pasaron a 320, 390 y 1200 px, ES/EN, gyozas en rápido, flan en clásico, volver, teclado, secuencia sin solución, menú de 18, datos inválidos y desmontaje. Revisadas capturas y grabaciones de ambos motores. [Columnas en WebKit](evidence/webkit-390.jpg). Pruebas locales aisladas, sin ejecución del Studio completo ni despliegue manual.
+
+## Revisión de carta · EX01
+
+[Contrato común](../comun/README.md). El resultado comunica el ID adivinado. Ejecutar también node tests/conexion.mjs para verificar el tratamiento de imágenes, textos, alérgenos y pulsaciones.
+
+Ensayo en Chromium de escritorio a 320, 390 y 1200 px, ES/EN. Evidencias actualizadas en [evidence](evidence/) con prefijo carta. WebKit pendiente por HTTP 403 del CDN. Pendientes dispositivo físico, lector de pantalla e integración de Claude. Las pruebas históricas de WebKit corresponden a revisiones anteriores.
