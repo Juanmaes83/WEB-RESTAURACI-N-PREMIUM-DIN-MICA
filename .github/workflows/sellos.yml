@@ -8,6 +8,7 @@ on:
     paths:
       - 'sellos*.mjs'
       - 'studio-sellos.mjs'
+      - 'studio-juegos.mjs'
       - 'sellos-ensayo.html'
       - 'customer-account.mjs'
       - 'studio-customers.mjs'

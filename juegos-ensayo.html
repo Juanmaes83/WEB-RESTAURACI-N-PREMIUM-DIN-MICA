@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Juegos del club · ensayo</title>
+<link rel="stylesheet" href="./styles-restaurant-cloud-preview.css">
+<style>
+:root{color-scheme:dark;--bg:#080807;--fg:#f4efe6;--mute:#b9b1a3;--line:rgba(244,239,230,.16);--ok:#7bd88f;--bad:#ff8a7a}*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(34rem,100%);margin:0 auto;padding:1.25rem 1.25rem 2rem}#local{color-scheme:light}#local .rs-bill p{color:#3d382f}
+</style>
+</head>
+<body>
+<!-- C6 · ensayo de los juegos del club con datos FICTICIOS (29/12/2026). DORMIDO: solo si juegos-status responde encendido (JUEGOS_TEST).
+     Arriba, «Mi cuenta» de verdad (customer-account.mjs). Abajo, el panel del local de verdad (studio-juegos.mjs). El servidor es de mentira y vive en esta página.
+     ?juego=ruleta|rasca|sorteo · ?toca=p1|p2|p3|nada (fuerza el resultado) · ?dias=3 (jugadas) · ?color=1f6b4a · ?local=Nombre · ?ganado=1 (un premio por recoger)
+     ?hecho=1 (sorteo ya hecho) · ?sellos=1 (con el lector de la tarjeta de sellos) · ?vacio=1 (el local aún no ha creado ninguno) · ?studio=movil -->
+<main id="app" hidden></main><main id="local" hidden></main><p id="gate" role="status" style="padding:24px;margin:0">…</p>
+<script>globalThis.__noAutoStart=true</script>
+<script src="./dos-idiomas.js"></script>
+<script type="module">
+const I=RestaurantIdiomas,ID='00000000-0000-4000-8000-00000000e006',g=document.getElementById('gate');
+I.add({'Esta página no está disponible.':'This page is not available.','El Studio del local':'The restaurant’s Studio','Pasar al día siguiente':'Skip to the next day','Pasar al final del juego':'Skip to the end of the game','Ensayo con datos inventados. Arriba, lo que ve el cliente; aquí, lo que ve el local.':'Trial with made-up data. Above, what the customer sees; here, what the restaurant sees.','Copiar el código del cliente al lector':'Copy the customer’s code to the reader'});
+const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'juegos-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+if(!on){const s=()=>{g.textContent=I.t('Esta página no está disponible.')};s();I.onChange(s);document.documentElement.dataset.juegos='off'}
+else{
+  const M=await import('./commerce/juegos.mjs'),q=new URLSearchParams(location.search),D=864e5,num=(k,d)=>{const n=Number(q.get(k));return q.has(k)&&Number.isInteger(n)&&n>=0&&n<60?n:d};let T=Date.now();const d0=k=>M.localDay(Date.now()+k*D),A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',B='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',rnd=(n,al)=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>al[b&31]).join('');
+  document.head.append(Object.assign(document.createElement('style'),{textContent:await fetch('./cuenta.html').then(r=>r.text()).then(s=>s.match(/<style>([\s\S]*?)<\/style>/)[1])}));
+  const kind=q.get('juego')||'ruleta',J3=q.get('hecho')==='1',base={enabled:true,id:'j-ensayo22',kind,when:'dia',from:d0(J3?-20:-3),until:d0(J3?-1:12),days:30,prizes:[{name:'Un postre de la casa',nameEn:'A homemade dessert',chance:20,stock:12,valueMinor:650},{name:'Una copa de vino',nameEn:'A glass of wine',chance:10,stock:8,valueMinor:480},{name:'Una cena para dos',nameEn:'Dinner for two',chance:1,stock:1,valueMinor:7000}],
+    terms:'Bases de mentira, solo para el ensayo.\n\nOrganiza: Casa Aurora. Participar es gratis y hay que tener 18 años o más.\n\nLos premios se recogen en el local durante 30 días.',termsEn:'Made-up rules, only for this trial.\n\nOrganiser: Casa Aurora. Taking part is free and you must be 18 or over.\n\nPrizes are collected at the restaurant within 30 days.'};
+  let config={brand:{name:q.get('local')||'Casa Aurora',accent:'#'+(q.get('color')||'7a1f2b')},modules:{juegos:q.get('vacio')==='1'?undefined:base}},frozen=null,plays=[],drawn=null;const seed=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join(''),seal=await M.sha(seed),rules=()=>frozen||M.gameFrom(config),me='ana';
+  const others=n=>{for(let i=0;i<n;i++)plays.push({who:'x'+i,event:kind==='sorteo'?'sorteo':'dia:x',ticket:rnd(8,A),prize:null})};
+  const count=(f=()=>true)=>plays.filter(p=>p.prize&&f(p)).reduce((o,p)=>(o[p.prize]=(o[p.prize]||0)+1,o),{}),until=()=>new Date(T+30*D).toISOString();
+  async function raffle(){const tk=plays.map(p=>p.ticket).sort(),w=await M.drawWinners(rules(),seed,tk);for(const x of w)Object.assign(plays.find(p=>p.ticket===x.ticket),{prize:x.prize,until:until()});drawn={seed,total:tk.length,tickets:tk,winners:w}}
+  if(q.get('ganado')==='1'){frozen=M.gameFrom(config);plays.push({who:me,event:'dia:'+d0(-1),ticket:rnd(8,A),prize:'p1',until:until()})}
+  if(J3){frozen=M.gameFrom(config);others(23);plays.push({who:me,event:'sorteo',ticket:rnd(8,A),prize:null});await raffle()}
+  const days=()=>{const g=rules();if(!g||M.phase(g,T)!=='open')return[];const n=num('dias',1);return kind==='sorteo'?['sorteo']:Array.from({length:n},(_,i)=>'dia:'+M.localDay(T-(n-1-i)*D,g.timezone)).filter(e=>e.slice(4)>=g.from)};
+  const mine=()=>plays.filter(p=>p.who===me),codes=new Map();let codeNow=null;
+  const view=()=>{const g=rules(),taken=count();const prizes=mine().filter(p=>p.prize).reverse().map(p=>{const x=g.prizes.find(z=>z.id===p.prize);return {ticket:p.ticket,name:x.name,nameEn:x.nameEn,until:p.until,givenAt:p.given||null,at:p.at}}),live=prizes.some(p=>!p.givenAt);if(live){codeNow='S'+rnd(58,B);codes.set(codeNow,Date.now()+3e5)}
+    return {ok:true,game:g?{id:g.id,kind:g.kind,when:g.when,from:g.from,until:g.until,days:g.days,terms:g.terms,termsEn:g.termsEn,prizes:g.prizes.map(({valueMinor,...p})=>({...p,left:Math.max(0,p.stock-(taken[p.id]||0))})),phase:M.phase(g,T),todo:drawn?[]:days().filter(e=>!mine().some(p=>p.event===e)),plays:mine().map(({event,ticket,prize})=>({event,ticket,prize})),seal:frozen?seal:null,players:g.kind==='sorteo'?plays.length:undefined,drawnAt:drawn?new Date(T).toISOString():null,result:drawn}:null,prizes,...(live?{code:codeNow,until:new Date(codes.get(codeNow)).toISOString()}:{})}};
+  const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'Content-Type':'application/json'}}),wait=()=>mine().filter(p=>p.prize&&!p.given).map(p=>{const x=rules().prizes.find(z=>z.id===p.prize);return {ticket:p.ticket,name:x.name,nameEn:x.nameEn,until:p.until}});
+  const account={profile:{name:'Ana Ficticia',email:'ana@example.invalid',phone:''},consents:{},orders:[],club:{balance:236,valueMinor:1000,redeem:{points:100,valueMinor:500},moves:[]}},sellos=q.get('sellos')==='1',card={stamps:3,goal:10,rewards:0,filled:3,toGo:7,extra:0,today:true,prize:'un postre',prizeEn:'a dessert',expiresAt:null};
+  const fake=async(u,o)=>{const b=o?.body?JSON.parse(o.body):{};(window.llamadas=window.llamadas||[]).push(b.juegos||(b.action==='me-juegos'&&b.event?'jugar':b.action)||u);await new Promise(r=>setTimeout(r,40));if(window.sinRed)throw new Error('red');
+    if(b.action==='juegos-status')return J({ok:true,enabled:true,ready:!!rules(),name:config.brand.name,accent:config.brand.accent});if(b.action==='sellos-status')return J({ok:true,enabled:sellos,...(sellos?{ready:true,name:config.brand.name,accent:config.brand.accent}:{})});if(u.startsWith('/api/quotes'))return J({ok:true,enabled:false});
+    if(b.action==='me-juegos'){if(b.event){if(window.fallo)return J({ok:false,reason:'retry'},409);if(b.accept!==true)return J({ok:false,reason:'accept'},422);let p=mine().find(x=>x.event===b.event);const repeat=!!p;if(!p){if(!days().includes(b.event))return J({ok:false,reason:'over'},409);frozen??=M.gameFrom(config);const g=frozen,f=q.get('toca'),r=crypto.getRandomValues(new Uint32Array(1))[0]%1e4;let won=g.kind==='sorteo'?null:f?(f==='nada'?null:f):M.prizeOf(g,r);if(won&&(count()[won]||0)>=g.prizes.find(z=>z.id===won).stock)won=null;p={who:me,event:b.event,ticket:rnd(8,A),prize:won,until:until(),at:new Date(T).toISOString()};plays.push(p);if(g.kind==='sorteo'&&plays.length===1)others(23)}
+        if(window.cortar){window.cortar=false;throw new Error('red')}return J({...view(),played:{event:b.event,prize:p.prize,repeat}})}return J(view())}
+    if(b.sellos)return codes.has(b.code)?J({ok:true,name:'Ana',card}):J({ok:false,reason:'code'},422);if(b.action==='me-sellos'){const v=view();return J({ok:true,card,code:v.code||'S'+rnd(58,B),until:new Date(Date.now()+3e5).toISOString()})}
+    if(b.juegos==='leer'||b.juegos==='entregar'){const e=codes.get(b.code);if(!e)return J({ok:false,reason:'code'},422);if(e<=Date.now())return J({ok:false,reason:'expired'},422);let x={};if(b.juegos==='entregar'){const p=mine().find(z=>z.ticket===b.ticket&&z.prize);if(!p)return J({ok:false,reason:'prize',name:'Ana',prizes:wait()},409);x={given:!p.given,repeat:!!p.given};p.given??=new Date(T).toISOString()}return J({ok:true,name:'Ana',prizes:wait(),...x})}
+    if(b.juegos){if(b.juegos==='sortear'){if(M.phase(frozen||rules(),T)!=='over')return J({ok:false,reason:'soon'},409);if(!plays.length)return J({ok:false,reason:'empty'},409);if(!drawn)await raffle()}
+      return J(frozen&&b.game===frozen.id?{ok:true,started:true,rules:frozen,phase:M.phase(frozen,T),plays:plays.length,taken:count(),given:count(p=>p.given),worth:M.worth(frozen,count(p=>p.given)),drawnAt:drawn?'x':null,winners:drawn?.winners||null}:{ok:true,started:false})}
+    return J({ok:true,me:account})};
+  const app=document.getElementById('app'),local=document.getElementById('local');g.hidden=true;app.hidden=local.hidden=false;sessionStorage.setItem('rs-customer-session','ana');
+  if(q.get('studio')!=='movil')window.RestaurantStudioConfig={get:p=>p.split('.').reduce((a,k)=>a?.[k],config),set:(p,v)=>{config.modules[p.split('.')[1]]=v},patch(){}};
+  const E=(t,k,on)=>{const n=document.createElement(t),s=()=>{n.textContent=I.t(k)};s();I.onChange(s);if(on)n.onclick=on;return n},box=Object.assign(document.createElement('section'),{className:'rs-bill'}),row=document.createElement('p');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
+  const call=async b=>{const r=await fake('/api/orders',{body:JSON.stringify(b)});return {...await r.json(),status:r.status}};
+  let again=null;const enter=async()=>{const {start}=await import('./customer-account.mjs');await start({root:app,fetchImpl:fake,loc:{search:'?r='+ID,pathname:location.pathname,origin:location.origin,hash:''}})};
+  const copy=E('button','Copiar el código del cliente al lector',()=>{const i=document.querySelector('[data-sl-codigo],[data-sj-codigo]');if(i)i.value=document.querySelector('.ju-qr')?.dataset.code||codeNow||''}),next=E('button','Pasar al día siguiente',()=>{T+=D;enter()}),end=E('button','Pasar al final del juego',()=>{T=Date.parse((rules()?.until||d0(0))+'T12:00:00Z')+D;enter();local.querySelector('[data-juegos-local]')?.remove();panel()});
+  copy.dataset.copiar=next.dataset.manana=end.dataset.fin='';row.append(copy,next,end);local.append(E('h2','El Studio del local'),E('p','Ensayo con datos inventados. Arriba, lo que ve el cliente; aquí, lo que ve el local.'),row,box);
+  const panel=async()=>(await import('./studio-juegos.mjs')).mount(box,{now:()=>T,call});
+  await enter();if(sellos)await (await import('./studio-sellos.mjs')).mount(box,{call});await panel();
+  document.documentElement.dataset.juegos='awake';
+}
+</script>
+</body>
+</html>

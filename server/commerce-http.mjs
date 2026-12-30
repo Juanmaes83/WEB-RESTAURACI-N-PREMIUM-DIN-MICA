@@ -24,6 +24,7 @@ import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
 import {sellosService,sellosStatus} from './sellos.mjs';
+import {juegosService,juegosStatus} from './juegos.mjs';
 import {accesos} from './accesos.mjs';
 import {marcaStatus} from './marca.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
@@ -103,6 +104,7 @@ export async function quotes(req,res){
     /* C17 · la marca publicada del local, para que sus páginas se parezcan a su web. MARCA_TEST, nunca en Producción sin la lista */
     if(p.body.action==='marca-status')return send(res,await marcaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     if(p.body.action==='sellos-status')return send(res,await sellosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
+    if(p.body.action==='juegos-status')return send(res,await juegosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
@@ -225,11 +227,14 @@ export async function orders(req,res){
       if(b.action==='me-erase')return send(res,await c.erase(user,{confirm:b.confirm}));
       const stamps=()=>sellosService({rpc:p.rpc,restaurantId:b.restaurantId,secret:env('TRACKING_SECRET')});   /* C5: dormida salvo SELLOS_TEST */
       if(b.action==='me-sellos')return send(res,await stamps().mine(user));
+      const games=()=>juegosService({rpc:p.rpc,restaurantId:b.restaurantId,secret:env('TRACKING_SECRET')});   /* C6: dormido salvo JUEGOS_TEST */
+      if(b.action==='me-juegos')return send(res,b.event?await games().play(user,{event:b.event,accept:b.accept}):await games().mine(user));
       if(b.action==='customers'){
         if(!user)return send(res,{status:401,ok:false,reason:'session'});
         const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
         const actor={kind:'staff',userId:user.id,orgId:b.restaurantId,roles,mfaAt:user.aal==='aal2'?Date.now():null};
         if(b.sellos){const s=stamps(),op={leer:s.read,poner:s.stamp,canjear:s.redeem}[b.sellos];return send(res,op?await op(actor,b.code):{status:422,ok:false,reason:'sellos'})}
+        if(b.juegos){const g=games(),op={leer:()=>g.read(actor,b.code),entregar:()=>g.give(actor,b.code,b.ticket),ver:()=>g.report(actor,b.game),sortear:()=>g.draw(actor,b.game)}[b.juegos];return send(res,op?await op():{status:422,ok:false,reason:'juegos'})}
         if(b.club)return send(res,await c.club(actor));
         if(b.reactivation)return send(res,await c.reactivation(actor,{days:b.days}));
         return send(res,await c.staffSearch(actor,b.q,{full:b.full===true}));
