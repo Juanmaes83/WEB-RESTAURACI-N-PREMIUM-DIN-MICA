@@ -8,6 +8,8 @@ await recorrer(server,async(p,press,shot)=>{
  await p.getByText('Pausar').waitFor();
  await shot('sonando');
  assert.ok(await audio.evaluate(a=>{window.previous=a;return a.currentTime>0}));
+ await press('English');assert.ok(await audio.evaluate(a=>a===previous&&a.loop&&!a.paused));
+ assert.equal(await p.locator('.disc span').innerText(),'Terrace');await press('Español');
  await press('Salón');
  assert.ok(await p.evaluate(()=>previous.paused&&!previous.hasAttribute('src')));
  assert.ok(await audio.evaluate(a=>a.paused));
