@@ -41,3 +41,6 @@
 /* pantallas bajas: lo fijo no puede tapar la lista */
 @media(max-height:560px){.ev-fijo{position:relative}}
 @media(prefers-reduced-motion:reduce){.cb-ev *{animation:none!important;transition:none!important}}
+/* las mesas (lote 2): dónde se sienta cada uno, igual en las tres páginas */
+.ev-mesas{list-style:none;margin:0;padding:0;display:grid;gap:0}.ev-mesas li{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--raya,#cfc7b7);overflow-wrap:anywhere;break-inside:avoid}.ev-mesas b{font:400 22px/1.15 var(--tit,"Playfair Display",Georgia,serif)}.ev-mesas .ev-alergia{font-size:16px}
+.ev-donde{font-weight:650;overflow-wrap:anywhere}.ev-quien .ev-donde{display:inline-block;margin:6px 0 0;padding:4px 10px;background:#171714;color:#fff}

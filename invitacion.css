@@ -127,3 +127,4 @@
 main.inv{overflow-x:clip}
 /* el foco rodea lo que se escribe, no también su título; «Aún no lo sé» mide lo mismo que las tarjetas; las notas, a la izquierda */
 .inv-papel .inv-f label:has(:is(input[type=text],textarea):focus-visible){outline:none}.inv-plato.luego:has(input:checked){box-shadow:none}.inv-sitios>.cb-nota{justify-self:start;text-align:left}
+.inv-tumesa{display:grid;gap:4px;justify-items:center;padding:16px 20px;border:1px solid var(--marca);background:var(--plano);overflow-wrap:anywhere;text-align:center}.inv-tumesa strong{font:400 34px/1.1 var(--tit);color:var(--acento,inherit)}.inv-tumesa p{margin:0}

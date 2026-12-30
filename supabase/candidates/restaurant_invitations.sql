@@ -19,6 +19,8 @@ create table public.restaurant_invitations (
   capacity integer check (capacity between 1 and 2000),
   status text not null default 'open' check (status in ('open', 'closed')),
   personal_only boolean not null default false,
+  /* las mesas: {n, shown, tables, at}. Solo nombres de mesa y sillas; los datos de cada persona siguen en su respuesta */
+  seating jsonb not null default '{}' check (jsonb_typeof(seating) = 'object' and pg_column_size(seating) < 80000),
   created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
 create index restaurant_invitations_project_idx on public.restaurant_invitations (project_id, event_on desc);
@@ -191,6 +193,36 @@ end $$;
 
 /* ---- el invitado (solo a través del servidor) ---- */
 /* lo que se ve con el enlace: la invitación y, con su llave, la propia respuesta. Nunca cuánta gente viene ni quién */
+/* ---- las mesas (lote 2) ---- */
+/* las mesas de una respuesta, por persona: ["Olivo","Olivo",""]. Quien ya no viene no aparece */
+create function public.restaurant_invitation_tables(p_seating jsonb, p_reply uuid, p_extra integer)
+returns jsonb language sql immutable set search_path = '' as $$
+  select case when p_seating ? 'tables' then (select jsonb_agg(coalesce((select t->>'name' from jsonb_array_elements(p_seating->'tables') t where t->>'id' = split_part(p_seating->'at'->>(p_reply::text || ':' || k), '.', 1)), '') order by k) from generate_series(0, p_extra) k) else '[]'::jsonb end;
+$$;
+/* guarda el plano entero. p_was es la versión que se estaba mirando: si alguien guardó otra antes, no se pisa y se devuelve la que hay */
+create function public.restaurant_invitation_seat(p_project uuid, p_id uuid, p_seating jsonb, p_was integer)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare i public.restaurant_invitations; ahora integer; nuevo jsonb;
+begin
+  if not public.restaurant_invitation_owner(p_project) then return null; end if;
+  select * into i from public.restaurant_invitations where id = p_id and project_id = p_project for update; if not found then return null; end if;
+  ahora := coalesce((i.seating->>'n')::integer, 0);
+  if p_was is distinct from ahora then return jsonb_build_object('error', 'changed', 'seating', i.seating); end if;
+  if p_seating is null or jsonb_typeof(p_seating) <> 'object' or pg_column_size(p_seating) >= 79000 or jsonb_typeof(p_seating->'tables') is distinct from 'array' or jsonb_typeof(p_seating->'at') is distinct from 'object' or jsonb_typeof(p_seating->'shown') is distinct from 'boolean' then return jsonb_build_object('error', 'form'); end if;
+  if jsonb_array_length(p_seating->'tables') > 60 or exists (select 1 from jsonb_array_elements(p_seating->'tables') t where jsonb_typeof(t) <> 'object' or coalesce(t->>'id', '') !~ '^t[a-z0-9]{1,8}$' or char_length(btrim(coalesce(t->>'name', ''))) not between 1 and 40
+      or coalesce(t->>'seats', '') !~ '^\d{1,2}$' or not case t->>'shape' when 'round' then (t->>'seats')::integer between 1 and 14 when 'long' then (t->>'seats')::integer between 1 and 24 else false end)
+     or (select count(*) <> count(distinct t->>'id') from jsonb_array_elements(p_seating->'tables') t) then return jsonb_build_object('error', 'table'); end if;
+  if exists (select 1 from jsonb_each_text(p_seating->'at') a where a.value !~ '^t[a-z0-9]{1,8}\.(0|[1-9]\d?)$' or not exists (select 1 from jsonb_array_elements(p_seating->'tables') t where t->>'id' = split_part(a.value, '.', 1) and split_part(a.value, '.', 2)::integer < (t->>'seats')::integer))
+     or (select count(*) <> count(distinct split_part(value, '.', 1) || '.' || split_part(value, '.', 2)::integer) from jsonb_each_text(p_seating->'at')) then return jsonb_build_object('error', 'seat'); end if;
+  if exists (select 1 from jsonb_object_keys(p_seating->'at') k where k !~ '^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}:(0|[1-9]\d?)$'
+      or not exists (select 1 from public.restaurant_invitation_replies r where r.invitation_id = i.id and r.coming and r.id::text = split_part(k, ':', 1) and split_part(k, ':', 2)::integer <= r.extra)) then return jsonb_build_object('error', 'guest'); end if;
+  nuevo := jsonb_build_object('n', ahora + 1, 'shown', p_seating->'shown', 'at', p_seating->'at', 'tables', (select coalesce(jsonb_agg(jsonb_build_object('id', t->>'id', 'name', btrim(t->>'name'), 'shape', t->>'shape', 'seats', (t->>'seats')::integer) order by n), '[]'::jsonb) from jsonb_array_elements(p_seating->'tables') with ordinality x(t, n)));
+  update public.restaurant_invitations set seating = nuevo, updated_at = now() where id = i.id;
+  return jsonb_build_object('seating', nuevo);
+end $$;
+revoke all on function public.restaurant_invitation_tables(jsonb, uuid, integer), public.restaurant_invitation_seat(uuid, uuid, jsonb, integer) from public, anon, authenticated;
+grant execute on function public.restaurant_invitation_seat(uuid, uuid, jsonb, integer) to authenticated;
+
 create function public.restaurant_invitation_get(p_restaurant uuid, p_id uuid, p_key_hash text default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare i public.restaurant_invitations;
@@ -205,7 +237,7 @@ begin
     'personal', i.personal_only and coalesce(left(p_key_hash,1),'')<>'p' and not exists(select 1 from public.restaurant_invitation_replies where invitation_id=p_id and key_hash=p_key_hash),
     'content', i.content, 'event', i.event_on, 'closes', i.closes_on,
     'open', i.status = 'open' and i.closes_on >= public.restaurant_invitation_today(),
-    'mine', (select jsonb_build_object('name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'guests', r.guests, 'picks', r.picks, 'needs', r.needs, 'ride', r.ride, 'song', r.song) from public.restaurant_invitation_replies r where r.invitation_id = i.id and r.key_hash = p_key_hash));
+    'mine', (select jsonb_build_object('name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'guests', r.guests, 'picks', r.picks, 'needs', r.needs, 'ride', r.ride, 'song', r.song, 'tables', case when r.coming and i.seating->'shown' = 'true'::jsonb then public.restaurant_invitation_tables(i.seating, r.id, r.extra) else '[]'::jsonb end) from public.restaurant_invitation_replies r where r.invitation_id = i.id and r.key_hash = p_key_hash));
 end $$;
 
 create function public.restaurant_invitation_reply(p_restaurant uuid, p_id uuid, p_key_hash text, p_name text, p_coming boolean, p_extra integer, p_diet text, p_consent boolean, p_picks jsonb default '[]',p_guests jsonb default '[]',p_more jsonb default '{}')

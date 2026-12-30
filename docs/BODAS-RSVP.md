@@ -35,6 +35,18 @@ Esto cierra los tres puntos de «Siguiente corte», salvo lo que se dice al fina
 
 Código: `studio-familias.mjs`, `invitacion-pagina.mjs`, `evento-pagina.mjs` (vista `cocina`) y las dos candidatas SQL. Sin comprobar: dispositivos físicos y una base real.
 
+## Lote 2 · Quién se sienta dónde (30/12/2026, en rama, dormido, con el visto bueno visual de Juan)
+- **En el Studio**, dentro de cada invitación: «Las mesas». Se abre a pantalla completa. Se toca a una persona y luego su silla, o se arrastra con el ratón. «Colocar a todos» sienta a cada familia junta y no mueve a quien ya tenía silla.
+- **Nadie ocupa dos sillas ni una silla tiene a dos.** Lo comprueba también la base. Si la silla está ocupada, se cambian el sitio.
+- **Quien cancela o borra su respuesta suelta la silla sola**, y si añade gente, los nuevos salen en «Por sentar».
+- **Avisos:** familia separada, y menor en una mesa sin un adulto suyo. No bloquean: decide el dueño.
+- **Dos personas a la vez:** si otra guardó antes, no se pisa; se enseña lo suyo.
+- **Quién ve qué:** el invitado, solo su mesa y solo si el dueño lo marca. Quien organiza y la puerta, la mesa sin alergias. Cocina, los platos y las alergias por mesa.
+- **Para imprimir:** cartel de la entrada por orden alfabético y hoja de montaje. Ninguna alergia.
+- **Falta:** cartel A3 y en dos idiomas juntos, marcar una versión como revisada, buscador público de mesa (B44) y la ruta hasta la mesa (B63).
+
+Código: `commerce/evento-mesas.mjs` (reglas), `studio-mesas.mjs`, columna `seating` y `restaurant_invitation_seat` en `restaurant_invitations.sql`. Pruebas: `tests/evento-mesas.mjs` y `tests/evento-mesas-e2e.mjs`.
+
 ## Validación reproducible
 Desde la raíz, con las dependencias de [BODAS-PROGRAMA](BODAS-PROGRAMA.md), ejecutar por separado.
 
@@ -47,7 +59,7 @@ FOTOS=../familia VIDEO=../familia/v node --import ./tests/support/local-resource
 PGlite ejecuta SQL y servidor. La prueba de familias usa el servicio y Postgres de verdad, en Chromium y en Safari; solo simula la sesión del dueño y el portapapeles. Quedan la espera real, caída y recuperación de red, concurrencia, CI completa, otros motores y dispositivos físicos.
 
 ## Siguiente corte
-> Hecho en el lote 1, arriba. Queda como registro. Lo siguiente es colocar a la gente en mesas; la llegada ya existe en E2 (`evento.html`, puerta) y se amplía ahí.
+> Hecho en el lote 1, arriba. Queda como registro. Las mesas, en el lote 2. La llegada ya existe en E2 (`evento.html`, puerta) y se amplía ahí.
 
 1. Resolver reemisión sobre la misma unidad sin duplicar plazas, identificación inequívoca en la lista, límites de acompañantes por unidad y modo solo personal que cierre respuestas genéricas. Probar revocación en dos dispositivos y entre eventos del mismo local.
 2. Incorporar el permiso delegado de pareja y la proyección mínima para cocina. Verificar que la API de sala nunca devuelve información privada. No mostrar alergias en Pantalla.
