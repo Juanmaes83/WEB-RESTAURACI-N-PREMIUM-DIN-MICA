@@ -206,6 +206,8 @@ export async function quotes(req,res){
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='salaCarta')return send(res,salaEnabled(process.env,p.body.restaurantId)?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
+    /* V6 · volver a una versión anterior de la web (30/12): dormida salvo VUELTA_ATRAS_TEST; vuelve la base con la sesión de quien pulsa */
+    if(p.body.action==='versiones-status')return send(res,{status:200,ok:true,enabled:moduleOn('VUELTA_ATRAS_TEST',p.body.restaurantId)});
     /* Celebraciones (28/12, lote D): el libro privado y el presupuesto de una fiesta; dormidas salvo CELEBRACIONES_TEST, nunca en Producción */
     if(p.body.action==='celebraciones-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled(process.env,p.body.restaurantId)});
     if(CELEBRACIONES.includes(p.body.action))return send(res,celebracionesEnabled(process.env,p.body.restaurantId)?await celebraciones({rpc:p.rpc},p.body.restaurantId,p.body):{status:404,ok:false,reason:'celebraciones'});
