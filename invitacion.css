@@ -98,3 +98,19 @@
 .inv-preguntas{border-block:1px solid currentColor}
 .inv-preguntas summary{min-height:48px;padding:14px 0;cursor:pointer;font-weight:600}
 .inv-preguntas p{white-space:pre-line;line-height:1.65}
+/* Reservar sitio al RSVP en la portada de jardín con programa. */
+.e-jardin .inv-portada:has(.inv-confirmar) .inv-foto{height:min(29svh,320px);width:min(68%,32svh);margin-bottom:-44px}
+.e-jardin .inv-portada:has(.inv-confirmar) .inv-foto small{bottom:52px}
+.e-jardin .inv-portada:has(.inv-confirmar) .inv-rama{width:min(94%,44svh)}
+.e-jardin .inv-tarjeta:has(.inv-confirmar){gap:8px}
+@media (max-width:480px){
+  .e-jardin .inv-tarjeta:has(.inv-confirmar) h1{font-size:clamp(29px,8.5vw,36px)}
+}
+@media (min-width:961px){
+  .e-jardin .inv-portada:has(.inv-confirmar){padding-block:18px}
+  .e-jardin .inv-tarjeta:has(.inv-confirmar) h1{font-size:clamp(36px,5.2svh,54px)}
+}
+@media (max-width:360px){
+  .e-jardin .inv-portada:has(.inv-confirmar) .inv-foto{height:25svh}
+  .e-jardin .inv-portada:has(.inv-confirmar) .inv-rama{width:37svh}
+}

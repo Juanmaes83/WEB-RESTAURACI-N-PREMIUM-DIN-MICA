@@ -26,6 +26,7 @@ try{
       await current.waitFor();
       assert.match(await current.textContent(),/Bienvenida/);
       await shot('portada');
+      const boton=await p.locator('.inv-confirmar').boundingBox();assert.ok(boton.y+boton.height<=height,JSON.stringify(boton));
       await p.locator('.inv-confirmar').click();
       assert.equal(await p.evaluate(()=>document.activeElement.name),'coming');
       await p.fill('[name=name]','Ensayo');
