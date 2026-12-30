@@ -86,7 +86,7 @@ Por orden y de una en una.
 | **C5** | **Tarjeta de sellos. Fusionada y dormida** (29/12, #419), encima del libro de puntos que ya existe (`reward_moves`). Ver `TARJETA-DE-SELLOS.md` | Falta: tu visto bueno en la página de ensayo, V17 y una prueba con dos móviles de verdad | El canje se comprueba en el servidor: hecho |
 | **C6** | **Sorteo, ruleta y rasca y gana. Aprobados por Juan y dormidos** (29/12, `JUEGOS_TEST`). El servidor sortea; el dibujo no decide nada. Ver [`JUEGOS-DEL-CLUB.md`](JUEGOS-DEL-CLUB.md) | Falta: el visto bueno de la gestoría y aplicar su tabla en la base de ensayo | Dormido. No se enciende sin la gestoría |
 | **C7** | Recordatorio de reserva y señal por no presentarse, con envío y cobro simulados | Reglas de la señal hechas. Falta el recordatorio | Cancelar una reserva quita su recordatorio |
-| **C8** | Lector de cartas (tesseract.js) servido desde casa | Sin empezar | No pide nada a jsDelivr |
+| **C8** | **Lector de cartas (tesseract.js) servido desde casa. Hecho, en borrador** (30/12). También lee la etiqueta de la botella. Si se corta la red a mitad, ahora avisa; antes se quedaba pensando | Falta: fusionar y una foto con un móvil de verdad | No pide nada a jsDelivr |
 | **C9** | Pedir desde la mesa (M09): código y base de ensayo | Sin empezar | El pedido llega a cocina con su mesa |
 | **C10** | Franja horaria, entrega y canje de puntos en el pago | Sin empezar | El importe lo calcula el servidor |
 | **C11** | Compartir una tarjeta de la web como imagen para historias y WhatsApp | Sin empezar | Sale una imagen lista desde el móvil |

@@ -2,7 +2,7 @@ name: M04 · alta desde la carta
 # Modelo puro commerce/menu-draft.mjs (del texto de la carta a un borrador revisable) y su pantalla de
 # revisión en el Studio (commerce/menu-draft-studio.mjs, panel Pedido con ?tienda=ensayo, o en el Studio normal con
 # M04_TEST, nunca en Producción) y el lector de la foto (commerce/menu-ocr.mjs, tesseract.js; aquí con un lector falso).
-# Datos ficticios, sin red. La calidad real del lector se mide en local: tests/m04-ocr-real.mjs (no va en CI).
+# Datos ficticios, sin red. El lector de verdad, desde vendor/tesseract y sin red: tests/m04-lector-en-casa-e2e.mjs, también en Safari.
 # Banco SINTÉTICO de cartas (assets/m04-cartas/, Higgsfield gpt_image_2, 26/12): aquí se usa la lectura real grabada en local
 # (tests/fixtures/m04-cartas/, tests/m04-banco-medir.mjs) contra un umbral medido; no son cartas reales.
 on:
@@ -12,6 +12,7 @@ on:
       - 'commerce/allergens.mjs'
       - 'commerce/menu-draft-studio.mjs'
       - 'commerce/menu-ocr.mjs'
+      - 'vendor/tesseract/**'
       - 'class4-runtime-guard.js'
       - 'server/commerce-http.mjs'
       - 'commerce/catalog.mjs'
@@ -67,7 +68,9 @@ jobs:
       - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
       - run: |
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          # en Chromium las bibliotecas ya vienen en la máquina: si la réplica de Ubuntu va lenta, no se espera
+          timeout 150 npx playwright install-deps chromium || echo "::warning::sin las tipografías extra del sistema"
       - name: M04 · pantalla de revisión en el Studio
         run: QA_DIR=qa-m04 node tests/m04-revision-studio-e2e.mjs
       - name: M04 · lector de la foto y acceso sin ?tienda=ensayo
@@ -83,3 +86,40 @@ jobs:
           path: qa-m04/
           retention-days: 7
           if-no-files-found: ignore
+
+  lector-en-casa:
+    name: lector en casa (${{ matrix.parte }})
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: chromium, maquina: ubuntu-24.04, motor: chromium}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit}
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - run: npm install --no-save --ignore-scripts playwright@1.55.0
+      - run: npx playwright install ${{ matrix.motor }}
+      - name: El lector de verdad, sin red
+        run: MOTOR=${{ matrix.motor }} node tests/m04-lector-en-casa-e2e.mjs

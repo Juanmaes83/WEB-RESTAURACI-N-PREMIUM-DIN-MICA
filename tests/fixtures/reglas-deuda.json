@@ -304,9 +304,6 @@
    "video-platos.html": 1,
    "video-platos.js": 1
   },
-  "de-fuera": {
-   "commerce/menu-ocr.mjs": 1
-  },
   "movimiento": {
    "app-v3.js": 1,
    "class27-staged-plating-studio.js": 1,
@@ -484,7 +481,6 @@
    ".github/workflows/kinetic-product-selector-clean-port.yml": 1,
    ".github/workflows/m03-hoja-escaneos.yml": 1,
    ".github/workflows/m03-qr.yml": 1,
-   ".github/workflows/m04-borrador.yml": 1,
    ".github/workflows/m06-alta-qr.yml": 1,
    ".github/workflows/m12-respuestas.yml": 1,
    ".github/workflows/m13-configurador.yml": 1,
@@ -584,7 +580,6 @@
    ".github/workflows/kinetic-product-selector-clean-port.yml": 1,
    ".github/workflows/m03-hoja-escaneos.yml": 1,
    ".github/workflows/m03-qr.yml": 1,
-   ".github/workflows/m04-borrador.yml": 1,
    ".github/workflows/m06-alta-qr.yml": 1,
    ".github/workflows/m12-respuestas.yml": 1,
    ".github/workflows/m13-configurador.yml": 1,
