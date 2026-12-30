@@ -114,14 +114,15 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 2 | ~~**C9, pedir desde la mesa** (#480)~~ | Fusionada dormida el 30/12 | Nada |
 | 3 | ~~**EX13 y Memory Maker** (#481)~~ | Fusionada dormida el 30/12 | Nada |
 | 4 | ~~**EX06, EX08, EX11 y EX12** (#482)~~ | Fusionadas dormidas el 30/12. [Informe](AUDITORIA-CODEX-SEGUNDA-PARTE.md) | Nada |
-| 5 | **Bodas: programa y respuesta por familia** (#477 y #479) | Auditadas: piden cambios. **Las termina Claude**, cuando Codex haya subido lo suyo | Corregirlas (lista en `docs/auditoria-bodas`) e integrarlas dentro del taller de la E1 |
+| 5 | ~~**Bodas: programa y respuesta por familia** (#477 y #479)~~ | Corregidas y fusionadas dormidas el 30/12 dentro de la #487 | Nada |
+| 6 | **Bodas: las mesas** (`clientes/bodas-mesas`) | Con el visto bueno visual de Juan. PR abierta | Que termine en verde y se fusiona dormida |
 
 ### 4.2 Tanda 1 · Lo que está a medias
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
 | ~~**V6 + V14**~~ | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Fusionado dormido** (30/12, #484), con el sí de Juan: tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Falta aplicar la tabla y ensayar con una copia real, con su sí |
-| **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: hecho en borrador y dormido** (`LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
+| **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: en `main`, en borrador y dormido** (#488, `LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
 | **C10** | Franja horaria, entrega y canje de puntos al pagar | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba |
 | **C38** | Que quien entra al club por el QR sume puntos y visitas | `reward_moves`, sellos y pedidos | Un socio del QR ve subir sus puntos y sus visitas. «Marcado a Fuego» deja de ser vista previa |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |
@@ -153,14 +154,14 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 **Relevo de Codex (30/12, recibido).** Bodas lo sigue Claude desde `06e70736` (#479). Fuentes: `BODAS-RSVP.md` y `BODAS-PROGRAMA.md` en esa rama, y `BODAS-86.md` en `docs/bodas-86`. Las ideas 9, 10 y 11 están **a medias**:
 
 - Hecho por Codex, en ensayo: enlace por familia que se puede retirar, confirmar y cambiar, acompañantes con nombre, alergias por persona con permiso, panel de pendientes y consulta cada 30 segundos. Dice 17 comprobaciones de PostgreSQL y dos recorridos en Chromium. Sin probar en Safari.
-- ~~Falta 1: que una familia no cuente dos veces, reemitir un enlace, tope por familia y cerrar las respuestas sin enlace propio.~~ Hecha en `clientes/bodas-lote1`.
+- ~~Falta 1: que una familia no cuente dos veces, reemitir un enlace, tope por familia y cerrar las respuestas sin enlace propio.~~ Hecha, en `main` y dormida (#487).
 - ~~Falta 2: la pareja y la cocina.~~ Hecha ampliando los enlaces de E2.
 - ~~Falta 3: menores, cuidados, autobús, canción y borrador.~~ Hecha. **Falta que Juan la vea en imágenes y su PR.** Las alergias y los datos de menores, con la asesoría antes de encender.
 - Después: mesas y llegada. La llegada sin cobertura **ya está hecha en E2**.
 
 **Orden:**
 
-1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ Construido en `clientes/bodas-lote1` (30/12), dormido.
+1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: B04, B08, B12, B13, B36, B37 y B38.
 3. Mesas y llegada, encima de E2: B27, B28, B29, B43 a B48, B51, B52 y B63.
 4. Fotos y recuerdos, con el motor de E5: B17 a B24, B39, B40, B42 y B54 a B59.
@@ -433,6 +434,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #487 (`62d8f480`), Bodas, lote 1: un enlace por familia, programa y hoja de cocina. Dormida y con el sí de Juan. 85 comprobaciones en verde. Antes de encender: abogado para alergias y menores, y sus tablas | 22:32 UTC, versión `62d8f480`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
+| 30/12 | #488 (`5dbad6e9`), V4, los textos legales en borrador. Dormida y con el sí de Juan. 217 comprobaciones en verde. Faltan los nueve datos y el abogado | 22:28 UTC, versión `5dbad6e9`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #486 (`51fc54c5`), V4, las letras servidas desde casa. **Cambia la web pública**, con el sí de Juan. 201 comprobaciones en verde; una de Celebraciones se repitió con su permiso, sin saber la causa del primer fallo. El carril de platos sigue pidiendo las suyas a Google | 21:50 UTC, versión `51fc54c5`: lista, sirve las letras y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #485 (`598e82df`), C43, un QR para cada plato. Dormida y con el sí de Juan. 224 comprobaciones en verde. Falta probar un cartel impreso con un móvil | 21:22 UTC, versión `598e82df`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #484 (`19e9a8c0`), V6 y V14, volver a una versión anterior de la web. Dormida y con el sí de Juan. 230 comprobaciones en verde. Su tabla sigue sin aplicar | 20:49 UTC, versión `19e9a8c0`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
@@ -700,7 +703,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | E1 Un evento, un enlace | ✅ #478, fusionada dormida | Nada |
 | E2 y E3 | 🔶 en `main`, dormidas | Ver 4.3 |
 | E4 y E5 | ⬜ | Sorteo entre asistentes y cámara |
-| Bodas, 86 ideas | 🔶 | 33 tenían base, 1 en ensayo y 52 no existían en el recuento del plan. #477 y #479 piden cambios |
+| Bodas, 86 ideas | 🔶 | 33 tenían base, 1 en ensayo y 52 no existían en el recuento del plan. El lote 1 está en `main`, dormido (#487) |
 
 ### 13.6 Ramas sueltas
 
@@ -712,7 +715,7 @@ Se han comparado las 63 referencias que no están en la punta de la cola. Se bus
 | `feat/reservations-prepaid-pricing` | Lo mismo y una página de tarifas | Material para V7. No fusionar |
 | `codex/dominios-01-02-ensayo` | Compra, renovación y margen de dominios: 32 archivos | Material para M21 |
 | `claude/ficha-61-ambiente-sonoro` | Sonido ambiente completo, con pruebas | Aparcada por Juan |
-| `clientes/bodas-programa` y `clientes/bodas-rsvp` | Programa del día y respuesta por familia | Las termina Claude (4.1 y 4.4) |
+| `clientes/bodas-programa` y `clientes/bodas-rsvp` | Programa del día y respuesta por familia | Ya van dentro de la #487. Juan decide si se cierran |
 | `clientes/bodas-b01` y `clientes/bodas-b02` | Primera versión, ya superada | Juan decide si se cierran |
 | `codex/02-sesiones-revocacion` | Una prueba de permisos con sesiones anónimas | **Rescatar** la prueba |
 | `codex/03-consistencia-copia` | Una prueba de que restaurar un local no toca a otro | **Rescatar** la prueba |
