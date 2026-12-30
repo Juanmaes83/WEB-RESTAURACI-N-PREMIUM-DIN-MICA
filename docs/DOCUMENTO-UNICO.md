@@ -28,7 +28,7 @@
 **Abierto ahora en GitHub, y en este orden (30/12):**
 
 1. **Acciones, 20 fichas (#456).** **Fusionada el 30/12, dormida** (`558eaeba`). Las PR #425 a #447 son sus piezas sueltas: ya van dentro.
-2. **Juegos con tu carta (C35), con las piezas de Codex (#457 a #471).** Nueve juegos integrados y dormidos (`EXPERIENCIAS_TEST`). Juan autorizó el 30/12 integrarlos apagados si estaban bien. Visto bueno visual de Juan el 30/12.
+2. **Juegos con tu carta (C35), con las piezas de Codex (#457 a #471).** **Fusionada el 30/12, dormida** (`79257485`, #473). Nueve juegos, con el visto bueno visual de Juan.
 3. **E1, un evento con un solo enlace.** Juan rechazó el primer diseño. El segundo tiene su visto bueno visual (30/12). Se fusiona dormida, en verde y detrás de la #473.
 4. **C9, pedir desde la mesa.** Construida y con el visto bueno visual. Va detrás de la E1.
 5. **#474 (Memory Maker y EX13), auditada y apta:** se integra dormida detrás de #473. **Sin auditar:** #475 (Bodas B01, hecha sobre el diseño antiguo de la E1).
@@ -120,6 +120,13 @@ Por orden y de una en una.
 | **C34** | **Grupos y eventos — La casa llena**, en cinco lotes. **E1 construida** (30/12): un evento, un enlace y un QR, con plantillas y menú | E1: verde y fusión dormida. E2 a E5 necesitan su sí. Ver [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md) | Un evento de prueba completo con un solo enlace |
 | **C35** | **Experiencias de Codex (EX01–EX12), conectadas a la carta** (decisión de Juan, 30/12). Cada una vale como juego y de verdad: lleva a platos y menús reales, con precio y alérgenos. Ver [`JUEGOS-CON-TU-CARTA.md`](JUEGOS-CON-TU-CARTA.md) | **Primera parte construida y dormida** (`EXPERIENCIAS_TEST`): nueve juegos con seis piezas (EX01 a EX05 y EX07), en la web, en el QR de la mesa y en el Studio. Visto bueno visual de Juan (30/12). Falta: un móvil real y la segunda parte (EX06 y EX08 a EX12), con su diseño aprobado por Juan en imágenes (30/12) y sin auditar. EX09 necesita que Juan aclare de dónde viene la música | Las doce dentro, apagadas, cada una con su sitio en el Studio |
 | **C36** | **Segunda generación de Codex (EX13–EX36)**, con Memory Maker y Table Connect (misión de Juan, 30/12). Codex construye en `labs/`; Claude audita e integra. Acuerdos: [`COORDINACION-EX13-EX36.md`](COORDINACION-EX13-EX36.md) | Memory Maker y EX13, «La portada de tu noche» (#474): **auditada, APTO PARA INTEGRACIÓN** en `60c464eb` ([auditoría](AUDITORIA-EX13.md)). **Conectada y dormida** en `experiencias/ex13-integrada`, detrás de la C9. Un cierre que fallaba, corregido (ver la auditoría). Visto bueno visual de Juan a las tres portadas (30/12). Table Connect espera una sola sesión de mesa, común con la C9 | Cada pieza, auditada con su SHA e integrada dormida |
+| **C37** | Rescatar dos pruebas que solo están en ramas: permisos con sesiones anónimas (`codex/02-sesiones-revocacion`) y que restaurar un local no toque a otro (`codex/03-consistencia-copia`) | Vistas el 30/12 al comparar las ramas | Corren en `main` |
+| **C38** | **El club cuenta poco.** Quien se apunta por el QR no suma puntos, y no se cuentan visitas: por eso «Marcado a Fuego» es solo una vista previa | Sin empezar. Con la base en memoria se puede hacer dormido | Un socio del QR ve subir sus puntos y sus visitas |
+| **C39** | Lo que queda de M09: estado separado de barra y cocina, y permiso para guardar el historial | El permiso lo decide Juan con el abogado | El cliente ve cada parte de su pedido |
+| **C40** | Terminar Acciones: conexión real con redes, reloj de la cola, borrado por plazo y freno a altas y mensajes abusivos | El freno y el borrado se pueden hacer ya. Redes y reloj, con J5 y su sí | Se puede abrir la participación al público |
+| **C41** | **Bodas: 86 ideas.** En el recuento del plan, 33 tenían base, 1 en ensayo y 52 no existían. #477 y #479 piden cambios; #475 y #476 están superadas | Codex corrige. Juan decide si se cierran #475 y #476, y qué ideas entran. Lista en el [mapa](MAPA-INTEGRACION-30-12.md) | Cada idea, hecha o descartada |
+| **C42** | EX14 a EX36, Table Connect y LAB01 a LAB05 | Sin construir. Las hace Codex; Claude audita e integra | Cada pieza, integrada o descartada |
+| **C43** | QR propio de cada plato (ficha 08). Hoy hay QR de carta y de mesa | Sin empezar | El QR de un plato lo abre, y no caduca al cambiar el precio |
 | **C26** | **Publicar en redes y WhatsApp desde el Studio** (pedido por Juan el 29/12). Una sola sección en «Clientes», en cuatro piezas: ver [`PLAN-STUDIO.md`](PLAN-STUDIO.md), «Publicar en redes» | **Piezas A, B y C fusionadas y dormidas** (29/12, #422, `PUBLICAR_REDES_TEST`): ver [`PUBLICAR-EN-REDES.md`](PUBLICAR-EN-REDES.md). Visto bueno visual de Juan, en imágenes (30/12). Falta: la pieza D (publicar solo), que pide cuentas de empresa (J5) | El dueño prepara una publicación con su foto o su vídeo, la deja en el calendario y la publica sin salir a buscar el archivo |
 | **C27** | **Que «Publicar» no confunda.** El botón negro de arriba publica la web. Con las redes al lado, tiene que decirlo: «Publicar mi web» | **Hecho y fusionado** (#422), dentro del Studio por zonas, dormido (29/12) | Nadie publica la web creyendo que sube un vídeo |
 | **EX13** | **La portada de tu noche, y el motor Memory Maker** (30/12). El cliente pone su foto y sale en la portada de la revista del restaurante, en historia (1080 × 1920) y publicación (1080 × 1350). El motor sirve para otras piezas (EX15, EX29) | **Construida y sin conectar a nada**, en PR en borrador (rama `experiencias/ex13-portada`). Probada en Chromium y WebKit. Falta: el visto bueno visual de Juan, un móvil real y conectarla a `experiencias.html` con `EXPERIENCIAS_TEST`. Cómo: [`labs/portada-noche/README.md`](../labs/portada-noche/README.md) | El cliente se lleva su portada, y su foto no sale del móvil |
@@ -153,6 +160,8 @@ Por orden y de una en una.
 | **J8** | Si «lanzado» es la meta 1 | Sí |
 | **J9** | Canvas de marketing: zona y tipo de local. Va en privado, nunca aquí | Después de V1 |
 | **J10** | Fotos por tipo de local para los ejemplos. Hoy varios comparten las mismas | Con las fotos del piloto |
+| **J11** | Mesa que pide ayuda (M08): cómo se entera el camarero. Hoy es un panel que se refresca cada 15 segundos | Sonido en el Studio del móvil |
+| **J12** | Continuidad de E2 a E5, Codex EX09 y EX10, y si el asistente del equipo (FS19) se hace | E2 y E3, sí. EX09 y EX10, guardadas. FS19, tras el piloto |
 
 ### 4.4 Qué avanza sin Juan y qué lo espera
 
@@ -209,12 +218,12 @@ Seis interruptores más no van por local: Atención 24/7, portada comercial, pá
 
 ## 7. Meta 3: el plan grande
 
-Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. Muchas han avanzado desde entonces con otro nombre: el QR es M03, las reservas M17, la espera C05, la señal C06, el informe semanal M20 y el NFC M15. **La auditoría no se ha repetido entera.** Esto es lo que sigue sin una pieza propia.
+Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. **Revisadas otra vez contra el código el 30/12:** 36 hechas (a la vista, dormidas o en la cola), 12 a medias, 21 sin construir y 1 descartada. Una por una, junto con piedras, olas, fases, bloques y ramas, en el [mapa de integración](MAPA-INTEGRACION-30-12.md). La tabla de abajo es lo que sigue sin una pieza propia.
 
 | Grupo | Fichas | Propuesta |
 |---|---|---|
 | Accesibilidad | 19 braille y 20 lengua de signos | Con un local que lo pida y personas que lo usen |
-| Sala | 36 guía privada, 38 terraza y tiempo, 39 ritmo de cocina, 42 extras, 44 entradas de eventos, 60 pagar a medias y propina, y 63 vista desde la mesa | Tras el piloto |
+| Sala | 23 llegada con asignación de mesa, 30 recuerdo de la degustación, 36 guía privada, 38 terraza y tiempo, 39 ritmo de cocina, 42 extras, 44 entradas de eventos, 60 pagar a medias y propina, y 63 vista desde la mesa | Tras el piloto |
 | Cocina y costes | 57 compras y mermas, 58 coste por plato, 59 previsión, 66 seguridad alimentaria, 67 sensores y 68 turnos y fichaje | La 58, la primera: es la que más dinero ahorra a un local. Necesita el TPV |
 | Vender más | 34 campañas, 43 bonos regalo, 47 ficha de Google, 49 boletines, 51 referidos y M11 captación | Los bonos, después de la gestoría. M11, tras el piloto |
 | Automatizar | 55 flujos internos, 62 música en sala, 64 asistente (FS19) y 65 voz para reservas | Sin decidir |
@@ -256,6 +265,7 @@ Mientras Juan resuelve V1, V2, V5 y J1, Claude termina lo abierto (apartado 1), 
 |---|---|
 | Qué hay hecho, módulo a módulo, y los fallos que no hay que repetir | [`HANDOFF-29-12.md`](HANDOFF-29-12.md), puntos 3, 7 y 8 |
 | Instalar, trabajar una pieza, guardar imágenes, aspecto de la plataforma | [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md), puntos 4 a 9 |
+| Qué está integrado y qué no: piedras, olas, fases, bloques, fichas y ramas | [`MAPA-INTEGRACION-30-12.md`](MAPA-INTEGRACION-30-12.md) |
 | Encender un módulo en un local | [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md) |
 | Producción, variables y pruebas del 21/12 | [`M01-PRODUCCION.md`](M01-PRODUCCION.md) |
 | Legal, Stripe, dominio y WhatsApp paso a paso | [`CHECKLIST-LANZAMIENTO-23-12.md`](CHECKLIST-LANZAMIENTO-23-12.md) |
@@ -270,6 +280,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #473 (`79257485`), C35, juegos con tu carta. Dormida y con el sí de Juan. 234 comprobaciones en verde | 16:28 UTC, versión `79257485`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #456 (`558eaeba`), C30, Acciones: las 20 fichas (AR01 a AR20). Dormida y con el sí de Juan. 226 comprobaciones en verde | 14:53 UTC, versión `558eaeba`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #472 (`cec0be6e`), C33, confirmar asistencia en un enlace. Dormida y con el sí de Juan. 94 comprobaciones en verde | 12:10 UTC, versión `cec0be6e`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #468 (`69577d8d`), C32, informe gratuito del local. Dormida y con el sí de Juan. 73 comprobaciones en verde | 11:48 UTC, versión `69577d8d`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
