@@ -3,6 +3,8 @@
    Dormido salvo CELEBRACIONES_TEST. No envía nada: el enlace lo comparte quien organiza. Ver docs/INVITACIONES.md */
 import {awake as enabled,h} from './celebraciones-api.mjs';
 import {MAX_OPTIONS,contentFrom,dayText,isDay,summary,tally} from './commerce/invitacion.mjs';
+import {horario} from './commerce/programa-evento.mjs';
+import {avisos} from './invitacion-programa.mjs';
 import {EN as EN2,TIPO,letras,mini,taller} from './studio-invitacion-taller.mjs';
 import {templatesFrom} from './commerce/configurator.mjs';
 export {enabled};
@@ -48,6 +50,8 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
     if(busy)return;const cap=String(D.capacity).trim(),n=Number(cap),mal=(k,c,v,sel)=>{ir(c,sel);tell(k,v)};
     if(!D.title.trim())return mal('Escribe qué se celebra.','title');if(!isDay(D.event)||(!D.id&&D.event<today()))return mal('Elige un día que no haya pasado.','event');
     if(!isDay(D.closes)||D.closes>D.event)return mal('El último día para contestar no puede ser después de la celebración.','closes');if(cap&&(!Number.isInteger(n)||n<1||n>2000))return mal('Escribe un número de personas entre 1 y 2000.','capacity');
+    const check=horario(D,D.event);
+    if(check.error)return mal(avisos[check.error],'event',null,check.error==='zona'?'[data-inv=zona]':'[data-momento="'+check.indice+'"] input');
     for(const [i,a] of elegir().entries()){const f=new Set(a.options.map(o=>o.label.trim().toLowerCase()));if(!a.label.trim())return mal('Cada apartado necesita un nombre y al menos dos platos.','platos',null,`[data-inv-aparte="${i}"]`);if(f.size<2)return mal('Cada apartado necesita un nombre y al menos dos platos.','platos',null,`[data-inv-platos="${i}"] input`);if(f.size>MAX_OPTIONS)return mal('Como mucho, {n} platos por apartado.','platos',{n:MAX_OPTIONS})}
     busy=true;tell('Guardando…');try{const s=await rpc('save',{p_id:D.id,p_content:contentFrom({...D,choose:elegir()}),p_event:D.event,p_closes:D.closes,p_capacity:cap?n:null});if(!s||s.error)throw 0;const id=s.id;D=null;busy=false;fuera();say='Invitación guardada. Copia el enlace y compártelo.';await load();box.querySelector(`[data-inv-copia="${id}"]`)?.focus()}
     catch{busy=false;tell('No se pudo guardar. Lo que has escrito sigue aquí: prueba otra vez.')}

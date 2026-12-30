@@ -51,11 +51,44 @@ $$;
 create function public.restaurant_invitation_save(p_project uuid, p_content jsonb, p_event date, p_closes date, p_capacity integer default null, p_id uuid default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare i public.restaurant_invitations;
+  a jsonb; z text; k text; ids text[] := '{}';
+  wall timestamp; prev_start timestamp; prev_end timestamp;
 begin
   if not public.restaurant_invitation_owner(p_project) then return null; end if;
   if p_content is null or jsonb_typeof(p_content) <> 'object' or pg_column_size(p_content) >= 16000 or btrim(coalesce(p_content->>'title', '')) = '' then return jsonb_build_object('error', 'content'); end if;
   if p_event is null or p_closes is null or p_closes > p_event or p_event > public.restaurant_invitation_today() + 1100 or (p_id is null and p_event < public.restaurant_invitation_today()) then return jsonb_build_object('error', 'date'); end if;
   if p_capacity is not null and p_capacity not between 1 and 2000 then return jsonb_build_object('error', 'capacity'); end if;
+  -- Validar también las escrituras directas por RPC. El fin es exclusivo.
+  if p_content ? 'actos' then
+    if jsonb_typeof(p_content->'actos') <> 'array' then return '{"error":"programa"}'::jsonb; end if;
+    if jsonb_array_length(p_content->'actos') > 12 then return '{"error":"programa"}'::jsonb; end if;
+    z := p_content->>'zona';
+    if jsonb_array_length(p_content->'actos') > 0 and not exists
+      (select 1 from pg_catalog.pg_timezone_names where name = z and length(z) <= 64)
+    then return '{"error":"programa"}'::jsonb; end if;
+    for a in select value from jsonb_array_elements(p_content->'actos') loop
+      if jsonb_typeof(a) <> 'object' or coalesce(a->>'id','') !~ '^[A-Za-z0-9-]{1,40}$'
+        or (a->>'id') = any(ids) or coalesce(a->'dia','null') not in ('0'::jsonb,'1'::jsonb)
+        or jsonb_typeof(a->'titulo') is distinct from 'string' or (a->>'titulo') !~ '[^[:space:]]'
+        or length(a->>'titulo') > 64 or length(a->>'lugar') > 80 or length(a->>'nota') > 120
+        or coalesce(a->>'inicio','') = ''
+      then return '{"error":"programa"}'::jsonb; end if;
+      ids := array_append(ids,a->>'id');
+      foreach k in array array['inicio','fin'] loop
+        if k='fin' and coalesce(a->>k,'')='' then continue; end if;
+        if (a->>k) !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then return '{"error":"programa"}'::jsonb; end if;
+        wall := (p_event + (a->>'dia')::int) + (a->>k)::time;
+        -- Una hora saltada no vuelve al mismo minuto. Una repetida admite dos instantes.
+        if ((wall at time zone z) at time zone z) <> wall or exists (
+          select 1 from (values (interval '-24 hours'),(interval '24 hours')) as dif(delta)
+          where ((((wall+delta) at time zone z)-delta) at time zone z) = wall
+            and ((wall+delta) at time zone z)-delta <> (wall at time zone z)
+        ) then return '{"error":"programa"}'::jsonb; end if;
+        if wall <= prev_start or wall < prev_end then return '{"error":"programa"}'::jsonb; end if;
+        if k='inicio' then prev_start := wall; else prev_end := wall; end if;
+      end loop;
+    end loop;
+  end if;
   if p_id is null then
     /* de una en una por local: si no, dos a la vez se saltarían el tope */
     perform 1 from public.restaurant_projects where id = p_project for update;

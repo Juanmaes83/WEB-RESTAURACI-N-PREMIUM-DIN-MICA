@@ -82,3 +82,35 @@
 /* en pantallas anchas y bajas, el nombre de la fiesta siempre se ve sin bajar */
 @media(min-width:861px){.inv-portada{padding-block:clamp(16px,3svh,56px)}.inv-tarjeta h1{font-size:min(5.2vw,8.4svh,68px)}.e-cartel .inv-foto{height:36svh}.e-cartel .inv-tarjeta h1{font-size:min(6.4vw,10svh,104px)}.e-cartel .inv-dia b{font-size:min(8vw,11svh,96px)}.e-jardin .inv-foto{height:37svh;width:min(60%,38svh);margin-bottom:-46px}.e-jardin .inv-rama{width:min(100%,54svh)}.e-jardin .inv-foto small{bottom:58px}.e-jardin .inv-portada{gap:12px}.e-jardin .inv-tarjeta{gap:8px}.e-jardin .inv-tarjeta h1{font-size:min(4.6vw,6.8svh,60px)}.e-mantel .inv-foto{height:25svh}.e-mantel .inv-tarjeta{gap:9px;padding-block:20px}.e-mantel .inv-tarjeta h1{font-size:min(4.4vw,6.8svh,56px)}.inv-dia b{font-size:min(7vw,9svh,84px)}}
 .inv-plato.tapado>img{padding:16px;opacity:.9}
+
+/* B03 · programa y acceso directo en los cinco estilos de E1 */
+.inv .inv-confirmar{background:var(--marca);color:var(--sobre-marca);border:1px solid currentColor;font:600 16px/1.3 system-ui;min-height:48px;padding:12px 20px;margin-top:18px;cursor:pointer}
+.inv .inv-confirmar:focus-visible,.inv-preguntas summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.inv-programa,.inv-preguntas{min-width:0;overflow-wrap:anywhere}
+.inv-programa h2{font-size:clamp(25px,3vw,34px);margin-bottom:6px}
+.inv-horas{list-style:none;padding:0;margin:15px 0 0}
+.inv-horas li{display:grid;grid-template-columns: minmax(75px,30%) minmax(0,1fr);gap:10px;border-top:1px solid currentColor;padding:16px 8px;line-height:1.45}
+.inv-horas :is(time,span,b,strong,small,em){display:block;font-size:16px}
+.inv-horas time{font-variant-numeric:tabular-nums}
+.inv-horas strong{letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.inv-horas li[aria-current]{background:var(--marca);color:var(--sobre-marca)}
+.inv-horas li[data-fase=pasado] b{font-weight:400}
+.inv-preguntas{border-block:1px solid currentColor}
+.inv-preguntas summary{min-height:48px;padding:14px 0;cursor:pointer;font-weight:600}
+.inv-preguntas p{white-space:pre-line;line-height:1.65}
+/* Reservar sitio al RSVP en la portada de jardín con programa. */
+.e-jardin .inv-portada:has(.inv-confirmar) .inv-foto{height:min(29svh,320px);width:min(68%,32svh);margin-bottom:-44px}
+.e-jardin .inv-portada:has(.inv-confirmar) .inv-foto small{bottom:52px}
+.e-jardin .inv-portada:has(.inv-confirmar) .inv-rama{width:min(94%,44svh)}
+.e-jardin .inv-tarjeta:has(.inv-confirmar){gap:8px}
+@media (max-width:480px){
+  .e-jardin .inv-tarjeta:has(.inv-confirmar) h1{font-size:clamp(29px,8.5vw,36px)}
+}
+@media (min-width:961px){
+  .e-jardin .inv-portada:has(.inv-confirmar){padding-block:18px}
+  .e-jardin .inv-tarjeta:has(.inv-confirmar) h1{font-size:clamp(36px,5.2svh,54px)}
+}
+@media (max-width:360px){
+  .e-jardin .inv-portada:has(.inv-confirmar) .inv-foto{height:25svh}
+  .e-jardin .inv-portada:has(.inv-confirmar) .inv-rama{width:37svh}
+}

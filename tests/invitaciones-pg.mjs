@@ -29,6 +29,26 @@ await ok('el dueño la guarda; otro dueño, un anónimo y la tabla a pelo, no',a
   const a={p_project:R1,p_content:C,p_event:D30,p_closes:D20,p_capacity:5};id=(await own(OWNER,'save',a)).id;assert.ok(id);assert.equal(await own(OTHER,'save',a),null);assert.equal(await own(OWNER,'save',a,true),null);assert.equal(await own(OTHER,'list',{p_project:R1}),null);assert.equal(await own(OTHER,'manage',{p_project:R2,p_id:id,p_what:'delete'}),null);
   for(const t of ['restaurant_invitations','restaurant_invitation_replies']){await as(OWNER);await assert.rejects(()=>db.query('select * from public.'+t),/permission denied/);await admin()}
   await as(OWNER);await assert.rejects(()=>rpc('restaurant_invitation_get',{p_restaurant:R1,p_id:id}),/permission denied/);await admin()});
+await ok('programa por RPC · orden, límites, identidad y hora local',async()=>{
+  const a={id:'a',dia:0,inicio:'14:00',fin:'15:00',titulo:'Comida'};
+  const b={...a,id:'b',inicio:'15:00',fin:''};
+  const save=(actos,zona='Europe/Madrid',p_event=D30)=>own(OWNER,'save',{p_project:R1,p_id:id,p_event,p_closes:D20,p_capacity:5,p_content:actos?{...C,zona,actos}:C});
+  for(const actos of [{},[a,a],[b,a],[a,{...b,inicio:'14:45'}],[{...a,inicio:'24:00'}],[{...a,fin:'13:00'}]])
+    assert.equal((await save(actos)).error,'programa');
+  assert.equal((await save([a],'Inexistente')).error,'programa');
+  for(const month of [2,9]){
+    const d=new Date(Date.UTC(Number(D30.slice(0,4))+1,month,31));
+    d.setUTCDate(31-d.getUTCDay());
+    assert.equal((await save([{...a,inicio:'02:30'}],'Europe/Madrid',d.toISOString().slice(0,10))).error,'programa');
+  }
+  assert.equal((await save([a,{...b,privado:'interno'}])).id,id);
+  const ver=async()=> (await call(R1,'invitacionVer',{invitation:id})).invitation.actos;
+  assert.equal((await ver())[1].privado,undefined);
+  assert.equal((await save([a,{...b,inicio:'15:15',cambio:true}])).id,id);
+  assert.equal((await ver())[1].inicio,'15:15');
+  assert.equal((await ver())[1].cambio,true);
+  assert.equal((await save()).id,id);
+});
 await ok('fechas y aforo imposibles no se guardan',async()=>{const s=x=>own(OWNER,'save',{p_project:R1,p_content:C,p_event:D30,p_closes:D20,...x});assert.equal((await s({p_closes:await day(31)})).error,'date');assert.equal((await s({p_event:await day(-1),p_closes:await day(-2)})).error,'date');assert.equal((await s({p_capacity:0})).error,'capacity');assert.equal((await s({p_content:{title:' '}})).error,'content')});
 await ok('con el enlace se ve la invitación, no quién viene ni cuánto cabe; otro local no la ve',async()=>{
   const r=await call(R1,'invitacionVer',{invitation:id});assert.deepEqual(Object.keys(r).sort(),['closes','event','invitation','mine','ok','open','status']);assert.equal(r.invitation.title,'Bodas de plata');assert.equal(r.event,D30);assert.equal(r.open,true);assert.equal(r.mine,null);
