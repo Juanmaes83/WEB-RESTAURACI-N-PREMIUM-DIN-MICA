@@ -22,10 +22,11 @@ create index restaurant_invitations_project_idx on public.restaurant_invitations
 create table public.restaurant_invitation_replies (
   id uuid primary key default gen_random_uuid(),
   invitation_id uuid not null references public.restaurant_invitations(id) on delete cascade,
-  key_hash text not null check (key_hash ~ '^[0-9a-f]{64}$'),
+  key_hash text not null check (key_hash ~ '^p?[0-9a-f]{64}$'),
   name text not null check (char_length(name) between 1 and 60),
   coming boolean not null, extra integer not null default 0 check (extra between 0 and 12),
   diet text not null default '' check (char_length(diet) <= 300), diet_consent_at timestamptz,
+  guests jsonb not null default '[]',
   picks jsonb not null default '[]' check (jsonb_typeof(picks) = 'array' and jsonb_array_length(picks) <= 13 and pg_column_size(picks) < 4000),
   created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
   unique (invitation_id, key_hash),
@@ -42,7 +43,37 @@ returns boolean language sql stable security definer set search_path = '' as $$
      and exists (select 1 from public.restaurant_projects p where p.id = p_project and p.owner_id = (select auth.uid()));
 $$;
 create function public.restaurant_invitation_today() returns date language sql stable set search_path = '' as $$ select (now() at time zone 'Europe/Madrid')::date $$;
+create table public.restaurant_invitation_units (
+  id uuid primary key default gen_random_uuid(),
+  invitation_id uuid not null references public.restaurant_invitations on delete cascade,
+  label text not null check(length(label) between 1 and 60),
+  key_hash text unique not null check(key_hash ~ '^p[0-9a-f]{64}$'),
+  revoked boolean not null default false
+);
+alter table public.restaurant_invitation_units enable row level security;
+revoke all on public.restaurant_invitation_units from public, anon, authenticated;
+
+create function public.restaurant_invitation_unit(p_project uuid,p_id uuid,p_label text default null,p_hash text default null,p_revoke uuid default null)
+returns jsonb language plpgsql security definer set search_path='' as $$
+begin
+  if not public.restaurant_invitation_owner(p_project) then return null; end if;
+  perform 1 from public.restaurant_invitations where id=p_id and project_id=p_project
+    and event_on >= public.restaurant_invitation_today()-30 for update;
+  if not found then return null; end if;
+  if p_revoke is not null then
+    update public.restaurant_invitation_units set revoked=true where id=p_revoke and invitation_id=p_id;
+    if not found then return null; end if;
+  else
+    if (select count(*) from public.restaurant_invitation_units where invitation_id=p_id)>=2000 then return null; end if;
+    insert into public.restaurant_invitation_units(invitation_id,label,key_hash) values(p_id,btrim(p_label),p_hash);
+  end if;
+  return '{"ok":true}'::jsonb;
+end $$;
+revoke all on function public.restaurant_invitation_unit(uuid,uuid,text,text,uuid) from public,anon;
+grant execute on function public.restaurant_invitation_unit(uuid,uuid,text,text,uuid) to authenticated;
+
 create function public.restaurant_invitation_purge(p_project uuid) returns void language sql volatile security definer set search_path = '' as $$
+  delete from public.restaurant_invitation_units u using public.restaurant_invitations i where u.invitation_id=i.id and i.project_id=p_project and i.event_on<public.restaurant_invitation_today()-30;
   delete from public.restaurant_invitation_replies r using public.restaurant_invitations i
    where i.id = r.invitation_id and i.project_id = p_project and i.event_on < public.restaurant_invitation_today() - 30;
 $$;
@@ -108,7 +139,9 @@ begin
   if not public.restaurant_invitation_owner(p_project) then return null; end if;
   perform public.restaurant_invitation_purge(p_project);
   return coalesce((select jsonb_agg(jsonb_build_object('id', i.id, 'content', i.content, 'event', i.event_on, 'closes', i.closes_on, 'capacity', i.capacity, 'status', i.status,
-      'replies', (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'picks', r.picks) order by r.created_at), '[]'::jsonb)
+      'units', (select coalesce(jsonb_agg(jsonb_build_object('id',u.id,'label',u.label,'revoked',u.revoked,'answer',a.coming) order by u.label,u.id),'[]')
+        from public.restaurant_invitation_units u left join public.restaurant_invitation_replies a on a.invitation_id=u.invitation_id and a.key_hash=u.key_hash where u.invitation_id=i.id),
+      'replies', (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'guests', r.guests, 'picks', r.picks) order by r.created_at), '[]'::jsonb)
         from public.restaurant_invitation_replies r where r.invitation_id = i.id)) order by i.event_on desc, i.created_at desc)
     from public.restaurant_invitations i where i.project_id = p_project), '[]'::jsonb);
 end $$;
@@ -134,28 +167,37 @@ begin
   perform public.restaurant_invitation_purge(p_restaurant);
   select * into i from public.restaurant_invitations where id = p_id and project_id = p_restaurant;
   if not found or i.event_on < public.restaurant_invitation_today() - 30 then return null; end if;
-  return jsonb_build_object('content', i.content, 'event', i.event_on, 'closes', i.closes_on,
+  if left(p_key_hash,1)='p' and not exists(select 1 from public.restaurant_invitation_units where invitation_id=p_id and key_hash=p_key_hash and not revoked) then return null; end if;
+  return jsonb_build_object('unit',(select label from public.restaurant_invitation_units where invitation_id=p_id and key_hash=p_key_hash),'content', i.content, 'event', i.event_on, 'closes', i.closes_on,
     'open', i.status = 'open' and i.closes_on >= public.restaurant_invitation_today(),
-    'mine', (select jsonb_build_object('name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'picks', r.picks) from public.restaurant_invitation_replies r where r.invitation_id = i.id and r.key_hash = p_key_hash));
+    'mine', (select jsonb_build_object('name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'guests', r.guests, 'picks', r.picks) from public.restaurant_invitation_replies r where r.invitation_id = i.id and r.key_hash = p_key_hash));
 end $$;
 
-create function public.restaurant_invitation_reply(p_restaurant uuid, p_id uuid, p_key_hash text, p_name text, p_coming boolean, p_extra integer, p_diet text, p_consent boolean, p_picks jsonb default '[]')
+create function public.restaurant_invitation_reply(p_restaurant uuid, p_id uuid, p_key_hash text, p_name text, p_coming boolean, p_extra integer, p_diet text, p_consent boolean, p_picks jsonb default '[]',p_guests jsonb default '[]')
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare i public.restaurant_invitations; clean text := btrim(coalesce(p_name, '')); food text := case when p_coming then btrim(coalesce(p_diet, '')) else '' end; more integer := case when p_coming then coalesce(p_extra, 0) else 0 end; dishes jsonb := case when p_coming then coalesce(p_picks, '[]') else '[]' end;
 begin
-  if p_key_hash is null or p_key_hash !~ '^[0-9a-f]{64}$' or p_coming is null or char_length(clean) not between 1 and 60 or more not between 0 and 12 or char_length(food) > 300 or jsonb_typeof(dishes) <> 'array' or pg_column_size(dishes) >= 4000 then return jsonb_build_object('error', 'form'); end if;
+  if p_key_hash is null or p_key_hash !~ '^p?[0-9a-f]{64}$' or p_coming is null or char_length(clean) not between 1 and 60 or more not between 0 and 12 or char_length(food) > 300 or jsonb_typeof(dishes) <> 'array' or pg_column_size(dishes) >= 4000 then return jsonb_build_object('error', 'form'); end if;
   if jsonb_array_length(dishes) > 1 + more then return jsonb_build_object('error', 'form'); end if;
+  if not p_coming then p_guests := '[]'; end if;
+  if jsonb_typeof(p_guests) is distinct from 'array' then return '{"error":"form"}'::jsonb; end if;
+  if jsonb_array_length(p_guests)>more or exists(select from jsonb_array_elements(p_guests) g
+    where jsonb_typeof(g->'name') is distinct from 'string' or jsonb_typeof(g->'diet') is distinct from 'string'
+    or length(g->>'name')>60 or length(g->>'diet')>150 or g-'name'-'diet'<>'{}'::jsonb)
+  then return '{"error":"form"}'::jsonb; end if;
+  if exists(select from jsonb_array_elements(p_guests) g where g->>'diet'<>'') and p_consent is not true then return '{"error":"consent"}'::jsonb; end if;
   if food <> '' and p_consent is not true then return jsonb_build_object('error', 'consent'); end if;
   /* con la fila cogida, dos que contestan a la vez no se saltan el aforo */
   select * into i from public.restaurant_invitations where id = p_id and project_id = p_restaurant for update;
+  if left(p_key_hash,1)='p' and not exists(select 1 from public.restaurant_invitation_units where invitation_id=p_id and key_hash=p_key_hash and not revoked) then return null; end if;
   if not found then return null; end if;
   if i.status <> 'open' or i.closes_on < public.restaurant_invitation_today() then return jsonb_build_object('error', 'closed'); end if;
   if p_coming and i.capacity is not null and 1 + more + coalesce((select sum(1 + extra) from public.restaurant_invitation_replies where invitation_id = i.id and coming and key_hash <> p_key_hash), 0) > i.capacity then
     return jsonb_build_object('error', 'full'); end if;
   if not exists (select 1 from public.restaurant_invitation_replies where invitation_id = i.id and key_hash = p_key_hash)
      and (select count(*) from public.restaurant_invitation_replies where invitation_id = i.id) >= 600 then return jsonb_build_object('error', 'many'); end if;
-  insert into public.restaurant_invitation_replies (invitation_id, key_hash, name, coming, extra, diet, diet_consent_at, picks) values (i.id, p_key_hash, clean, p_coming, more, food, case when food <> '' then now() end, dishes)
-    on conflict (invitation_id, key_hash) do update set name = excluded.name, coming = excluded.coming, extra = excluded.extra, diet = excluded.diet, diet_consent_at = excluded.diet_consent_at, picks = excluded.picks, updated_at = now();
+  insert into public.restaurant_invitation_replies (invitation_id, key_hash, name, coming, extra, diet, diet_consent_at, picks, guests) values (i.id, p_key_hash, clean, p_coming, more, food, case when p_consent then now() end, dishes, p_guests)
+    on conflict (invitation_id, key_hash) do update set name = excluded.name, coming = excluded.coming, extra = excluded.extra, diet = excluded.diet, diet_consent_at = excluded.diet_consent_at, guests = excluded.guests, picks = excluded.picks, updated_at = now();
   return jsonb_build_object('saved', true);
 end $$;
 
@@ -163,12 +205,13 @@ end $$;
 create function public.restaurant_invitation_forget(p_restaurant uuid, p_id uuid, p_key_hash text)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 begin
+  if left(p_key_hash,1)='p' and not exists(select 1 from public.restaurant_invitation_units where invitation_id=p_id and key_hash=p_key_hash and not revoked) then return null; end if;
   delete from public.restaurant_invitation_replies r using public.restaurant_invitations i where i.id = r.invitation_id and i.id = p_id and i.project_id = p_restaurant and r.key_hash = p_key_hash;
   return jsonb_build_object('done', true);
 end $$;
 
 revoke all on function public.restaurant_invitation_owner(uuid), public.restaurant_invitation_today(), public.restaurant_invitation_purge(uuid),
   public.restaurant_invitation_save(uuid, jsonb, date, date, integer, uuid), public.restaurant_invitation_list(uuid), public.restaurant_invitation_manage(uuid, uuid, text, uuid),
-  public.restaurant_invitation_get(uuid, uuid, text), public.restaurant_invitation_reply(uuid, uuid, text, text, boolean, integer, text, boolean, jsonb), public.restaurant_invitation_forget(uuid, uuid, text) from public, anon, authenticated;
+  public.restaurant_invitation_get(uuid, uuid, text), public.restaurant_invitation_reply(uuid, uuid, text, text, boolean, integer, text, boolean, jsonb, jsonb), public.restaurant_invitation_forget(uuid, uuid, text) from public, anon, authenticated;
 grant execute on function public.restaurant_invitation_save(uuid, jsonb, date, date, integer, uuid), public.restaurant_invitation_list(uuid), public.restaurant_invitation_manage(uuid, uuid, text, uuid) to authenticated;
-grant execute on function public.restaurant_invitation_get(uuid, uuid, text), public.restaurant_invitation_reply(uuid, uuid, text, text, boolean, integer, text, boolean, jsonb), public.restaurant_invitation_forget(uuid, uuid, text) to service_role;
+grant execute on function public.restaurant_invitation_get(uuid, uuid, text), public.restaurant_invitation_reply(uuid, uuid, text, text, boolean, integer, text, boolean, jsonb, jsonb), public.restaurant_invitation_forget(uuid, uuid, text) to service_role;

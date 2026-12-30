@@ -38,13 +38,13 @@ export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64ur
   };
 }
 export function invitacionService({rpc}){
-  const gone=()=>fail(404,'invitation'),bad=b=>!UUID.test(String(b.invitation||'')),key=b=>PASS.test(String(b.key||''))?hash(b.key):null;
+  const gone=()=>fail(404,'invitation'),bad=b=>!UUID.test(String(b.invitation||'')),key=b=>typeof b.key==="string"&&/^[A-Za-z0-9_-]{43}$/.test(b.key)?"p"+hash(b.key):PASS.test(String(b.key||''))?hash(b.key):null;
   return {
     async get(id,b){if(bad(b))return gone();const r=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:key(b)});if(!r)return gone();
-      return {status:200,ok:true,invitation:contentFrom(r.content),event:r.event,closes:r.closes,open:r.open===true,mine:r.mine||null}},
-    async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent,picks}=r.reply;
-      const s=await rpc('restaurant_invitation_reply',{p_restaurant:id,p_id:b.invitation,p_key_hash:k,p_name:name,p_coming:coming,p_extra:extra,p_diet:diet,p_consent:consent,p_picks:picks});if(!s)return gone();
-      return s.error?fail({closed:410,full:409,many:429}[s.error]||422,s.error):{status:200,ok:true,mine:{name,coming,extra,diet,picks}}},
+      return {status:200,ok:true,...(r.unit?{unit:r.unit}:{}),invitation:contentFrom(r.content),event:r.event,closes:r.closes,open:r.open===true,mine:r.mine||null}},
+    async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent,picks,guests=[]}=r.reply;
+      const s=await rpc('restaurant_invitation_reply',{p_restaurant:id,p_id:b.invitation,p_key_hash:k,p_name:name,p_coming:coming,p_extra:extra,p_diet:diet,p_consent:consent,p_picks:picks,p_guests:guests});if(!s)return gone();
+      return s.error?fail({closed:410,full:409,many:429}[s.error]||422,s.error):{status:200,ok:true,mine:{name,coming,extra,diet,picks,guests}}},
     async forget(id,b){const k=key(b);if(bad(b)||!k)return gone();await rpc('restaurant_invitation_forget',{p_restaurant:id,p_id:b.invitation,p_key_hash:k});return {status:200,ok:true}}
   };
 }
