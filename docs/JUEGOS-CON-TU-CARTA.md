@@ -4,19 +4,24 @@
 
 **Dormido** con `EXPERIENCIAS_TEST` (`experiencias` en la lista de un local). Apagado, el Studio, la mesa y la web son los de siempre y no se descarga nada. Además, cada local nace sin ningún juego encendido.
 
-## Los nueve juegos
+## Los juegos
 
 | Juego | Pieza | Qué necesita |
 |---|---|---|
 | El chef te lee la mente | EX01 | 8 platos |
 | El oráculo | EX02 | 4 platos |
 | El número imposible | EX03 | 1 plato elegido por el local |
-| El cuadrado mágico | EX04 | Nada. **Es el único que no lleva a un plato** |
+| El cuadrado mágico | EX04 | Nada. **No lleva a un plato** |
 | Tu plato ideal | EX05 | Decir cómo son 6 platos |
 | El ingrediente secreto | EX07 | Un plato, su ingrediente y la confirmación de la cocina |
 | Tu menú sorpresa | EX02 | 3 categorías |
 | Tu número es tu menú | EX03 | 3 categorías |
 | Diez menús en un cuadrado | EX04 | 4 categorías con 4 platos cada una |
+| La portada de tu noche | EX13 | El nombre del local. **No usa la carta** |
+
+**Todos con la marca de la casa.** Los juegos llevan el nombre, los colores, la letra y el papel **publicados** del local (`experiencias-marca.mjs`). Las escenas de los juegos son siempre de noche; la lista va en el tono del local. Las piezas de `labs/` no se tocan: es una hoja encima. Una prueba mide que todo el texto se lee a 4,5:1 con cinco marcas, tres de ellas difíciles a propósito.
+
+**La portada de tu noche.** El cliente pone una foto de su mesa y se lleva la portada de la revista del local. Usa el nombre, los colores, la letra, el tono y el logotipo **publicados**. La foto no sale de su móvil: ni se sube ni se guarda. Sin nombre, el servidor no la ofrece y el Studio dice «Falta el nombre de tu local», con un botón para ponerlo. Al terminar va a la carta, o vuelve a su mesa.
 
 ## Cómo se usa
 

@@ -20,6 +20,10 @@
 - **Dirección escrita solo si sirve.** Si la web del local necesita un código largo en la dirección, no se escribe en la imagen; va en el enlace.
 - Nunca dice «enviado»: no podemos saberlo.
 
+## Con qué se hace
+
+Las medidas, el corte de palabras, el nombre del archivo, compartir y descargar son los de Memory Maker (`labs/memory-maker/`), el mismo motor de «La portada de tu noche». El dibujo sigue siendo suyo: Memory Maker pone toda foto sobre blanco, y aquí hay platos recortados, sin fondo. La imagen no cambia.
+
 ## Cómo se enciende
 
 La web pública no pregunta nada. La publicación dice `compartir: true` y, al abrir la primera ficha, se descarga `compartir-plato.mjs`. Con el Studio abierto se pregunta `compartir-status`, para que el dueño lo vea antes que nadie. Apagado: ni botón ni descarga.

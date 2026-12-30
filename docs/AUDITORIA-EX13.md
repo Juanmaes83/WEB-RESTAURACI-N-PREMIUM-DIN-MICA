@@ -41,3 +41,9 @@ Nunca se pone un nombre inventado. Codex no tiene que cambiar nada.
 ## Sin probar
 
 Un iPhone y un Android reales (compartir, cámara, HEIC, memoria) y un lector de pantalla. Falta también el visto bueno visual de Juan.
+
+## Después: la integración (30/12)
+
+- Conectada en `experiencias/ex13-integrada`, dormida con el mismo `EXPERIENCIAS_TEST`. Las tres portadas tienen el visto bueno visual de Juan (30/12).
+- **Un defecto que la auditoría no vio.** Al cerrar justo después de tocar «Estilo» pueden quedar vivas tres miniaturas con la foto. No sale del móvil ni se ve, pero la prueba `cierre` falla a veces. **Corregido aquí** con permiso de Juan (30/12): una línea en `labs/portada-noche/index.mjs` y su prueba, que falla sin el arreglo. La rama de Codex no se ha tocado: [`PROMPT-CODEX-EX13.md`](PROMPT-CODEX-EX13.md).
+- C11 comparte ya medidas, corte de palabras y entrega con Memory Maker. Su dibujo sigue aparte: el motor aún no sabe de platos recortados.

@@ -8,6 +8,7 @@ on:
     paths:
       - 'compartir-plato.mjs'
       - 'marca-datos.mjs'
+      - 'labs/memory-maker/**'
       - 'dos-idiomas.js'
       - 'class6-product.js'
       - 'class21-unified-product-detail.js'

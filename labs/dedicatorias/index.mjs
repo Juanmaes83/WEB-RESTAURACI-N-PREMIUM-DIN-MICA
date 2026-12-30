@@ -4,6 +4,8 @@ import {carta} from '../comun/conexion.mjs';
 export function mount(host,options={}){
  const book=draft(),dish=carta(options.menu,0).find(d=>d.id===options.dishId);
  let message='',preview=false;
+ // Lo último que recibió el anfitrión: la misma dedicatoria no se manda dos veces.
+ const enviado={clave:null},clave=()=>JSON.stringify([message,book.strokes]);
  const cleared=[];
  const canSave=options.allowDownload===true;
  const canBook=options.allowBook===true&&!!options.ref?.id&&typeof options.onAction==='function';
@@ -24,7 +26,7 @@ export function mount(host,options={}){
    paint();
    if(preview){
      node(main,'p',message,'message');
-     sharing({main,canvas,message,button,t,options,canSave,canBook});
+     sharing({main,canvas,message,button,t,options,canSave,canBook,enviado,clave:clave()});
      button(main,t('Editar','Edit'),()=>{preview=false;draw()});
      if(dish)result([dish]);
      return;
@@ -68,7 +70,7 @@ export function mount(host,options={}){
    node(main,'p',canBook?t('En la vista previa puedes dar permiso para compartir la imagen con el libro.','In preview you can agree to share the image with the guestbook.'):
      canSave?t('Puedes guardar la imagen en tu dispositivo.','You can save the image on your device.'):t('Solo en esta pantalla. No se guarda ni se envía.','Only on this screen. Nothing is saved or sent.'));
  });
- return ()=>{message='';cleared.length=0;book.clear();close()};
+ return ()=>{message='';enviado.clave=null;cleared.length=0;book.clear();close()};
 }
 
 // El lienzo de exportación es independiente del editor y solo contiene datos locales.
@@ -100,7 +102,7 @@ function png(canvas,message,brand){
  return new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(Error('PNG')),'image/png'));
 }
 
-function sharing({main,canvas,message,button,t,options,canSave,canBook}){
+function sharing({main,canvas,message,button,t,options,canSave,canBook,enviado,clave}){
  const status=node(main,'p');status.role='status';
  if(canSave)button(main,t('Guardar imagen','Save image'),async()=>{
    try{
@@ -123,6 +125,7 @@ function sharing({main,canvas,message,button,t,options,canSave,canBook}){
      const image=await png(canvas,message,options.brand);
      if(!main.isConnected||!consent.checked)return;
      await options.onAction({experience:'EX11',action:'libro',ids:[],ref:options.ref,image});
+     enviado.clave=clave;
      status.textContent=t('Solicitud recibida.','Request received.');
    }catch{
      status.textContent=t('No se pudo compartir. Puedes volver a intentarlo.','Could not share. Please try again.');
@@ -130,5 +133,6 @@ function sharing({main,canvas,message,button,t,options,canSave,canBook}){
    }
  },'primary');
  send.disabled=true;
+ if(enviado.clave===clave){consent.disabled=true;status.textContent=t('Solicitud recibida.','Request received.')}
  consent.onchange=()=>{send.disabled=!consent.checked};
 }
