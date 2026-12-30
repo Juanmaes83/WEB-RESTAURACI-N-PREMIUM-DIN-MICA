@@ -79,7 +79,7 @@ try{
   await abrir('Comenta y gana');
   await jefe.click('Ver resultados');
   await informe.getByText('Importadas de redes').waitFor();
-  assert.match(await lee(informe),/Visitas Sin datos La acción no tiene ficha pública/);
+  assert.match(await lee(informe),/Visitas Sin datos La acción no tiene página para tus clientes/);
   assert.match(await lee(bloques.first()),/^Instagram Recibidas 2 Válidas 2 Entregados 0$/);
   await medir(p,'.ar-informe','sin-datos');
   await jefe.ctx.close();

@@ -1,37 +1,37 @@
 import {camposPublicos,fuentes,rutaFicha} from './commerce/acciones-ficha.mjs';
 
-export function prepararFicha({I,a,f,editable,label,el,button,projectId,visitas,message}){
+export function prepararFicha({I,a,f,donde=f,editable,label,el,button,projectId,visitas,message}){
   I.add({
-    'Ficha pública':'Public page','Mantener privada':'Keep private','Publicar al activar':'Publish on activation',
-    'La ficha mostrará el título, las reglas, las bases y la oferta o premio. Revisa los textos y evita datos personales.':
-      'The page will show the title, rules, terms and offer or prize. Review the text and avoid personal data.',
-    'Organizador':'Organizer','Territorio, edad y requisitos':'Territory, age and eligibility',
-    'Tratamiento de datos':'Data processing','Contacto público sin correo electrónico':'Public contact without email',
-    'Selección y comunicación del resultado o aplicación del descuento':'Selection and announcement or discount terms',
-    'Cómo reclamar':'How to claim','Origen del enlace':'Link source','Enlace a las bases':'Terms link',
+    'Página para tus clientes':'Page for your customers','Quién la ve':'Who sees it','Nadie todavía':'Nobody yet','Todos, en cuanto la actives':'Everyone, as soon as you activate it',
+    'La página enseña el título, el premio o el descuento, cómo funciona y las bases. No pongas datos de personas.':
+      'The page shows the title, the prize or discount, how it works and the terms. Do not include personal details.',
+    'Quién lo organiza':'Who runs it','Quién puede participar: edad, lugar y requisitos':'Who can enter: age, place and requirements',
+    'Qué haces con sus datos':'What you do with their data','Cómo contactar contigo, sin poner un correo':'How to reach you, without an email address',
+    'Cómo se decide y se avisa, o cómo se aplica el descuento':'How it is decided and announced, or how the discount applies',
+    'Cómo se recoge':'How to collect it','Origen del enlace':'Link source','Enlace a las bases':'Terms link',
     'Copiar enlace':'Copy link','Enlace copiado.':'Link copied.','Selecciona y copia el enlace.':'Select and copy the link.',
     'Visitas por enlace':'Visits by link','Todavía no hay visitas.':'No visits yet.',
     'Cada apertura cuenta, incluso si se reenvía el enlace.':'Every visit counts, including forwarded links.',
     'Invitación':'Invitation','Respuesta a un comentario':'Comment reply','Sin identificar':'Unknown','Mesa':'Table','Anuncio':'Announcement','Recordatorio':'Reminder','Resultado':'Result'
   });
-  const title={organizador:'Organizador',requisitos:'Territorio, edad y requisitos',privacidad:'Tratamiento de datos',
-    contacto:'Contacto público sin correo electrónico',resolucion:'Selección y comunicación del resultado o aplicación del descuento',
-    reclamacion:'Cómo reclamar'};
+  const title={organizador:'Quién lo organiza',requisitos:'Quién puede participar: edad, lugar y requisitos',privacidad:'Qué haces con sus datos',
+    contacto:'Cómo contactar contigo, sin poner un correo',resolucion:'Cómo se decide y se avisa, o cómo se aplica el descuento',
+    reclamacion:'Cómo se recoge'};
   function campo(parent,text,control){
     const l=el('label');l.append(label('span',text),control);parent.append(l);
   }
   const enabled=el('select',{name:'publicarFicha',disabled:!editable});
-  enabled.append(label('option','Mantener privada',{value:'no'}),label('option','Publicar al activar',{value:'si'}));
+  enabled.append(label('option','Nadie todavía',{value:'no'}),label('option','Todos, en cuanto la actives',{value:'si'}));
   enabled.value=a.ficha?'si':'no';
-  campo(f,'Ficha pública',enabled);
+  campo(donde,'Quién la ve',enabled);
   const fields=el('fieldset'),inputs={};
-  fields.append(label('p','La ficha mostrará el título, las reglas, las bases y la oferta o premio. Revisa los textos y evita datos personales.'));
+  fields.append(label('p','La página enseña el título, el premio o el descuento, cómo funciona y las bases. No pongas datos de personas.'));
   for(const [key,maxLength] of Object.entries(camposPublicos)){
     inputs[key]=el(maxLength>200?'textarea':'input',{name:key,maxLength,disabled:!editable,value:a.ficha?.[key]||''});
     campo(fields,title[key],inputs[key]);
   }
   const toggle=()=>{fields.hidden=fields.disabled=enabled.value!=='si'};
-  enabled.onchange=toggle;toggle();f.append(fields);
+  enabled.onchange=toggle;toggle();donde.append(fields);
   const datos=()=>fields.hidden?{}:{ficha:Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value]))};
   if(editable||!a.ficha)return {datos};
   const source=el('select',{name:'origenEnlace'});
@@ -45,7 +45,7 @@ export function prepararFicha({I,a,f,editable,label,el,button,projectId,visitas,
   if(['activa','programada','cerrada'].includes(a.estado)){
     campo(f,'Origen del enlace',source);
     campo(f,'Enlace a las bases',link);
-    source.onchange=()=>refresh(f.querySelector('[name=finalidad]')?.value);
+    source.onchange=()=>refresh((f).querySelector('[name=finalidad]')?.value);
     refresh();
     f.append(button('Copiar enlace',async()=>{
       try{await navigator.clipboard.writeText(link.value);message('Enlace copiado.')}

@@ -15,12 +15,12 @@ const idiomas={
   'Respuesta simulada aceptada.':'Simulated reply accepted.','Ese comentario ya tenía respuesta.':'That comment already had a reply.','La red no ha confirmado el envío.':'The network has not confirmed the message.',
   'La red ha rechazado el envío.':'The network rejected the message.','Ha pasado el tiempo que la red permite para responder, o la respuesta está apagada.':'The time the network allows for replying has passed, or the reply is off.',
   'No se pudo completar. Vuelve a intentarlo.':'Could not complete. Try again.','Escribe una sola palabra y un mensaje sin arrobas.':'Enter a single word and a message without at signs.',
-  'La acción necesita ficha pública y estar abierta.':'The action needs a public page and must be open.','Activa primero la respuesta automática.':'Turn on the automatic reply first.'
+  'La acción necesita página para tus clientes y estar abierta.':'The action needs a public page and must be open.','Activa primero la respuesta automática.':'Turn on the automatic reply first.'
 };
 const estados={pendiente:'Pendiente de enviar',enviado:'Aceptado por la red',incierto:'Sin confirmar',fallido:'No enviado'};
 const resultados={enviado:'Respuesta simulada aceptada.',repetido:'Ese comentario ya tenía respuesta.',incierto:'La red no ha confirmado el envío.',fallido:'La red ha rechazado el envío.',
   sin_regla:'El comentario no contiene la palabra completa, o la acción no está abierta. No se envía nada.',fuera_ventana:'Ha pasado el tiempo que la red permite para responder, o la respuesta está apagada.',sin_permiso:'Esta cuenta permite leer comentarios, pero no enviar mensajes.'};
-const errores={respuesta:'Escribe una sola palabra y un mensaje sin arrobas.',ficha:'La acción necesita ficha pública y estar abierta.',permiso:'Esta cuenta permite leer comentarios, pero no enviar mensajes.',regla:'Activa primero la respuesta automática.'};
+const errores={respuesta:'Escribe una sola palabra y un mensaje sin arrobas.',ficha:'La acción necesita página para tus clientes y estar abierta.',permiso:'Esta cuenta permite leer comentarios, pero no enviar mensajes.',regla:'Activa primero la respuesta automática.'};
 export function respuestasStudio(I,request,a){
   I.add(idiomas);
   const el=(tag,props={},...hijos)=>{const n=Object.assign(document.createElement(tag),props);n.append(...hijos);return n};

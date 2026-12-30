@@ -6,7 +6,7 @@ const idiomas={
   'Criterio':'Criterion','Peso':'Weight','Añadir criterio':'Add criterion','Quitar criterio':'Remove criterion','Suma de pesos':'Total weight',
   'Personas del jurado':'Jury members','Quien juzga no puede participar. Verá las respuestas sin nombres.':'Jury members cannot enter. They see answers without names.',
   'El responsable elegirá al jurado antes de activar.':'The manager will choose the jury before activating.','Tú':'You',
-  'No hay más equipo en esta sede. Añádelo en Equipo.':'No other staff at this location. Add them in Team.',
+  'No hay más equipo en este local. Añádelo en Equipo.':'No other staff at this location. Add them in Team.',
   'Originalidad':'Originality','Relación con la propuesta':'Fit with the brief',
   'Valorar candidaturas':'Score entries','Valorar':'Score','Puntúa de 0 a 10. Tu voto no se puede cambiar después.':'Score from 0 to 10. You cannot change your vote afterwards.',
   'No ves nombres ni los votos de otras personas.':'You see no names and no votes from others.','Por qué':'Why',
@@ -91,7 +91,7 @@ export function editorJurado({I,a,equipo,editable,sede}){
         onchange:()=>caja.checked?elegidos.add(p.id):elegidos.delete(p.id)});
       gente.append(el('label',{className:'ar-persona'},caja,el('span',{},p.nombre||p.id.slice(0,8),...(p.yo?[' · ',tr('span','Tú')]:[]))));
     }
-    if(aqui.length<2)gente.append(tr('p','No hay más equipo en esta sede. Añádelo en Equipo.'));
+    if(aqui.length<2)gente.append(tr('p','No hay más equipo en este local. Añádelo en Equipo.'));
   }
   personas();
   main.append(tr('p','Cada criterio pesa de 1 a 10. Los pesos deben sumar 10.'),filas,suma,mas,

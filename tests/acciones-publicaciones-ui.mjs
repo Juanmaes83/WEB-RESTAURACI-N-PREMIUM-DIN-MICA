@@ -43,7 +43,7 @@ try{
     const p=R.nueva({accionId:ref.accionId,accionVersion:ref.revision,finalidad:'anuncio',nombre:'La noche del bacalao',titular:'La noche del bacalao',texto:'Participa hasta el domingo.',dia:'2097-06-01',hora:'20:00',tiene:true});
     await R.guardaArchivo(p.id,await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9)));await R.guarda(p);
   },a);
-  await s.click('La noche del bacalao · local-a · Sorteo · Activa');
+  await s.click(/^La noche del bacalao Sorteo · Activa/);
   await caja.locator('summary').click();
   await caja.getByText('Todavía no hay anuncios programados.').waitFor();
   assert.equal(await caja.locator('[name=horaAnuncio]').inputValue(),'2097-06-01T20:00');
@@ -105,7 +105,7 @@ try{
   process.env.ACCIONES_PUBLICAR_TEST='';
   await crear([],{titulo:'Manual'},false);
   const m=await studio(owner,1200);
-  await m.click('Manual · local-a · Sorteo · Activa');
+  await m.click(/^Manual Sorteo · Activa/);
   await m.p.getByRole('button',{name:'Preparar publicación',exact:true}).waitFor();
   assert.equal(await m.p.locator('.ar-anuncios').count(),0);
   assert.deepEqual(errors,[]);

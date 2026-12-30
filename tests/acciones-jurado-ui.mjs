@@ -28,7 +28,7 @@ try{
 
   setUserResolver(async id=>id?{id,email:id===owner?'juan@example.invalid':'marta@example.invalid',emailVerified:true}:null);
   const jefe=await studio(owner);
-  await jefe.click('Pon nombre al postre · local-a · Concurso · Borrador');
+  await jefe.click(/^Pon nombre al postre Concurso · Borrador/);
   const jurado=jefe.p.locator('.ar-jurado');
   await jurado.waitFor();
   const pesos=jurado.locator('[name=peso]');
@@ -45,7 +45,7 @@ try{
   await medir(jefe.p,'.ar-jurado','configurar');
   await jefe.click('Guardar borrador');
   await jefe.p.getByText('Acción guardada.').waitFor();
-  await jefe.click('Activar en ensayo');
+  await jefe.click('Activar');
   await jefe.p.getByText('Activa',{exact:true}).waitFor();
   const [{datos}]=await sql('select datos from public.accion_versiones where accion_id=$1',[accionId]);
   assert.deepEqual(datos.jurado.miembros,[owner,cocina].sort());

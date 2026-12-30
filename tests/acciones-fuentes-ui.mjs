@@ -18,7 +18,7 @@ try{
   const dato=async k=>caja.locator('dl>div',{hasText:k}).locator('dd').textContent();
   let falla=true;
   guion({'':pagina([1,2,3,4],'dos'),dos:()=>{if(falla)throw Error('x');return pagina([4,5,6],'tres')},tres:pagina([7])});
-  await s.click('Comenta y gana · local-a · Sorteo · Activa');
+  await s.click(/^Comenta y gana Sorteo · Activa/);
   await s.click('Revisar participantes');
   await caja.locator('summary').click();
   await caja.getByText('Cuenta de ensayo · Publicación de ensayo').waitFor({state:'attached'});
@@ -62,7 +62,7 @@ try{
   assert.deepEqual(await s.p.evaluate(()=>window.RestaurantIdiomas.missing().filter(x=>/comentario|lectura|red |cuenta/i.test(x))),[]);
   process.env.ACCIONES_FUENTES_TEST='';
   const apagado=await studio(owner,1200);
-  await apagado.click('Comenta y gana · local-a · Sorteo · Activa');
+  await apagado.click(/^Comenta y gana Sorteo · Activa/);
   await apagado.click('Revisar participantes');
   await apagado.p.getByText('Importar CSV autorizado').waitFor();
   assert.equal(await apagado.p.locator('.ar-fuentes').count(),0);

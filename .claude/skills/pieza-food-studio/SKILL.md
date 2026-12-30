@@ -64,11 +64,13 @@ Las frases del Studio van en `studio-palabras-datos.js`. Ver `docs/STUDIO-PALABR
 
 - **Letra:** 13, 16, 18, 22, 28 y 36 px en el Studio. Nada por debajo de 12 en ningún sitio.
 - **Contraste:** 4,5 o más. Ni gris sobre gris ni letra directamente sobre una foto.
-- **Lo que se pulsa:** 44 px o más. Una casilla suelta, 24.
+- **Lo que se pulsa:** 44 px o más. Una casilla suelta, 24. Un desplegable lleva `appearance:none` y flecha propia: Safari no hace caso de su alto mínimo.
 - **Sin MAYÚSCULAS SEPARADAS** en textos pequeños.
 - **320 px:** nada se corta, se monta ni se sale. Tampoco con una letra más ancha: cada aparato trae la suya.
 - **Fotos hiperrealistas**, salvo en el Taller. Cada una dice de qué va la sección. Si no aclara, sobra.
 - **Movimiento:** una sola cosa protagonista. Lo que se usa cien veces al día no se anima. Quien pide menos movimiento ve lo mismo, quieto.
+- **Lo que llega de otra sesión o de un repositorio** se viste de casa antes de enseñarlo: mismos pasos, palabras, fotos y campos que el Studio, y la marca del local en la página del cliente. Que funcione no basta. (Juan, 30/12.)
+- **Fechas y dinero:** un calendario a la hora del local y euros. Nunca un desplazamiento horario, céntimos ni identificadores.
 - **La marca del local** manda en sus páginas: colores, logotipo y letra, con el contraste medido. Ver `docs/TU-MARCA.md`.
 
 ## 6. Reglas que se miran solas

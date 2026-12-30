@@ -63,13 +63,13 @@ try{
   const {accionId}=await post('crear',{datos:{...datosSorteo,tipo:'concurso',titulo:'La mejor foto de la terraza',premio:'Cena para dos',suplentes:0,
     criterios:'Luz, encuadre y cercanía.',reglas:'Una foto hecha por ti en nuestra terraza.',ficha,jurado:{criterios:[{nombre:'Luz',peso:10}],miembros:[owner]}}});
   const jefe=await studio(owner);
-  await jefe.click('La mejor foto de la terraza · local-a · Concurso · Borrador');
+  await jefe.click(/^La mejor foto de la terraza Concurso · Borrador/);
   await jefe.p.locator('[name=formato]').selectOption('foto');
   await jefe.p.locator('[name=popular]').check();
   await jefe.p.locator('[name=horasPopular]').fill('24');
   await jefe.click('Guardar borrador');
   await jefe.p.getByText('Acción guardada.').waitFor();
-  await jefe.click('Activar en ensayo');
+  await jefe.click('Activar');
   await jefe.p.getByText('Activa',{exact:true}).waitFor();
   const [{slug,revision}]=await sql('select slug,revision from public.acciones where id=$1',[accionId]);
   const link=rutaFicha(R1,slug,{source:'web',content:'qr'});

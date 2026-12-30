@@ -6,7 +6,7 @@ const idiomas={
   'El resultado se sabe al momento. Hay un número fijo de jugadas y cada premio sale una vez por unidad.':'The result is known at once. There is a fixed number of plays and each prize comes out once per unit.',
   'Al acabarse las jugadas no se admite a nadie más. Los premios que no hayan salido al terminar el plazo no se entregan. La página lo explica.':'Once the plays run out nobody else can enter. Prizes that have not come out when the period ends are not given. The page explains this.',
   'Aciertos mínimos':'Minimum score','Pregunta':'Question','Opciones, una por línea':'Options, one per line','Número de la opción correcta':'Number of the correct option','Añadir pregunta':'Add question','Quitar pregunta':'Remove question',
-  'Jugadas en total':'Total plays','Premio':'Prize','Unidades':'Units','Añadir premio':'Add prize','Quitar premio':'Remove prize','Hace falta la ficha pública.':'The public page is required.',
+  'Jugadas en total':'Total plays','Premio':'Prize','Unidades':'Units','Añadir premio':'Add prize','Quitar premio':'Remove prize','Hace falta la página para tus clientes.':'The public page is required.',
   'Cuestionario':'Quiz','Cuestionarios enviados':'Quizzes sent','Llegaron al mínimo':'Reached the minimum','Jugadas':'Plays','Jugadas hechas':'Plays made','Jugadas libres':'Plays left','Premios que quedan':'Prizes left'
 };
 export function editorJuego({I,a,editable,alCambiar}){
@@ -40,7 +40,7 @@ export function editorJuego({I,a,editable,alCambiar}){
     ponderado:tr('p','Cada persona tiene una oportunidad y suma otra por cada entrada adicional acreditada. Activa las invitaciones más abajo.'),
     inmediato:el('div',{className:'ar-list'},tr('p','El resultado se sabe al momento. Hay un número fijo de jugadas y cada premio sale una vez por unidad.'),
       tr('p','Al acabarse las jugadas no se admite a nadie más. Los premios que no hayan salido al terminar el plazo no se entregan. La página lo explica.'),campo('Jugadas en total',jugadas),premios.main)};
-  const nota=tr('p','Hace falta la ficha pública.');
+  const nota=tr('p','Hace falta la página para tus clientes.');
   function pinta(){for(const [k,n] of Object.entries(bloques))n.hidden=k!==(inmediato()?'inmediato':modo.value);nota.hidden=modo.value==='simple'}
   modo.onchange=()=>{pinta();alCambiar()};
   pinta();

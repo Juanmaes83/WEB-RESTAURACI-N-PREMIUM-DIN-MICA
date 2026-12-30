@@ -19,14 +19,14 @@ const {studio,medir}=panelAcciones({b,url,R1,http,quotes,errors,FOTOS,prefijo:'r
 try{
   const {accionId}=await post('crear',{datos:{...datosSorteo,titulo:'Cena para dos',suplentes:0,ficha}});
   const jefe=await studio(owner);
-  await jefe.click('Cena para dos · local-a · Sorteo · Borrador');
+  await jefe.click(/^Cena para dos Sorteo · Borrador/);
   await jefe.p.locator('[name=referidos]').check();
   await jefe.p.locator('[name=maximoReferidos]').fill('2');
   await medir(jefe.p,'fieldset:has(> label > [name=referidos])','ajuste');
   await jefe.click('Guardar borrador');
   await jefe.p.getByText('Acción guardada.').waitFor();
   assert.equal(await jefe.p.locator('[name=maximoReferidos]').inputValue(),'2');
-  await jefe.click('Activar en ensayo');
+  await jefe.click('Activar');
   await jefe.p.getByText('Activa',{exact:true}).waitFor();
   const [{slug,revision}]=await sql('select slug,revision from public.acciones where id=$1',[accionId]);
   const a={accionId,slug,revision},ana=await persona(),luis=await persona();

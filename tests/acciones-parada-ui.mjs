@@ -59,7 +59,7 @@ try{
   await premios.locator('[name=comprobacion]').fill('Contestó desde su cuenta');
   await premios.getByRole('button',{name:'Crear código nuevo'}).click();
   const codigo=await premios.locator('.ar-codigo').textContent();
-  for(const n of ['Preparar publicación','Activar en ensayo','Guardar borrador'])assert.equal(await s.p.getByRole('button',{name:n,exact:true}).count(),0,n);
+  for(const n of ['Preparar publicación','Activar','Guardar borrador'])assert.equal(await s.p.getByRole('button',{name:n,exact:true}).count(),0,n);
   assert.equal(await s.p.locator('.ar-respuestas,.ar-anuncios').count(),0);
   assert.equal(await premios.getByText('en la página de la acción').count(),0,'la página está cerrada');
   await medir(s.p,'section.ar-premios','premio');

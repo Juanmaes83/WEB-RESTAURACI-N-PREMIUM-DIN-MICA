@@ -3,7 +3,7 @@ import {FOTO} from './commerce/acciones-imagen.mjs';
 const idiomas={
   'Participar con':'Enter with','Un texto':'Text','Una foto':'A photo','Añadir voto popular':'Add public vote','Horas de votación':'Voting hours',
   'Empieza al cerrar la lista. Da una mención del público y no cambia el fallo del jurado ni los premios.':'Starts when the list closes. It gives a public mention and does not change the jury decision or prizes.',
-  'Cada foto se revisa antes de mostrarse. Hace falta la ficha pública.':'Each photo is reviewed before it is shown. The public page is required.',
+  'Cada foto se revisa antes de mostrarse. Hace falta la página para tus clientes.':'Each photo is reviewed before it is shown. The public page is required.',
   'Fotos recibidas':'Photos received','Cargar fotos':'Load photos','Recargar fotos':'Reload photos','Todavía no hay fotos.':'No photos yet.',
   'Por revisar':'To review','Publicadas en la galería':'Shown in the gallery','En revisión':'Under review','Publicada':'Published','Retirada':'Withdrawn',
   'He comprobado que se puede publicar: autoría, personas que aparecen y contenido.':'I have checked it can be published: authorship, people shown and content.',
@@ -44,7 +44,7 @@ export function editorFotos({I,a,editable}){
   formato.value=a.formato||'texto';
   const popular=el('input',{type:'checkbox',name:'popular',checked:!!a.popular,disabled:!editable});
   const horas=el('input',{type:'number',name:'horasPopular',min:1,max:FOTO.horas,step:1,value:a.popular?.horas||48,disabled:!editable});
-  const casilla=campo('Horas de votación',horas),extra=el('div',{className:'ar-list'},tr('p','Cada foto se revisa antes de mostrarse. Hace falta la ficha pública.'),
+  const casilla=campo('Horas de votación',horas),extra=el('div',{className:'ar-list'},tr('p','Cada foto se revisa antes de mostrarse. Hace falta la página para tus clientes.'),
     el('label',{className:'ar-marca'},popular,tr('span','Añadir voto popular')),tr('p','Empieza al cerrar la lista. Da una mención del público y no cambia el fallo del jurado ni los premios.'),casilla);
   const pinta=()=>{extra.hidden=formato.value!=='foto';casilla.hidden=!popular.checked};
   formato.onchange=popular.onchange=pinta;

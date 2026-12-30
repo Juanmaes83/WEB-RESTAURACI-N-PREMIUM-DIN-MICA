@@ -2,7 +2,7 @@
 import {MAXIMO} from './commerce/acciones-referidos.mjs';
 const idiomas={
   'Invitaciones':'Invitations','Premiar invitaciones':'Reward invitations','Máximo de entradas por invitar':'Most entries for inviting',
-  'Una entrada adicional para cada parte cuando se cobra la primera compra online de la persona invitada. Hace falta la ficha pública.':'One extra entry for each side when the invited person’s first online purchase is paid. The public page is required.',
+  'Una entrada adicional para cada parte cuando se cobra la primera compra online de la persona invitada. Hace falta la página para tus clientes.':'One extra entry for each side when the invited person’s first online purchase is paid. The public page is required.',
   'Las entradas adicionales solo cambian la probabilidad en «Sorteo con entradas adicionales».':'Extra entries only change the odds in “Draw with extra entries”.',
   'Enlaces creados':'Links created','Invitaciones aceptadas':'Invitations accepted','Primeras compras cobradas':'First purchases paid','Entradas adicionales':'Extra entries',
   'Sin premio por llegar al máximo':'Not rewarded, limit reached','Retiradas por devolución':'Withdrawn after refund','Devueltas después del cierre':'Refunded after closing',
@@ -14,7 +14,7 @@ export function editorReferidos({I,a,editable}){
   const tr=(tag,key,props={})=>el(tag,{...props,langKey:key,textContent:I.t(key)});
   const marca=el('input',{type:'checkbox',name:'referidos',checked:!!a.referidos,disabled:!editable});
   const maximo=el('input',{type:'number',name:'maximoReferidos',min:1,max:MAXIMO,step:1,value:a.referidos?.maximo||MAXIMO,disabled:!editable});
-  const extra=el('div',{className:'ar-list'},tr('p','Una entrada adicional para cada parte cuando se cobra la primera compra online de la persona invitada. Hace falta la ficha pública.'),
+  const extra=el('div',{className:'ar-list'},tr('p','Una entrada adicional para cada parte cuando se cobra la primera compra online de la persona invitada. Hace falta la página para tus clientes.'),
     tr('p','Las entradas adicionales solo cambian la probabilidad en «Sorteo con entradas adicionales».'),el('label',{},tr('span','Máximo de entradas por invitar'),maximo));
   const casilla=el('label',{},marca,' ',tr('span','Premiar invitaciones'));
   casilla.style.cssText='display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer';

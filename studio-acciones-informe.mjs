@@ -7,7 +7,7 @@ const idiomas={
   'Por origen del enlace':'By link source','Todos los enlaces':'All links','Importadas de redes':'Imported from social media',
   'Visitas':'Visits','Recibidas':'Received','Válidas':'Valid','Entregados':'Handed over','Sin datos':'No data',
   'válidas por cada 100 visitas':'valid per 100 visits','Hay más inscripciones que visitas registradas. No se calcula la proporción.':'There are more entries than recorded visits. The rate is not calculated.',
-  'La acción no tiene ficha pública, así que las visitas no se miden.':'This action has no public page, so visits are not measured.',
+  'La acción no tiene página para tus clientes, así que las visitas no se miden.':'This action has no public page, so visits are not measured.',
   'Una visita es una apertura de la página. La misma persona puede sumar varias.':'A visit is one page opening. The same person can add several.',
   'No pasaron por un enlace. No tienen visitas que comparar.':'They did not come through a link. There are no visits to compare.',
   'Entradas que no son válidas':'Entries that are not valid','Todavía no hay visitas ni inscripciones.':'No visits or entries yet.',
@@ -107,7 +107,7 @@ export function informeStudio(I,request,a){
       }
       if(datos.conFicha)partes.push(tr('p','Una visita es una apertura de la página. La misma persona puede sumar varias.',{className:'ar-nota'}));
     }else if(datos.conFicha)partes.push(tr('p','Todavía no hay visitas ni inscripciones.'));
-    if(!datos.conFicha)partes.push(cifras([['Visitas',null]]),tr('p','La acción no tiene ficha pública, así que las visitas no se miden.',{className:'ar-nota'}));
+    if(!datos.conFicha)partes.push(cifras([['Visitas',null]]),tr('p','La acción no tiene página para tus clientes, así que las visitas no se miden.',{className:'ar-nota'}));
     if(importadas.length)partes.push(apartado('Importadas de redes'),...importadas.sort(orden).map(f=>bloque(nombre(f.origen),f)),
       tr('p','No pasaron por un enlace. No tienen visitas que comparar.',{className:'ar-nota'}));
     if(datos.juego)partes.push(...resumenJuego(I,datos.juego,{apartado,cifras,el}));

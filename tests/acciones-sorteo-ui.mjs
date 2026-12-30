@@ -138,7 +138,8 @@ try{
   await otra.click('Sí, sortear ahora');
   await otra.acta.getByText(/No se asignan premios/).waitFor();
   await foto(otra.p,'sin-cupo');
-  await otra.p.getByLabel('Motivo de cancelación').fill('Falta de participantes');
+  await otra.p.getByText('Cancelar esta acción',{exact:true}).click();
+  await otra.p.getByLabel('Por qué se cancela').fill('Falta de participantes');
   await otra.click('Cancelar acción');
   await otra.acta.getByText('Acción cancelada después del cierre. No hay resultado.').waitFor();
   assert.equal(await contar('accion_resoluciones'),1);

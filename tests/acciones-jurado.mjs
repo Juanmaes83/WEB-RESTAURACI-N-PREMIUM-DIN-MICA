@@ -134,7 +134,7 @@ try{
   assert.equal((await votar(web,owner,unica,[5,5])).status,201);
   igual(await fallar(web),409,'votos');
   assert.equal((await post('cancelar',{...web,datos:{motivo:'El jurado no puede terminar'}})).status,200);
-  console.log('PASS AR11 · incompatibilidad, baja de un jurado, ficha pública sin identidades y salida por cancelación');
+  console.log('PASS AR11 · incompatibilidad, baja de un jurado, página para tus clientes sin identidades y salida por cancelación');
 
   const {equipo}=await post('listar',{},manager);
   assert.deepEqual(equipo.map(e=>e.id).sort(),[editor,manager].sort());

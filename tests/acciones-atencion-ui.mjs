@@ -139,7 +139,7 @@ try{
   assert.equal(leido.lecturas?.at(-1).leidas,2,JSON.stringify(leido).slice(0,400));
   for(const op of ['cerrar','resolver']){const r=await post(op,premio);assert.equal(r.status,201,op+' '+r.reason)}
   await s.click('Actualizar');
-  await s.p.getByRole('button',{name:/^Sorteo leído ·/}).click();
+  await s.p.getByRole('button',{name:/^Sorteo leído /}).click();
   const caj=s.p.locator('section.ar-premios');
   await caj.getByRole('button',{name:'Avisar por mensaje'}).click();
   await caj.getByText('Aviso aceptado en el ensayo. Nadie lo recibe.').waitFor();

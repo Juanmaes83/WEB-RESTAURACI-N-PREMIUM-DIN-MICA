@@ -33,12 +33,25 @@ Fusión de ensayo en una copia de usar y tirar: AR20 + el main de hoy (`0b0e6f8d
 
 ## Lo que un dueño no entendería
 
-Se ve en las capturas. Se arregla **después** de integrar, en una pieza propia:
+**Arreglado el 30/12**, en la misma PR. Juan pidió que toda ficha nueva lleve el diseño y la forma de usar del Studio. La lógica, la base de datos y el servidor de las 20 fichas no se han tocado.
+
+| Antes | Ahora |
+|---|---|
+| Una lista larga de campos | Cuatro pasos: qué quieres hacer, cuándo, el premio o el descuento y las condiciones. Lo que se toca poco, en «Más opciones» |
+| Un desplegable para elegir el tipo | Tres tarjetas con foto |
+| La fecha escrita a mano con su desplazamiento | Un calendario, a la hora del local. Se guarda igual que antes |
+| «local-a · Europe/Madrid» | El nombre del local. Con un solo local, ni se pregunta |
+| Céntimos e identificadores de platos | Euros y una lista de platos con casillas |
+| La página del cliente, siempre verde | Con el logotipo, los colores y la letra del local (C17) |
+
+Lo que se vio en las capturas y ya no está:
 
 - La fecha se escribe `2098-01-01T10:00+01:00`. Tiene que ser un calendario y una hora.
 - El local sale como «local-a · Europe/Madrid».
 - El cupón pide céntimos e identificadores de platos.
 - «Revisión 3», «Ensayo privado», «desplazamiento».
+
+Sin comprobar todavía: el calendario en un iPhone de verdad. El orden de día y mes lo pone el idioma de cada aparato.
 
 ## A o B
 

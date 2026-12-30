@@ -20,7 +20,7 @@ try{
   await crear([],{ficha,titulo:'Escribe cena'},false);
   const s=await studio(owner),caja=s.p.locator('.ar-respuestas'),di=async t=>caja.locator('[role=status]').getByText(t).waitFor();
   const boton=n=>caja.getByRole('button',{name:n,exact:true}).first().click();
-  await s.click('Escribe cena · local-a · Sorteo · Activa');
+  await s.click(/^Escribe cena Sorteo · Activa/);
   await caja.locator('summary').click();
   await caja.getByText('Todavía no hay respuestas.').waitFor();
   await caja.locator('[name=palabraRespuesta]').fill('dos palabras');

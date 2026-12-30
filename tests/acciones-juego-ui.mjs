@@ -56,7 +56,7 @@ const foco=(s,x)=>s.p.waitForFunction(x=>document.activeElement?.matches(x),x);
 try{
   // Studio: configurar la ruleta y activarla.
   const {accionId}=await post('crear',{datos:{...datosSorteo,titulo:'La ruleta del café',ficha}}),jefe=await studio(owner);
-  await jefe.click('La ruleta del café · local-a · Sorteo · Borrador');
+  await jefe.click(/^La ruleta del café Sorteo · Borrador/);
   const campo=n=>jefe.p.locator(`[name=${n}]`);
   await campo('juego').selectOption('cuestionario');
   await campo('preguntaTexto').fill('¿Qué lleva el alioli?');
@@ -77,7 +77,7 @@ try{
   await jefe.click('Guardar borrador');
   await jefe.p.getByText('Acción guardada.').waitFor();
   assert.deepEqual([await campo('juego').inputValue(),await campo('jugadas').inputValue(),await campo('premioNombre').nth(1).inputValue()],['ruleta','10','Postre de la casa']);
-  await jefe.click('Activar en ensayo');
+  await jefe.click('Activar');
   await jefe.p.getByText('Activa',{exact:true}).waitFor();
   assert.equal(await jefe.p.locator('.ar-acta').count(),0,'sin cierre ni sorteo posterior');
   const [{slug,revision}]=await sql('select slug,revision from public.acciones where id=$1',[accionId]),a={accionId,slug,revision};

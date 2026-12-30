@@ -28,3 +28,15 @@ assert.equal(estado(Date.parse(a.inicio)),'activa');
 assert.equal(estado(Date.parse(a.fin)),'cerrada');
 assert.equal(estadoEfectivo({...a,estado:'cancelada'},now),'cancelada');
 console.log('PASS Modelo · tres tipos, hora local, cambio de hora, cupón y estados');
+// Lo que el dueño elige en el calendario (hora de su local) y lo que se guarda (con el desplazamiento escrito).
+const {aLocal,aGuardar}=await import('../commerce/acciones-fechas.mjs'),madrid='Europe/Madrid';
+assert.equal(aLocal('2098-01-01T10:00+01:00',madrid),'2098-01-01T10:00');
+assert.equal(aGuardar('2098-01-01T10:00',madrid),'2098-01-01T10:00+01:00');
+assert.equal(aGuardar('2098-07-01T10:00',madrid),'2098-07-01T10:00+02:00');
+assert.equal(aGuardar('2027-01-01T10:00','Atlantic/Canary'),'2027-01-01T10:00+00:00');
+assert.equal(aGuardar('2027-10-31T02:30',madrid),'2027-10-31T02:30+02:00','la hora repetida: la primera');
+assert.equal(aGuardar('2027-10-31T02:30',madrid,'2027-10-31T02:30+01:00'),'2027-10-31T02:30+01:00','sin tocarla, se respeta la que había');
+assert.equal(aGuardar('2027-03-28T02:30',madrid),'2027-03-28T02:30','la hora que no existe: el servidor la rechaza');
+for(const mala of ['','ayer',null,'2027-13-40T10:00'])assert.equal(aGuardar(mala,madrid),'');
+assert.equal(aLocal('ayer',madrid),'');
+console.log('PASS Calendario · hora del local, cambio de hora en los dos sentidos y fechas vacías');

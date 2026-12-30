@@ -38,6 +38,7 @@ try{
       if(!u.pathname.startsWith('/api/'))return r.continue();
       assert.equal(req.headers().referer,undefined);
       const body=req.postDataJSON();
+      if(body.action==='marca-status')return r.fulfill({json:{ok:true,enabled:false}});   // C17 dormida
       if(body.action==='acciones-ficha'){
         assert.equal(req.headers().authorization,undefined);
         return r.fulfill({json:await quotes(body)});

@@ -85,7 +85,8 @@ try{
   if(fotos)await p.screenshot({path:fotos+'/acciones-320.png'});
   await create.focus();
   await p.keyboard.press('Enter');
-  await field('tipo').selectOption('sorteo');
+  const elige=k=>panel.locator('[name=tipo][value='+k+']').check(),version=n=>panel.locator('form[data-version="'+n+'"]').waitFor();
+  await elige('sorteo');
   await field('titulo').fill('Cena para dos');
   await open('redes');
   assert.equal(await panel.isVisible(),false);
@@ -95,7 +96,7 @@ try{
   await click('Guardar borrador');
   await panel.getByText(/Sin respuesta/).waitFor();
   await click('Guardar borrador');
-  await panel.getByText(/Revisión 1/).first().waitFor();
+  await version(1);
   const rows=(await post('listar')).items;
   assert.equal(rows.length,1);
   const a=rows[0];
@@ -106,11 +107,11 @@ try{
   assert.equal(await field('titulo').inputValue(),'Texto local');
   p.once('dialog',d=>d.accept());
   await click('Recargar versión guardada');
-  await panel.getByText(/Revisión 2/).first().waitFor();
+  await version(2);
   assert.equal(await field('titulo').inputValue(),'Cambio en otro equipo');
-  for(const [k,v] of Object.entries({bases:'Mayores',reglas:'Una entrada',premio:'Cena',inicio:'2098-01-01T10:00+01:00',fin:'2098-01-02T10:00+01:00'}))await field(k).fill(v);
+  for(const [k,v] of Object.entries({bases:'Mayores',reglas:'Una entrada',premio:'Cena',inicio:'2098-01-01T10:00',fin:'2098-01-02T10:00'}))await field(k).fill(v);
   await click('Guardar borrador');
-  await panel.getByText(/Revisión 3/).first().waitFor();
+  await version(3);
   {
     await p.setViewportSize({width:1366,height:960});
     await p.evaluate(()=>document.getElementById('studio-scroll').scrollTop=0);
@@ -118,35 +119,36 @@ try{
     if(fotos)await p.screenshot({path:fotos+'/acciones-borrador.png'});
     await p.setViewportSize({width:320,height:780});
   }
-  await click('Activar en ensayo');
+  await click('Activar');
   await panel.getByText('Programada',{exact:true}).waitFor();
   await click('Revisar participantes');
   await panel.getByText('Sin entradas',{exact:true}).waitFor();
+  await panel.getByText('Cancelar esta acción',{exact:true}).click();
   await field('motivo').fill('Cambio de fecha');
   await click('Cancelar acción');
   await click('Archivar');
   await panel.getByText('Archivada',{exact:true}).waitFor();
   await click('Volver a la lista');
   await panel.getByRole('button',{name:/Cambio en otro equipo/}).click();
-  await panel.getByText(/Revisión 6/).first().waitFor();
+  await version(6);
   console.log('PASS Studio → HTTP → PostgreSQL · teclado, copia, 503, 409, activar, cancelar, archivar y volver a abrir');
   await click('Volver a la lista');
   await create.click();
   await p.evaluate(()=>RestaurantStudioConfig.patch({'modules.storefront.checkout':{taxPercent:10,promos:[{code:'OTRO',kind:'fixed',valueMinor:50}]}},{immediate:true}));
   await field('codigo').fill(' mesa 10 ');
-  await panel.locator('summary').click();
+  await panel.getByText('Crear cupón',{exact:true}).click();
   await field('c25-value').fill('15');
-  await click('Añadir al borrador de la web');
+  await click('Crear el cupón');
   await panel.getByText('Ya existe ese código.').waitFor();
   await field('codigo').fill(' mesa 15 ');
-  await click('Añadir al borrador de la web');
-  await panel.getByText('Pendiente de publicar en la web.').waitFor();
+  await click('Crear el cupón');
+  await panel.getByText('Cupón creado. Contará cuando publiques tu web.').waitFor();
   const draft=await p.evaluate(()=>RestaurantStudioConfig.get('modules.storefront.checkout'));
   assert.equal(draft.taxPercent,10);
   assert.deepEqual(draft.promos.map(x=>x.code),['OTRO','MESA15']);
   assert.equal(await panel.evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
   if(fotos)await p.screenshot({path:fotos+'/cupon-320.png'});
-  await field('tipo').selectOption('promo');
+  await elige('promo');
   const promo=await post('crear',{datos:{tipo:'promo',titulo:'Descuento de prueba',locationId:'local-a',codigo:'mesa 10',
     bases:'Bases privadas',reglas:'Reglas privadas',inicio:'2098-01-01T10:00+01:00',fin:'2098-01-03T00:00+01:00'}});
   const ref={accionId:promo.accionId,revision:2};
@@ -193,15 +195,15 @@ try{
   await open('acciones');
   await click('Volver a la lista');
   await create.click();
-  await field('tipo').selectOption('sorteo');
+  await elige('sorteo');
   await field('publicarFicha').selectOption('si');
   for(const [key,value] of Object.entries({titulo:'Cena junto al mar',premio:'Menú para dos',bases:'Las bases completas',reglas:'Una entrada',
-    inicio:'2098-01-01T10:00+01:00',fin:'2098-01-03T00:00+01:00',organizador:'Casa del Río',requisitos:'Mayores de edad',
+    inicio:'2098-01-01T10:00',fin:'2098-01-03T00:00',organizador:'Casa del Río',requisitos:'Mayores de edad',
     privacidad:'Solo para este sorteo',contacto:'Recepción del local',resolucion:'Sorteo público',reclamacion:'En persona'}))
     await field(key).fill(value);
   await click('Guardar borrador');
-  await panel.getByText(/Revisión 1/).first().waitFor();
-  await click('Activar en ensayo');
+  await version(1);
+  await click('Activar');
   await field('origenEnlace').selectOption('instagram');
   await field('finalidad').selectOption('aviso');
   const publicUrl=await panel.getByLabel('Enlace a las bases').inputValue();

@@ -3,11 +3,11 @@ import {chromium,webkit} from 'playwright';
 import {startServer} from './static-server.mjs';
 import {entornoAcciones} from './support/acciones.mjs';
 import {rutaFicha} from '../commerce/acciones-ficha.mjs';
-const fotos=process.env.FOTOS;
+const {MOTOR,FOTOS:fotos}=process.env;   // antes de entornoAcciones, que limpia el entorno
 const {R1,R2,quotes,post,close}=await entornoAcciones();
 process.env.ACCIONES_TEST=process.env.ACCIONES_FICHA_TEST='1';
 const {server,url}=await startServer(0);
-const browser=await (process.env.MOTOR==='webkit'?webkit:chromium).launch();
+const browser=await (MOTOR==='webkit'?webkit:chromium).launch();
 try{
   const {accionId}=await post('crear',{datos:{
     tipo:'sorteo',titulo:'Una cena para dos',bases:'Una participación por persona.\nNo se admite el canje por dinero.',
@@ -26,6 +26,7 @@ try{
   await p.route('**/api/**',async route=>{
     const req=route.request(),b=req.postDataJSON();
     assert.equal(req.headers().referer,undefined);
+    if(b.action==='marca-status')return route.fulfill({json:{ok:true,enabled:false}});   // C17 dormida: la página se queda como es
     assert.equal(b.action,'acciones-ficha');
     assert.ok(!JSON.stringify(b).includes('privado'));
     calls.push(b);

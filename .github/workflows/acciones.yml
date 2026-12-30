@@ -4,6 +4,8 @@ on:
     paths:
       - 'accion*.mjs'
       - 'accion.html'
+      - 'commerce/cupones-studio.mjs'
+      - 'marca-local.mjs'
       - 'studio-acciones*.mjs'
       - 'commerce/acciones*.mjs'
       - 'server/acciones*.mjs'
