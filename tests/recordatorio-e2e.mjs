@@ -69,7 +69,7 @@ if(part('studio')){
     const c=await context({viewport:{width:320,height:700},reducedMotion:'reduce'}),p=await studio(c,{lang:'en'}),rec=p.locator('[data-recordatorio]');await rec.locator('form').waitFor();
     assert.equal(await wide(p),false);assert.deepEqual(await touch(p,'[data-recordatorio]'),[]);assert.deepEqual(await small(p,'[data-recordatorio]'),[]);
     const es=await rec.evaluate((e,keys)=>{const c=e.cloneNode(true);c.querySelectorAll('[lang=es]').forEach(x=>x.remove());return keys.filter(k=>c.textContent.includes(k))},Object.keys(EN).filter(k=>EN[k]!==k&&!k.includes('{')&&k.length>8));assert.deepEqual(es,[]);
-    await rec.locator('[data-rec-on]').focus();await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-rec-cuando')),true);await p.keyboard.press('Tab');await p.keyboard.press('Enter');await dice(p,/^Saved/);assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-rec-guardar')),true);
+    await rec.locator('[data-rec-on]').focus();await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-rec-cuando')),true);/* en un Mac, Safari solo llega a los botones con Alt+Tab, salvo que la persona lo cambie en sus ajustes */await p.keyboard.press(process.env.MOTOR==='webkit'&&process.platform==='darwin'?'Alt+Tab':'Tab');assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-rec-guardar')),true);await p.keyboard.press('Enter');await dice(p,/^Saved/);assert.equal(await p.evaluate(()=>document.activeElement.hasAttribute('data-rec-guardar')),true);
     assert.deepEqual(p.errs,[]);await shot(p,'studio-320-ingles',rec);await c.close();
   });
 }
