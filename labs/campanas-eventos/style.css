@@ -19,3 +19,5 @@ li strong{color:var(--gold)}
 article .resultado>div[role=status]{background:none;border:0;padding:0}
 article .cover{display:block;width:90%;height:min(22vh,210px);object-fit:contain;margin:10px auto 0;border-radius:12px}
 @media(max-height:700px){article .cover{height:min(15vh,210px)}main .resultado img{width:56px;height:56px}}
+/* en pantallas bajas el botón de la carta se queda a la vista, sea cual sea el alto de la letra */
+@media(max-height:860px){main [data-key=menu]{position:sticky;bottom:6px;z-index:1}}
