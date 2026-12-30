@@ -1,6 +1,6 @@
 # EX12 · Campañas y eventos
 
-Reparto confirmado en #456. Presentación de un evento existente en options.event con id, es, en, fecha ISO con desfase, zona IANA, estado, programa de objetos hora/es/en (hora local ya formateada) e ids de carta. El reloj options.now solo se fija en pruebas. La fecha local distingue próximo, hoy y día pasado. El anfitrión debe actualizar el montaje al cambiar fecha, aforo o estado, incluido el cierre dentro del día. Completo y terminado deshabilitan avisos. Nunca crea un evento, vende, invita, calcula aforo ni reserva.
+Pasar options.event con id, es/en, zona IANA, fecha y fin opcional (ISO con desfase), estado, programa de objetos hora/es/en y lista ids, incluso vacía. Sin fin, cierre a las 06:00 locales del día siguiente. options.eventActions (o event.actions) funciona sin carta. options.actions corresponde a platos. Cada aviso incluye ref de tipo evento con el id. Con aforo completo solo se muestran acciones con siCompleto verdadero. Tras el cierre se ocultan todas. image opcional. El anfitrión sigue siendo responsable del aforo y las reservas.
 
 Se adapta el recorrido de cartel y programa de Juanmaes83/escaparates-pro e1d26c4c1263ae46f23d582347ac7b7391cd79b2 en labs/premium-vault/visual-mechanics/event-campaign-sequence-studio-pro/campaign-config.js sin sus marcas, vídeos o enlaces. Se respeta docs/GRUPOS-Y-EVENTOS.md de clientes/evento-un-enlace y la integración de Claude.
 
