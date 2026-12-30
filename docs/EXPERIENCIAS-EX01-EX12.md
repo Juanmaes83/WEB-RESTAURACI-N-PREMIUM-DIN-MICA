@@ -8,7 +8,7 @@ Convertir la carta, las historias y los recuerdos autorizados de cada restaurant
 
 ## Punto de partida verificable
 
-**9 de 12 desarrolladas en laboratorio. Siguiente EX10. Guía en PR #459.** Los controles en verde de una PR no acreditan integración. Ninguna de estas entregas se considera activada. Los identificadores EX son independientes de AR01–20. Claude mantiene [la integración AR #456](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/456) y [C25 #455](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/455). No retomar la antigua cadena AR desde AR08.
+**10 de 12 desarrolladas en laboratorio. Siguiente EX11. Guía en PR #459.** Los controles en verde de una PR no acreditan integración. Ninguna de estas entregas se considera activada. Los identificadores EX son independientes de AR01–20. Claude mantiene [la integración AR #456](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/456) y [C25 #455](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/455). No retomar la antigua cadena AR desde AR08.
 
 | Ficha | Código, estado y dependencias | Validación observada |
 |---|---|---|
@@ -104,3 +104,7 @@ Pasaron 14 pruebas de motor, la prueba de conexión, cinco ejecuciones consecuti
 - refs/heads/codex/muro-detective · [4f72b30a0f7b5246f3cb137f1bbb3e08ab748c86](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/4f72b30a0f7b5246f3cb137f1bbb3e08ab748c86)
 - refs/heads/codex/muro-fotos · [3270bc1d1906a7f952ad2dc0b0450cdfd8f001e5](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/3270bc1d1906a7f952ad2dc0b0450cdfd8f001e5)
 - refs/heads/codex/paisajes-sonoros · [0f04341b0635223530a5d7a928ef52646dd95199](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/0f04341b0635223530a5d7a928ef52646dd95199)
+
+### [EX10 · Recuerdos sonoros](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/469)
+
+Borrador codex/recuerdos-sonoros sobre codex/paisajes-sonoros. [Contrato, procedencia y pruebas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0f2d7e7ca53d49796ca5adbce7d1f87a4ebc6232/labs/recuerdos-sonoros/README.md) en `0f2d7e7ca53d49796ca5adbce7d1f87a4ebc6232`. En labs/recuerdos-sonoros se incluyen index.mjs, engine.mjs, style.css, tests y [evidencias](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0f2d7e7ca53d49796ca5adbce7d1f87a4ebc6232/labs/recuerdos-sonoros/evidence/partida.webm). Motor y Chromium a tres anchos correctos. Pendiente WebKit (403), móvil físico y auditoría de Claude. Juanma revisa el resultado visual. Sin integrar ni activar. Continuar con EX11 según la tabla de contratos y comprobar primero el hilo #456.
