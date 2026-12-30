@@ -5703,6 +5703,15 @@
     "origen": "motor"
    },
    {
+    "id": "platform-studio-orden-juegos-webp",
+    "es": "Juegos (studio-orden)",
+    "en": "Juegos (studio-orden)",
+    "file": "assets/platform/studio-orden/juegos.webp",
+    "sha256": "f8652b07e9a38cd8e65a4e321aeb589aac9a23854b11e7e3b39614a127b7c9b8",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
     "id": "platform-studio-orden-katana-webp",
     "es": "Katana (studio-orden)",
     "en": "Katana (studio-orden)",
