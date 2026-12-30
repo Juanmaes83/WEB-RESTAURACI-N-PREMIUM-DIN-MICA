@@ -41,4 +41,5 @@ export function replyFrom(b){
   if(!Number.isInteger(extra)||extra<0||extra>MAX_EXTRA)return {ok:false,field:'extra'};if(diet&&b?.consent!==true)return {ok:false,field:'consent'};
   return {ok:true,reply:{name,coming,extra,diet,consent:!!diet,picks:coming?picksFrom(b?.picks,1+extra):[]}};
 }
-export function summary(replies){const l=Array.isArray(replies)?replies:[],y=l.filter(r=>r.coming);return {people:y.reduce((n,r)=>n+1+(r.extra||0),0),yes:y.length,no:l.length-y.length,diets:y.filter(r=>r.diet)}}
+/* a quien se apuntó en la puerta no se le cuenta como respuesta */
+export function summary(replies){const l=(Array.isArray(replies)?replies:[]).filter(r=>!r.door),y=l.filter(r=>r.coming);return {people:y.reduce((n,r)=>n+1+(r.extra||0),0),yes:y.length,no:l.length-y.length,diets:y.filter(r=>r.diet)}}

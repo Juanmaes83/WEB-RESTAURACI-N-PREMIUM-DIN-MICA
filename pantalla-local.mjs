@@ -6,6 +6,7 @@ import {playlist,still,serverClock,menuUrl} from './commerce/sala.mjs';
 import {createFlap,fitCols,wrap} from './tablilla.mjs';
 import {createSign} from './letrero.mjs';
 import {EN} from './sala-en.mjs';
+import {inkOn} from './commerce/invitacion.mjs';
 const I=window.RestaurantIdiomas,t=I.t,html=document.documentElement,q=new URLSearchParams(location.search),id=q.get('r')||'',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ROWS=4;I.add(EN);
 const gate=document.getElementById('puerta'),root=document.getElementById('tele'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const sleep=text=>{html.dataset.pantalla='dormida';gate.textContent=text};
@@ -22,9 +23,9 @@ async function start(){
   await refresh();if(!data&&gone)return sleep('Este local no tiene la pantalla encendida.');if(!data)return sleep('Sin conexión. Esta pantalla necesita conectarse una vez.'),setTimeout(()=>location.reload(),20000);
 
   /* ---------- la escena ---------- */
-  const mesa=h('section',{class:'pl-mesa','aria-hidden':'true'}),tiza=h('section',{class:'mo pl-tiza','aria-hidden':'true'}),casa=h('p',{class:'pl-casa'}),flapC=h('canvas',{class:'pl-tablilla','aria-hidden':'true'}),qrBox=h('div',{class:'pl-qr'}),letrero=h('section',{class:'pl-letrero','aria-hidden':'true'}),lee=h('p',{class:'pl-lee',role:'status'});
+  const mesa=h('section',{class:'pl-mesa','aria-hidden':'true'}),tiza=h('section',{class:'mo pl-tiza','aria-hidden':'true'}),fiesta=h('section',{class:'pl-fiesta','aria-hidden':'true'}),casa=h('p',{class:'pl-casa'}),flapC=h('canvas',{class:'pl-tablilla','aria-hidden':'true'}),qrBox=h('div',{class:'pl-qr'}),letrero=h('section',{class:'pl-letrero','aria-hidden':'true'}),lee=h('p',{class:'pl-lee',role:'status'});
   const state=h('span',{class:'pl-red'}),full=h('button',{type:'button',onclick:()=>document.fullscreenElement?document.exitFullscreen():html.requestFullscreen?.()}),mandos=h('div',{class:'pl-mandos'},demo?h('span',{class:'pl-ensayo'}):null,state,full);
-  root.replaceChildren(h('div',{class:'pl-dos'},h('div',{class:'pl-izq'},mesa,tiza),h('div',{class:'pl-lado'},casa,h('div',{class:'pl-marco'},flapC),qrBox)),letrero,lee,mandos);gate.hidden=true;root.hidden=false;
+  root.replaceChildren(h('div',{class:'pl-dos'},h('div',{class:'pl-izq'},mesa,tiza),h('div',{class:'pl-lado'},casa,h('div',{class:'pl-marco'},flapC),qrBox)),fiesta,letrero,lee,mandos);gate.hidden=true;root.hidden=false;
   const names=()=>[...data.dishes.flatMap(d=>[d.name,d.nameEn]),data.board?.menu.title||''].filter(Boolean),flap=createFlap(flapC,{cols:fitCols(names(),ROWS-1),rows:ROWS,calm}),sign=createSign(letrero,{calm});
   let now=null,at=-1,timer=0,board=null,turn=0,lang='es',plates=[],dead=false;
   const QR=await script('vendor/qrcode-generator.js','qrcode').catch(()=>null);
@@ -46,13 +47,17 @@ async function start(){
     }else if(s.kind==='board'){
       const M=await chalk();if(my!==turn||!data.board)return;board?.destroy();clearMesa(null);board=M.pizarra(tiza,{menu:data.board.menu,words:x=>t(x),full:true,media:Object.fromEntries([['slate','pizarra'],['hand','mano-tiza'],['cloth','mano-trapo']].map(([k,f])=>[k,'assets/momentos/'+f+'.webp']))});
       flaps(data.board.menu.title,data.board.menu.price);lee.textContent=[data.board.menu.title,...['primeros','segundos','postres'].flatMap(k=>data.board.menu[k].filter(l=>!l.off).map(l=>l.name)),data.board.menu.price].filter(Boolean).join('. ');
+    }else if(s.kind==='event'){
+      /* E3 · el evento de hoy: la foto y el papel de su invitación. Ni invitados ni enlace */
+      const e=s.event,c=/^#[0-9a-f]{6}$/i.test(e.color||'')?e.color:'#5b2230',i=h('img',{src:'./'+e.image,alt:''});await i.decode().catch(()=>{});if(my!==turn)return;clearMesa(null);fiesta.style.setProperty('--marca',c);fiesta.style.setProperty('--sobre',inkOn(c));
+      fiesta.replaceChildren(i,h('div',{class:'pl-carton'},h('span',{class:'pl-sello'},e.seal),h('p',{},t('Hoy, en esta casa')),h('h2',{class:e.title.length>34?'largo':''},e.title),e.hosts&&!e.title.includes(e.hosts)?h('p',{},e.hosts):null,h('p',{class:'pl-hora'},[e.time,e.place].filter(Boolean).join(' · '))));lee.textContent=[t('Hoy, en esta casa')+': '+e.title,e.time,e.place].filter(Boolean).join('. ');
     }else{sign.set({name:data.name,phrase:lang==='en'?data.pantalla.signEn||data.pantalla.sign:data.pantalla.sign,accent:data.accent});sign.light(true);lee.textContent=data.name}
     root.dataset.escena=s.kind;root.dataset.clave=s.key;root.dataset.vueltas=String(turn);
     /* unos píxeles de aquí para allá en cada escena: una tele no debe quedarse con la imagen marcada */
     root.style.setProperty('--dx',[0,5,-4,3][turn%4]+'px');root.style.setProperty('--dy',[0,-4,3,5][turn%4]+'px');
   }
   const chalk=()=>script('momentos-datos.js','MomentosDatos').then(()=>script('momentos.js','Momentos')).then(async M=>{if(!M.pizarra)await new Promise((ok,no)=>{const s=h('script',{src:'./momentos-mesa.js'});s.onload=ok;s.onerror=no;document.head.append(s)});return M});
-  const last=s=>s.kind==='dish'?data.pantalla.seconds*1000:s.kind==='board'?Math.max(16000,data.pantalla.seconds*2000):7000;
+  const last=s=>s.kind==='dish'?data.pantalla.seconds*1000:s.kind==='board'?Math.max(16000,data.pantalla.seconds*2000):s.kind==='event'?Math.max(10000,data.pantalla.seconds*1000):7000;
   async function next(){
     clearTimeout(timer);if(dead)return;const list=playlist(data,clock.now());at=now?list.findIndex(s=>s.key===now.key):-1;const s=list[(at+1)%list.length];
     if(s.alone&&now?.alone){timer=setTimeout(next,7000);return}
