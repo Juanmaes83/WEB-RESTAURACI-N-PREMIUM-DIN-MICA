@@ -27,6 +27,27 @@ try{
     };
     await c.tracing.start({screenshots:true,snapshots:true});
     try{
+      await visit('guia&sobre');
+      const dialog=p.locator('.lac-fondo');
+      await dialog.waitFor();
+      await shot('02-sobre');
+      await p.locator('.lac-sello').focus();
+      await p.keyboard.press('Enter');
+      await dialog.waitFor({state:'detached'});
+      await shot('02-abierta');
+      await p.reload();
+      const repeat=p.getByText('Volver a ver el sobre');
+      await repeat.waitFor();
+      assert.equal(await dialog.count(),0);
+      await repeat.click();
+      await p.locator('.lac-saltar').click();
+      await p.evaluate(()=>localStorage.clear());
+      await p.emulateMedia({reducedMotion:'reduce'});
+      await visit('guia&sobre');
+      await repeat.waitFor();
+      assert.equal(await dialog.count(),0);
+      await shot('02-reducido');
+      await p.emulateMedia({reducedMotion:'no-preference'});
       await visit('guia');
       const go=p.locator('.inv-ir');
       const rect=await go.boundingBox();

@@ -68,6 +68,9 @@ const gate=(k,again)=>{const g=$('gate');g.replaceChildren(t(k),...(again?[' ',h
         guide('Programa del día',v.programa),guide('Preguntas frecuentes',v.faq),
         guided&&v.menu?h('dl',{class:'inv-cita'},dt('Qué se come',v.menu)):null,v.note?h('p',{},v.note):null,
         saved&&!edit?hecho():d.open?form():h('p',{class:'cb-say',role:'status'},t('Ya no se puede contestar desde aquí. Habla con quien te ha invitado.')),demo?h('p',{class:'cb-nota'},t('Aviso: es un ensayo. Nadie recibe esta respuesta.')):null)));
+    if(v.lacre&&d.open&&!saved)import('./invitacion-sobre.mjs').then(({sobre})=>{
+      if(!saved&&!main.querySelector('.lac-sello'))sobre(main,v,K,I);
+    }).catch(()=>{ /* la invitación sigue accesible sin la apertura */ });
   }
   I.onChange(draw);draw();document.documentElement.dataset.celebraciones='awake';
 })();
