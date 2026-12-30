@@ -5,6 +5,7 @@ on:
     paths:
       - 'presets/demo/**'
       - 'assets/biblioteca/**'
+      - 'assets/platform/**'
       - 'scripts/build-demo-presets.py'
       - 'tests/presets-demo-e2e.mjs'
       - '.github/workflows/presets-demo.yml'
