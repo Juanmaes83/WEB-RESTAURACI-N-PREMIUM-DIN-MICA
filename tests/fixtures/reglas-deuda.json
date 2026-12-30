@@ -59,6 +59,7 @@
    "tocadiscos-noches.html",
    "tu-fiesta.html",
    "tu-semana.html",
+   "versiones-ensayo.html",
    "video-platos.html",
    "visita.html"
   ],
@@ -199,6 +200,7 @@
    "TPV_PAREJAS_TEST",
    "TRADUCCIONES_TEST",
    "VIDEO_PLATOS_TEST",
+   "VUELTA_ATRAS_TEST",
    "WAITLIST_TEST",
    "WEEK_SUMMARY_TEST"
   ]
