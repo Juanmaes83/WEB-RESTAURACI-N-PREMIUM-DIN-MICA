@@ -17,3 +17,9 @@
 .inv-papel .cb-main{background:#1c120b;color:#fbf4e6;min-height:52px}.inv-papel .cb-nota{margin:0;opacity:1;color:#5d5344}.inv-papel .cb-say{margin:0;color:#8a2b12}.inv-papel :is(button,a,input,textarea,select,label):focus-visible,.inv-papel label:has(input:focus-visible){outline-color:#8a5a00}
 .inv-hecho{border:2px solid #35591f;padding:18px;display:grid;gap:10px}
 @media(max-width:860px){.inv-dos{grid-template-columns:minmax(0,1fr);min-height:0}.inv-foto{min-height:0;height:min(44svh,72vw)}.inv-papel{align-content:start}}
+.inv-guia{border-block-start:1px solid #b7a88e;min-width:0}
+.inv-guia summary{cursor:pointer;min-height:48px;padding:14px 0;font-weight:600}
+.inv-guia summary:focus-visible{outline:3px solid #885219}
+.inv-guia p{white-space:pre-line;overflow-wrap:anywhere;line-height:1.75}
+.inv-papel:has(.inv-guia){align-content:start;min-width:0}
+@media(max-width:860px){.inv-dos:has(.inv-guia) .inv-foto{height:min(22svh,48vw)}}

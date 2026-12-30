@@ -22,7 +22,10 @@ export function picksFrom(raw,people){const l=Array.isArray(raw)?raw:[];if(!l.so
 export function tally(replies,choose){const y=(Array.isArray(replies)?replies:[]).filter(r=>r.coming);return (choose||[]).map(s=>{const n=new Map(s.options.map(o=>[o.id,0]));let none=0;
   for(const r of y)for(let i=0;i<=(r.extra||0);i++){const v=r.picks?.[i]?.[s.id];if(n.has(v))n.set(v,n.get(v)+1);else none++}return {id:s.id,label:s.label,options:s.options.map(o=>({...o,n:n.get(o.id)})),none}})}
 /* lo que se enseña con el enlace: solo estos campos, recortados */
+// Solo información común. Conservar los saltos de línea, nunca HTML.
+const publicLines=value=>typeof value==='string'?value.slice(0,600).split(/\r?\n/).map(x=>text(x,600)).filter(Boolean).join('\n'):'';
 export function contentFrom(raw){const c=raw&&typeof raw==='object'?raw:{};return {title:text(c.title,80),hosts:text(c.hosts,80),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(c.time||'')?c.time:'',place:text(c.place,120),note:text(c.note,400),menu:text(c.menu,400),
+  programa:publicLines(c.programa),faq:publicLines(c.faq),
   look:LOOKS.includes(c.look)?c.look:'comedor',kind:KINDS.includes(c.kind)?c.kind:'',choose:chooseFrom(c.choose),house:text(c.house,80),brand:/^#[0-9a-f]{6}$/i.test(c.brand||'')?c.brand:null}}
 /* la respuesta de un invitado → {ok, reply} o {ok:false, field}. Quien no viene no lleva acompañantes ni alergias */
 export function replyFrom(b){

@@ -17,7 +17,7 @@ for(const [id,who] of [[R1,OWNER],[R2,OTHER]])await db.query(`insert into public
 const admin=()=>db.exec('reset role'),as=(who,anon=false)=>db.exec(`reset role; set role authenticated; select set_config('request.jwt.claim.sub','${who}',false); select set_config('request.jwt.claims','{"is_anonymous":${anon}}',false)`);
 const own=async(who,name,args,anon)=>{await as(who,anon);try{return await rpc('restaurant_invitation_'+name,args)}finally{await admin()}},server=async(name,args)=>{await db.exec('reset role; set role service_role');try{return await rpc(name,args)}finally{await admin()}};
 const call=(r,action,body={})=>celebraciones({rpc:server},r,{action,...body}),K=c=>c.repeat(32),day=async k=>(await db.query(`select (public.restaurant_invitation_today()+$1::int)::text d`,[k])).rows[0].d;
-const D30=await day(30),D20=await day(20),C=contentFrom({title:'Bodas de plata',hosts:'Nuria y Tomás',time:'14:00',place:'El jardín',look:'jardin'}),yes=(key,x={})=>call(R1,'invitacionResponder',{invitation:id,key,name:'Marta',coming:true,extra:1,...x});let id;
+const D30=await day(30),D20=await day(20),C=contentFrom({programa:'14:00 · Inicio',faq:'Jardín',title:'Bodas de plata',hosts:'Nuria y Tomás',time:'14:00',place:'El jardín',look:'jardin'}),yes=(key,x={})=>call(R1,'invitacionResponder',{invitation:id,key,name:'Marta',coming:true,extra:1,...x});let id;
 const row=async()=>(await own(OWNER,'list',{p_project:R1})).find(x=>x.id===id);
 
 await ok('reglas: sin casilla no hay alergias; quien no viene no lleva a nadie; lo raro se rechaza',()=>{
@@ -31,7 +31,7 @@ await ok('el dueño la guarda; otro dueño, un anónimo y la tabla a pelo, no',a
   await as(OWNER);await assert.rejects(()=>rpc('restaurant_invitation_get',{p_restaurant:R1,p_id:id}),/permission denied/);await admin()});
 await ok('fechas y aforo imposibles no se guardan',async()=>{const s=x=>own(OWNER,'save',{p_project:R1,p_content:C,p_event:D30,p_closes:D20,...x});assert.equal((await s({p_closes:await day(31)})).error,'date');assert.equal((await s({p_event:await day(-1),p_closes:await day(-2)})).error,'date');assert.equal((await s({p_capacity:0})).error,'capacity');assert.equal((await s({p_content:{title:' '}})).error,'content')});
 await ok('con el enlace se ve la invitación, no quién viene ni cuánto cabe; otro local no la ve',async()=>{
-  const r=await call(R1,'invitacionVer',{invitation:id});assert.deepEqual(Object.keys(r).sort(),['closes','event','invitation','mine','ok','open','status']);assert.equal(r.invitation.title,'Bodas de plata');assert.equal(r.event,D30);assert.equal(r.open,true);assert.equal(r.mine,null);
+  const r=await call(R1,'invitacionVer',{invitation:id});assert.deepEqual(Object.keys(r).sort(),['closes','event','invitation','mine','ok','open','status']);assert.equal(r.invitation.title,'Bodas de plata');assert.equal(r.invitation.programa,C.programa);assert.equal(r.invitation.faq,C.faq);assert.equal(r.event,D30);assert.equal(r.open,true);assert.equal(r.mine,null);
   assert.equal((await call(R2,'invitacionVer',{invitation:id})).status,404);assert.equal((await call(R1,'invitacionVer',{invitation:"x' or 1=1"})).status,404)});
 await ok('contestar, volver y ver lo suyo; de la llave solo queda la huella; las alergias, con permiso',async()=>{
   assert.equal((await yes(K('a'),{diet:'frutos secos'})).field,'consent');assert.equal((await yes(K('a'),{diet:'frutos secos',consent:true})).status,200);const r=await call(R1,'invitacionVer',{invitation:id,key:K('a')});assert.deepEqual(r.mine,{name:'Marta',coming:true,extra:1,diet:'frutos secos',picks:[]});
