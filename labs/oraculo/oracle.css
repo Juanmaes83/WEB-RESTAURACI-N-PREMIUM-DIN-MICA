@@ -1,0 +1,18 @@
+@import url('../chef-mentalista/chef.css');
+:host{--face:EX02Display,Georgia,serif;--gold:#ffda92}
+section{background:radial-gradient(ellipse at 50% 35%,#1d5149,transparent 65%),#061d20}
+header{padding:10px 0}
+main{padding-top:clamp(16px,4vh,42px)}
+h1{font-size:clamp(36px,5vw,58px)}
+em{display:inline}
+p{color:#cce1da}
+.spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,2vw,20px);max-width:510px;margin:26px auto}
+.spread button{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;aspect-ratio:.77;padding:0;width:100%;border:1px solid #b19156;border-radius:12px;background:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 5px),linear-gradient(140deg,#214942,#092825 62%);outline:1px solid #c9ab6880;outline-offset:-6px;color:var(--gold);box-shadow:0 10px 22px #00151280;font:16px var(--face)}
+.spread svg{width:63%;height:auto;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;border:1px solid #d4b26b66;border-radius:50%}
+.spread button:hover{border-color:white;transform:translateY(-3px)}
+.spread button[aria-pressed=true]{background:#ffdf9a;color:#17302b;transform:translateY(-5px)}
+.spread button:focus-visible{outline:3px solid white;outline-offset:2px}
+.primary{color:#17302b}
+.primary:disabled{opacity:.55;cursor:default}
+.text{display:block;margin:auto}
+@media(max-width:480px){em{display:block}.spread{margin:20px auto}.spread button{font-size:13px}}
