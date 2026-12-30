@@ -69,8 +69,8 @@
 #studio .ent .ent-vista{padding-top:26px;border-top:1px solid #d6cfc1}
 #studio .ent .ent-tel{max-width:400px;border-radius:26px;overflow:hidden;background:var(--v-bg);color:var(--v-fg);border:1px solid var(--v-borde);box-shadow:0 18px 44px -22px rgba(23,20,15,.55)}
 #studio .ent .ent-v-marca{position:relative;height:190px;background:var(--v-marca);color:var(--v-sobre);overflow:hidden}
-#studio .ent .ent-v-marca img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 62%);mask-image:linear-gradient(90deg,transparent 22%,#000 62%)}
-#studio .ent .ent-v-marca strong{position:absolute;left:20px;top:20px;max-width:44%;font:var(--v-peso) 26px/1.1 var(--v-letra);overflow-wrap:anywhere;color:inherit;letter-spacing:0;text-transform:none}
+#studio .ent .ent-v-marca img{position:absolute;top:0;left:19%;width:100%;height:100%;object-fit:cover;object-position:50% 42%;-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 62%);mask-image:linear-gradient(90deg,transparent 22%,#000 62%)}
+#studio .ent .ent-v-marca strong{position:absolute;left:20px;top:20px;max-width:48%;font:var(--v-peso) 26px/1.1 var(--v-letra);overflow-wrap:anywhere;color:inherit;letter-spacing:0;text-transform:none}
 #studio .ent .ent-v-cuerpo{display:grid;gap:16px;padding:20px}
 #studio .ent .ent-v-modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}#studio .ent .ent-v-modos:empty{display:none}
 #studio .ent .ent-v-modos div{padding:12px 14px;border:1px solid var(--v-linea);border-radius:14px;background:var(--v-campo);overflow-wrap:anywhere}#studio .ent .ent-v-modos div:first-child{border:2px solid var(--v-marca-borde)}
