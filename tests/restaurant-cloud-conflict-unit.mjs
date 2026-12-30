@@ -32,7 +32,7 @@ for (const mode of ['empty','40001','offline']) {
       return Response.json([row]);
     };
     vm.runInNewContext(source,{window,URL,URLSearchParams,structuredClone,fetch,
-      location:{search:'?cloud=1&restaurant='+id},document:{documentElement:{dataset:{}},querySelector,createElement:()=>({})},
+      location:{search:'?cloud=1&restaurant='+id},document:{documentElement:{dataset:{}},querySelector,addEventListener(){},createElement:()=>({})},
       sessionStorage:{getItem:()=>JSON.stringify({access_token:'test',expires_at:Date.now()/1000+120})}});
     return {cloud:window.RestaurantCloudPreview,dialog:querySelector('#restaurant-cloud-dialog'),
       controls:querySelector('#restaurant-cloud-projects')};

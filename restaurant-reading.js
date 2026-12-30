@@ -167,4 +167,7 @@
     },true);
   }
   launch.click();
+  /* se llega desde un juego con &plato=<id>: esa ficha sale abierta y a la vista. Sin él, nada cambia */
+  const wanted=new URLSearchParams(location.search).get('plato');
+  if(wanted){const row=[...content.querySelectorAll('summary')].find(n=>n.dataset.readingId===wanted);if(row){row.parentElement.open=true;row.focus();row.scrollIntoView({block:'center'})}}
 })();

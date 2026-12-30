@@ -22,6 +22,7 @@ import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
 import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
+import {experiencias,experienciasEnabled} from './experiencias.mjs';
 import {carneStatus} from './carne.mjs';
 import {sellosService,sellosStatus} from './sellos.mjs';
 import {juegosService,juegosStatus} from './juegos.mjs';
@@ -45,6 +46,10 @@ export const setRpcFactory=f=>{rpcFactory=f};
 export let signerFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
 export const setSignerFactory=f=>{signerFactory=f};
+/* AR12 · fotos de concursos en su propio cubo privado */
+export let almacenFactory=async()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
+  return url&&key?(await import('./acciones-medios.mjs')).almacenSupabase({url,secretKey:key}):null};
+export const setAlmacenFactory=f=>{almacenFactory=f};
 
 const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.statusCode=r?.status||500;res.end(JSON.stringify(r))};
 const MAX=32*1024;   /* un presupuesto no necesita más */
@@ -73,12 +78,43 @@ async function page(req,res,{sitePage},id){
 }
 
 /* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
+/* AR20 · la parada manda sobre todas las llaves de Acciones: cierra lo público y las altas, y deja en Studio lo que ya se debe */
+const paradaOn=id=>process.env.VERCEL_ENV!=='production'&&moduleOn('ACCIONES_PARADA_TEST',id);
+const accionesOn=id=>!paradaOn(id)&&moduleOn('PUBLICAR_REDES_TEST',id)&&moduleOn('ACCIONES_TEST',id);
+const fichaOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FICHA_TEST',id);
+const participarOn=id=>process.env.VERCEL_ENV!=='production'&&fichaOn(id)&&moduleOn('ACCIONES_PARTICIPAR_TEST',id);
+const juegoOn=id=>participarOn(id)&&moduleOn('ACCIONES_JUEGO_TEST',id);
+const referidosOn=id=>participarOn(id)&&moduleOn('ACCIONES_REFERIDOS_TEST',id);
+const consultasOn=id=>process.env.VERCEL_ENV!=='production'&&fichaOn(id)&&moduleOn('ACCIONES_ATENCION_TEST',id);
+const almacenDe=async id=>participarOn(id)&&moduleOn('ACCIONES_FOTOS_TEST',id)?almacenFactory():null;
+const accionDesconocida={status:422,ok:false,reason:'action'};
 export async function quotes(req,res){
   if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
     const P=await import('./site-page.mjs'),id=P.sitePageId(req);if(id)return page(req,res,P,id);   /* se carga aquí: apagado, los pedidos ni lo ven */
   }
   const p=await prepare(req,res);if(!p)return;
   try{
+    if(p.body.action==='acciones-status'){
+      const parada=paradaOn(p.body.restaurantId),enabled=parada||accionesOn(p.body.restaurantId);
+      return send(res,{status:200,ok:true,enabled,tipos:enabled&&!parada?['promo','sorteo','concurso']:[],...(parada?{parada}:{})});
+    }
+    if(p.body.action==='acciones-ficha'){
+      if(!fichaOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+      const {accionFicha}=await import('./acciones.mjs');
+      const result=await accionFicha(p);
+      if(result.ok&&result.ficha.tipo!=='promo'&&participarOn(p.body.restaurantId))
+        result.participar=result.ficha.juego?juegoOn(p.body.restaurantId):!result.ficha.formato||!!await almacenDe(p.body.restaurantId);
+      if(result.ok&&result.ficha.referidos&&referidosOn(p.body.restaurantId))result.referidos=true;
+      if(result.ok&&consultasOn(p.body.restaurantId))result.consultas=true;
+      return send(res,result);
+    }
+    if(p.body.action==='acciones-galeria'){
+      const almacen=await almacenDe(p.body.restaurantId);
+      if(!almacen)return send(res,{status:404,ok:false,reason:'accion'});
+      const {galeria}=await import('./acciones-medios.mjs');
+      return send(res,await galeria({...p,almacen}));
+    }
+    if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,configurator:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId)});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
@@ -100,6 +136,9 @@ export async function quotes(req,res){
     if(p.body.action==='caja-status')return send(res,await cajaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
     if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
+    /* Juegos con tu carta (EX01–EX12): EXPERIENCIAS_TEST, nunca en Producción sin la lista. Solo lee. Ver docs/JUEGOS-CON-TU-CARTA.md */
+    if(p.body.action==='experiencias')return send(res,await experiencias({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
+    if(p.body.action==='experiencias-status')return send(res,{status:200,ok:true,enabled:experienciasEnabled(process.env,p.body.restaurantId)});
     /* Todo conectado (29/12): qué servicios tiene listos este local. ACCESOS_TEST, nunca en Producción sin la lista */
     if(p.body.action==='accesos-status')return send(res,await accesos({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     /* C17 · la marca publicada del local, para que sus páginas se parezcan a su web. MARCA_TEST, nunca en Producción sin la lista */
@@ -133,16 +172,28 @@ export async function quotes(req,res){
     if(p.body.action==='agotados')return send(res,moduleOn('CARTA_REACCIONA_TEST',p.body.restaurantId)?await siteService({rpc:p.rpc}).agotados(p.body.restaurantId):{status:404,ok:false,reason:'reacciona'});
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
-    if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='qr-status'){
+      const enabled=qrEnabled(process.env,p.body.restaurantId);
+      return send(res,{status:200,ok:true,enabled,...(enabled&&fichaOn(p.body.restaurantId)?{fichas:true}:{})});
+    }
     /* QR de mesa (M03) y mesa que pide ayuda (M08): dormidos salvo RESTAURANT_QR_TEST, nunca en Producción */
     if(['qr','call','table','club-join'].includes(p.body.action)&&!qrEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'qr'});
     /* M06 · alta al club desde el QR (26/12): con CLUB_ALTA_QR_TEST (nunca en Producción) el salto la ofrece; si no, igual que hoy */
-    if(p.body.action==='qr'){const r=await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId);
+    if(p.body.action==='qr'){
+      const restaurantId=p.body.restaurantId;
+      const fichaDisponible=async slug=>{
+        if(!fichaOn(restaurantId))return false;
+        const {accionFicha}=await import('./acciones.mjs');
+        const result=await accionFicha({rpc:p.rpc,body:{restaurantId,slug},registrar:false});
+        return result.ok&&result.ficha.estado!=='cerrada';
+      };
+      const r=await qrService({rpc:p.rpc,fichaDisponible}).resolve(String(p.body.code||''),restaurantId);
+      if(r.destination==='accion')return send(res,r);
       return send(res,{...r,...(r.ok&&clubJoinEnabled(process.env,p.body.restaurantId)?{club:{join:true}}:{}),...(r.ok&&sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{})})}
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
-    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok&&sumillerEnabled(process.env,p.body.restaurantId)?{...r,sumiller:true}:r)}
+    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok?{...r,...(sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{}),...(experienciasEnabled(process.env,p.body.restaurantId)?{experiencias:true}:{})}:r)}
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='salaCarta')return send(res,salaEnabled(process.env,p.body.restaurantId)?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
@@ -227,6 +278,60 @@ const connect=rpc=>connectService({stripe:stripeFactory(),rpc,baseUrl:env('PUBLI
    Crea el pedido (FS11) y abre su pago en la cuenta del restaurante (Connect). */
 export async function orders(req,res){
   const p=await prepare(req,res);if(!p)return;
+  if(p.body.action==='acciones-participar'){
+    if(!participarOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+    try{
+      const {participar}=await import('./acciones.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await participar({...p,user,juegoOn:juegoOn(p.body.restaurantId),almacen:await almacenDe(p.body.restaurantId)}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
+  if(p.body.action==='acciones-obra'){
+    try{
+      const almacen=await almacenDe(p.body.restaurantId);
+      if(!almacen)return send(res,{status:404,ok:false,reason:'accion'});
+      const {obraPropia}=await import('./acciones-medios.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await obraPropia({...p,user,almacen}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
+  if(p.body.action==='acciones-referido'){
+    if(!referidosOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+    try{
+      const {invitacion}=await import('./acciones-referidos.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await invitacion({...p,user}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
+  if(p.body.action==='acciones-jugar'){
+    if(!juegoOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+    try{
+      const {jugar}=await import('./acciones-juego.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await jugar({...p,user}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
+  if(p.body.action==='acciones-premio'){
+    if(!participarOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+    try{
+      const {miPremio}=await import('./acciones-entrega.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await miPremio({...p,user}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
+  if(p.body.action==='acciones-studio'){
+    const id=p.body.restaurantId,parada=paradaOn(id),ensayo=process.env.VERCEL_ENV!=='production';
+    if(!parada&&!accionesOn(id))return send(res,{status:404,ok:false,reason:'apagado'});
+    try{
+      const {accionesStudio}=await import('./acciones.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await accionesStudio({...p,user,parada,fichaOn:fichaOn(id),referidosOn:referidosOn(id),juegoOn:juegoOn(id),
+        fuentesOn:parada||moduleOn('ACCIONES_FUENTES_TEST',id),mensajesOn:!parada&&moduleOn('ACCIONES_MENSAJES_TEST',id),atencionOn:parada||moduleOn('ACCIONES_ATENCION_TEST',id),
+        copias:ensayo&&!parada&&moduleOn('ACCIONES_PUBLICAR_TEST',id)?await almacenFactory():null,almacen:parada?await almacenFactory():await almacenDe(id),
+        base:'https://'+String(req.headers.host||'ensayo.invalid').replace(/[^\w.:-]/g,'')}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
+  if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
   /* FS14: cuenta del cliente (sesión de Supabase con enlace por correo) y búsqueda de clientes en Studio */
   if(String(p.body.action||'').startsWith('me')||p.body.action==='customers'){
     try{
@@ -531,14 +636,21 @@ export async function contact(req,res){
     const s=contactService({rpc:p.rpc,restaurantId:b.restaurantId});
     if(b.action==='send'){
       const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket?.remoteAddress||'';
-      return send(res,await s.submit(b,{sender:senderHash(ip,env('SUPABASE_SECRET_KEY'))}));
+      const enviado=await s.submit(b,{sender:senderHash(ip,env('SUPABASE_SECRET_KEY'))});
+      // La acción es opcional. Si no se puede enlazar, la consulta llega igual.
+      if(enviado.ok&&enviado.id&&b.accion&&consultasOn(b.restaurantId))await p.rpc('acciones_consulta',{p_restaurant:b.restaurantId,p_mensaje:enviado.id,p_slug:b.accion}).catch(()=>false);
+      return send(res,enviado);
     }
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
     const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
     if(!Object.values(roles).some(r=>INBOX_ROLES.includes(r)))return send(res,{status:403,ok:false,reason:'role'});
+    // Una consulta de una acción solo la ve quien atiende esa sede.
+    const enlaces=consultasOn(b.restaurantId)||paradaOn(b.restaurantId)?await p.rpc('acciones_consultas',{p_restaurant:b.restaurantId}):{};
+    const visible=id=>!enlaces[id]||INBOX_ROLES.includes(roles[enlaces[id].sede]||roles['*']);
+    if(['read','unread','delete'].includes(b.action)&&!visible(b.id))return send(res,{status:404,ok:false});
     if(b.action==='read'||b.action==='unread')return send(res,await s.mark(b.id,b.action==='read'));
     if(b.action==='delete')return send(res,await s.remove(b.id));
-    return send(res,{status:200,ok:true,messages:await s.list()});
+    return send(res,{status:200,ok:true,messages:(await s.list()).filter(m=>visible(m.id)).map(m=>enlaces[m.id]?{...m,accion:enlaces[m.id].titulo}:m)});
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }

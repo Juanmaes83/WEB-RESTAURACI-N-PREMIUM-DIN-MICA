@@ -24,12 +24,12 @@ export function mediaRefs(config,projectId){
 }
 
 /* firma en bloque contra Storage: POST /storage/v1/object/sign/restaurant-drafts {expiresIn, paths} */
-export function storageSigner({url,secretKey,fetchImpl=globalThis.fetch,bucket='restaurant-drafts'}){
+export function storageSigner({url,secretKey,fetchImpl=globalThis.fetch,bucket='restaurant-drafts',seconds=SIGN_SECONDS}){
   return async paths=>{
     if(!paths.length)return {};
     const auth=String(secretKey).startsWith('sb_secret_')?{}:{Authorization:`Bearer ${secretKey}`};
     const r=await fetchImpl(`${url}/storage/v1/object/sign/${bucket}`,{method:'POST',
-      headers:{apikey:secretKey,...auth,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:SIGN_SECONDS,paths})});
+      headers:{apikey:secretKey,...auth,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:seconds,paths})});
     if(!r.ok)return {};
     const out={};
     for(const x of await r.json().catch(()=>[]))if(x?.path&&x.signedURL&&!x.error)out[x.path]=`${url}/storage/v1${x.signedURL}`;

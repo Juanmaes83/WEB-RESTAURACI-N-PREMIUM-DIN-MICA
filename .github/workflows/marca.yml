@@ -13,6 +13,8 @@ on:
       - 'espera.html'
       - 'cuenta.html'
       - 'opinion.html'
+      - 'accion.html'
+      - 'accion*.mjs'
       - 'seguimiento.html'
       - 'mesa.html'
       - 'tu-fiesta.html'

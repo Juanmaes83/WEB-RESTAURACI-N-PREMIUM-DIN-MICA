@@ -32,6 +32,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch}){
           if(d.ok){list.splice(list.indexOf(m),1);live.textContent='Mensaje borrado.';render(list)}else live.textContent='No se pudo borrar.'};
         return h('li',{class:'rs-inbox__item'+(m.read?'':' is-new')},
           h('div',{class:'rs-inbox__top'},h('strong',{},SUBJECT[m.subject]||m.subject),h('span',{},when(m.createdAt))),
+          m.accion?h('p',{class:'rs-inbox__who'},'Sobre la acción: '+m.accion):null,
           h('p',{class:'rs-inbox__msg'},m.message),
           h('p',{class:'rs-inbox__who'},(m.name||'Sin nombre')+(m.reply?' · ':''),m.reply?replyLink(m.reply):null),
           h('div',{class:'rs-kitchen__acts'},toggle,del));

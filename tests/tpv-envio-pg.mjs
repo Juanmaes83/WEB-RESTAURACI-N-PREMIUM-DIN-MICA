@@ -17,7 +17,7 @@ const R1='11111111-2222-4333-8444-555555555555',R2='22222222-3333-4444-8555-6666
 const {db,rpc}=await pgSandbox();await db.exec(await readFile(new URL('../supabase/candidates/pos_outbound.sql',import.meta.url),'utf8'));
 /* el horario se calcula alrededor de la hora real, como en connect-pg.mjs: con 00:00–23:59 fallaba de 23:45 a 00:00 (ya no queda franja ese día) */
 const hm=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms));
-const D=[[hm(Date.now()-2*3600e3),hm(Date.now()+8*3600e3)]],SITE={id:'centro',timezone:'Europe/Madrid',currency:'EUR',prepMinutes:0,slotMinutes:15,capacityPerSlot:500,hours:{mon:D,tue:D,wed:D,thu:D,fri:D,sat:D,sun:D},postcodes:['03001'],delivery:{enabled:true,postcodes:['03001'],feeMinor:0}};
+const D=[[hm(Date.now()-2*3600e3),hm(Date.now()+8*3600e3)]],SITE={id:'centro',timezone:'Europe/Madrid',currency:'EUR',prepMinutes:0,preorderDays:1,slotMinutes:15,capacityPerSlot:500,hours:{mon:D,tue:D,wed:D,thu:D,fri:D,sat:D,sun:D},postcodes:['03001'],delivery:{enabled:true,postcodes:['03001'],feeMinor:0}};
 const snap=JSON.stringify(projectModel.normalize({config:{dishes:[{id:'p1',name:'Arroz',price:'12 €'},{id:'tarta',name:'Tarta',price:'5 €'}],modules:{order:{enabled:true},storefront:{locations:[SITE],checkout:{}}}}}));
 const withEnv=async(env,f)=>{const keep=process.env;process.env={...keep,...env};try{return await f()}finally{process.env=keep}};
 await db.exec(`alter table public.restaurant_projects disable trigger user; alter table public.restaurant_preview_publications disable trigger user`);
