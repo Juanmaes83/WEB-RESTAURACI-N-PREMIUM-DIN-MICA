@@ -200,19 +200,21 @@
       const h=o?.h||HOSTS[0],anchor=h.anchor(copy);
       if(anchor)anchor.after(block);else{const b=h.before(copy);copy.insertBefore(block,b&&b.parentNode===copy?b:null)}}
     block.dataset.dish=id;blockDish=id;blockEl=block;
-    block.replaceChildren();
-    if(!dish){block.hidden=true;return}
+    if(!dish){block.replaceChildren();block.hidden=true;return}
     block.hidden=false;
+    /* con «La carta que reacciona» encendida, si sigue igual de agotado no se vacía: borraría el botón de recambio con el dedo encima */
+    const pon=p=>{if(root.dataset.cartaReacciona!=='lista'||!block.firstElementChild?.isEqualNode(p))block.replaceChildren(p)};
     if(!dish.orderable){
       const p=el('p','ord-reason',dish.reason==='ask'?c.labels.ask:c.labels.unavailable);p.dataset.orderReason=dish.reason;
-      block.append(p);return;
+      pon(p);return;
     }
     const hb=batchOf(id);
+    if(!hb.soldOut)block.replaceChildren();
     if(hb.limited){
       const p=el('p','ord-batch',hb.text);p.dataset.orderBatch=String(hb.left);p.classList.toggle('is-low',hb.low);p.classList.toggle('is-out',hb.soldOut);
-      block.append(p);
       /* agotado: ni extras ni cantidad ni «Añadir» (lo que ya está en la bolsa sigue ahí) */
-      if(hb.soldOut){block.dataset.orderSoldOut='1';return}
+      if(hb.soldOut){pon(p);block.dataset.orderSoldOut='1';return}
+      block.append(p);
     }
     delete block.dataset.orderSoldOut;
     blockQty=Math.max(1,hb.limited?Math.min(blockQty,hb.left):blockQty);
@@ -413,7 +415,10 @@
       b=el('button','ord-checkout',info.label);b.type='button';b.disabled=info.disabled;
       if(info.mode==='simulated')b.addEventListener('click',confirmSimulated);
       if(info.mode==='online')b.addEventListener('click',()=>import('./online-checkout.mjs').then(m=>m.openCheckout({restaurantId:document.documentElement.dataset.restaurantId,
-        lines:t.lines,locationId:window.RestaurantLocator?.state?.().selected?.id})).catch(()=>announce('No se pudo abrir el pago.')));
+        lines:t.lines,locationId:window.RestaurantLocator?.state?.().selected?.id,
+        locations:window.RestaurantStudioConfig?.get?.('modules.storefront.locations'),
+        couponsEnabled:!!window.RestaurantStudioConfig?.get?.('modules.storefront.checkout.promos')?.length,
+        codes:window.RestaurantOrderExtras?.codes?.()||[]})).catch(()=>announce('No se pudo abrir el pago.')));
     }
     b.dataset.orderCheckout=info.mode;
     slot.replaceChildren(b);

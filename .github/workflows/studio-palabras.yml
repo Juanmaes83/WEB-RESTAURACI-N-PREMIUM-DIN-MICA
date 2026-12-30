@@ -16,10 +16,16 @@ on:
       - 'restaurant-cloud-preview.js'
       - 'restaurant-photo-editor.js'
       - 'styles*.css'
+      - 'app-*.js'
+      - 'motion-*.js'
+      - 'entrada-cuerda-web.js'
+      - 'restaurant-*.js'
+      - 'review-replies.js'
       - 'index.html'
       - 'server/encendido.mjs'
       - 'server/commerce-http.mjs'
       - 'tests/studio-palabras-e2e.mjs'
+      - 'tests/support/reglas.mjs'
       - 'tests/support/medir-legible.mjs'
       - '.github/workflows/studio-palabras.yml'
   workflow_dispatch:
@@ -44,7 +50,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {parte: reglas, maquina: ubuntu-24.04, motor: chromium, pruebas: 'diccionario reglas reglas2 guarda'}
+          - {parte: reglas, maquina: ubuntu-24.04, motor: chromium, pruebas: 'diccionario reglas reglas2 guarda trampa'}
           - {parte: ordenador, maquina: ubuntu-24.04, motor: chromium, pruebas: '1440 1440b'}
           - {parte: ordenador-2, maquina: ubuntu-24.04, motor: chromium, pruebas: '1440c 1440d'}
           - {parte: movil, maquina: ubuntu-24.04, motor: chromium, pruebas: '390 390b'}

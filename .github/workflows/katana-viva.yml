@@ -64,7 +64,8 @@ jobs:
           npm install --no-save playwright@1.55.0 gsap@3.13.0
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps ${{ matrix.motor }}
+          npx playwright install ${{ matrix.motor }}
+          for i in 1 2 3; do sudo timeout -k 10 240 env "PATH=$PATH" npx playwright install-deps ${{ matrix.motor }} && break; [ $i = 3 ] && exit 1; sudo dpkg --configure -a; done
       - name: Katana Viva · con recursos locales
         env:
           MOTOR: ${{ matrix.motor }}

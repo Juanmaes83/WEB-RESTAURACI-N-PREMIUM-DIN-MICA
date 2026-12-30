@@ -40,7 +40,7 @@ await ok('libro: páginas a partir de las fotos y códigos sin letras que se con
   const seen=new Set();for(let i=0;i<300;i++){const k=newCode();assert.match(k,/^[A-HJ-NP-Z2-9]{8}$/);seen.add(k)}assert.ok(seen.size>295)});
 
 /* ---------- base real ---------- */
-const {db,rpc}=await pgSandbox();for(const f of ['restaurant_celebrations.sql','restaurant_party_quotes.sql'])await db.exec(await readFile(new URL('../supabase/candidates/'+f,import.meta.url),'utf8'));
+const {db,rpc}=await pgSandbox();for(const f of ['restaurant_celebrations.sql','restaurant_celebration_notes.sql','restaurant_party_quotes.sql'])await db.exec(await readFile(new URL('../supabase/candidates/'+f,import.meta.url),'utf8'));
 await db.query(`insert into auth.users(id,email) values ($1,'dueno@example.invalid'),($2,'otro@example.invalid')`,[OWNER,OTHER]);
 await db.exec(`alter table public.restaurant_projects disable trigger user; alter table public.restaurant_preview_publications disable trigger user`);
 const config=(k=0)=>JSON.stringify(projectModel.normalize({config:{brand:{name:'Casa Prueba',accent:'#5b2230'},modules:{fiesta:{enabled:true,rooms:[{name:'Sala',max:40}],days:10,min:10},configurator:{templates:PARTY_MENU.map(m=>({...m,baseMinor:m.baseMinor+k}))}}}}));
@@ -83,7 +83,26 @@ await ok('caducado: ni el código ni un pase que seguía vivo; en el Studio sale
 await ok('editar sin código mantiene el de antes; con código nuevo el viejo y los pases dejan de valer',async()=>{
   await own(OWNER,'save',{p_project:R1,p_id:id,p_content:{...BOOK,title:'Otro título'},p_code:'',p_days:5});const r=await call(R1,'libroAbrir',{book:id,code:CODE});assert.equal(r.book.title,'Otro título');
   await own(OWNER,'save',{p_project:R1,p_id:id,p_content:BOOK,p_code:'NUEVO777',p_days:5});assert.equal((await call(R1,'libroFoto',{book:id,pass:r.pass})).status,403);assert.equal((await call(R1,'libroAbrir',{book:id,code:CODE})).status,403);assert.equal((await call(R1,'libroAbrir',{book:id,code:'nuevo777'})).status,200);assert.equal((await own(OWNER,'save',{p_project:R1,p_content:BOOK,p_code:'corto',p_days:5})).error,'code')});
-await ok('borrar el libro borra sus fotos y sus pases',async()=>{await own(OWNER,'manage',{p_project:R1,p_id:id,p_what:'delete'});for(const t of ['photos','passes'])assert.equal((await db.query(`select count(*)::int c from public.restaurant_celebration_${t} where celebration_id=$1`,[id])).rows[0].c,0)});
+/* EX11 · dedicatorias de los invitados */
+const NOTE={text:'  Que sean\n\n\n\notros cincuenta.  ',author:' La  tía Pili ',firma:'10,20 30,40|50,60',consent:true},leave=(k,x={},r=R1)=>call(r,'libroDedicar',{book:id,pass:k,...NOTE,...x}),wait=()=>own(OWNER,'notes',{p_project:R1}),decide=(n,what,who=OWNER,pr=R1)=>own(who,'note_decide',{p_project:pr,p_note:n,p_what:what});
+const enter=async(code='nuevo777')=>(await call(R1,'libroAbrir',{book:id,code})).pass;let k1;
+await ok('un invitado solo deja su dedicatoria si el dueño lo permite, con el libro abierto y marcando la casilla',async()=>{
+  k1=await enter();assert.equal((await leave(k1)).reason,'off');await own(OWNER,'save',{p_project:R1,p_id:id,p_content:{...BOOK,guests:true},p_code:'',p_days:5});
+  for(const x of [{consent:false},{consent:'true'}])assert.equal((await leave(k1,x)).reason,'consent');for(const x of [{text:'  '},{author:''},{text:7},{text:'a'.repeat(601)},{author:'a'.repeat(61)},{firma:'<svg>'},{firma:'1,2 3'}])assert.equal((await leave(k1,x)).status,422,JSON.stringify(x));
+  for(const [k,r] of [['',R1],['x'.repeat(32),R1],[k1,R2]])assert.equal((await leave(k,{},r)).status,403);assert.deepEqual(await wait(),[])});
+await ok('espera el visto bueno: nadie la ve en el libro; mandarla dos veces no la duplica',async()=>{
+  assert.deepEqual(await leave(k1),{status:201,ok:true});assert.equal((await leave(k1)).ok,true);const l=await wait();assert.equal(l.length,1);assert.deepEqual([l[0].book,l[0].text,l[0].author,l[0].firma],[id,'Que sean\n\notros cincuenta.','La tía Pili','10,20 30,40|50,60']);assert.deepEqual((await call(R1,'libroAbrir',{book:id,code:'nuevo777'})).book.dedications,[])});
+await ok('otro local, un anónimo o la clave pública ni las ven ni deciden',async()=>{
+  const n=(await wait())[0].id;assert.equal(await own(OTHER,'notes',{p_project:R1}),null);assert.deepEqual(await own(OTHER,'notes',{p_project:R2}),[]);assert.equal(await own(OWNER,'notes',{p_project:R1},true),null);assert.equal(await decide(n,'add',OTHER),null);assert.equal((await decide(n,'add',OTHER,R2)).error,'gone');
+  for(const role of ['anon','authenticated'])for(const q of ['select * from public.restaurant_celebration_notes',`select public.restaurant_celebration_note_leave('${R1}','${id}','x','y','z','',true)`]){await db.exec(`reset role; set role ${role}`);await assert.rejects(db.query(q),/permission denied/)}await admin();assert.equal((await wait()).length,1)});
+await ok('aceptar la pasa al libro con su firma; quitar la borra; y no queda copia en la bandeja',async()=>{
+  const n=(await wait())[0].id;assert.equal((await decide(n,'otra')).error,'what');assert.deepEqual(await decide(n,'add'),{done:'add'});assert.equal((await decide(n,'add')).error,'gone');assert.deepEqual((await call(R1,'libroAbrir',{book:id,code:'nuevo777'})).book.dedications,[{text:'Que sean\n\notros cincuenta.',author:'La tía Pili',firma:'10,20 30,40|50,60'}]);
+  await leave(k1,{text:'Otra',firma:''});assert.deepEqual(await decide((await wait())[0].id,'drop'),{done:'drop'});assert.equal((await db.query('select count(*)::int c from public.restaurant_celebration_notes')).rows[0].c,0);assert.equal((await call(R1,'libroAbrir',{book:id,code:'nuevo777'})).book.dedications.length,1)});
+await ok('hay tope por visita y por libro; con el libro lleno o cerrado no entra ninguna más',async()=>{
+  for(let i=0;i<5;i++)assert.equal((await leave(k1,{text:'Nota '+i})).status,201);assert.equal((await leave(k1,{text:'Nota 6'})).status,429);assert.equal((await leave(await enter(),{text:'De otro invitado'})).status,201);
+  await db.query(`update public.restaurant_celebrations set content=jsonb_set(content,'{dedications}',(select jsonb_agg(jsonb_build_object('text','x','author','y')) from generate_series(1,60))) where id=$1`,[id]);const n=(await wait())[0].id;assert.equal((await decide(n,'add')).error,'full');assert.equal((await wait()).length,6,'no se pierde');
+  await own(OWNER,'manage',{p_project:R1,p_id:id,p_what:'close'});assert.equal((await leave(k1,{text:'Tarde'})).status,403);await own(OWNER,'manage',{p_project:R1,p_id:id,p_what:'reopen'})});
+await ok('borrar el libro borra sus fotos y sus pases',async()=>{await own(OWNER,'manage',{p_project:R1,p_id:id,p_what:'delete'});for(const t of ['photos','passes','notes'])assert.equal((await db.query(`select count(*)::int c from public.restaurant_celebration_${t} where celebration_id=$1`,[id])).rows[0].c,0)});
 
 const spy=async()=>Object.fromEntries((await db.query(`select relname from pg_class c join pg_namespace s on s.oid=c.relnamespace where s.nspname='public' and c.relkind='r'`)).rows.map(r=>[r.relname,0]).sort()),count=async()=>{const o=await spy();for(const k of Object.keys(o))o[k]=(await db.query(`select count(*)::int c from public."${k}"`)).rows[0].c;return o};
 let qid;
@@ -94,5 +113,5 @@ await ok('volver a verlo: vigente, con carta cambiada, caducado; y otro local no
   assert.equal((await call(R1,'fiestaVer',{id:qid})).state,'current');assert.equal((await call(R2,'fiestaVer',{id:qid})).status,404);assert.equal((await call(R1,'fiestaVer',{id:"x' or 1=1"})).status,404);
   await db.query(`insert into public.restaurant_preview_publications(project_id,draft_version,snapshot) values ($1,2,$2::jsonb)`,[R1,config(100)]);const ch=await call(R1,'fiestaVer',{id:qid});assert.equal(ch.state,'changed');assert.equal(ch.today,124800);assert.equal(ch.quote.totalMinor,122400);
   const late=fiestaService({rpc:server,now:()=>Date.now()+11*864e5});assert.equal((await late.get(R1,{id:qid})).state,'expired')});
-await ok('dormido por defecto y nunca en Producción',()=>{assert.equal(celebracionesEnabled({}),false);assert.equal(celebracionesEnabled({CELEBRACIONES_TEST:'1'}),true);assert.equal(celebracionesEnabled({CELEBRACIONES_TEST:'1',VERCEL_ENV:'production'}),false);assert.equal(ACTIONS.length,6);assert.ok(libroService({rpc})) });
+await ok('dormido por defecto y nunca en Producción',()=>{assert.equal(celebracionesEnabled({}),false);assert.equal(celebracionesEnabled({CELEBRACIONES_TEST:'1'}),true);assert.equal(celebracionesEnabled({CELEBRACIONES_TEST:'1',VERCEL_ENV:'production'}),false);assert.equal(ACTIONS.length,10);assert.ok(libroService({rpc})) });
 console.log(`celebraciones-pg: ${n} comprobaciones`);process.exit(0);

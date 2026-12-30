@@ -13,6 +13,7 @@ export const NEXT={pending:['accepted','cancelled'],accepted:['preparing','cance
   ready:['picked_up','out_for_delivery'],out_for_delivery:['delivered'],picked_up:[],delivered:[],cancelled:[]};
 export const LABEL={pending:'Nuevo',accepted:'Aceptado',preparing:'En preparación',ready:'Listo',picked_up:'Recogido',
   out_for_delivery:'En reparto',delivered:'Entregado',cancelled:'Cancelado'};
+const estado=(o,s)=>o.mesa&&s==='picked_up'?'Servido':LABEL[s]||s;   /* C9: un pedido de mesa se sirve, no se recoge */
 const ACTION={accepted:'Aceptar',preparing:'Empezar',ready:'Marcar listo',picked_up:'Entregado en mostrador',
   out_for_delivery:'Sale a reparto',delivered:'Entregado',cancelled:'Cancelar'};
 const ROLE={manager:'Encargado',editor:'Editor',kitchen:'Cocina',attention:'Atención al cliente',owner:'Dueño'};
@@ -39,17 +40,17 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,every=15000}){
     if(to==='cancelled'&&!confirm('¿Cancelar el pedido '+o.ref+'? El cliente recibirá el aviso.'))return;
     btn.disabled=true;
     const d=await call({action:'transition',orderId:o.id,expectedVersion:o.version,to});
-    live.textContent=d.ok?o.ref+': '+LABEL[to]+'.':d.status===409?o.ref+' lo cambió otra persona; ya ves su estado actual.':why(d);
+    live.textContent=d.ok?o.ref+': '+estado(o,to)+'.':d.status===409?o.ref+' lo cambió otra persona; ya ves su estado actual.':why(d);
     await load();
   }
   const card=o=>h('li',{class:'rs-kitchen__card'+(o.late?' is-late':''),'data-status':o.status},
-    h('div',{class:'rs-kitchen__top'},h('strong',{},o.ref),h('span',{class:'rs-kitchen__state'},LABEL[o.status]||o.status),
-      h('span',{class:'rs-kitchen__time'},(o.mode==='delivery'?'Reparto · ':'Recogida · ')+time(o.promisedAt)+(o.late?' · '+o.lateMinutes+' min tarde':''))),
+    h('div',{class:'rs-kitchen__top'},h('strong',{},o.ref),h('span',{class:'rs-kitchen__state'},estado(o,o.status)),
+      h('span',{class:'rs-kitchen__time'},(o.mesa?o.mesa+' · ':o.mode==='delivery'?'Reparto · ':'Recogida · ')+time(o.promisedAt)+(o.late?' · '+o.lateMinutes+' min tarde':''))),
     h('ul',{class:'rs-kitchen__lines'},(o.prep||[]).map(p=>h('li',{},h('b',{},p.qty+'×'),' '+p.name,p.note?h('small',{class:'rs-kitchen__note','data-prep-note':''},' · '+p.note):null))),
     o.kitchenNote?h('p',{class:'rs-kitchen__note'},'Nota: '+o.kitchenNote):null,
     o.contact?.name?h('p',{class:'rs-kitchen__who'},o.contact.name+(o.contact.phone?' · '+o.contact.phone:'')+(o.totalMinor!=null?' · '+money(o.totalMinor,o.currency):'')):null,
     h('div',{class:'rs-kitchen__acts'},(NEXT[o.status]||[]).filter(t=>t!=='out_for_delivery'||o.mode==='delivery').filter(t=>t!=='picked_up'||o.mode!=='delivery')
-      .map(t=>{const b=h('button',{type:'button',class:t==='cancelled'?'rs-bill__ghost':'rs-bill__cta'},ACTION[t]);b.onclick=()=>move(o,t,b);return b})));
+      .map(t=>{const b=h('button',{type:'button',class:t==='cancelled'?'rs-bill__ghost':'rs-bill__cta'},o.mesa&&t==='picked_up'?'Servido en la mesa':ACTION[t]);b.onclick=()=>move(o,t,b);return b})));
 
   function render(){
     const done=['picked_up','delivered','cancelled'];

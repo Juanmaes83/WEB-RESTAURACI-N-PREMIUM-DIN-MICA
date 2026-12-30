@@ -1,4 +1,4 @@
-/* C17 · la marca del local en las páginas del cliente: reservar, espera, cuenta, opinión, seguimiento, mesa, sumiller y tu fiesta.
+/* C17 · la marca del local en las páginas del cliente: reservar, espera, cuenta, opinión, seguimiento, mesa, sumiller, tu fiesta y la página de una acción.
    Pregunta marca-status. Dormida, sin publicar o con el servidor caído: no toca nada. Solo cambia colores, letra y cabecera; nunca un dato ni un botón. */
 import {palette,font,face,normalize,seen} from './marca-datos.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,doc=document,root=doc.documentElement;
@@ -27,11 +27,21 @@ const COMUN=`body{align-content:start;grid-template-columns:minmax(0,1fr)}form{g
 const OWN={
   cuenta:`body{align-content:start}button,.btn{${BTN}}button.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}button.danger{background:transparent;color:var(--bad);border-color:var(--bad)}[data-allergens=ask],.was{color:var(--warn)}`,
   seguimiento:`body{align-content:start}button{${BTN}}.honest{border-left-color:var(--warn)}ol.steps li::before{border-color:var(--mk-edge)}ol.steps li.done::before{background:var(--mk-btn);border-color:var(--mk-btn-edge)}`,
+  'mesa-pedir':`.mp-si{background:var(--mk-btn);color:var(--mk-on);border-color:var(--mk-btn-edge)}`,
   mesa:`.call{background:var(--mk-btn);color:var(--mk-on);border:1px solid var(--mk-btn-edge)}.menu{border-color:var(--mk-edge)}.live{color:var(--bad)}#marca-cab{width:min(28rem,100%)}`,
   sumiller:`.sm-op[aria-pressed=true],.sm-b.lleno{background:var(--mk-btn);color:var(--mk-on)!important;border-color:var(--mk-btn-edge)}.sm-op[aria-pressed=true] small{color:inherit}.sm-quedan{color:var(--mk-texto)}.sm :focus-visible,.sm-aviso :focus-visible{outline-color:var(--mk-focus)}.sm-op,.sm-vino,.sm-resp button{background:var(--mk-field)}.sm-op,.sm-b,.sm-resp button{border-color:var(--mk-edge)}`,
   'tu-fiesta':`/* va encima de la foto de la sala: siempre blanco */.fi-aviso{color:#fff}.cb-fiesta{background:var(--bg);color:var(--fg)}.cb-fiesta :is(h1,h2,h3),.cb-fiesta .fi-gran{font-family:var(--serif);font-weight:inherit}:where(.cb-fiesta) .cb-main{${BTN}}.cb-fiesta .cb-bar .idiomas button{border-color:var(--mk-edge);color:var(--fg)}.cb-fiesta .cb-bar .idiomas button[aria-pressed=true]{background:var(--fg);color:var(--bg)}.cb-fiesta :is(.fi-sala,.fi-op span){border-color:var(--mk-edge)}.cb-fiesta .fi-op:has(input:checked) span{${BTN}}.cb-fiesta .fi-r{accent-color:var(--mk-btn-edge)}.cb-fiesta .fi-n{border-bottom-color:var(--mk-edge);background:none!important}.cb-fiesta :is(button,a,input,label):focus-visible,.cb-fiesta label:has(input:focus-visible){outline-color:var(--mk-focus)}#marca-cab{width:auto;max-width:none;padding-inline:16px}`
 };
+/* la página de una promoción, un sorteo o un concurso: todo lo suyo va con ids, así que se repite el mismo selector */
+const AR=':is(#entry,#prize,#gallery,#invite,#game,#ask)';
+OWN.accion=`#brand{display:none}body>header:not(#marca-cab){justify-content:flex-end;padding-block:4px 14px}#marca-cab{width:min(980px,100%);padding-inline:clamp(16px,5vw,52px)}button{border-color:var(--mk-edge)}:focus-visible{outline-color:var(--mk-focus)}
+.hero{background:var(--mk-btn);color:var(--mk-on);border:1px solid var(--mk-btn-edge)}.hero svg{color:inherit;opacity:.3}.type{color:inherit}.status{background:var(--bg);color:var(--fg)}
+.paper{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-top:0}.dates{border-color:var(--line)}h1,h2,.photos figcaption{font-family:var(--serif)}.body section:first-child h2{color:var(--mk-texto)}.body section+section,#invite dl div{border-color:var(--line)}small,footer,#game small{color:var(--mute)}
+${AR},#gallery:not([hidden]),#invite:not([hidden]),.dates+#invite:not([hidden]),#game:not([hidden]){background:var(--bg);color:var(--fg);border-color:var(--line)}
+.body a,${AR} button,#prize .code{${BTN}}${AR} button{border:1px solid var(--mk-btn-edge)}${AR} .plain{background:transparent;color:var(--fg);border-color:var(--mk-edge)}#entry .pick{background:var(--mk-field);border-color:var(--mk-edge)}#entry .pick:focus-within{outline-color:var(--mk-focus)}#gallery .mine{background:var(--mk-field)}.photos strong{color:var(--ok)}.photos .favourite img{outline-color:var(--mk-btn-edge)}#game li{border-color:var(--mk-edge)}`;
 OWN['sumiller-ensayo']=OWN.sumiller;
+OWN.experiencias=`body{align-content:start}.ex-b{border-color:var(--mk-edge)}#app :focus-visible{outline-color:var(--mk-focus)}#marca-cab{width:min(66rem,100%)}`;
+OWN.noches=OWN.experiencias;
 /* un logotipo oscuro sobre fondo oscuro no se ve: se mide lo pintado y, si no destaca, lleva una placa del otro tono */
 function plate(img,p,other){
   try{const c=doc.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,40,40);

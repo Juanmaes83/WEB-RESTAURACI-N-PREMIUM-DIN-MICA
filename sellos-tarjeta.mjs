@@ -81,3 +81,5 @@ export function create(host,{accent,brand,prize=()=>''}){
     busy:()=>raf!==0,destroy(){dead=true;stop();host.replaceChildren();marks.clear();base=null}
   };
 }
+/* la misma cartulina y la misma imprenta para los juegos del club (juegos-dibujo.mjs) */
+export {canvas,rnd,paper,fit,press,SERIF};

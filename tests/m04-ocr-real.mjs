@@ -1,4 +1,4 @@
-/* M04 · Calidad REAL del lector local (tesseract.js 7.0.0 desde jsDelivr) — en local, con red; no va en CI.
+/* M04 · Calidad REAL del lector local (tesseract.js 7.0.0, desde vendor/tesseract) — en local; no va en CI.
    Una carta ficticia dibujada por el propio navegador en tres versiones (limpia, «foto» girada/borrosa/poco contraste,
    letra pequeña) → lector real en Chromium → mismo borrador (menu-draft.mjs). Mide platos, nombres y precios.
      node tests/m04-ocr-real.mjs · QA_DIR=<carpeta para imágenes y resultado, opcional> */

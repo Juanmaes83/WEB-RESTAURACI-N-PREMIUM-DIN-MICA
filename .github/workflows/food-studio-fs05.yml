@@ -51,7 +51,8 @@ jobs:
       - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
       - run: |
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          timeout 150 npx playwright install-deps chromium || echo "::warning::sin las tipografías extra del sistema"
       - run: QA_DIR=qa-fs05 node tests/fs05-combo-e2e.mjs
       - run: FS05_MODE=local node tests/fs05-combo-e2e.mjs
       - run: node tests/fs04-ficha-e2e.mjs

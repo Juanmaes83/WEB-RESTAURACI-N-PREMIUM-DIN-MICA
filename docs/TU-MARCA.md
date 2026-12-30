@@ -1,10 +1,10 @@
 # Tu marca en todas partes, y su manual A4 (C17 y C19, fase 5)
 
-29/12/2026 · **Hecho y dormido.** Lo enciende `MARCA_TEST` en ensayo y la lista por local en Producción. Falta: que Juan lo vea.
+29/12/2026 · **Hecho y dormido.** Lo enciende `MARCA_TEST` en ensayo y la lista por local en Producción. Aprobado por Juan el 29/12.
 
 ## Qué cambia
 
-- **Las páginas del cliente dejan de ser todas iguales.** Reservar, espera, cuenta, opinión, pedido, mesa, sumiller y fiesta salen con el logotipo, los colores y la letra del local.
+- **Las páginas del cliente dejan de ser todas iguales.** Reservar, espera, cuenta, opinión, pedido, mesa, pedir desde la mesa, sumiller, fiesta y la página de una acción salen con el logotipo, los colores y la letra del local.
 - **La web** usa la letra elegida en los titulares. «Reservar» se lee siempre, sea cual sea el color.
 - **La hoja de los QR** lleva el nombre del local y una raya de su color. El código sigue negro sobre blanco: así lo leen todos los móviles.
 - **Sellos, carné y envases** ya usaban el color y el logotipo. No se han tocado.

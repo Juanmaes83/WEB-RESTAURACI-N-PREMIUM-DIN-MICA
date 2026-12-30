@@ -17,12 +17,12 @@ const fromRow=k=>({id:k.order_id,ref:k.ref,locationId:k.location_id,version:k.ve
 /* presupuesto confirmado (FS10) → líneas para cocina (los menús se abren en project()/prepLines) */
 function ingestRow(p,{tzOf}){
   const q=p.quote||{},b=p.body||{};
-  const loc=text(q.locationId||b.locationId);
+  const loc=text(q.locationId||b.locationId),mesa=text(b.mesa?.label).slice(0,40);   /* C9: la mesa viaja donde iría la dirección; un pedido de mesa no tiene */
   return {orderId:p.orderId,locationId:loc,mode:q.mode==='delivery'?'delivery':'pickup',
     promisedAt:q.slot||p.createdAt,businessDate:businessDate(Date.parse(q.slot||p.createdAt),tzOf(loc)),
     lines:(q.lines||[]).map(l=>({kind:l.kind,id:l.id,name:l.name||l.id,qty:l.qty|0,...(l.choices?{choices:l.choices}:{}),
       ...(Array.isArray(l.detail)&&l.detail.length?{detail:l.detail.slice(0,12).map(x=>text(x).slice(0,160))}:{})})),
-    contact:q.contact||b.contact||{},...(q.address?{address:q.address}:{}),kitchenNote:text(b.kitchenNote).slice(0,200)};
+    contact:q.contact||b.contact||{},...(q.address?{address:q.address}:mesa?{address:{mesa}}:{}),kitchenNote:text(b.kitchenNote).slice(0,200)};
 }
 
 export function kitchenService({rpc,restaurantId,tzOf=()=>'Europe/Madrid',sites=[],now=()=>Date.now()}){

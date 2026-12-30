@@ -41,13 +41,15 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   const enc=encodeURIComponent(r);
   /* dormido (sin RESTAURANT_QR_TEST, siempre en Producción): la mesa no llama; se va a la carta del local */
   const asleep=d=>{if(d.status===404&&d.reason==='qr'){loc.replace?.(`/?restaurantSite=${enc}&carta=lectura`);return true}return false};
-  let built=false;
+  let built=false,pedir=false;
   const build=()=>{
     built=true;
-    root.replaceChildren(title,
+    /* C9 · pedir y pagar en el móvil: solo si el local puede cobrar así; se sabe antes de pintar para que los botones no se muevan */
+    const pide=pedir?h('a',{className:'call pedir',href:`/mesa-pedir.html?r=${enc}&c=${code}${globalThis.RestaurantIdiomas?.lang()==='en'?'&l=en':''}`,dataset:{pedir:'1'}},'Pedir y pagar aquí',h('small',{lang:'en',textContent:'Order and pay here'})):null;
+    root.replaceChildren(...[title,pide,
       h('a',{className:'menu',href:`/?restaurantSite=${enc}&carta=lectura`,textContent:t('Ver la carta')}),
       row('camarero'),row('cuenta'),live,
-      h('a',{className:'opinion',href:`/opinion.html?r=${enc}`,textContent:t('Dejar tu opinión')}));
+      h('a',{className:'opinion',href:`/opinion.html?r=${enc}`,textContent:t('Dejar tu opinión')})].filter(Boolean));
     doc.documentElement.dataset.mesa='ready';
     /* los juegos de la espera (28/12, lote E): dormidos salvo SALA_TEST; si algo falla, la mesa sigue igual */
     if(typeof window!=='undefined'&&doc===window.document)import('./sala-enlace.mjs').then(m=>m.linkTable({root,rid:r,sala,notes,describe,again(){title.textContent=label||t('Tu mesa');root.querySelector('.menu').textContent=t('Ver la carta');root.querySelector('.opinion').textContent=t('Dejar tu opinión');for(const k in buttons)buttons[k].textContent=t(NAMES[k]);paint()}})).then(x=>{if(x){extra=x;x.painted(state)}}).catch(()=>{});
@@ -57,6 +59,10 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   let wine=false;
   const sommelier=async()=>{if(wine)return;wine=true;try{const d=await api({action:'sumiller'});if(!d.ok||!d.enabled||!(d.wines?.length>1))return;
     const a=h('a',{className:'menu',href:`/sumiller.html?r=${enc}&c=${code}`,dataset:{sumiller:'1'}},'¿Qué vino pido? El sumiller te ayuda',h('small',{lang:'en',textContent:'Which wine? Let the sommelier help'}));a.lastChild.style.cssText='display:block;color:var(--mute)';root.insertBefore(a,root.querySelector('.opinion'))}catch{wine=false}};
+  /* los juegos con la carta (dormidos con EXPERIENCIAS_TEST): mismo trato que el sumiller, y solo si el local tiene alguno listo */
+  let games=false;
+  const juegos=async()=>{if(games)return;games=true;try{const d=await api({action:'experiencias'});if(!d.ok||!d.enabled||!d.juegos?.length)return;
+    const a=h('a',{className:'menu',href:`/experiencias.html?r=${enc}&c=${code}`,dataset:{juegos:'1'}},'Juega con la carta mientras esperas',h('small',{lang:'en',textContent:'Play with the menu while you wait'}));a.lastChild.style.cssText='display:block;color:var(--mute)';root.insertBefore(a,root.querySelector('.opinion'))}catch{games=false}};
   /* antes de confirmar: un mensaje, nunca los botones */
   const notice=(text,retry)=>{
     const kids=[h('p',{className:'live',textContent:text})];
@@ -75,9 +81,10 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
         if(built)live.textContent=text;else{notice(text,d.status!==404);doc.documentElement.dataset.mesa='off'}
         return;
       }
-      if(!built)build();
+      if(!built){if(d.pedir===true)pedir=await Promise.race([api({action:'mesa-carta',solo:true}).then(x=>x.ok&&x.listo===true,()=>false),new Promise(f=>setTimeout(f,3000,false))]);build()}
       if(d.label)title.textContent=label=d.label;
       if(d.sumiller===true)sommelier();
+      if(d.experiencias===true)juegos();
       const open=Object.fromEntries((d.calls||[]).map(c=>[c.kind,c]));
       for(const k of ['camarero','cuenta'])state[k]=open[k]?{...open[k],fresh:false,repeat:false,reminded:state[k]?.reminded||false}:null;
       paint();

@@ -60,7 +60,8 @@ jobs:
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save playwright@1.55.0
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          timeout 150 npx playwright install-deps chromium || echo "::warning::sin las tipografías extra del sistema"
       - name: Capture repo-local helado inventory
         run: node tests/class25-helado-inventory.mjs
       - name: Class 25 visual + integration E2E

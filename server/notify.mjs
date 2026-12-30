@@ -28,8 +28,9 @@ export function resendClient({apiKey,from,fetchImpl=globalThis.fetch}){
 /* aviso al móvil del cliente cuando cambia su pedido (ready / out_for_delivery / picked_up / delivered / cancelled) */
 const PUSH_TEXT={ready:['¡Tu pedido está listo!','Pasa a recogerlo cuando quieras.'],out_for_delivery:['Tu pedido va de camino','El repartidor ya ha salido.'],
   delivered:['Pedido entregado','¡Que aproveche!'],picked_up:['Pedido recogido','¡Que aproveche!'],cancelled:['Pedido cancelado','El restaurante ha cancelado tu pedido. Si pagaste, recibirás la devolución.']};
-export async function pushStatus({rpc,push,ref,status,url}){
-  const t=PUSH_TEXT[status];if(!t)return {ok:true,skipped:'status'};
+const PUSH_MESA={ready:['¡Tu pedido está listo!','Te lo llevamos a la mesa.'],picked_up:['Pedido servido','¡Que aproveche!']};   /* C9 */
+export async function pushStatus({rpc,push,ref,status,url,mesa=false}){
+  const t=(mesa&&PUSH_MESA[status])||PUSH_TEXT[status];if(!t)return {ok:true,skipped:'status'};
   const subs=await rpc('push_targets',{p_ref:ref})||[];let sent=0;
   for(const s of subs){const r=await push(s,{title:t[0],body:`${t[1]} (${ref})`,url,tag:'pedido-'+ref}).catch(()=>({ok:false}));
     if(r.ok)sent++;else if(r.gone)await rpc('push_forget',{p_ref:ref,p_endpoint:s.endpoint})}

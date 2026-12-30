@@ -56,7 +56,8 @@ jobs:
           npm install --no-save @electric-sql/pglite@0.6.3 playwright@1.55.0
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          timeout 150 npx playwright install-deps chromium || echo "::warning::sin las tipografías extra del sistema"
       - name: Sintaxis
         run: for f in studio-qr.mjs server/qr.mjs server/commerce-http.mjs tests/m03-hoja-escaneos-e2e.mjs; do node --check "$f"; done
       - name: Hoja A4 y escaneos por mesa (Postgres real en memoria + Chromium)

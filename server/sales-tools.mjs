@@ -14,8 +14,11 @@ import {userResolver} from './commerce-http.mjs';
 export const TOOLS=Object.freeze({
   hoja:{label:'Hoja de visita',file:'../private/hoja-visita.mjs'},
   calculadora:{label:'Calculadora',file:'../private/calculadora-valor.mjs'},
+  /* C32 · dormida: no sale en la lista ni se entrega sin su interruptor, y nunca en Producción */
+  informe:{label:'Cómo te encuentran',file:'../private/informe-local.mjs',flag:'INFORME_LOCAL_TEST'},
 });
 
+export const toolOn=(t,env=process.env)=>!t.flag||(env.VERCEL_ENV!=='production'&&env[t.flag]==='1');
 export const allowedUsers=(env=process.env)=>new Set(String(env.COMERCIAL_USERS||'').split(',').map(s=>s.trim()).filter(Boolean));
 
 function send(res,{status,...body}){
@@ -39,8 +42,8 @@ export async function salesTools(req,res,{resolveUser=userResolver,env=process.e
   const allowed=!!user.id&&!user.is_anonymous&&allowedUsers(env).has(user.id);
   const body=await readBody(req);
   if(!body||typeof body!=='object')return send(res,{status:400,ok:false,reason:'body'});
-  if(body.action==='list')return send(res,{status:200,ok:true,tools:allowed?Object.entries(TOOLS).map(([id,t])=>({id,label:t.label})):[]});
-  if(allowed&&body.action==='tool'&&Object.hasOwn(TOOLS,body.tool)){
+  if(body.action==='list')return send(res,{status:200,ok:true,tools:allowed?Object.entries(TOOLS).filter(([,t])=>toolOn(t,env)).map(([id,t])=>({id,label:t.label})):[]});
+  if(allowed&&body.action==='tool'&&Object.hasOwn(TOOLS,body.tool)&&toolOn(TOOLS[body.tool],env)){
     try{return send(res,{status:200,ok:true,source:await read(TOOLS[body.tool].file)})}
     catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }

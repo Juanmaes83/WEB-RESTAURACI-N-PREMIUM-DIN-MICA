@@ -23,6 +23,8 @@ on:
       - 'reservar.html'
       - 'reservar.mjs'
       - 'studio-reservas-publicas.mjs'
+      - 'studio-recordatorio.mjs'
+      - 'server/recordatorio.mjs'
       - 'server/reservas-publicas.mjs'
       - 'supabase/candidates/restaurant_reservations_public.sql'
       - 'tests/m17-reserva-publica-*.mjs'
@@ -69,7 +71,9 @@ jobs:
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save @electric-sql/pglite@0.6.3 playwright
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          # en Chromium las bibliotecas ya vienen en la máquina: si la réplica de Ubuntu va lenta (30/12: once minutos), no se espera
+          timeout 150 npx playwright install-deps chromium || echo "::warning::sin las tipografías extra del sistema"
       - run: node --check studio-reservations.mjs
       - name: M17 · libro de reservas en la base (candidata, RLS, sin huecos dobles)
         run: node tests/m17-reservas-pg.mjs

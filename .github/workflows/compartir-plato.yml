@@ -1,0 +1,88 @@
+name: Compartir un plato
+
+# C11 (30/12/2026): un botón en la ficha hace una imagen para historias o WhatsApp, en el móvil del cliente. Dormido salvo COMPARTIR_PLATO_TEST.
+# Ver docs/COMPARTIR-UN-PLATO.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'compartir-plato.mjs'
+      - 'marca-datos.mjs'
+      - 'labs/memory-maker/**'
+      - 'dos-idiomas.js'
+      - 'class6-product.js'
+      - 'class21-unified-product-detail.js'
+      - 'class4-runtime-guard.js'
+      - 'restaurant-cloud-preview.js'
+      - 'server/site.mjs'
+      - 'server/encendido.mjs'
+      - 'server/commerce-http.mjs'
+      - 'assets/fuentes/**'
+      - 'tests/compartir-plato-e2e.mjs'
+      - '.github/workflows/compartir-plato.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  compartir:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: imagen-y-web, maquina: ubuntu-24.04, motor: chromium, pruebas: servidor web imagen}
+          - {parte: ventana-y-dormida, maquina: ubuntu-24.04, motor: chromium, pruebas: ventana dormida}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: servidor web imagen ventana dormida}
+    name: compartir plato (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Compartir un plato · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/compartir-plato
+        run: node --import ./tests/support/local-resources.mjs tests/compartir-plato-e2e.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compartir-plato-${{ matrix.parte }}
+          path: tests/screenshots/compartir-plato/
+          retention-days: 7

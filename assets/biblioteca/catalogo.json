@@ -5485,6 +5485,465 @@
     "sha256": "76e2de15ed675eb25ea58163ea05daeec25b998dcd53d908ed145e9bbba76891",
     "motor": "platform",
     "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-accesos-webp",
+    "es": "Accesos (studio-orden)",
+    "en": "Accesos (studio-orden)",
+    "file": "assets/platform/studio-orden/accesos.webp",
+    "sha256": "a40ea92f2eb44042bf3328ed725e0dc568a7f9761f5121d6a3ea2c3d92fc23c5",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-armar-webp",
+    "es": "Armar (studio-orden)",
+    "en": "Armar (studio-orden)",
+    "file": "assets/platform/studio-orden/armar.webp",
+    "sha256": "e7c10357bd8884a608173fc23ca03198ec3bfcebeaa5d012ff8a1884c509eff4",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-bebidas-webp",
+    "es": "Bebidas (studio-orden)",
+    "en": "Bebidas (studio-orden)",
+    "file": "assets/platform/studio-orden/bebidas.webp",
+    "sha256": "b3bcd69c9d5c4eca504f7bcb1494b8c5de6d6bb1946d93b08342dbad7feb4e1c",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-caja-webp",
+    "es": "Caja (studio-orden)",
+    "en": "Caja (studio-orden)",
+    "file": "assets/platform/studio-orden/caja.webp",
+    "sha256": "ec62ded2a7dca988bcf54c650eba79cdedea9c385ac3b99019652a87b76a15a4",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-capas-webp",
+    "es": "Capas (studio-orden)",
+    "en": "Capas (studio-orden)",
+    "file": "assets/platform/studio-orden/capas.webp",
+    "sha256": "4f13ef35f4a32f9841797a39da6a8049364a019c735c0b9427aedf4a904b9d58",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-cartaviva-webp",
+    "es": "Cartaviva (studio-orden)",
+    "en": "Cartaviva (studio-orden)",
+    "file": "assets/platform/studio-orden/cartaviva.webp",
+    "sha256": "071ac5e0e0e1f5a736e1c9cba138ca7956b38e477010fe483ffe94b515db73e6",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-casa-webp",
+    "es": "Casa (studio-orden)",
+    "en": "Casa (studio-orden)",
+    "file": "assets/platform/studio-orden/casa.webp",
+    "sha256": "6d36eba37a3614c7f82c980bed9aaa0eefe94ce19a74cfbe687bda4eb51c98e1",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-catedral-webp",
+    "es": "Catedral (studio-orden)",
+    "en": "Catedral (studio-orden)",
+    "file": "assets/platform/studio-orden/catedral.webp",
+    "sha256": "f21cc072fcc72e14ee3ea577a5732d24d7216971c3775f1cb8443f8f596a570a",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-cinta-webp",
+    "es": "Cinta (studio-orden)",
+    "en": "Cinta (studio-orden)",
+    "file": "assets/platform/studio-orden/cinta.webp",
+    "sha256": "2f1d66345d82f7719a70bc925f86fcdaa9f0a4a733bdcc14de7eb7370b4989f1",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-clientela-webp",
+    "es": "Clientela (studio-orden)",
+    "en": "Clientela (studio-orden)",
+    "file": "assets/platform/studio-orden/clientela.webp",
+    "sha256": "312b8829bf2d8ac52a25889d504336ad31e8d5a7bb0fc6fee837e08ddfeab57a",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-contacto-webp",
+    "es": "Contacto (studio-orden)",
+    "en": "Contacto (studio-orden)",
+    "file": "assets/platform/studio-orden/contacto.webp",
+    "sha256": "4463d8e440bed9b345825c350ab358f1242014e6362db50aac929efa0f0cfae5",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-dentro-webp",
+    "es": "Dentro (studio-orden)",
+    "en": "Dentro (studio-orden)",
+    "file": "assets/platform/studio-orden/dentro.webp",
+    "sha256": "c7859e3ab8d06e9f2b9b3d7f6d3b98d48ebf011883149258d55fe62f1e0d9cf9",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-destapar-webp",
+    "es": "Destapar (studio-orden)",
+    "en": "Destapar (studio-orden)",
+    "file": "assets/platform/studio-orden/destapar.webp",
+    "sha256": "c146afbab96eaa31a2dce3a3a9dae0f35f00eb99476f1eb46b9d6e9839f6842c",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-ejemplos-webp",
+    "es": "Ejemplos (studio-orden)",
+    "en": "Ejemplos (studio-orden)",
+    "file": "assets/platform/studio-orden/ejemplos.webp",
+    "sha256": "28e0fb15aa7018f5cc2fd1fbe0b3332b6bb569f2ffc2379a2e0603e70a54a421",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-emplatar-webp",
+    "es": "Emplatar (studio-orden)",
+    "en": "Emplatar (studio-orden)",
+    "file": "assets/platform/studio-orden/emplatar.webp",
+    "sha256": "92fbcaf5fd42dfd4667a9426af8cd3a4f6d19dcb5457e8cd196a0e4e69ce6414",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-envases-webp",
+    "es": "Envases (studio-orden)",
+    "en": "Envases (studio-orden)",
+    "file": "assets/platform/studio-orden/envases.webp",
+    "sha256": "fe15edbb899d942debea647168be365532d79d799e18944053d4f9da34b2e2c0",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-equipo-webp",
+    "es": "Equipo (studio-orden)",
+    "en": "Equipo (studio-orden)",
+    "file": "assets/platform/studio-orden/equipo.webp",
+    "sha256": "abe4e35a177abc95065be11e9930444a9c65a25428f75bd0fecd32fbc7c4add2",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-etiquetas-webp",
+    "es": "Etiquetas (studio-orden)",
+    "en": "Etiquetas (studio-orden)",
+    "file": "assets/platform/studio-orden/etiquetas.webp",
+    "sha256": "5ab058210f1f42131cb5dd87c175a898d34ce65a7e8f1e253f18827e118c0f4f",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-extras-webp",
+    "es": "Extras (studio-orden)",
+    "en": "Extras (studio-orden)",
+    "file": "assets/platform/studio-orden/extras.webp",
+    "sha256": "19576935940c22d623d4926885199abdd00be35ad50e2994d8255401ee27c37d",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-fiestas-webp",
+    "es": "Fiestas (studio-orden)",
+    "en": "Fiestas (studio-orden)",
+    "file": "assets/platform/studio-orden/fiestas.webp",
+    "sha256": "4deea845775b201a9ef7dd9d5be53fa37d97182e59d383319db0d8d1ed86debf",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-fotos-webp",
+    "es": "Fotos (studio-orden)",
+    "en": "Fotos (studio-orden)",
+    "file": "assets/platform/studio-orden/fotos.webp",
+    "sha256": "61430c2d21355a33193e3a53ce12d30730b83ab2da71e8c93b60a8e1ae573553",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-girar-webp",
+    "es": "Girar (studio-orden)",
+    "en": "Girar (studio-orden)",
+    "file": "assets/platform/studio-orden/girar.webp",
+    "sha256": "9393265c52b0fd36f37d5d263a4deb9b1f19b85a372394238ebccb62c2e7645e",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-horno-webp",
+    "es": "Horno (studio-orden)",
+    "en": "Horno (studio-orden)",
+    "file": "assets/platform/studio-orden/horno.webp",
+    "sha256": "6734d5a17331b9f0d09ff5ed5cdbb73981a314081bd0f6db5412a1eb21eaa826",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-hoy-webp",
+    "es": "Hoy (studio-orden)",
+    "en": "Hoy (studio-orden)",
+    "file": "assets/platform/studio-orden/hoy.webp",
+    "sha256": "f16ff0df8d6466e796a2818b622b93d5c4d41176fff8d5c03c96f84c9d2cc2aa",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-juegos-webp",
+    "es": "Juegos (studio-orden)",
+    "en": "Juegos (studio-orden)",
+    "file": "assets/platform/studio-orden/juegos.webp",
+    "sha256": "f8652b07e9a38cd8e65a4e321aeb589aac9a23854b11e7e3b39614a127b7c9b8",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-katana-webp",
+    "es": "Katana (studio-orden)",
+    "en": "Katana (studio-orden)",
+    "file": "assets/platform/studio-orden/katana.webp",
+    "sha256": "ad08987a2a0c3379272cdd728c2e62b7271e182564c76a8513f4bfa77d10f1b2",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-kebab-webp",
+    "es": "Kebab (studio-orden)",
+    "en": "Kebab (studio-orden)",
+    "file": "assets/platform/studio-orden/kebab.webp",
+    "sha256": "1a02fd5a2a99a12ab65ae393d24ea87d1a7d9a314d0d7fe3c33d4a1ecb9b8274",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-lupa-webp",
+    "es": "Lupa (studio-orden)",
+    "en": "Lupa (studio-orden)",
+    "file": "assets/platform/studio-orden/lupa.webp",
+    "sha256": "d4133f3fcda2dbf3594572a7f150dec4eac0aefb48d4901a0632caf939b81792",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-luz-webp",
+    "es": "Luz (studio-orden)",
+    "en": "Luz (studio-orden)",
+    "file": "assets/platform/studio-orden/luz.webp",
+    "sha256": "55e6583cf9bea94244a5615c626ada895e4578e31326fb0adab5ce0ded5c5bf8",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-marca-webp",
+    "es": "Marca (studio-orden)",
+    "en": "Marca (studio-orden)",
+    "file": "assets/platform/studio-orden/marca.webp",
+    "sha256": "4457fed86dded78308c3a07bdb4acfe6ea34b30286407dba544d07bbfbfafb65",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-medidor-webp",
+    "es": "Medidor (studio-orden)",
+    "en": "Medidor (studio-orden)",
+    "file": "assets/platform/studio-orden/medidor.webp",
+    "sha256": "bd18de3caf7dff876fa6fb947a45bbf2f85dabb3c230dbd626f502fbb2a83dbb",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-momentos-webp",
+    "es": "Momentos (studio-orden)",
+    "en": "Momentos (studio-orden)",
+    "file": "assets/platform/studio-orden/momentos.webp",
+    "sha256": "ca84b408e88c2cd8782f7db1736b50991cb24c164c0e7aef539504f6d2c11a84",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-movimiento-webp",
+    "es": "Movimiento (studio-orden)",
+    "en": "Movimiento (studio-orden)",
+    "file": "assets/platform/studio-orden/movimiento.webp",
+    "sha256": "5f23def6c0e4e96eebe15008e0e02991c40c54ae7e2d734fde19a9aa462904e1",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-muro-webp",
+    "es": "Muro (studio-orden)",
+    "en": "Muro (studio-orden)",
+    "file": "assets/platform/studio-orden/muro.webp",
+    "sha256": "cc06bd7f1fe453a0da4a8d7bb173d85f26044e0f1cba2667280f9dc8138a68bf",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-pantalla-webp",
+    "es": "Pantalla (studio-orden)",
+    "en": "Pantalla (studio-orden)",
+    "file": "assets/platform/studio-orden/pantalla.webp",
+    "sha256": "a978f497cae01d7457e6facfcd8ba4c504394c146e0cf74f19b2460e4153ddd4",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-paseo-webp",
+    "es": "Paseo (studio-orden)",
+    "en": "Paseo (studio-orden)",
+    "file": "assets/platform/studio-orden/paseo.webp",
+    "sha256": "8753e6434d8e1c164a7d6e6697390bf86afef917f6db028606a1724e1bf7a656",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-pasos-webp",
+    "es": "Pasos (studio-orden)",
+    "en": "Pasos (studio-orden)",
+    "file": "assets/platform/studio-orden/pasos.webp",
+    "sha256": "5966f6717e5dda7f2eb817d8f57ddb4a2f9e1017e49d062079ee0dcffae79551",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-pedidos-webp",
+    "es": "Pedidos (studio-orden)",
+    "en": "Pedidos (studio-orden)",
+    "file": "assets/platform/studio-orden/pedidos.webp",
+    "sha256": "f29ce5f619a09b0cf55181504daced9de46a53c667f43c3f16afa9e6dc0ad719",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-platos-webp",
+    "es": "Platos (studio-orden)",
+    "en": "Platos (studio-orden)",
+    "file": "assets/platform/studio-orden/platos.webp",
+    "sha256": "4eef13374a6fd4b554952c802cd980cfe39d639678341e814ab6d01e9039bc81",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-productores-webp",
+    "es": "Productores (studio-orden)",
+    "en": "Productores (studio-orden)",
+    "file": "assets/platform/studio-orden/productores.webp",
+    "sha256": "d7868145d97e38c3b6ac3063829f21bc574746560641dfb9f61fa4b11140edb7",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-recuerdos-webp",
+    "es": "Recuerdos (studio-orden)",
+    "en": "Recuerdos (studio-orden)",
+    "file": "assets/platform/studio-orden/recuerdos.webp",
+    "sha256": "b7cf2fa0f6b2d7dde23febc1263b800609a5f7dc6cd6c0a48053c11a46cf2f9b",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-redes-webp",
+    "es": "Redes (studio-orden)",
+    "en": "Redes (studio-orden)",
+    "file": "assets/platform/studio-orden/redes.webp",
+    "sha256": "1ed619b4e08666beb71d2265c2546f9361665669974163ddcc604b690d917b59",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-reservas-webp",
+    "es": "Reservas (studio-orden)",
+    "en": "Reservas (studio-orden)",
+    "file": "assets/platform/studio-orden/reservas.webp",
+    "sha256": "984763e4548f1fa61c76777c6c4d6b80265469011190c761607d290960953bea",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-sabores-webp",
+    "es": "Sabores (studio-orden)",
+    "en": "Sabores (studio-orden)",
+    "file": "assets/platform/studio-orden/sabores.webp",
+    "sha256": "65f77078e2bbdff9b6b072e6ee7f9cccbf17040a6b9c431afb467e70761c60cf",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-sala-webp",
+    "es": "Sala (studio-orden)",
+    "en": "Sala (studio-orden)",
+    "file": "assets/platform/studio-orden/sala.webp",
+    "sha256": "504e49a60e5cb040c60f4035c3a37b5e7dc897e92c73374edffc98174486919b",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-sincro-webp",
+    "es": "Sincro (studio-orden)",
+    "en": "Sincro (studio-orden)",
+    "file": "assets/platform/studio-orden/sincro.webp",
+    "sha256": "531e519a9d357f670f2b932508b79668d6b47d9cb751f0279e7e98734afc40e5",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-textos-webp",
+    "es": "Textos (studio-orden)",
+    "en": "Textos (studio-orden)",
+    "file": "assets/platform/studio-orden/textos.webp",
+    "sha256": "2b7f10855c7db3bbfcdc1091b05b7f65f2fbb448343554c13598027e8a7f2f5b",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-tienda-webp",
+    "es": "Tienda (studio-orden)",
+    "en": "Tienda (studio-orden)",
+    "file": "assets/platform/studio-orden/tienda.webp",
+    "sha256": "5158fa129e83e5536fafe9bd5eb283d7baa121fc1a65f164eb90b2f54cf6760a",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-turnos-webp",
+    "es": "Turnos (studio-orden)",
+    "en": "Turnos (studio-orden)",
+    "file": "assets/platform/studio-orden/turnos.webp",
+    "sha256": "82d57c8c2f268f45cd3ba10c67511daff234808d7afc0c4dddd2dbed165a1a14",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-videos-webp",
+    "es": "Videos (studio-orden)",
+    "en": "Videos (studio-orden)",
+    "file": "assets/platform/studio-orden/videos.webp",
+    "sha256": "cfa0004ca84befdbc8624dd723c128b0f13fe7a6f26925b3d8a54f42c48a4774",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-studio-orden-vinos-webp",
+    "es": "Vinos (studio-orden)",
+    "en": "Vinos (studio-orden)",
+    "file": "assets/platform/studio-orden/vinos.webp",
+    "sha256": "a8e474611bbaa4c19dc402a2fb1ae03cee4b33f60dcf262551b91e875c6b68af",
+    "motor": "platform",
+    "origen": "motor"
    }
   ],
   "motor-process-story": [
@@ -7378,6 +7837,28 @@
     "origen": "biblioteca",
     "job": "tools/materiales-libro.py",
     "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-tarta-en-barra",
+    "es": "Tarta de fresas sobre la barra, de noche",
+    "en": "Strawberry cake on the bar at night",
+    "file": "assets/biblioteca/celebraciones/tarta-en-barra.webp",
+    "sha256": "6598062b11a1a85163d46c75c694f975bc1501dfcdba875968247e01eec696e2",
+    "origen": "biblioteca",
+    "job": "tools/escenas-invitacion.py",
+    "modelo": "composición propia",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-tres-copas",
+    "es": "Tres copas de vino sobre la barra, de noche",
+    "en": "Three glasses of wine on the bar at night",
+    "file": "assets/biblioteca/celebraciones/tres-copas.webp",
+    "sha256": "c8f98c16edda93ccc09374a2e7568732e0cc39601cb0be0254f02d4b39bfa47f",
+    "origen": "biblioteca",
+    "job": "tools/escenas-invitacion.py",
+    "modelo": "composición propia",
     "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
    }
   ],

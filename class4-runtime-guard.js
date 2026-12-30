@@ -778,6 +778,40 @@ window.RestaurantLocal=Object.freeze({id(){
     document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadMarcaStudio()},true);
   }
 
+  /* Compartir un plato (C11, 30/12): un botón en la ficha hace una imagen para historias o WhatsApp, en el móvil del cliente. DORMIDO: en la web solo se descarga si la publicación
+     dice compartir:true y al abrir una ficha; con el Studio pregunta al abrirlo (COMPARTIR_PLATO_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/COMPARTIR-UN-PLATO.md */
+  let compartirPromise=null,compartirOn=false;
+  const loadCompartir=()=>compartirPromise??=(async()=>{
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import('./compartir-plato.mjs');
+  })().catch(e=>{compartirPromise=null;console.error('[progressive] compartir',e)});
+  if(window.parent===window){
+    for(const e of ['restaurant:dish-detail-open','restaurant:product-detail-open'])window.addEventListener(e,()=>{if(compartirOn||(root.dataset.compartir==='on'&&root.dataset.restaurantId))loadCompartir()});
+    document.addEventListener('click',e=>{
+      if(!e.target.closest?.('.studio-open')||compartirOn||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+      fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'compartir-status'})})
+        .then(r=>r.ok?r.json():{}).then(d=>{compartirOn=d.ok===true&&d.enabled===true}).catch(()=>{});
+    },true);
+  }
+
+  /* La carta que reacciona (C31, 30/12): lo que se acaba deja de pedirse sin recargar, y la ficha ofrece otro plato. DORMIDA: en la web solo se descarga si la publicación
+     dice reacciona:true y el Pedido está montado; con el Studio pregunta al abrirlo (CARTA_REACCIONA_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/CARTA-QUE-REACCIONA.md */
+  let reaccionaPromise=null,reaccionaAsk=false;
+  const loadReacciona=studio=>reaccionaPromise=(reaccionaPromise||Promise.resolve()).then(async()=>{
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import('./carta-reacciona.mjs');if(studio)await import('./carta-reacciona-studio.mjs');
+  }).catch(e=>{reaccionaPromise=null;console.error('[progressive] carta que reacciona',e)});
+  if(window.parent===window){
+    const enWeb=()=>{if(!reaccionaPromise&&root.dataset.reacciona==='on'&&root.dataset.restaurantId)loadReacciona(false)};
+    window.addEventListener('restaurant:order-ready',e=>{if(e.detail?.mounted)enWeb()});if(window.RestaurantOrder?.state?.().mounted)enWeb();
+    document.addEventListener('click',e=>{
+      if(!e.target.closest?.('.studio-open')||reaccionaAsk||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+      reaccionaAsk=true;
+      fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'reacciona-status'})})
+        .then(r=>r.ok?r.json():{}).then(d=>{if(d.ok===true&&d.enabled===true)loadReacciona(true);else if(d.ok!==true)reaccionaAsk=false}).catch(()=>{reaccionaAsk=false});
+    },true);
+  }
+
   /* El Studio por zonas (C22, 29/12). DORMIDO: pregunta al abrir el Studio (STUDIO_ORDEN_TEST; en Producción, solo por la lista) y necesita ACCESOS, que es quien
      separa Pedidos, Reservas y Clientes. Si ya se vio encendido aquí, el menú de antes no asoma mientras llega. En localhost no se pregunta. Ver docs/STUDIO-ORDEN.md */
   let studioOrdenPromise=null,studioOrdenAsk=null;
@@ -838,6 +872,54 @@ window.RestaurantLocal=Object.freeze({id(){
     await script('studio-palabras-datos.js','studioPalabrasDataRuntime');await script('studio-palabras.js','studioPalabrasRuntime');
   })().catch(()=>{studioPalabrasPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioPalabras()},true);
+  /* Traducción pendiente (C13, 30/12): en «Español e inglés», lo que ha cambiado en español y no tiene su inglés al día. DORMIDO: pregunta al abrir el Studio
+     (TRADUCCIONES_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/TRADUCCION-PENDIENTE.md */
+  let traduccionesPromise=null;
+  const loadTraducciones=()=>traduccionesPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'traducciones-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await script('studio-traducciones.js','traduccionesRuntime');
+  })().catch(()=>{traduccionesPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadTraducciones()},true);
+  /* Cupones (C25, 30/12): la pantalla para crear códigos de descuento. DORMIDA: pregunta al abrir el Studio (CUPONES_TEST, nunca en Producción sin la lista).
+     El cálculo ya estaba (commerce/promotions.mjs). En localhost no se pregunta. Ver docs/CUPONES.md */
+  let cuponesPromise=null;
+  const loadCupones=()=>cuponesPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'cupones-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import(new URL('./studio-cupones.mjs',document.baseURI).href);
+  })().catch(()=>{cuponesPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadCupones()},true);
+  /* Juegos con tu carta (30/12): los que hizo Codex, conectados a la carta. DORMIDOS: se pregunta al abrir el Studio (EXPERIENCIAS_TEST). En localhost no se pregunta. Ver docs/JUEGOS-CON-TU-CARTA.md */
+  let juegosPromise=null;
+  const loadExperiencias=()=>juegosPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'experiencias-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await window.RestaurantProgressiveRuntime?.loadOrder?.();   /* precios y agotados: el modelo del Pedido */
+    await import(new URL('./studio-experiencias.mjs',document.baseURI).href);
+  })().catch(()=>{juegosPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadExperiencias()},true);
+  /* Próximas noches (30/12): el cartel público de las noches especiales. DORMIDO: se pregunta al abrir el Studio (NOCHES_TEST). En localhost no se pregunta. Ver docs/PROXIMAS-NOCHES.md */
+  let nochesPromise=null;
+  const loadNoches=()=>nochesPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'noches-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await window.RestaurantProgressiveRuntime?.loadOrder?.();
+    await import(new URL('./studio-noches.mjs',document.baseURI).href);
+  })().catch(()=>{nochesPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadNoches()},true);
   /* la ventana de entrar sale antes que el Studio */
   if(new URLSearchParams(location.search).get('cloud')==='1'){loadStudioLegible();loadStudioPalabras()}
 

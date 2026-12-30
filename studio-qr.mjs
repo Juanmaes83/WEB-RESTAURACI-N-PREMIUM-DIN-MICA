@@ -24,10 +24,14 @@ export async function nfcWrite(url,{NDEF=globalThis.NDEFReader,timeoutMs=30000}=
 }
 const NFC_MSG={permission:'Sin permiso para usar NFC en este móvil.',timeout:'No se acercó ninguna etiqueta a tiempo.',failed:'No se pudo grabar la etiqueta. ¿Está bloqueada o es de otro tipo?'};
 /* dormido por defecto: el panel solo se monta si el servidor dice que el QR de mesa está encendido */
+const fichasDisponibles=new Set();
 export async function enabled({projectId,fetchImpl=fetch}={}){
+  fichasDisponibles.delete(projectId);
   try{const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({restaurantId:projectId,action:'qr-status'})});
-    const d=await r.json();return r.ok&&d.ok===true&&d.enabled===true}catch{return false}
+    const d=await r.json();
+    if(r.ok&&d.ok===true&&d.enabled===true&&d.fichas===true)fichasDisponibles.add(projectId);
+    return r.ok&&d.ok===true&&d.enabled===true}catch{return false}
 }
 export function countScans(rows){const out={};for(const r of rows||[])out[r.code]=(out[r.code]||0)+1;return out}
 /* Escaneos por mesa en 7 y 30 días, del registro que ya existe (restaurant_qr_scans, sin datos de quien escanea).
@@ -115,6 +119,12 @@ export async function inboxMessages({token,projectId,fetchImpl=fetch}={}){
   const d=await r.json().catch(()=>({}));return r.ok&&d.ok&&Array.isArray(d.messages)?d.messages:null;
 }
 
+/* C9 · «Pedir desde la mesa» (dormida: PEDIR_MESA_TEST). Dice si está listo y, si no, qué falta y dónde se arregla */
+export const FALTA=Object.freeze({publicar:'Publica tu web.','pago-online':'En «Salida del pedido», elige «Pago online con tarjeta».',local:'Pon la dirección y el horario de tu local.','varios-locales':'Tienes varios locales. De momento solo funciona con uno.',horario:'Pon el horario de tu local.',cuenta:'Conecta tu cuenta de cobro, en «Cobros».'});
+export async function pedirMesa({projectId,fetchImpl=fetch}={}){
+  try{const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:projectId,action:'pedir-mesa-status'})});
+    const d=await r.json();return r.ok&&d.ok===true&&d.enabled===true&&Array.isArray(d.falta)?d.falta.filter(k=>k in FALTA):null}catch{return null}
+}
 function loadQr(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((ok,ko)=>{const s=document.createElement('script');s.src='./vendor/qrcode-generator.js';s.onload=()=>ok(window.qrcode);s.onerror=ko;document.head.append(s)})}
 function qrCanvas(qrcode,text,label,size=480){
   const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=4,cell=Math.floor(size/(n+m*2));
@@ -138,7 +148,9 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
     for(const [k,v] of Object.entries(LABELS))s.append(h('option',{value:k},v));
     s.value=value||'';return s;
   };
+  let mesaFalta;
   async function render(){
+    mesaFalta??=await pedirMesa({projectId});
     let codes=[],setting=null,scans=[];
     try{
       [codes,[setting],scans]=await Promise.all([
@@ -147,6 +159,13 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
         request(`/rest/v1/restaurant_qr_scans?select=code,scanned_at&project_id=eq.${pid}&scanned_at=gte.${new Date(now()-30*864e5).toISOString()}&order=scanned_at.desc&limit=${SCAN_LIMIT}`)
       ]);
     }catch{box.replaceChildren(h('h3',{id:'rs-qr-title'},'QR de mesa'),h('p',{class:'rs-bill__lead'},'Los QR de mesa aún no están activados en este entorno.'));return}
+    let fichas=[];
+    if(fichasDisponibles.has(projectId)){
+      try{
+        const data=await request('/rest/v1/rpc/acciones_qr_opciones',{method:'POST',body:{p_restaurant:projectId}});
+        if(Array.isArray(data))fichas=data;
+      }catch{/* El candidato de fichas es independiente del panel de mesa. */}
+    }
     const windows=scanWindows(scans,now()),partial=(scans||[]).length>=SCAN_LIMIT;
     let rate=null;
     if(opinions){try{const messages=await opinions();if(messages)rate=opinionRate({codes,setting,scans,messages,now:now()})}catch{}}
@@ -168,9 +187,16 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
     const list=h('ul',{class:'rs-qr__list'});
     for(const c of codes){
       const own=select(c.destination,true);own.setAttribute('aria-label',`A dónde lleva el QR de ${c.label}`);
+      const en=window.RestaurantIdiomas?.lang()==='en';
+      for(const a of fichas)own.append(h('option',{value:'accion:'+a.slug},(en?'Event':'Acción')+' · '+a.titulo+' · '+a.sede));
+      if(c.destination?.startsWith('accion:')){
+        if(!fichas.some(a=>'accion:'+a.slug===c.destination))
+          own.append(h('option',{value:c.destination,disabled:''},en?'Unavailable event':'Acción no disponible'));
+        own.value=c.destination;
+      }
       own.onchange=async()=>{
         try{await request(`/rest/v1/restaurant_qr_codes?code=eq.${encodeURIComponent(c.code)}`,{method:'PATCH',body:{destination:own.value||null}});
-          live.textContent=`«${c.label}» guardado.`}catch{live.textContent='No se pudo guardar.'}};
+          c.destination=own.value||null;live.textContent=`«${c.label}» guardado.`}catch{own.value=c.destination||'';live.textContent='No se pudo guardar.'}};
       const img=h('div',{class:'rs-qr__img'});
       const show=h('button',{type:'button',class:'rs-bill__ghost'},'Ver QR');
       show.onclick=async()=>{
@@ -220,6 +246,9 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
       h('h3',{id:'rs-qr-title'},'QR de mesa'),
       h('p',{class:'rs-bill__lead'},'Un QR por mesa que no se reimprime: cambia a dónde lleva desde aquí. Si algo falla, abre la carta.'),
       h('label',{},'Todos los QR llevan a ',local),
+      mesaFalta?h('div',{class:'rs-qr__pedir','data-qr-pedir':mesaFalta.length?'falta':'listo'},h('h4',{},'Pedir desde la mesa'),
+        h('p',{},'Tu cliente elige, paga en su móvil y el pedido llega a cocina con el nombre de la mesa.'),
+        mesaFalta.length?[h('p',{},'Para encenderlo te falta:'),h('ul',{},mesaFalta.map(k=>h('li',{},FALTA[k])))]:h('p',{},h('strong',{},'Todo listo.'),' ','Elige «Pantalla de mesa» como destino de tus QR.')):null,
       add,codes.length?list:h('p',{},'Aún no hay QR de mesa.'),
       sheet?h('p',{class:'rs-qr__sheet'},sheet,' ',sheetSlot):null,
       partial?h('p',{class:'rs-bill__note','data-qr-scans-partial':''},`Hay más de ${SCAN_LIMIT.toLocaleString('es-ES')} escaneos en 30 días: las cifras por mesa son mínimos.`):null,

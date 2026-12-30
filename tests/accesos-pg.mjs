@@ -25,7 +25,7 @@ await ok('dormido: apagado no dice nada, y en Producción solo cuenta la lista d
   assert.equal(accesosEnabled({ACCESOS_TEST:'1',VERCEL_ENV:'production'},A),false);
   const lista={VERCEL_ENV:'production',MODULES_BY_RESTAURANT:A+':accesos'};assert.equal(accesosEnabled(lista,A),true);assert.equal(accesosEnabled(lista,B),false);
 });
-await ok('sin local o sin publicar, dice el motivo en los ocho',async()=>{
+await ok('sin local o sin publicar, dice el motivo en todos',async()=>{
   assert.deepEqual([...new Set(Object.values((await ve('00000000-0000-4000-8000-000000000000')).por))],['local']);assert.deepEqual([...new Set(Object.values((await ve(C)).por))],['publicar']);assert.equal((await ve(C)).services.length,SERVICES.length);
 });
 await ok('cerrado: con el módulo encendido pero la puerta cerrada, no se ofrece',async()=>{const p=(await ve(A)).por;assert.equal(p.reservar,'cerrado');assert.equal(p.espera,'cerrado');assert.equal(p.pedir,true);assert.equal(p.sumiller,true);assert.equal(p.club,true)});
@@ -34,7 +34,7 @@ await ok('abierto: reservar y la espera salen listos; mirar no apunta ni reserva
   for(const t of ['restaurant_waitlist','restaurant_reservations'])assert.equal((await db.query(`select count(*)::int c from public.${t}`)).rows[0].c,0,t);
 });
 await ok('sin preparar: sin carta, sin bodega, sin fiesta y sin plantilla dice cuál falta',async()=>{const p=(await ve(B)).por;assert.deepEqual([p.pedir,p.plato,p.sumiller,p.fiesta],['carta','plantilla','bodega','fiesta'])});
-await ok('un módulo apagado no se ofrece aunque el local lo tenga preparado',async()=>{const p=(await ve(A,{ACCESOS_TEST:'1'})).por;assert.deepEqual(['reservar','pedir','plato','espera','sumiller','fiesta','club'].map(k=>p[k]),Array(7).fill('modulo'))});
+await ok('un módulo apagado no se ofrece aunque el local lo tenga preparado',async()=>{const p=(await ve(A,{ACCESOS_TEST:'1'})).por;assert.deepEqual(['reservar','pedir','plato','espera','jugar','sumiller','fiesta','club'].map(k=>p[k]),Array(8).fill('modulo'))});
 await ok('sin las tablas dice «base»; si no se puede leer la publicación, un 503 y no una lista inventada',async()=>{
   const roto=async(f,a)=>{if(f!=='site_publication')throw new Error('no existe');return rpc(f,a)},r=await accesos({rpc:roto,restaurantId:A,env:TODO});assert.deepEqual(r.services.filter(s=>['reservar','espera'].includes(s.id)).map(s=>s.why),['base','base']);
   const caido=await accesos({rpc:async()=>{throw new Error('caída')},restaurantId:A,env:TODO});assert.deepEqual([caido.status,caido.ok],[503,false]);
@@ -42,6 +42,6 @@ await ok('sin las tablas dice «base»; si no se puede leer la publicación, un 
 await ok('la ruta de verdad contesta lo mismo, y no da datos del local ni de clientes',async()=>{
   Object.assign(process.env,TODO,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'});H.setRpcFactory(()=>rpc);
   const res={setHeader(){},end(b){this.body=b}};await H.quotes(Object.assign(Readable.from([Buffer.from(JSON.stringify({restaurantId:A,action:'accesos-status'}))]),{method:'POST',headers:{}}),res);
-  const d=JSON.parse(res.body);assert.equal(d.enabled,true);assert.equal(d.services.length,8);for(const s of d.services)assert.deepEqual(Object.keys(s).filter(k=>!['id','ready','why'].includes(k)),[]);
+  const d=JSON.parse(res.body);assert.equal(d.enabled,true);assert.equal(d.services.length,SERVICES.length);for(const s of d.services)assert.deepEqual(Object.keys(s).filter(k=>!['id','ready','why'].includes(k)),[]);
 });
 console.log(`accesos-pg: ${n} pruebas`);await db.close?.();process.exit(0);

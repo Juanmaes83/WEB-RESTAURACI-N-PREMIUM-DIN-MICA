@@ -260,6 +260,8 @@
       if (idPattern.test(data.projectId || '')) document.documentElement.dataset.restaurantId = data.projectId;
       if (data.accesos === true) document.documentElement.dataset.accesos = 'on';
       if (data.marca === true) document.documentElement.dataset.marca = 'on';
+      if (data.compartir === true) document.documentElement.dataset.compartir = 'on';
+      if (data.reacciona === true) document.documentElement.dataset.reacciona = 'on';
       for (const [ref, url] of Object.entries(data.media || {})) if (/^https:\/\//.test(url)) mediaUrls.set(ref, url);
       const config=model.toRuntime(data.snapshot).config;
       if(data.projectId?.toLowerCase()===site.toLowerCase()&&Number.isSafeInteger(data.version)&&data.version>0
@@ -436,6 +438,11 @@
       import('./studio-table-calls.mjs').then(t => t.mount(panel, {request, projectId:draft.id}))
         .catch(() => { /* sin avisos de mesa, el Studio funciona igual */ });
     }).catch(() => { /* sin QR de mesa, el Studio funciona igual */ });
+    // La pestaña de redes puede instalarse antes o después de recuperar la sesión.
+    const acciones=()=>import('./studio-acciones.mjs').then(m=>m.mount({token,projectId:draft.id}))
+      .catch(()=>{ /* el calendario funciona aunque Acciones no esté disponible */ });
+    if(document.documentElement.dataset.publicarRedes==='lista')acciones();
+    else document.addEventListener('restaurant:redes-lista',acciones,{once:true});
     import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin clientes, el Studio funciona igual */ });
     import('./studio-herramientas.mjs').then(m => m.mount(panel, {token}))
@@ -451,7 +458,7 @@
       .catch(() => { /* sin lista de espera, el Studio funciona igual */ });
     import('./studio-reservations.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin libro de reservas, el Studio funciona igual */ });
-    import('./studio-reservas-publicas.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
+    import('./studio-reservas-publicas.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, token, projectId:draft.id}); })
       .catch(() => { /* sin reservas desde la web, el Studio funciona igual */ });
     /* Lote E · la pantalla del local y los juegos de la espera: dormido salvo SALA_TEST; sin él no se monta nada */
     import('./studio-sala.mjs').then(async m => { if (await m.enabled(draft.id)) await m.mount(panel, {projectId:draft.id}); })
@@ -465,6 +472,9 @@
     /* Lote D · el libro de una celebración y «Tu fiesta»: dormido salvo CELEBRACIONES_TEST; sin él no se monta nada */
     import('./studio-celebraciones.mjs').then(async m => { if (await m.enabled(draft.id)) await m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin celebraciones, el Studio funciona igual */ });
+    /* C33 · la invitación en un enlace: la misma llave, CELEBRACIONES_TEST */
+    import('./studio-invitaciones.mjs').then(async m => { if (await m.enabled(draft.id)) await m.mount(panel, {request, projectId:draft.id}); })
+      .catch(() => { /* sin invitaciones, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());

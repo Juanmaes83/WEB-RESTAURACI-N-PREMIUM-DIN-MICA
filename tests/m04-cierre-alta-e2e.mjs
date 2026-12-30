@@ -27,7 +27,7 @@ async function newPage(viewport){
   const ctx=await browser.newContext({viewport});
   await ctx.route('**/*',async r=>{
     const u=r.request().url();
-    if(u===TESSERACT_URL)return r.fulfill({status:200,contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:FAKE});
+    if(u.endsWith('/vendor/tesseract/'+TESSERACT_URL.split('/').pop()))return r.fulfill({status:200,contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:FAKE});
     if(u.startsWith(url+'/api/quotes')&&r.request().method()==='POST'){
       const b=JSON.parse(r.request().postData()||'{}');
       if(b.action==='m04-status'&&/^[0-9a-f-]{36}$/i.test(String(b.restaurantId||'')))return r.fulfill({status:200,contentType:'application/json',body:'{"status":200,"ok":true,"enabled":true}'});

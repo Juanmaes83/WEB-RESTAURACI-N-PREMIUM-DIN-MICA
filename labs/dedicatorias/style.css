@@ -1,0 +1,11 @@
+@import url('../comun/escena.css');
+:host{--glow:#6b3551;--ink:#221321}
+canvas,textarea{width:100%;display:block;border-radius:12px;margin:12px auto}
+canvas{touch-action:none;background:radial-gradient(#b38c7640 1px,transparent 1px) 0 0/14px 14px,#ffedd5;cursor:crosshair;outline:1px solid #c29766;outline-offset:-6px}
+textarea{background:#ffffff12;color:white;border:1px solid #efcb94;padding:12px;font:16px system-ui}
+textarea::placeholder{color:#ebcdd7}
+button{padding:10px 13px}
+.message{font:26px var(--face);white-space:pre-wrap}
+label{display:flex;align-items:center;text-align:left;gap:12px;min-height:44px;margin:12px auto;max-width:380px}
+label input{flex:none;width:24px;height:24px}
+button:disabled{opacity:.55}

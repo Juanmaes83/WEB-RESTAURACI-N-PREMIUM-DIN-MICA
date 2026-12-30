@@ -47,7 +47,8 @@ await ok('vuelta del alta: Stripe activa los cobros segundos después → se vue
 
 await ok('vuelta del alta: si Stripe sigue pendiente, como mucho 4 consultas y se queda en «Alta pendiente» sin bucle',async()=>{
   const {page,state}=await open({query:'?cloud=1&restaurant=r1&cobros=vuelta',row:{charges_enabled:false},stripeActiveAfter:null});
-  await settle(page);await page.waitForTimeout(200);
+  for(let i=0;i<200&&state.status<4;i++)await page.waitForTimeout(25);   /* espera a las 4, no un tiempo fijo: una máquina lenta tardaba más de 200 ms */
+  await settle(page);await page.waitForTimeout(400);                          /* y aquí se vería una quinta */
   assert.equal(await badge(page),'Alta pendiente');
   assert.equal(state.status,4);                                               /* 1 al volver + 3 reintentos */
   await page.close();

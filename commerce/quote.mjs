@@ -17,7 +17,7 @@
    · Códigos: 201 creado · 200 confirmado · 409 cambio o conflicto · 410 caducado ·
      422 elección imposible. (429 y 503 son del servidor real.) */
 import {breakdown,codeOf} from './promotions.mjs';
-import {evaluate,nextSlot,localParts} from './locations.mjs';
+import {evaluate,nextSlot,localParts,isOpenAt} from './locations.mjs';
 import {revalidate,kitchenText} from './configurator.mjs';
 
 const text=v=>String(v??'').trim();
@@ -59,6 +59,11 @@ export function quoteDiff(before,after){
     totalMinor:{from:before.breakdown.totalMinor,to:after.breakdown.totalMinor}};
 }
 
+/* C9 · un pedido de mesa no ocupa una franja de recogida: es para ahora. Su hora es ahora más lo que se tarda, con una milésima de más.
+   Las franjas caen siempre en minuto exacto, así que nunca chocan, y esa milésima dice que el pedido es de mesa donde solo llega la hora (el seguimiento). */
+export const horaDeMesa=(instante,minutos=0)=>new Date(Math.ceil((instante+minutos*60000)/60000)*60000+1).toISOString();
+export const esDeMesa=slot=>{const t=Date.parse(slot);return Number.isFinite(t)&&t%60000===1};
+
 /* Cálculo puro de un presupuesto: lo usan el adaptador en memoria y el servidor (server/quotes.mjs).
    usedCount(code): canjes ya hechos del cupón (para los cupones de usos limitados). */
 export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=new Map(),now=()=>Date.now(),usedCount=()=>0}){
@@ -81,10 +86,13 @@ export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=ne
       }
       const src=(l.kind==='combo'?cat.offers:cat.items)?.get(l.id);
       if(!src)return fail(422,'unknown-item',{id:l.id});
+      if(body.mesa?.label&&src.elegir)return fail(422,'not-orderable',{id:l.id});   /* C9: con tamaños o extras se elige con el camarero */
       if(!src.orderable||!Number.isInteger(src.priceMinor))return fail(422,'not-orderable',{id:l.id});
       lines.push({kind:l.kind,id:l.id,name:src.name||l.id,qty:l.qty,unitMinor:src.priceMinor,totalMinor:src.priceMinor*l.qty});
     }
-    const ev=evaluate(site,{postcode:body.address?.postcode||[...site.postcodes][0]||'',mode:body.mode,now:now(),booked});
+    const mesa=body.mode==='pickup'&&body.mesa?.label?body.mesa:null;   /* la pone el servidor tras comprobar el código; requestBody no la deja pasar */
+    if(mesa&&!isOpenAt(site,now()))return fail(409,'cerrado');
+    const ev=mesa?null:evaluate(site,{postcode:body.address?.postcode||[...site.postcodes][0]||'',mode:body.mode,now:now(),booked});
     if(body.mode==='delivery'){
       if(!body.address?.street||!body.address?.postcode)return fail(422,'address');
       if(!ev.available&&['mode-off','no-delivery-zone','no-fee'].includes(ev.reason))return fail(422,ev.reason);
@@ -94,14 +102,14 @@ export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=ne
     const slotOk=s=>{if(!s)return false;const t=Date.parse(s);if(!Number.isFinite(t)||t<now()+site.prepMinutes*60000)return false;
       const lp=localParts(t,site.timezone);if(lp.minutes%site.slotMinutes)return false;
       return evaluate({...site,prepMinutes:0},{postcode:'',mode:'pickup',now:t,booked}).nextSlot?.start===new Date(t).toISOString()};
-    const slot=slotOk(body.slot)?new Date(Date.parse(body.slot)).toISOString():ev.nextSlot?.start||null;
+    const slot=mesa?(esDeMesa(body.slot)?body.slot:horaDeMesa(now(),site.prepMinutes)):slotOk(body.slot)?new Date(Date.parse(body.slot)).toISOString():ev.nextSlot?.start||null;
     if(!slot)return fail(409,'no-slot',{reason2:ev.reason});
     const d=breakdown({lines:lines.map(l=>({...l,dishId:l.id})),promos,codes:body.coupon?[body.coupon]:[],fulfilment:body.mode,
       deliveryFeeMinor:site.delivery.feeMinor??0,taxPercent,
       context:{today:localParts(now(),site.timezone).date,locationId:site.id,usedCount}});
     if(body.coupon&&!d.applied.length)return fail(422,'coupon',{detail:d.rejected[0]});
     return {ok:true,site,cat,q:{locationId:site.id,revision:cat.revision,currency:site.currency,mode:body.mode,slot,lines,breakdown:d,
-      contact:body.contact,...(body.mode==='delivery'?{address:body.address}:{}),coupon:body.coupon}};
+      contact:body.contact,...(body.mode==='delivery'?{address:body.address}:{}),...(mesa?{mesa:mesa.label}:{}),coupon:body.coupon}};
 }
 
 export function memoryQuotes({catalogs,sites,promos=[],taxPercent=0,redemptions,booked=new Map(),now=()=>Date.now(),ttlMs=10*60000,ids=null}){
