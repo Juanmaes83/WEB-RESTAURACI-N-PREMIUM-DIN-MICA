@@ -7,7 +7,7 @@
      {action:'fiestaCarta'} → salas y menús publicados · {action:'fiestaCalcular', …} → importe de ahora, sin guardar
      {action:'fiestaGuardar', …} → presupuesto con caducidad · {action:'fiestaVer', id} → el guardado y si sigue vigente
    C33 · La invitación en un enlace (candidata restaurant_invitations.sql, reglas en commerce/invitacion.mjs):
-     {action:'invitacionVer', invitation, key?} → la invitación y la respuesta propia · {action:'invitacionResponder', invitation, key, name, coming, extra, diet, consent}
+     {action:'invitacionVer', invitation, key?} → la invitación y la respuesta propia · {action:'invitacionResponder', invitation, key, name, coming, extra, diet, consent, picks}
      {action:'invitacionBorrar', invitation, key} → borra la respuesta propia. Quién más viene no sale nunca por aquí; de la llave solo se guarda su huella.
      El importe lo calcula siempre M13 con la carta publicada. No reserva mesas, no cobra y no guarda datos del cliente. */
 import {moduleOn} from './encendido.mjs';
@@ -42,9 +42,9 @@ export function invitacionService({rpc}){
   return {
     async get(id,b){if(bad(b))return gone();const r=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:key(b)});if(!r)return gone();
       return {status:200,ok:true,invitation:contentFrom(r.content),event:r.event,closes:r.closes,open:r.open===true,mine:r.mine||null}},
-    async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent}=r.reply;
-      const s=await rpc('restaurant_invitation_reply',{p_restaurant:id,p_id:b.invitation,p_key_hash:k,p_name:name,p_coming:coming,p_extra:extra,p_diet:diet,p_consent:consent});if(!s)return gone();
-      return s.error?fail({closed:410,full:409,many:429}[s.error]||422,s.error):{status:200,ok:true,mine:{name,coming,extra,diet}}},
+    async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent,picks}=r.reply;
+      const s=await rpc('restaurant_invitation_reply',{p_restaurant:id,p_id:b.invitation,p_key_hash:k,p_name:name,p_coming:coming,p_extra:extra,p_diet:diet,p_consent:consent,p_picks:picks});if(!s)return gone();
+      return s.error?fail({closed:410,full:409,many:429}[s.error]||422,s.error):{status:200,ok:true,mine:{name,coming,extra,diet,picks}}},
     async forget(id,b){const k=key(b);if(bad(b)||!k)return gone();await rpc('restaurant_invitation_forget',{p_restaurant:id,p_id:b.invitation,p_key_hash:k});return {status:200,ok:true}}
   };
 }

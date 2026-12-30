@@ -1,6 +1,6 @@
 # C34 · Grupos y eventos: «La casa llena»
 
-30/12/2026. **Solo auditoría. No hay nada construido en este documento.** Sale de dos apartados del documento común de trabajo (30/12, 00:45 y 00:48). El propio encargo dice que cada lote necesita el OK de Juan antes de fusionarse.
+30/12/2026. **Auditoría. El E1 está hecho y dormido desde el 30/12 ([`INVITACIONES.md`](INVITACIONES.md)); el resto, sin construir.** Sale de dos apartados del documento común de trabajo (30/12, 00:45 y 00:48). El propio encargo dice que cada lote necesita el OK de Juan antes de fusionarse.
 
 **La idea:** un evento, un enlace y un QR. Va de la invitación al recuerdo, sin aplicación, y cada persona ve solo lo suyo.
 
@@ -10,7 +10,7 @@
 
 | Paso | Hay | Falta |
 |---|---|---|
-| Invitar y confirmar | C33: enlace, acompañantes, alergias, aforo y fecha tope ([`INVITACIONES.md`](INVITACIONES.md)) | QR del enlace, elegir menú y zona, plantillas por tipo de fiesta |
+| Invitar y confirmar | C33: enlace, acompañantes, alergias, aforo y fecha tope ([`INVITACIONES.md`](INVITACIONES.md)) | Elegir zona. El QR, el menú y las plantillas ya están (E1) |
 | Presupuesto | «Tu fiesta, antes de pagarla» ([`CELEBRACIONES.md`](CELEBRACIONES.md)) | Unirlo al mismo evento |
 | Quién ve qué | Dueño e invitado | Que el organizador vea sus respuestas sin entrar en el Studio, y el equipo de sala |
 | Llegada | Nada para eventos | Marcar quién ha llegado, también con mala cobertura |
@@ -40,7 +40,7 @@
 ## Lo que decide Juan
 
 1. Qué tipo de evento va primero: boda, cumpleaños, empresa o cata.
-2. Si se construye E1.
+2. ~~Si se construye E1.~~ Sí, el 30/12. El primer tipo no lo dijo: van los cuatro como plantilla.
 3. Señal o entrada de pago, y en qué plan entra.
 4. Cámara: cuándo se revelan las fotos y qué pasa con los menores.
 5. Un evento real de prueba, y en qué local.

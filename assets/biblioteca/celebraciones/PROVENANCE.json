@@ -23,6 +23,28 @@
     "model": "código propio",
     "job": "tools/materiales-libro.py"
    }
+  },
+  "tarta-en-barra": {
+   "archivo": "tarta-en-barra.webp",
+   "es": "Tarta de fresas sobre la barra, de noche",
+   "en": "Strawberry cake on the bar at night",
+   "bytes": 90916,
+   "sha256": "6598062b11a1a85163d46c75c694f975bc1501dfcdba875968247e01eec696e2",
+   "generacion": {
+    "model": "composición propia",
+    "job": "tools/escenas-invitacion.py"
+   }
+  },
+  "tres-copas": {
+   "archivo": "tres-copas.webp",
+   "es": "Tres copas de vino sobre la barra, de noche",
+   "en": "Three glasses of wine on the bar at night",
+   "bytes": 64322,
+   "sha256": "c8f98c16edda93ccc09374a2e7568732e0cc39601cb0be0254f02d4b39bfa47f",
+   "generacion": {
+    "model": "composición propia",
+    "job": "tools/escenas-invitacion.py"
+   }
   }
  }
 }

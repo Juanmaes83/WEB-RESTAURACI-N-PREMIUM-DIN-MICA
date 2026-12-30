@@ -7829,6 +7829,28 @@
     "job": "tools/materiales-libro.py",
     "modelo": "código propio",
     "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-tarta-en-barra",
+    "es": "Tarta de fresas sobre la barra, de noche",
+    "en": "Strawberry cake on the bar at night",
+    "file": "assets/biblioteca/celebraciones/tarta-en-barra.webp",
+    "sha256": "6598062b11a1a85163d46c75c694f975bc1501dfcdba875968247e01eec696e2",
+    "origen": "biblioteca",
+    "job": "tools/escenas-invitacion.py",
+    "modelo": "composición propia",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-tres-copas",
+    "es": "Tres copas de vino sobre la barra, de noche",
+    "en": "Three glasses of wine on the bar at night",
+    "file": "assets/biblioteca/celebraciones/tres-copas.webp",
+    "sha256": "c8f98c16edda93ccc09374a2e7568732e0cc39601cb0be0254f02d4b39bfa47f",
+    "origen": "biblioteca",
+    "job": "tools/escenas-invitacion.py",
+    "modelo": "composición propia",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
    }
   ],
   "entrada-cuerda": [

@@ -8,6 +8,18 @@
 - **El invitado** abre el enlace, dice si viene, con cuántos (hasta 12) y, si quiere, sus alergias. Puede cambiarlo o borrarlo desde el mismo móvil.
 - **El local** ve cuántas personas vienen, una lista de alergias para cocina y quién ha contestado.
 
+## E1 · Un solo evento (30/12/2026)
+
+Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llave. **Hecho y dormido. Falta el OK visual de Juan.**
+
+- **Plantillas:** boda, cumpleaños, comida de empresa y cata. Ponen la foto y unas palabras. No pisan lo que el dueño ya haya escrito.
+- **Cada persona elige su plato:** el dueño trae los apartados de sus menús para grupos («Para montar») o los escribe, uno por línea. Hasta 3 apartados de 10 platos. El invitado elige por él y por sus acompañantes, o dice «Aún no lo sé».
+- **Cocina** ve cuántos hay de cada plato y cuántos faltan por elegir, y puede copiar la lista.
+- **Tarjeta con QR:** un PNG para imprimir o mandar. Se dibuja en el navegador del dueño. La prueba lee el QR y comprueba que lleva a esa invitación.
+- **Alérgenos del plato:** se enseñan los que el local confirmó. Si no hay ninguno marcado, el invitado lee «pregunta al restaurante». Nunca se dice «sin alérgenos».
+- **Suplementos:** si un plato del menú lleva suplemento, se avisa al dueño. El invitado no ve precios.
+- Si el dueño cambia el nombre de un plato ya elegido, esas elecciones pasan a «sin elegir».
+
 ## Reglas
 
 - Con el enlace se ve la invitación, pero nunca quién más viene, cuántos son ni el aforo.
@@ -20,7 +32,7 @@
 
 ## Archivos
 
-`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `studio-invitaciones.mjs`, `commerce/invitacion.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
+`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `invitacion-tarjeta.mjs`, `studio-invitaciones.mjs`, `commerce/invitacion.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
 
 ## Pruebas
 
@@ -30,6 +42,6 @@
 
 ## Falta
 
-1. El OK visual de Juan.
+1. El OK visual de Juan al E1. El de la C33 lo dio el 30/12.
 2. Permiso y acceso para aplicar la tabla en la base de ensayo.
 3. Antes de usarla con gente real: revisar el texto de privacidad de las alergias con el abogado.
