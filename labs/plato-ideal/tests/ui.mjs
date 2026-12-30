@@ -9,9 +9,10 @@ await recorrer(server,async(p,press,shot)=>{
  assert.ok(await p.getByText('Caliente',{exact:true}).isVisible());
  await press('Caliente');await press('Contundente');
  await shot('plato');
+ assert.match(await p.locator('main').innerText(),/Justo lo que pedías/);
  await p.locator('[data-key=menu]').first().press('Enter');
  assert.deepEqual(await p.evaluate(()=>aviso.ids),['ramen-tonkotsu']);
  for(const choice of ['Empezar de nuevo','Dulce','Frío','Ligero'])await press(choice);
- assert.equal(await p.locator('.resultado').count(),3);assert.match(await p.locator('main').innerText(),/no coincide/);
+ assert.equal(await p.locator('.resultado').count(),3);assert.match(await p.locator('main').innerText(),/No es /);
  await press('Empezar de nuevo');
 });

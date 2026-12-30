@@ -8,6 +8,7 @@ test('Un premio confirmado es independiente de la carta',()=>{
    assert.equal(reveal(receipt,'R').state,'invalid');
  assert.equal(reveal({...r,prize:null},'R').state,'empty');
  assert.equal(reveal(r,'R').state,'won');
+ assert.equal(reveal({...r,prize:{...prize,dishId:'d'}},'R',null).state,'won');
  for(const menu of [[],[dish],[{...dish,id:'other'},dish],[{...dish,available:false}]]){
    const value=reveal({...r,prize:{...prize,dishId:'d'}},'R',menu);
    assert.equal(value.state,'won');assert.equal(value.prize.price,undefined);
