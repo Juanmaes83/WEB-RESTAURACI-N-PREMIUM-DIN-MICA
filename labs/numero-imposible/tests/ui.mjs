@@ -37,20 +37,20 @@ try{
   await key('lang').click();await key('back').click();
   assert.equal(await p.locator('h1').innerText(),'Reverse the digits');
   await key('lang').click();
-  for(let i=0;i<3;i++)await key('next').click();
+  for(let i=0;i<3;i++){await p.waitForTimeout(380);await key('next').click()}
   assert.equal(await board.innerText(),'099 + 990 = ?');
-  await key('next').click();await p.waitForTimeout(720);
+  await p.waitForTimeout(380);await key('next').click();await p.waitForTimeout(720);
   assert.equal(await p.locator('.ticket span').innerText(),'099 + 990 = 1089');
   await shot('final');
   await p.locator('summary').click();
   await key('again').click();assert.equal(await input.inputValue(),'');
   await input.fill('932');await key('start').click();
-  for(let i=0;i<4;i++)await key('next').click();
+  for(let i=0;i<4;i++){await p.waitForTimeout(380);await key('next').click()}
   assert.equal(await p.locator('.ticket span').innerText(),'693 + 396 = 1089');
   assert.equal(await p.evaluate(async()=>{
     const host=document.createElement('div');document.body.append(host);
     const {mountPortal}=await import('/labs/numero-imposible/portal.mjs');
-    mountPortal(host,{lang:'en'})();
+    const {dishes}=await import('/labs/chef-mentalista/menu.mjs');mountPortal(host,{menu:dishes,prediccion:dishes[0].id,lang:'en'})();
     return host.childElementCount;
   }),0);
   assert.deepEqual(errors,[]);

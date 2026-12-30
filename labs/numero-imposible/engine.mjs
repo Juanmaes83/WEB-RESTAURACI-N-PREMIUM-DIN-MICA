@@ -51,3 +51,8 @@ export function compute1089(seedValue) {
 }
 
 
+
+export function menuNumber(seed,lists){
+  if(!/^[0-9]{3}$/.test(seed))return {ok:false};
+  return {ok:true,items:lists.flatMap(({items},i)=>items.length?[items[Math.floor(Number(seed[i])*items.length/10)]]:[])};
+}
