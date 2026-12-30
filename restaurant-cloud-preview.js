@@ -467,6 +467,9 @@
     /* Lote D · el libro de una celebración y «Tu fiesta»: dormido salvo CELEBRACIONES_TEST; sin él no se monta nada */
     import('./studio-celebraciones.mjs').then(async m => { if (await m.enabled(draft.id)) await m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin celebraciones, el Studio funciona igual */ });
+    /* C33 · la invitación en un enlace: la misma llave, CELEBRACIONES_TEST */
+    import('./studio-invitaciones.mjs').then(async m => { if (await m.enabled(draft.id)) await m.mount(panel, {request, projectId:draft.id}); })
+      .catch(() => { /* sin invitaciones, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());

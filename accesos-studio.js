@@ -15,7 +15,7 @@
     ['negocio-mesa','Mesa y sala','El QR de cada mesa, los avisos, la pantalla del local y los juegos de la espera.',['rs-qr-title','rs-calls-title','sala-t']],
     ['negocio-clientes','Clientes y club','Quién viene, sus puntos y sus sellos.',['rs-customers-title','sl-t','sj-t']],
     ['negocio-mensajes','Mensajes y opiniones','Lo que te escriben, cómo conseguir reseñas y las respuestas automáticas.',['rs-inbox-title','rs-reviews-title','rs-atencion-title','rs-respuestas-title']],
-    ['negocio-fiestas','Fiestas','El libro de una celebración y el precio de una fiesta antes de pagarla.',['cel-l','cel-f']],
+    ['negocio-fiestas','Fiestas','El libro de una celebración y el precio de una fiesta antes de pagarla.',['inv-t','cel-l','cel-f']],
     ['negocio-envases','Envases','Cómo sale tu comida para llevar.',['env-h']],
     ['negocio-equipo','Equipo y plan','Quién entra en el Studio, con qué permiso, y tu plan.',['[data-team]','rs-bill-title']]
   ];

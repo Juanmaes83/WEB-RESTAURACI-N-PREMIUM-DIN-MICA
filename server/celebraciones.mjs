@@ -6,14 +6,18 @@
    D2 · Tu fiesta, antes de pagarla (candidata restaurant_party_quotes.sql):
      {action:'fiestaCarta'} → salas y menús publicados · {action:'fiestaCalcular', …} → importe de ahora, sin guardar
      {action:'fiestaGuardar', …} → presupuesto con caducidad · {action:'fiestaVer', id} → el guardado y si sigue vigente
+   C33 · La invitación en un enlace (candidata restaurant_invitations.sql, reglas en commerce/invitacion.mjs):
+     {action:'invitacionVer', invitation, key?} → la invitación y la respuesta propia · {action:'invitacionResponder', invitation, key, name, coming, extra, diet, consent}
+     {action:'invitacionBorrar', invitation, key} → borra la respuesta propia. Quién más viene no sale nunca por aquí; de la llave solo se guarda su huella.
      El importe lo calcula siempre M13 con la carta publicada. No reserva mesas, no cobra y no guarda datos del cliente. */
 import {moduleOn} from './encendido.mjs';
 import {createRequire} from 'node:module';
 import {createHash,randomBytes} from 'node:crypto';
 import {partyFrom,partyQuote,standing} from '../commerce/fiesta.mjs';
+import {contentFrom,replyFrom} from '../commerce/invitacion.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
 export const celebracionesEnabled=(e=process.env,id)=>moduleOn('CELEBRACIONES_TEST',id,e);
-export const ACTIONS=['libroAbrir','libroFoto','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer'];
+export const ACTIONS=['libroAbrir','libroFoto','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar'];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,PASS=/^[A-Za-z0-9_-]{32}$/,SLOT=/^[a-z0-9]{1,12}$/,hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
 export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64url')}){
@@ -31,6 +35,17 @@ export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64ur
       if(!r||r.error)return fail(r?.error==='photo'?404:403,r?.error||'pass');
       return photo==null?{status:200,ok:true}:{status:200,ok:true,mime:r.mime,data:r.data};
     }
+  };
+}
+export function invitacionService({rpc}){
+  const gone=()=>fail(404,'invitation'),bad=b=>!UUID.test(String(b.invitation||'')),key=b=>PASS.test(String(b.key||''))?hash(b.key):null;
+  return {
+    async get(id,b){if(bad(b))return gone();const r=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:key(b)});if(!r)return gone();
+      return {status:200,ok:true,invitation:contentFrom(r.content),event:r.event,closes:r.closes,open:r.open===true,mine:r.mine||null}},
+    async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent}=r.reply;
+      const s=await rpc('restaurant_invitation_reply',{p_restaurant:id,p_id:b.invitation,p_key_hash:k,p_name:name,p_coming:coming,p_extra:extra,p_diet:diet,p_consent:consent});if(!s)return gone();
+      return s.error?fail({closed:410,full:409,many:429}[s.error]||422,s.error):{status:200,ok:true,mine:{name,coming,extra,diet}}},
+    async forget(id,b){const k=key(b);if(bad(b)||!k)return gone();await rpc('restaurant_invitation_forget',{p_restaurant:id,p_id:b.invitation,p_key_hash:k});return {status:200,ok:true}}
   };
 }
 export function fiestaService({rpc,now=()=>Date.now(),newId=()=>'f_'+randomBytes(18).toString('base64url')}){
@@ -51,6 +66,6 @@ export function fiestaService({rpc,now=()=>Date.now(),newId=()=>'f_'+randomBytes
   };
 }
 export async function celebraciones({rpc},id,body){
-  const L=libroService({rpc}),F=fiestaService({rpc});
-  switch(body.action){case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
+  const L=libroService({rpc}),F=fiestaService({rpc}),V=invitacionService({rpc});
+  switch(body.action){case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
 }

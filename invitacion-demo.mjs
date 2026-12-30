@@ -1,0 +1,15 @@
+/* Ensayo de la invitación: contesta como el servidor, en el navegador y con datos FICTICIOS. ?estado=cerrada|llena|sin-red|no-existe */
+import {contentFrom,replyFrom} from './commerce/invitacion.mjs';
+export const DEMO_ID='00000000-0000-4000-8000-00000000d3d3';
+const day=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().slice(0,10)},K='invitacion-ensayo';
+export function demoApi(q=new URLSearchParams(location.search)){
+  const how=q.get('estado'),fail=(status,reason,x={})=>({status,ok:false,reason,...x}),read=()=>{try{return JSON.parse(sessionStorage.getItem(K))}catch{return null}};
+  const invitation=contentFrom({title:'Las bodas de plata de Nuria y Tomás',hosts:'Nuria y Tomás',time:'14:00',place:'Casa Aurora, en el jardín del olivo',note:'Veinticinco años y las mismas ganas de comer bien. Venid sin regalo: traed una foto antigua.',menu:'Arroz al centro, pescado del día y tarta de la casa.',look:'jardin',house:'Casa Aurora',brand:'#5b2230'});
+  return async(action,b={})=>{
+    await new Promise(r=>setTimeout(r,180));if(how==='sin-red')throw new TypeError('sin red');if(how==='no-existe')return fail(404,'invitation');
+    if(action==='invitacionVer')return {status:200,ok:true,invitation,event:day(40),closes:day(30),open:how!=='cerrada',mine:read()};
+    if(action==='invitacionBorrar'){sessionStorage.removeItem(K);return {status:200,ok:true}}
+    const r=replyFrom(b);if(!r.ok)return fail(422,'form',{field:r.field});if(how==='cerrada')return fail(410,'closed');if(how==='llena'&&r.reply.coming)return fail(409,'full');
+    const {consent,...mine}=r.reply;sessionStorage.setItem(K,JSON.stringify(mine));return {status:200,ok:true,mine};
+  };
+}
