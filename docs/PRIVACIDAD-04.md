@@ -4,7 +4,7 @@ Rama codex/ola-0-privacidad-04. Base 948b75e. Esta entrega limita el envío de l
 
 | Servicio o dato | Finalidad y lugar | Decisión pendiente |
 |---|---|---|
-| fonts.googleapis.com y fonts.gstatic.com | Estilos y tipografías de index.html, con preconexiones | Revisar licencias y alojamiento local. Comparar tipografías en móvil y escritorio. |
+| ~~fonts.googleapis.com y fonts.gstatic.com~~ | **Ya no se piden** (30/12/2026): las letras están en casa, con su licencia | Hecho. Ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md) |
 | cdn.jsdelivr.net | Desde el 29/12/2026 ya no se usa en index.html: GSAP sale de `vendor/gsap/`. Desde el 30/12/2026 tampoco lo usa el lector de cartas por foto: tesseract.js sale de `vendor/tesseract/`. No queda nada | Condiciones de GSAP leídas y anotadas en `LICENCIAS-Y-ORIGEN.md`. |
 | d8j0ntlcm91z4.cloudfront.net | Imágenes de ejemplo de class4-config.js | Confirmar derechos y sustituir las que no correspondan al local. |
 | Supabase de Preview | Sesión por pestaña, borradores, fotos y revisiones privadas | Plataforma valida acceso, plazos de conservación, borrado, copias y contrato del proveedor. |

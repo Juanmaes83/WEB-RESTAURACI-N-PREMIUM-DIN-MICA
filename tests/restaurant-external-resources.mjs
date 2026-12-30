@@ -19,7 +19,7 @@ for(const [value] of config.matchAll(/https?:\/\/[^'"\s]+/g)){
   assert.equal(resource.protocol,'https:');
   seen.add(resource.hostname);
 }
-const known=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com','d8j0ntlcm91z4.cloudfront.net'];
+const known=['cdn.jsdelivr.net','d8j0ntlcm91z4.cloudfront.net'];
 console.log('Recursos y medios predeterminados:',[...seen].sort());
 assert.deepEqual([...seen].filter(host=>!known.includes(host)),[],'Revisar el nuevo proveedor en docs/PRIVACIDAD-04.md');
 const policy=html.indexOf('<meta name="referrer" content="no-referrer"');

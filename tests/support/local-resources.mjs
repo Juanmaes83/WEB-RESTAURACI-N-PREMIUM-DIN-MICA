@@ -51,7 +51,8 @@ globalThis.__RESTAURANT_LOCAL_RESOURCES=Object.freeze({gsap:GSAP_VERSION,fixture
 
 const GSAP_RX=/^https:\/\/cdn\.jsdelivr\.net\/npm\/gsap@3\.13\.0\/dist\/([A-Za-z]+\.min\.js)(?:\?.*)?$/;
 const CF_RX=/^https:\/\/d8j0ntlcm91z4\.cloudfront\.net\//;
-const FONTS_RX=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+/* las letras están en casa desde el 30/12/2026 (assets/fuentes/css): misma hoja vacía, para que las medidas no cambien de una máquina a otra. LETRAS=1 deja las de verdad */
+const FONTS_RX=process.env.LETRAS==='1'?/^https:\/\/fonts\.(googleapis|gstatic)\.com\//:/^https:\/\/fonts\.(googleapis|gstatic)\.com\/|\/assets\/fuentes\/css\/[a-z-]+\.css$/;
 
 async function wire(ctx){
   if(!ctx||ctx.__localResources)return;ctx.__localResources=true;
@@ -70,7 +71,7 @@ async function wire(ctx){
   });
   await ctx.route(FONTS_RX,route=>{
     count.fonts++;
-    const css=route.request().resourceType()==='stylesheet'||/googleapis/.test(route.request().url());
+    const css=route.request().resourceType()==='stylesheet'||/googleapis|\.css$/.test(route.request().url());
     return route.fulfill({status:200,contentType:css?'text/css':'font/woff2',body:css?'/* recursos locales: sin fuentes remotas */':''});
   });
 }
