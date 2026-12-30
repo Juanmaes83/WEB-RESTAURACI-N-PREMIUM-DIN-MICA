@@ -63,6 +63,7 @@ Quién viene, qué escribe y cómo vuelve. A todo el ancho. La vista previa se a
 | Nombre nuevo | Hoy | Clave | Lleva dentro (módulo) |
 |---|---|---|---|
 | Clientes, puntos y sellos | Clientes y club | `negocio-clientes` | Carné del club (`CARNE_TEST`); Alta en el club con el QR (`CLUB_ALTA_QR_TEST`); Clientes que repiten (`CLUB_REPEAT_TEST`); Volver a invitar (`REACTIVATION_TEST`); Tarjeta de sellos (`SELLOS_TEST`); Juegos del club: ruleta, rasca y gana y sorteo (`JUEGOS_TEST`) |
+| Cupones | — (nueva, C25) | `cupones` | Cupones (`CUPONES_TEST`) |
 | Mensajes y opiniones · «Mensajes» | Mensajes y opiniones | `negocio-mensajes` | Mensajes; Caritas en la opinión (`M07_TEST`); Probar respuestas automáticas (`ATENCION_RESPUESTAS_TEST`); Conseguir más reseñas |
 | Mensajes y opiniones · «Contestar reseñas» | Reseñas | `reviews` | — |
 | Vídeos para tus redes · «Con tus fotos» (dentro de «Publicar en redes» si el local la tiene) | Vídeo de tus platos | `video-platos` | Vídeo de tus platos (`VIDEO_PLATOS_TEST`) |

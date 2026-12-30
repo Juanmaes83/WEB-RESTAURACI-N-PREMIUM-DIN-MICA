@@ -115,6 +115,7 @@ export async function quotes(req,res){
     if(p.body.action==='studio-orden-status'){const enabled=moduleOn('STUDIO_ORDEN_TEST',p.body.restaurantId);return send(res,{status:200,ok:true,enabled,menu:enabled?'zonas':'pestanas'})}
     if(p.body.action==='studio-legible-status')return send(res,{status:200,ok:true,enabled:moduleOn('STUDIO_LEGIBLE_TEST',p.body.restaurantId)});
     if(p.body.action==='traducciones-status')return send(res,{status:200,ok:true,enabled:moduleOn('TRADUCCIONES_TEST',p.body.restaurantId)});   /* C13: docs/TRADUCCION-PENDIENTE.md */
+    if(p.body.action==='cupones-status')return send(res,{status:200,ok:true,enabled:moduleOn('CUPONES_TEST',p.body.restaurantId)});   /* C25: docs/CUPONES.md */
     if(p.body.action==='studio-palabras-status'){const enabled=moduleOn('STUDIO_PALABRAS_TEST',p.body.restaurantId);return send(res,{status:200,ok:true,enabled,textos:enabled?'claros':'de-siempre'})}
     if(p.body.action==='tienda-status')return send(res,{status:200,ok:true,enabled:moduleOn('TIENDA_TEST',p.body.restaurantId)});
     if(p.body.action==='cocina-status')return send(res,{status:200,ok:true,enabled:moduleOn('RESTAURANT_KITCHEN_REVIEW_TEST',p.body.restaurantId)});
