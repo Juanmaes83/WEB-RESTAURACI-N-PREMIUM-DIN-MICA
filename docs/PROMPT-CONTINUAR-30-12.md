@@ -17,7 +17,7 @@ Eres el responsable técnico de **Food Studio** (web, carta, QR, pedidos, reserv
 
 1. **PR #456 · Acciones**, rama `clientes/acciones-integracion`. Juan autorizó fusionarla dormida cuando TODO esté en verde. El 30/12 se arreglaron dos pruebas (`1a355a53`) y se lanzaron las comprobaciones de nuevo.
 2. **PR #473 · Juegos con tu carta**, rama `clientes/experiencias` (`d33f14f5`). Autorizada igual, siempre detrás de la 456. Se arreglaron el botón de Campañas y eventos y la lista de laboratorios en macOS. Al fusionarla, las PR #457, #458, #460, #461, #463 a #467 y #469 a #471 quedan dentro.
-3. **E1 · Un evento, un enlace**, rama `clientes/evento-un-enlace`. Subida, **sin PR**. Juan rechazó el primer diseño por parecer «formularios simples». El segundo está hecho, con la caja, la carta plegada, el sobre, la campana, la letra a mano, la firma, la mesa y el taller visual. **Lo primero es enseñárselo con fotos y vídeo y pedirle el visto bueno.** Sin él no se fusiona. Con él: PR en borrador, verde y fusión dormida.
+3. **E1 · Un evento, un enlace**, rama `clientes/evento-un-enlace`. Juan rechazó el primer diseño y **dio el visto bueno visual al segundo el 30/12**. Tiene PR en borrador. Se fusiona dormida con todo en verde, detrás de la 473.
 4. **C9 · Pedir desde la mesa**, rama `mesa/pedir-y-pagar` (`e599e86d`). Ya tiene su visto bueno visual. Va encima de la E1: traer lo nuevo, PR en borrador, verde y fusión dormida.
 5. **PR #474 · Memory Maker + EX13**, de Codex. **Sin auditar.** Sigue el protocolo de `REVISION-CLAUDE-EX13.md`. Si está bien: APTO PARA INTEGRACIÓN e integrarla dormida. Si no: CAMBIOS SOLICITADOS, con gravedad, archivo y línea, pasos y prueba, más un archivo con el prompt para Codex. No desarrolles tú EX13 a EX36, Memory Maker ni Table Connect.
 6. **PR #475 · Bodas B01.** **Sin auditar.** Parte del diseño antiguo de la E1 (`4722a716`), así que choca con el nuevo. Hay que llevar el programa, las preguntas y la confirmación al taller nuevo, sin perder nada.
@@ -43,7 +43,7 @@ Cuenta TODAS las comprobaciones: ninguna en cola ni en rojo. Después comprueba 
 **Avisos**
 
 - `celebraciones-e2e.mjs libro` mide tiempos. En un equipo lento falla («tarda 7333») también sin la E1. En GitHub ha pasado.
-- `studio-orden-e2e.mjs` no acabó en 115 s en local con la E1 nueva: falta verla en verde.
+- `studio-orden-e2e.mjs` tarda varios minutos en local. Entera pasa: 39 comprobaciones.
 - La cuenta de Supabase conectada no llega a la base de ensayo, así que las tablas nuevas siguen sin aplicar.
 
 ---

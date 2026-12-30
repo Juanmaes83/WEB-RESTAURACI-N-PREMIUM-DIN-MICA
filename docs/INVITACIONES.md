@@ -10,7 +10,7 @@
 
 ## E1 · Un solo evento (30/12/2026)
 
-Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llave. **Juan rechazó el primer diseño («formularios simples»). Este es el segundo, rehecho entero. Hecho y dormido. Falta su OK visual.**
+Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llave. **Juan rechazó el primer diseño («formularios simples»). Este es el segundo, rehecho entero, con su OK visual del 30/12. Dormido.**
 
 ### El invitado
 
@@ -63,6 +63,6 @@ Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llav
 
 ## Falta
 
-1. El OK visual de Juan al segundo diseño del E1. El de la C33 lo dio el 30/12.
+1. Verlo en un móvil de verdad. El de la C33 lo dio el 30/12.
 2. Permiso y acceso para aplicar la tabla en la base de ensayo.
 3. Antes de usarla con gente real: revisar el texto de privacidad de las alergias con el abogado.
