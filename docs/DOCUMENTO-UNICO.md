@@ -10,14 +10,14 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 58 módulos (11 son de Acciones) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 64 módulos en `main` (66 en esta rama, 67 con la segunda parte de Codex) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
 | Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
 | Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
-| 58 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| Los módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
 | Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
@@ -32,9 +32,11 @@
 3. **E1, un evento con un solo enlace.** Juan rechazó el primer diseño. El segundo tiene su visto bueno visual (30/12). Se fusiona dormida, en verde y detrás de la #473.
 4. **C9, pedir desde la mesa.** Construida y con el visto bueno visual. Va detrás de la E1.
 5. **#474 (Memory Maker y EX13), auditada y apta:** se integra dormida detrás de #473. **Sin auditar:** #475 (Bodas B01, hecha sobre el diseño antiguo de la E1).
-6. **Las otras seis piezas de Codex (EX06 y EX08 a EX12).** Entregadas y revisadas. Necesitan datos de otros módulos: club, fotos, recuerdos, celebraciones y eventos. Van en una segunda PR. **Auditadas el 30/12**: ver [`AUDITORIA-CODEX-SEGUNDA-PARTE.md`](AUDITORIA-CODEX-SEGUNDA-PARTE.md).
+6. **Las otras seis piezas de Codex (EX06 y EX08 a EX12).** Entregadas y revisadas. Necesitan datos de otros módulos: club, fotos, recuerdos, celebraciones y eventos. **Auditadas el 30/12. Cuatro conectadas y dormidas** (EX06, EX08, EX11 y EX12) en `experiencias/segunda-parte`, aún sin PR: esperan el visto bueno visual de Juan. EX09 y EX10 repiten el tocadiscos y se guardan sin conectar. Informe: ver [`AUDITORIA-CODEX-SEGUNDA-PARTE.md`](AUDITORIA-CODEX-SEGUNDA-PARTE.md).
 
 **Auditoría doble.** Juan recorre todo en la Preview `review/escaparates-todo`; Claude hace la suya con Playwright. Luego se comparan y se decide qué se mejora.
+
+**Encendido solo en la Preview de revisión, con permiso de Juan (30/12):** próximas noches, juegos del club y pedir desde la mesa. Las noches y los juegos se abren. Pedir desde la mesa se enciende, pero el local de prueba todavía no está listo para cobrar ahí y la página manda llamar al camarero.
 
 **¿Está bloqueado el proyecto? No.** Faltan datos de Juan y ahora no puede darlos (29/12). Frenan la venta, no la construcción. El reparto completo está en el apartado 4.4.
 
@@ -157,8 +159,8 @@ Por orden y de una en una.
 | Claude puede seguir ya | Espera a Juan | Qué hace falta |
 |---|---|---|
 | Fusionar Acciones, juegos con la carta, E1 y C9; segunda parte de Codex; C29 | Primera venta: V1, V7 a V10 | Nombre y dominio |
-| V4 y V9, terminadas en una Preview | Publicar lo legal: V2, V3 | Titular, NIF, domicilio y contacto. Un abogado |
-| V6 y V14, ensayadas con una base en memoria | Probar en un local: V5 y casi todo el apartado 5 | Un local piloto |
+| V4 y V9, terminadas en una Preview. La rama legal es del 18/12 y le faltan más de mil cambios de `main`: hay que rehacerla encima, no fusionarla | Publicar lo legal: V2, V3 | Titular, NIF, domicilio y contacto. Un abogado |
+| V6 y V14 (la vuelta atrás está escrita en `restaurant_public_release.sql`, pero ningún archivo del servidor la usa aún), ensayadas con una base en memoria | Probar en un local: V5 y casi todo el apartado 5 | Un local piloto |
 | Manual de una página para el local (V11) | Conector del TPV: J1 | Qué TPV y qué versión usan los dos locales |
 | R9 y R10: Firefox y las páginas sin datos | Tablas en la base de ensayo: P1 y P2 | Conectar en Claude la cuenta de Supabase dueña de esa base (J3) |
 
