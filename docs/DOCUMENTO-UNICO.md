@@ -257,6 +257,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #462 (`bb55affd`), C31, la carta que reacciona. Dormida y con el sí de Juan. 206 comprobaciones en verde | 11:35 UTC, versión `bb55affd`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #455 (`e954f924`), C25, cupones en el Studio. Dormida y con el sí de Juan. 202 comprobaciones en verde; una se repitió con su permiso, porque GitHub falló al guardar un archivo | 11:05 UTC, versión `e954f924`: responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #454 (`a69dcc33`), C13, traducción pendiente en el Studio. Dormida y con el sí de Juan. 202 comprobaciones en verde | 09:33 UTC, versión `a69dcc33`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #452 (`770ae4f4`), C11, compartir un plato como imagen. Dormida y con el sí de Juan. 200 comprobaciones en verde | 09:25 UTC, versión `770ae4f4`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
