@@ -2,6 +2,7 @@
    Funciones puras: las usan el servidor, la página, el Studio y las pruebas. Sin datos de clientes ni borradores.
    modules.sala = {pantalla:{enabled,dishes[],seconds,sign,signEn,lang}, juegos:{enabled}} */
 import {buildCatalog} from './catalog.mjs';
+import {PHOTOS,initials} from './invitacion.mjs';
 export const MENU_TRUST=24*36e5;            /* sin hablar con el servidor, la carta se cree un día como mucho */
 export const SECONDS=[6,30],MOST=24;
 const clean=(v,n)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n);
@@ -32,18 +33,21 @@ export function serverClock({wall=()=>Date.now(),tick=()=>performance.now(),off=
 }
 /* lo que se puede enseñar AHORA. data: respuesta del servidor, con at = hora en que la dio */
 export function onAir(data,now){
-  if(!data)return {dishes:[],board:null};
+  if(!data)return {dishes:[],board:null,events:[]};
   const fresh=now-data.at<MENU_TRUST,all=data.dishes||[],pick=data.pantalla?.dishes||[];
   const chosen=pick.length?pick.map(id=>all.find(d=>d.id===id)).filter(Boolean):all;
-  return {dishes:fresh?chosen.slice(0,MOST):[],board:data.board&&now<data.board.until?data.board:null};
+  return {dishes:fresh?chosen.slice(0,MOST):[],board:data.board&&now<data.board.until?data.board:null,events:(data.events||[]).filter(e=>now<e.until)};
 }
-/* el orden: la pizarra cada tres platos y el letrero al cerrar la vuelta. Sin nada vigente, solo la marca */
+/* el orden: el evento de hoy primero y cada tres platos, la pizarra cada tres platos y el letrero al cerrar la vuelta. Sin nada vigente, solo la marca */
 export function playlist(data,now){
-  const {dishes,board}=onAir(data,now),out=[];if(!dishes.length&&!board)return [{kind:'sign',key:'sign',alone:true}];
-  dishes.forEach((d,i)=>{out.push({kind:'dish',key:'dish:'+d.id,dish:d});if(board&&i%3===2)out.push({kind:'board',key:'board:'+i})});
+  const {dishes,board,events}=onAir(data,now),out=[];let e=0;const fiesta=k=>{if(events.length){const x=events[e++%events.length];out.push({kind:'event',key:'event:'+k,event:x})}};if(!dishes.length&&!board&&!events.length)return [{kind:'sign',key:'sign',alone:true}];
+  if(events.length<2)fiesta('0');else events.forEach((x,i)=>fiesta(String(i)));
+  dishes.forEach((d,i)=>{out.push({kind:'dish',key:'dish:'+d.id,dish:d});if(board&&i%3===2)out.push({kind:'board',key:'board:'+i});if(i%3===2&&i<dishes.length-1)fiesta('d'+i)});
   if(board&&!out.some(s=>s.kind==='board'))out.push({kind:'board',key:'board:0'});
   out.push({kind:'sign',key:'sign'});return out;
 }
-export const still=(s,data,now)=>playlist(data,now).some(x=>x.kind===s.kind&&(s.kind!=='dish'||x.key===s.key)&&!!x.alone===!!s.alone&&(x.kind!=='dish'||(x.dish.name===s.dish.name&&x.dish.price===s.dish.price&&x.dish.image===s.dish.image)));
+export const still=(s,data,now)=>playlist(data,now).some(x=>x.kind===s.kind&&(s.kind!=='dish'||x.key===s.key)&&!!x.alone===!!s.alone&&(x.kind!=='dish'||(x.dish.name===s.dish.name&&x.dish.price===s.dish.price&&x.dish.image===s.dish.image))&&(x.kind!=='event'||JSON.stringify(x.event)===JSON.stringify(s.event)));
+/* lo que la tele puede decir de un evento: lo que ya va en la portada de su invitación */
+export const eventCard=(content,until)=>({title:content.title,seal:initials(content),hosts:content.hosts,time:content.time,place:content.place,kind:content.kind,image:content.photo||PHOTOS[content.look]||PHOTOS.comedor,color:content.color||content.brand||null,until});
 export const menuUrl=(origin,id)=>`${origin}/?restaurantSite=${encodeURIComponent(id)}&carta=lectura`;
 export const screenUrl=(origin,id)=>`${origin}/pantalla.html?r=${encodeURIComponent(id)}`;

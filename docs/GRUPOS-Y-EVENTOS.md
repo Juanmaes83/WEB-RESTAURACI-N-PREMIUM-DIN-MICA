@@ -25,8 +25,8 @@
 ## Orden propuesto
 
 1. **E1 · Un solo evento.** QR, plantillas y elección de menú sobre la invitación de la C33. Se amplía esa pieza, no se hace otra.
-2. **E2 · El organizador y la llegada.** Enlace propio para quien organiza, y lista de llegada en el móvil del equipo.
-3. **E3 · Unir lo que ya existe.** Presupuesto, pantalla, libro y tocadiscos con el mismo evento.
+2. **E2 · El organizador y la llegada.** Enlace propio para quien organiza, y lista de llegada en el móvil del equipo. **Hecho y dormido (30/12)**, ver [`INVITACIONES.md`](INVITACIONES.md).
+3. **E3 · Unir lo que ya existe.** Presupuesto, pantalla, libro y tocadiscos con el mismo evento. **Hecho y dormido (30/12).** El tocadiscos entra por Recuerdos.
 4. **E4 · Sorteos entre asistentes.** Detrás de «Acciones», para no repetir su motor.
 5. **E5 · Cámara de un solo uso.** La última: es la que más permisos exige.
 
@@ -34,7 +34,7 @@
 
 - **No repetir.** Sorteos, ruleta y cupones ya están en C6, C25 y «Acciones». Una cuarta versión sería un error.
 - **Alergias.** La página avisa y el local confirma. No se promete seguridad.
-- **El organizador no debe ver alergias con nombre** sin que el invitado lo sepa. Hoy la invitación dice que el restaurante comparte la respuesta con quien organiza; ese texto se revisa en E2.
+- **El organizador no debe ver alergias con nombre** sin que el invitado lo sepa. Hecho en E2: la invitación dice qué ve quien organiza, y que las alergias no.
 - **Sin escasez falsa.** Solo se enseñan plazas si son las reales.
 
 ## Lo que decide Juan

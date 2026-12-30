@@ -210,6 +210,8 @@ export async function quotes(req,res){
     /* C43 · el QR de cada plato (30/12): dormido salvo QR_PLATO_TEST; apagado, el papel abre la carta */
     if(p.body.action==='qr-plato-status')return send(res,{status:200,ok:true,enabled:qrPlatoEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='plato')return send(res,await plato({rpc:p.rpc,restaurantId:p.body.restaurantId,id:p.body.plato,sign:signerFactory()}));
+    /* V6 · volver a una versión anterior de la web (30/12): dormida salvo VUELTA_ATRAS_TEST; vuelve la base con la sesión de quien pulsa */
+    if(p.body.action==='versiones-status')return send(res,{status:200,ok:true,enabled:moduleOn('VUELTA_ATRAS_TEST',p.body.restaurantId)});
     /* Celebraciones (28/12, lote D): el libro privado y el presupuesto de una fiesta; dormidas salvo CELEBRACIONES_TEST, nunca en Producción */
     if(p.body.action==='celebraciones-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled(process.env,p.body.restaurantId)});
     if(CELEBRACIONES.includes(p.body.action))return send(res,celebracionesEnabled(process.env,p.body.restaurantId)?await celebraciones({rpc:p.rpc},p.body.restaurantId,p.body):{status:404,ok:false,reason:'celebraciones'});

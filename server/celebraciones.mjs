@@ -10,15 +10,19 @@
    C33 · La invitación en un enlace (candidata restaurant_invitations.sql, reglas en commerce/invitacion.mjs):
      {action:'invitacionVer', invitation, key?} → la invitación y la respuesta propia · {action:'invitacionResponder', invitation, key, name, coming, extra, diet, consent, picks}
      {action:'invitacionBorrar', invitation, key} → borra la respuesta propia. Quién más viene no sale nunca por aquí; de la llave solo se guarda su huella.
+   C34 · E2 y E3 (candidata restaurant_invitation_day.sql, reglas en commerce/evento.mjs):
+     {action:'eventoVer', invitation, role:'organizer'|'door', key} → el evento para quien organiza (sin alergias, con el presupuesto unido) o para la puerta
+     {action:'eventoLlegada', invitation, key, marks} → apunta quién ha llegado y devuelve la lista al día
      El importe lo calcula siempre M13 con la carta publicada. No reserva mesas, no cobra y no guarda datos del cliente. */
 import {moduleOn} from './encendido.mjs';
 import {createRequire} from 'node:module';
 import {createHash,randomBytes} from 'node:crypto';
 import {partyFrom,partyQuote,standing} from '../commerce/fiesta.mjs';
 import {contentFrom,firmaFrom,replyFrom} from '../commerce/invitacion.mjs';
+import {QUOTE,boardFrom,marksFrom} from '../commerce/evento.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
 export const celebracionesEnabled=(e=process.env,id)=>moduleOn('CELEBRACIONES_TEST',id,e);
-export const ACTIONS=['libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar'];
+export const ACTIONS=['libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar','eventoVer','eventoLlegada'];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,PASS=/^[A-Za-z0-9_-]{32}$/,SLOT=/^[a-z0-9]{1,12}$/,hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
 export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64url')}){
@@ -56,6 +60,21 @@ export function invitacionService({rpc}){
     async forget(id,b){const k=key(b);if(bad(b)||!k)return gone();await rpc('restaurant_invitation_forget',{p_restaurant:id,p_id:b.invitation,p_key_hash:k});return {status:200,ok:true}}
   };
 }
+/* quien organiza y la puerta, cada uno con su llave. Que no exista, sea de otro local o la llave no valga se contesta igual */
+export function eventoService({rpc,quote=null}){
+  const gone=()=>fail(403,'key'),no=b=>!UUID.test(String(b.invitation||''))||!PASS.test(String(b.key||''));
+  const get=async(id,b)=>{const role=b.role==='door'?'door':b.role==='organizer'?'organizer':'';if(!role||no(b))return gone();
+    const r=await rpc('restaurant_invitation_board',{p_restaurant:id,p_id:b.invitation,p_role:role,p_key_hash:hash(b.key)});if(!r)return gone();if(r.error)return fail(410,r.error);
+    const out={status:200,ok:true,role,...boardFrom(r,role)};if(role!=='organizer')return out;
+    /* si el presupuesto ya no está, o su tabla no existe, el evento se ve igual */
+    if(QUOTE.test(r.links?.quote||'')&&quote)try{const q=await quote(id,{id:r.links.quote});if(q?.ok)out.quote={id:q.id,people:q.quote.people,room:q.quote.room,style:q.quote.style,menuName:q.quote.menuName,totalMinor:q.quote.totalMinor,today:q.today,state:q.state,expiresAt:q.expiresAt}}catch{}
+    if(UUID.test(r.links?.book||''))out.book=r.links.book;return out};
+  return {get,
+    async arrive(id,b){const marks=marksFrom(b.marks);if(no(b))return gone();if(!marks)return fail(422,'form');
+      const r=await rpc('restaurant_invitation_arrive',{p_restaurant:id,p_id:b.invitation,p_key_hash:hash(b.key),p_marks:marks});if(!r)return gone();
+      return r.error?fail({early:409,expired:410,many:429}[r.error]||422,r.error):get(id,{...b,role:'door'})}
+  };
+}
 export function fiestaService({rpc,now=()=>Date.now(),newId=()=>'f_'+randomBytes(18).toString('base64url')}){
   const party=async id=>{const c=await rpc('quotes_context',{p_restaurant:id,p_now:null});if(!c?.publication)return null;const config=projectModel.toRuntime(c.publication.snapshot).config||{};return {config,party:partyFrom(config)}};
   const brand=c=>({name:String(c.brand?.name||'').slice(0,80),color:/^#[0-9a-f]{6}$/i.test(c.brand?.accent||'')?c.brand.accent:null});
@@ -74,6 +93,6 @@ export function fiestaService({rpc,now=()=>Date.now(),newId=()=>'f_'+randomBytes
   };
 }
 export async function celebraciones({rpc},id,body){
-  const L=libroService({rpc}),F=fiestaService({rpc}),V=invitacionService({rpc});
-  switch(body.action){case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
+  const L=libroService({rpc}),F=fiestaService({rpc}),V=invitacionService({rpc}),E=eventoService({rpc,quote:(r,b)=>F.get(r,b)});
+  switch(body.action){case 'eventoVer':return E.get(id,body);case 'eventoLlegada':return E.arrive(id,body);case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
 }

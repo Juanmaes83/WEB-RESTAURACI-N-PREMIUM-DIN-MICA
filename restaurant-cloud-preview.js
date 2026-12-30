@@ -486,6 +486,15 @@
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());
     };
+    /* V6 · volver a una versión anterior: dormido salvo VUELTA_ATRAS_TEST; sin él no se monta nada */
+    let versions = null;
+    import('./studio-versiones.mjs').then(async m => {
+      if (!await m.enabled({projectId:draft.id})) return;
+      versions = await m.mount(panel, m.cloud({request, table, projectId:draft.id, draftVersion:() => draft.version,
+        flush:async () => !mediaWrites && await window.RestaurantStudioConfig.flush(),
+        adopt:version => { draft = {...draft, version}; }, link:id => nav({restaurantPublication:id}), onDone:id => publishedLink(id),
+        photo:async ref => URL.createObjectURL(await request(pathFor(ref, draft.id).replace('/object/', '/object/authenticated/'), {binary:true}))}));
+    }).catch(() => { /* sin versiones, el Studio funciona igual */ });
     const publishedLink = id => { link.href = nav({restaurantPublication:id}); link.hidden = false; };
     request(table('restaurant_preview_publications','select=id&project_id=eq.' + draft.id + '&order=draft_version.desc&limit=1'))
       .then(([row]) => { if (row && link.hidden) publishedLink(row.id); })
@@ -506,6 +515,7 @@
         }});
         publishedLink(id);
         info.textContent = 'Web publicada.';
+        versions?.refresh();
       } catch (error) {
         info.textContent = error.message;
       } finally {

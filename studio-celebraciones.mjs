@@ -41,9 +41,9 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
   const free=()=>{for(const f of D?.photos||[])if(f.url)URL.revokeObjectURL(f.url)};
   const tell=(k,v)=>{say=k?t(k,v):'';const p=book.querySelector('[data-libro-dice]');if(p)p.textContent=say};
   async function load(){try{rows=await rpc('list',{});why=rows?'':'Solo el dueño del local puede preparar libros.';/* la bandeja va en otra candidata: si falta, los libros siguen */notes=rows?.length?await rpc('notes',{}).catch(()=>null)||[]:[]}catch{rows=null;why='Los libros aún no están activados en este entorno.'}draw()}
-  const start=async r=>{free();give=null;const c=r?.content||{},b=snap().brand||{};
+  const start=async (r,pre={})=>{free();give=null;const c=r?.content||pre,b=snap().brand||{};
     const order=(c.pages||[]).flatMap(p=>p.photos.map((slot,i)=>({slot,caption:i===0?p.caption||'':'',alt:c.photos?.[slot]?.alt||'',kept:true}))).filter(f=>r.photos.includes(f.slot));
-    D={id:r?.id||null,title:c.title||'',date:c.date||'',place:c.place||'',house:c.house||b.name||'',brand:c.brand||(/^#[0-9a-f]{6}$/i.test(b.accent||'')?b.accent:null),photos:order,dedications:c.dedications?.length?c.dedications.map(x=>({...x})):[{text:'',author:''}],guests:r?c.guests===true:true,days:90,code:r?'':newCode(),gone:[],ok:false};say='';draw();book.querySelector('[data-libro-titulo]')?.focus();
+    D={id:r?.id||null,title:c.title||'',date:c.date||'',place:c.place||'',house:c.house||b.name||'',brand:c.brand||(/^#[0-9a-f]{6}$/i.test(b.accent||'')?b.accent:null),photos:order,dedications:c.dedications?.length?c.dedications.map(x=>({...x})):[{text:'',author:''}],guests:r?c.guests===true:true,days:90,code:r?'':newCode(),gone:[],ok:false,invitation:pre.invitation||null};say='';draw();book.querySelector('[data-libro-titulo]')?.focus();
     const mine=D;await Promise.all(order.map(async f=>{try{const p=await rpc('photo_own',{p_id:r.id,p_slot:f.slot});if(!p||D!==mine)return;f.url=URL.createObjectURL(new Blob([Uint8Array.from(atob(p.data),q=>q.charCodeAt(0))],{type:p.mime}));const i=book.querySelector(`[data-foto="${f.slot}"] img`);if(i)i.src=f.url}catch{}}))};
   async function addPhotos(files){const bad=[];for(const file of [...files].slice(0,MAX_PHOTOS-D.photos.length)){try{const blob=await shrink(file);let n=1;while(D.photos.some(f=>f.slot==='f'+n)||D.gone.includes('f'+n))n++;D.photos.push({slot:'f'+n,blob,url:URL.createObjectURL(blob),caption:'',alt:''})}catch{bad.push(file.name)}}draw();tell(bad.length?'Esta foto no se ha podido abrir: {n}.':'',{n:bad.join(', ')})}
   async function preview(){await Promise.all([need('libro-celebracion.js','LibroCelebracion'),document.fonts?.load?.('20px Caveat').catch(()=>{})]);const dlg=h('dialog',{class:'cel-ver','aria-label':t('Ver cómo queda')}),box=h('div',{}),L={};const out=B(t('Cerrar la vista previa'),()=>dlg.close());dlg.append(out,box);book.append(dlg);dlg.showModal();const c=contentFrom(D);L.b=window.LibroCelebracion.create(box,{book:c,brand:c.brand,photo:async id=>D.photos.find(f=>f.slot===id)?.url||null});dlg.addEventListener('close',()=>{L.b.destroy();dlg.remove();book.querySelector('[data-libro-ver]')?.focus()})}
@@ -56,7 +56,7 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
       /* desde aquí el libro existe: si falla una foto, se reintenta sobre el mismo y no se duplica */
       D.id=s.id;for(const f of D.photos)if(f.blob&&!f.kept){const r=await rpc('photo_put',{p_id:s.id,p_slot:f.slot,p_mime:f.blob.type,p_data:await b64(f.blob),p_permission:true});if(!r||r.error)throw new Error('foto');f.kept=true}
       for(const slot of D.gone)await rpc('manage',{p_id:s.id,p_what:'photo',p_slot:slot});
-      free();give={id:s.id,code};D=null;busy=false;await load();tell('Libro guardado.');book.querySelector('[data-libro-dar]')?.focus();
+      free();give={id:s.id,code};const de=D.invitation;D=null;busy=false;await load();tell('Libro guardado.');if(de)document.dispatchEvent(new CustomEvent('restaurant:libro-guardado',{detail:{invitation:de,book:s.id}}));book.querySelector('[data-libro-dar]')?.focus();
     }catch(e){busy=false;go.removeAttribute('aria-disabled');tell(e.message==='foto'?'Una foto no se ha podido guardar. Prueba con otra.':'No se pudo guardar. Tus fotos y textos siguen aquí: prueba otra vez.')}
   }
   const act=async(r,what,done)=>{try{const x=await rpc('manage',{p_id:r.id,p_what:what});if(!x||x.error)throw 0;if(what==='delete'&&give?.id===r.id)give=null;await load();tell(done)}catch{tell('No se pudo cambiar.')}};
@@ -99,5 +99,7 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
         h('div',{class:'cel-r'},h('button',{type:'button',class:'rs-bill__cta','data-fiesta-guardar':'',onclick:()=>{const typed=P.contact.trim(),n=normalizeParty(P);if(!n.rooms.length)pSay='Pon nombre y capacidad al menos a una sala.';else if(typed&&!n.contact)pSay='Eso no parece un teléfono ni un correo.';else{cfg().set('modules.fiesta',n);P=n;pSay='Guardado. Publica la web para que se vea.';drawParty()}party.querySelector('[data-fiesta-dice]').textContent=t(pSay)}},t('Guardar')))),
       h('p',{class:'rs-bill__note',role:'status','data-fiesta-dice':''},pSay?t(pSay):''));
   }
+  /* E3 · una invitación pide su libro: sale con el nombre, la fecha y el sitio puestos. Un libro a medias no se pisa */
+  document.addEventListener('restaurant:libro-nuevo',e=>{if(!book.isConnected||why)return;if(D){e.detail.ocupado=true;return}e.detail.atendido=true;const {title,date,place,invitation}=e.detail;start(null,{title,date,place,invitation})});
   panel.append(book,party);I.onChange(()=>{draw();drawParty()});drawParty();draw();await load();
 }

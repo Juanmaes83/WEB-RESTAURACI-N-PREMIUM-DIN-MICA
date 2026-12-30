@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Tu evento</title>
+<link rel="stylesheet" href="./celebraciones.css">
+<link rel="stylesheet" href="./invitacion.css">
+<link rel="stylesheet" href="./evento.css">
+</head>
+<body class="cb cb-inv cb-ev">
+<!-- El evento para quien lo organiza y para la puerta · C34 E2 (30/12/2026). DORMIDA: solo si celebraciones-status responde encendido (CELEBRACIONES_TEST).
+     evento.html?r=<local>&i=<invitación>#o=<llave de quien organiza> o #s=<llave de la puerta>. La llave va detrás de la almohadilla: no viaja al servidor en la dirección.
+     Sin parámetros: ensayo con datos FICTICIOS (?papel=puerta). Ver docs/INVITACIONES.md -->
+<main id="cb" hidden></main><p id="gate" class="cb-gate" role="status">…</p>
+<script src="./dos-idiomas.js"></script>
+<script type="module" src="./evento-pagina.mjs"></script>
+</body>
+</html>
