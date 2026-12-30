@@ -80,7 +80,7 @@
       cuantos:{enabled:obj(r.cuantos).enabled===true,max:whole(obj(r.cuantos).max,2,200),contact:txt(obj(r.cuantos).contact).slice(0,80),
         rooms:(Array.isArray(r.cuantos?.rooms)?r.cuantos.rooms:[]).slice(0,4).map(q=>({name:txt(q?.name).slice(0,28),max:whole(q?.max,2,200),floor:Object.hasOwn(FLOOR,q?.floor)?q.floor:'comedor'})),
         menu:{name:txt(r.cuantos?.menu?.name).slice(0,40),price:txt(r.cuantos?.menu?.price).slice(0,14),min:whole(r.cuantos?.menu?.min,2,200)}},
-      fuego:{goal:whole(obj(r.fuego).goal,5,10)||10,prize:txt(obj(r.fuego).prize).slice(0,60),how:txt(obj(r.fuego).how).slice(0,80)},
+      fuego:{enabled:obj(r.fuego).enabled===true,goal:whole(obj(r.fuego).goal,5,10)||10,prize:txt(obj(r.fuego).prize).slice(0,60),how:txt(obj(r.fuego).how).slice(0,80)},
       conserva:{enabled:obj(r.conserva).enabled===true,offer:txt(obj(r.conserva).offer).slice(0,90).replace(/[.\s]+$/,'')},
       retorno:{enabled:obj(r.retorno).enabled===true,dishes:idList(obj(r.retorno).dishes,3),until:Object.fromEntries(Object.entries(obj(obj(r.retorno).until)).slice(0,40).map(([k,v])=>[k,txt(v).slice(0,20)])),
         ends:date(obj(r.retorno).ends),contact:txt(obj(r.retorno).contact).slice(0,80),votes:Object.fromEntries(Object.entries(obj(obj(r.retorno).votes)).slice(0,40).filter(([,v])=>v!==''&&v!=null&&Number.isInteger(+v)&&+v>=0&&+v<=99999).map(([k,v])=>[k,+v])),
@@ -286,7 +286,14 @@
     /* ───────── lote 5 ───────── */
     const tz=(sch.value||st.schedule).tz;
     /* Marcado a Fuego: el club cuenta puntos de pedidos, no visitas, y no sabe entregar este premio. Se prepara y se ve aquí; en la web no sale */
-    const fuego={on:false,soon:true,ready:true,opts:{tz,goal:st.fuego.goal,prize:st.fuego.prize,prizeHow:st.fuego.how},notes:[
+    /* C38: con la tarjeta de sellos puesta, las visitas son sus sellos, y el premio y el número son los de la tarjeta. Uno solo, no dos */
+    const sl=obj(P.modules?.sellos),slGoal=whole(sl.goal,5,12)||10,slPrize=txt(sl.prize).slice(0,60),card=sl.enabled===true&&!!slPrize&&DAY.test(sl.since);
+    const fuego=card?{on:st.fuego.enabled,card:true,ready:slGoal<=10,opts:{tz,goal:Math.min(10,slGoal),prize:slPrize,prizeHow:'Abre «Mi cuenta» y enseña tu código en el local.'},notes:[
+      note(true,`Cada sello es una marca. Premio a las ${slGoal} visitas: ${slPrize}.`),
+      ...(slGoal>10?[note(false,`La tabla tiene sitio para 10 marcas y tu tarjeta pide ${slGoal}: baja el número en «Clientes, puntos y sellos» para poder enseñarla.`)]:[]),
+      note(true,'Solo la ve quien ya tiene sellos: un socio del QR en su móvil, o un cliente que acaba de entrar en su cuenta.'),
+      note(true,'Marcar es un gesto. Los sellos los pones tú al leer su código, y el premio se entrega en el mismo lector.'),
+      note(false,'La madera y el hierro de las fotos son de la plataforma.')]}:{on:false,soon:true,ready:true,opts:{tz,goal:st.fuego.goal,prize:st.fuego.prize,prizeHow:st.fuego.how},notes:[
       note(false,'Todavía no sale en tu web. Tu club cuenta puntos de pedidos, no visitas, y no puede entregar este premio. Lo que escribas aquí queda guardado.'),
       note(false,'Las visitas de la vista previa son de ejemplo.'),
       st.fuego.prize?note(true,`Premio a las ${st.fuego.goal} visitas: ${st.fuego.prize}.`):note(false,'Sin premio escrito: la tabla no promete nada.'),

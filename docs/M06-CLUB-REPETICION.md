@@ -124,9 +124,9 @@
 - Con móviles reales y con el almacenamiento del navegador bloqueado (el código queda solo en memoria durante la visita).
 
 ### Lo que no hace todavía
-- **Los puntos de estos socios.** Hoy los puntos salen de los pedidos de clientes con «Mi cuenta» (FS14). Falta unir el código de socio al pedido o a «Mi cuenta». Hasta entonces la oferta no promete puntos.
+- **Los puntos de estos socios.** Hoy los puntos salen de los pedidos de clientes con «Mi cuenta» (FS14). Desde C38, dormido, el socio suma **visitas** sin cuenta y puede pasarlas a «Mi cuenta», donde ya gana puntos ([`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md)). La oferta sigue sin prometer puntos.
 - **Contarlos en «Clientes que vuelven»** (`club_repeat` solo cuenta los perfiles de FS14).
-- **Botón para salir del club** y ruta para `club_qr_forget`.
+- ~~Botón para salir del club y ruta para `club_qr_forget`.~~ Hecho en C38: está en su tarjeta de sellos.
 - **Verificar el contacto** antes de cualquier envío (doble confirmación). Sin eso no debe salir ningún mensaje, aunque haya permiso.
 
 ### Bloqueos y decisiones de Juan

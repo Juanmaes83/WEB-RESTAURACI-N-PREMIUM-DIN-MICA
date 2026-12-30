@@ -14,7 +14,8 @@ body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1
 <body>
 <!-- C5 · ensayo de la tarjeta de sellos con datos FICTICIOS (29/12/2026). DORMIDO: solo si sellos-status responde encendido (SELLOS_TEST).
      Arriba, «Mi cuenta» de verdad (customer-account.mjs). Abajo, el panel del local de verdad (studio-sellos.mjs). El servidor es de mentira y vive en esta página.
-     ?sellos=6 · ?meta=10 · ?color=1f6b4a · ?local=Nombre · ?hoy=1 (ya tiene el de hoy). «Pasar al día siguiente» deja poner otro sello -->
+     ?sellos=6 · ?meta=10 · ?color=1f6b4a · ?local=Nombre · ?hoy=1 (ya tiene el de hoy). «Pasar al día siguiente» deja poner otro sello.
+     C38 · ?socio=1: sin cuenta, un socio del QR ve su tarjeta en este móvil (?visitas=3) · ?socio=2: con la cuenta abierta, puede pasar esas visitas -->
 <main id="app" hidden></main><main id="local" hidden></main><p id="gate" role="status" style="padding:24px;margin:0">…</p>
 <script>globalThis.__noAutoStart=true</script>
 <script src="./dos-idiomas.js"></script>
@@ -27,18 +28,22 @@ else{
   const {cardFrom,cardView,localDay,stampEvent,stampRules}=await import('./commerce/sellos.mjs'),q=new URLSearchParams(location.search),D=864e5,num=(k,d)=>{const n=Number(q.get(k));return q.has(k)&&Number.isInteger(n)&&n>=0&&n<60?n:d};let T=Date.now();
   document.head.append(Object.assign(document.createElement('style'),{textContent:await fetch('./cuenta.html').then(r=>r.text()).then(s=>s.match(/<style>([\s\S]*?)<\/style>/)[1])}));
   let config={brand:{name:q.get('local')||'Casa Aurora'},modules:{sellos:{enabled:true,goal:num('meta',10),prize:q.get('premio')||'un postre de la casa',prizeEn:'a homemade dessert',since:'2026-01-01'}}},n=0;
-  const moves=[],add=(ms,left='local')=>{const event=stampEvent(localDay(ms));if(moves.some(m=>m.event===event&&m.kind==='earn'))return false;moves.push({kind:'earn',event,points:1,rules:stampRules(card().goal,left),at:new Date(ms).toISOString(),expiresAt:new Date(ms+365*D).toISOString()});return true};
-  const card=()=>cardFrom(config),view=()=>cardView(moves,card(),T);for(let i=num('sellos',6),k=i;k>0;k--)add(T-(q.get('hoy')==='1'?k-1:k)*D);
-  const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'Content-Type':'application/json'}}),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',codes=new Map(),mint=()=>{let c='S';for(const v of crypto.getRandomValues(new Uint8Array(58)))c+=A[v&31];codes.set(c,{until:Date.now()+num('vale',300)*1000});return c};
+  const S=q.get('socio')||'',CODE='AB12CD34EF56',cuenta=[],socio=[];let moves=S==='1'?socio:cuenta,ido=false,unido=false;const add=(ms,left='local')=>{const event=stampEvent(localDay(ms));if(moves.some(m=>m.event===event&&m.kind==='earn'))return false;moves.push({kind:'earn',event,points:1,rules:stampRules(card().goal,left),at:new Date(ms).toISOString(),expiresAt:new Date(ms+365*D).toISOString()});return true};
+  const card=()=>cardFrom(config),view=()=>cardView(moves,card(),T),fill=(list,k)=>{const was=moves;moves=list;for(let i=k;i>0;i--)add(T-i*D);moves=was};if(S)fill(socio,num('visitas',3));if(S!=='1')for(let i=num('sellos',6),k=i;k>0;k--)add(T-(q.get('hoy')==='1'?k-1:k)*D);
+  const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'Content-Type':'application/json'}}),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',codes=new Map(),mint=(kind='S')=>{let c=kind;for(const v of crypto.getRandomValues(new Uint8Array(58)))c+=A[v&31];codes.set(c,{kind,until:Date.now()+num('vale',300)*1000});return c};
   const me={profile:{name:'Ana Ficticia',email:'ana@example.invalid',phone:''},consents:{},orders:[{ref:'R-7K2',totalMinor:8650,currency:'EUR',at:new Date(T-20*D).toISOString()}],club:{balance:236,valueMinor:1000,redeem:{points:100,valueMinor:500},moves:[]}};
   const fake=async(u,o)=>{const b=o?.body?JSON.parse(o.body):{};(window.llamadas=window.llamadas||[]).push(b.sellos||b.action||u);await new Promise(r=>setTimeout(r,40));if(window.sinRed)throw new Error('red');
-    if(b.action==='sellos-status')return J({ok:true,enabled:true,ready:!!card(),name:config.brand.name,accent:'#'+(q.get('color')||'7a1f2b')});if(u.startsWith('/api/quotes'))return J({ok:true,enabled:false});
-    if(b.action==='me-sellos'){const c=mint();return J({ok:true,card:view(),code:c,until:new Date(codes.get(c).until).toISOString()})}
-    if(b.sellos){const c=codes.get(b.code);if(!c)return J({ok:false,reason:'code'},422);if(c.until<=Date.now())return J({ok:false,reason:'expired'},422);let x={};
-      if(b.sellos==='poner')x={added:add(T)};if(b.sellos==='canjear'){if(c.used)x={redeemed:false,repeat:true};else if(!view().rewards)return J({ok:false,reason:'balance',name:'Ana',card:view()},409);else{c.used=true;moves.push({kind:'redeem',event:'canje:'+ ++n,points:-view().goal,at:new Date(T).toISOString()});x={redeemed:true,repeat:false}}}
-      return J({ok:true,name:'Ana',card:view(),...x})}
+    if(b.action==='sellos-status')return J({ok:true,enabled:true,ready:!!card(),name:config.brand.name,accent:'#'+(q.get('color')||'7a1f2b'),...(S?{socios:true}:{})});
+    if(/^socio-/.test(b.action||'')&&(ido||b.code!==CODE))return b.action==='socio-salir'?J({ok:true,gone:false}):J({ok:false,reason:'no-member'},404);
+    if(b.action==='socio-salir'){ido=true;return J({ok:true,gone:true})}if(b.action==='socio-tarjeta'){if(unido)return J({ok:true,linked:true});const was=moves;moves=socio;const v=view();moves=was;const c=mint('M');return J({ok:true,name:'Hugo',card:v,code:c,until:new Date(codes.get(c).until).toISOString(),visits:socio.map(m=>m.event.slice(4))})}
+    if(b.action==='me-socio'){for(const m of socio)if(!cuenta.some(x=>x.event===m.event))cuenta.push(m);unido=true;return J({ok:true,visits:socio.length,repeat:false})}
+    if(u.startsWith('/api/quotes'))return J({ok:true,enabled:false});
+    if(b.action==='me-sellos'){moves=cuenta;const c=mint();return J({ok:true,card:view(),code:c,until:new Date(codes.get(c).until).toISOString()})}
+    if(b.sellos){const c=codes.get(b.code);if(!c)return J({ok:false,reason:'code'},422);if(c.until<=Date.now())return J({ok:false,reason:'expired'},422);if(c.kind==='M'&&ido)return J({ok:false,reason:'no-member'},404);moves=c.kind==='M'&&!unido?socio:cuenta;const quien=c.kind==='M'?'Hugo':'Ana';let x={};
+      if(b.sellos==='poner')x={added:add(T)};if(b.sellos==='canjear'){if(c.used)x={redeemed:false,repeat:true};else if(!view().rewards)return J({ok:false,reason:'balance',name:quien,card:view()},409);else{c.used=true;moves.push({kind:'redeem',event:'canje:'+ ++n,points:-view().goal,at:new Date(T).toISOString()});x={redeemed:true,repeat:false}}}
+      return J({ok:true,name:quien,card:view(),...x})}
     return J({ok:true,me})};
-  const app=document.getElementById('app'),local=document.getElementById('local');g.hidden=true;app.hidden=local.hidden=false;sessionStorage.setItem('rs-customer-session','ana');
+  const app=document.getElementById('app'),local=document.getElementById('local');g.hidden=true;app.hidden=local.hidden=false;if(S)localStorage.setItem('club-qr:'+ID,JSON.stringify({code:CODE,at:'2026-12-01'}));else localStorage.removeItem('club-qr:'+ID);S==='1'?sessionStorage.removeItem('rs-customer-session'):sessionStorage.setItem('rs-customer-session','ana');
   if(q.get('studio')!=='movil')window.RestaurantStudioConfig={get:p=>p.split('.').reduce((a,k)=>a?.[k],config),set:(p,v)=>{config.modules.sellos=v},patch(){}};
   const E=(t,k,on)=>{const n=document.createElement(t),s=()=>{n.textContent=I.t(k)};s();I.onChange(s);if(on)n.onclick=on;return n},box=Object.assign(document.createElement('section'),{className:'rs-bill'}),row=document.createElement('p');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
   const copy=E('button','Copiar el código del cliente al lector',()=>{const c=document.querySelector('.se-qr')?.dataset.code||'';const i=document.querySelector('[data-sl-codigo]');if(i)i.value=c}),next=E('button','Pasar al día siguiente',()=>{T+=D});next.dataset.manana=copy.dataset.copiar='';row.append(copy,next);

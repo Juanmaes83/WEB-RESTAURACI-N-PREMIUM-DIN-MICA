@@ -6,6 +6,7 @@
 
 - **El cliente**, en «Mi cuenta», ve una tarjeta de cartón con sus sellos, cuántos le faltan y cuándo caduca el primero. Pulsa «Enseñar mi código» y sale un QR.
 - **El local**, en el Studio (ordenador o móvil), lee ese código con la cámara, con una foto o con un lector de mostrador. Ve el nombre y la tarjeta, y pone el sello de hoy o entrega el premio, con confirmación.
+- **Los socios del QR**, sin cuenta, también tienen la suya: [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md) (C38).
 - **Los pedidos de la web** recogidos o entregados también dan el sello de ese día.
 - **Los ajustes** (número de sellos, premio en español e inglés, encender y apagar) están en el Studio del ordenador. Se ven al publicar la web.
 

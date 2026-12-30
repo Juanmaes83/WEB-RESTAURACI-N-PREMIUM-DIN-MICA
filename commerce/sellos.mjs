@@ -53,3 +53,5 @@ export function cardView(moves,card,now){
     today:moves.some(m=>m.kind==='earn'&&m.event===stampEvent(localDay(now,card.timezone))),
     prize:card.prize,prizeEn:card.prizeEn,expiresAt:next?.expiresAt||null};
 }
+/* los días de los sellos que siguen valiendo, del más antiguo al más nuevo: con ellos se marca la tabla de «Marcado a Fuego» */
+export const visitDays=moves=>left(moves).filter(m=>m.left>0&&m.event.startsWith('dia:')).map(m=>m.event.slice(4)).sort();

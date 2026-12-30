@@ -4,7 +4,7 @@
    · Sitio: La Persiana (o La Sobremesa, si se elige) abre la página y la portada queda oculta, no borrada. Las Horas, Vaho, Antojo,
      el Tirón y la Pizarra van antes de la carta; La Cuenta, La Croqueta, Mordisco y Se Oye Rico, después; Te Invito, ¿Cuántos Sois?
      y La Sobremesa, antes de reservar. Una Barra y La Cuchara, delante de ellas; Mundo en Miniatura, tras la carta, y El Retorno el último. La Conserva solo aparece al abrir el código de la mesa (#tarro) o si este
-     navegador ya guarda un tarro. Marcado a Fuego no se monta aquí: el club todavía no cuenta visitas. La Vela solo aparece si en este navegador hay una reserva; una invitación abierta (#i=…) sale la primera.
+     navegador ya guarda un tarro. Marcado a Fuego solo aparece a quien ya tiene sellos en su tarjeta (C38): un socio del QR en su móvil o un cliente con la sesión abierta. La Vela solo aparece si en este navegador hay una reserva; una invitación abierta (#i=…) sale la primera.
    · Pizarra en vivo: mientras se mira, pregunta cada 15 s por el menú de hoy; solo cambian los renglones que cambian.
    · Los botones usan lo que la web ya tiene (reserva, carta, pedido). Desde aquí no se envía nada.
    DORMIDO. Ver docs/MOMENTOS-EN-STUDIO.md */
@@ -112,7 +112,7 @@
     if(kind==='cuantos'){const c=o.contact,tel=c?.type==='tel';
       return M.cuantos(section,{...o,online:has('reserve')?o.online:0,media:MD.cuantos,sample:SAMPLE,action,
         ask:c&&{label:tel?'Llamar para un grupo de':'Pedir presupuesto para',note:tel?`Teléfono del restaurante: ${c.value}.`:`Se abre ${c.type==='wa'?'WhatsApp':'tu correo'} con el mensaje escrito. Lo envías tú.`}})}
-    if(kind==='fuego')return M.fuego(section,{...o,media:MD.fuego,visits:ctx.visits||[],seen:ctx.seen,demo:ctx.demo,stamp:ctx.stamp,can,action});
+    if(kind==='fuego')return M.fuego(section,{...o,media:MD.fuego,visits:ctx.visits||[],seen:ctx.seen,onSeen:ctx.onSeen,demo:ctx.demo,stamp:ctx.stamp,can,action});
     if(kind==='conserva')return M.conserva(section,{...o,media:MD.conserva,id:ctx.id,storage:ctx.storage,url:ctx.url,visit:ctx.visit&&{...ctx.visit,dishes:o.dishes},stamp:[ctx.stamp,SAMPLE].filter(Boolean).join(' '),can,action});
     if(kind==='retorno'){const pics=await Promise.all(o.dishes.map(d=>photo(d.src)));return M.retorno(section,{...o,media:MD.retorno,dishes:o.dishes.map((d,i)=>({...d,round:!!pics[i]&&!bare(pics[i])})),can,action})}
     if(kind==='cuchara'){const [ok,shots]=await Promise.all([Promise.all(o.rooms.map(r=>glassOk(r.src))),Promise.all(o.rooms.map(r=>crop(r.src,1.506)))]),any=shots.some(Boolean);
@@ -182,7 +182,7 @@
   }
   const main=()=>doc.querySelector('main#top')||doc.querySelector('main');
   /* sitio de cada pieza. En cada zona, el orden en que están escritas */
-  const ZONE={top:['invito','conserva','persiana','sobremesa'],menu:['horas','vaho','antojo','mantel','pizarra'],after:['cuenta','croqueta','mordisco','oye','mundo','retorno'],end:['barra','cuchara','invito','conserva','cuantos','sobremesa'],hero:['conserva','vela']};
+  const ZONE={top:['invito','conserva','persiana','sobremesa'],menu:['horas','vaho','antojo','mantel','pizarra'],after:['cuenta','croqueta','mordisco','oye','mundo','retorno'],end:['barra','cuchara','invito','conserva','cuantos','sobremesa'],hero:['conserva','vela','fuego']};
   const zoneOf=(k,p)=>k==='conserva'?(ate?'top':kept?.phase==='abierto'?'hero':'end'):k==='invito'?(code!=null?'top':'end'):k==='sobremesa'?(p.sobremesa.front?'top':'end'):Object.keys(ZONE).find(z=>ZONE[z].includes(k));
   function put(kind,zone){
     const s=box[kind]=doc.createElement('section');s.id='mo-'+kind;s.dataset.momento=kind;s.dataset.zona=zone;
@@ -269,8 +269,24 @@
   /* anula de verdad, por la reserva de la web. Si no lo acepta, la vela sigue encendida y lo dice */
   async function unbook(){leaving=true;const ok=await Promise.resolve(root.RestaurantReservations?.cancel?.(booking?.ref)).catch(()=>false)===true;if(ok)remember(null);leaving=ok;return ok}
 
+  /* ───────── Marcado a Fuego (C38): las visitas son los sellos de su tarjeta. Los pide con lo que ya guarda este navegador: la sesión de
+     «Mi cuenta» o el código de socio del QR. Sin nada de eso no pregunta. Aquí solo se recuerda hasta qué día ha marcado ───────── */
+  let club=null,asked='';const MARKS=()=>'club-qr-marcas:'+place(),isDay=v=>/^\d{4}-\d\d-\d\d$/.test(v||'');
+  async function stamps(goal){
+    const id=place();let member='',token='';try{token=root.sessionStorage.getItem('rs-customer-session')||''}catch{}
+    try{const c=JSON.parse(root.localStorage.getItem('club-qr:'+id)||'null')?.code;if(/^[0-9A-F]{12}$/.test(c||''))member=c}catch{}
+    const key=[id,member,token,goal].join('|');if(key===asked)return club;club=null;if(!id||!(member||token)){asked=key;return null}
+    const mine=()=>fetch('/api/orders',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({restaurantId:id,action:'me-sellos'})}).then(r=>r.json()).catch(()=>null);
+    let r=token?await mine():null;if(!(r?.ok&&r.card)&&member)r=await post({restaurantId:id,action:'socio-tarjeta',code:member}).catch(()=>null);
+    if(r)asked=key;const days=r?.ok&&Array.isArray(r.visits)?r.visits.filter(isDay).slice(0,goal):[];if(!days.length)return null;
+    /* la primera vez solo queda por marcar la última: nadie quiere quemar seis seguidas */
+    let to='';try{to=root.localStorage.getItem(MARKS())||''}catch{}
+    return club={visits:days.map(date=>({id:date,date})),seen:isDay(to)?days.filter(x=>x<=to).length:days.length-1};
+  }
+  const marked=n=>{club.seen=n;try{root.localStorage.setItem(MARKS(),club.visits[n-1].date)}catch{}};
+
   const project=()=>root.RestaurantStudioConfig?.previewSnapshot?.()||root.RestaurantStudioConfig?.snapshot?.()||{};
-  const keyOf=(k,p)=>JSON.stringify([k==='pizarra'?[p.pizarra.base,live?.menu,p.pizarra.tz]:k==='vela'?[booking?.ref,booking?.date,booking?.time,p.vela.tz]:p[k].opts,has('reserve'),has('menu'),['cuenta','croqueta','mordisco','antojo','oye'].includes(k)&&has('order'),k==='persiana'&&p.settings.persiana.keepHero,k==='invito'&&code,k==='conserva'&&ate]);
+  const keyOf=(k,p)=>JSON.stringify([k==='pizarra'?[p.pizarra.base,live?.menu,p.pizarra.tz]:k==='vela'?[booking?.ref,booking?.date,booking?.time,p.vela.tz]:p[k].opts,has('reserve'),has('menu'),['cuenta','croqueta','mordisco','antojo','oye'].includes(k)&&has('order'),k==='persiana'&&p.settings.persiana.keepHero,k==='invito'&&code,k==='conserva'&&ate,k==='fuego'&&club?.visits]);
   async function syncOnce(){
     const raw=cfg('modules.momentos');
     /* las piezas están escritas en español: en la web en inglés se queda la portada y la carta de siempre */
@@ -280,15 +296,15 @@
     await model();
     if(raw.pizarra?.enabled===true&&!box.pizarra){const b=await board();live=b||null}
     if(raw.vela?.enabled===true)recall();
-    const p=root.MomentosLocal.plan(project());if(p.conserva.on)await jarNow(p.conserva.opts.tz);else ate='';
-    const extra={vela:()=>!!booking,conserva:()=>!!ate||!!kept,sobremesa:()=>has('reserve')},want=KINDS.filter(k=>p[k].on&&(p[k].ready||(k==='pizarra'&&live))&&(extra[k]?.()??true));
+    const p=root.MomentosLocal.plan(project());if(p.conserva.on)await jarNow(p.conserva.opts.tz);else ate='';if(p.fuego.on&&p.fuego.ready)await stamps(p.fuego.opts.goal);
+    const extra={vela:()=>!!booking,conserva:()=>!!ate||!!kept,sobremesa:()=>has('reserve'),fuego:()=>!!club},want=KINDS.filter(k=>p[k].on&&(p[k].ready||(k==='pizarra'&&live))&&(extra[k]?.()??true));
     KINDS.filter(k=>box[k]&&(!want.includes(k)||box[k].dataset.zona!==zoneOf(k,p))).forEach(drop);
     const due=want.filter(k=>keyOf(k,p)!==keys[k]);
     if(due.length){
       await engine(want);
       for(const k of due){const key=keyOf(k,p);inst[k]?.destroy();delete inst[k];const s=box[k]||put(k,zoneOf(k,p));edges();
         const hide=(k==='persiana'&&!p.settings.persiana.keepHero)||(k==='sobremesa'&&p.sobremesa.front);
-        inst[k]=await mountPiece(s,k,p,{has,action,live,menu:live?.menu,heading:hide?'h1':'h2',code,link,booking,id:jarId(),visit:ate?{date:ate}:null,url:root.location.href.split('#')[0]});keys[k]=key;if(hide)front(k);else if(doc.documentElement.dataset.moPortada===k)front('');if(k==='pizarra')watch()}
+        inst[k]=await mountPiece(s,k,p,{has,action,live,menu:live?.menu,heading:hide?'h1':'h2',code,link,booking,id:jarId(),visit:ate?{date:ate}:null,visits:club?.visits,seen:club?.seen,onSeen:marked,url:root.location.href.split('#')[0]});keys[k]=key;if(hide)front(k);else if(doc.documentElement.dataset.moPortada===k)front('');if(k==='pizarra')watch()}
       await Promise.race([Promise.all(due.map(k=>inst[k].ready)),new Promise(r=>setTimeout(r,8000))]);
       root.ScrollTrigger?.refresh?.();
       if(code!=null&&due.includes('invito'))box.invito?.scrollIntoView({block:'start',behavior:'instant'});

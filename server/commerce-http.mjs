@@ -27,7 +27,7 @@ import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {experiencias,experienciasEnabled} from './experiencias.mjs';
 import {noches,nochesEnabled} from './noches.mjs';
 import {carneStatus} from './carne.mjs';
-import {sellosService,sellosStatus} from './sellos.mjs';
+import {sellosService,sellosStatus,sociosForget} from './sellos.mjs';
 import {juegosService,juegosStatus} from './juegos.mjs';
 import {recordatorioService,recordatorioEnabled} from './recordatorio.mjs';
 import {accesos} from './accesos.mjs';
@@ -197,6 +197,9 @@ export async function quotes(req,res){
       const r=await qrService({rpc:p.rpc,fichaDisponible}).resolve(String(p.body.code||''),restaurantId);
       if(r.destination==='accion')return send(res,r);
       return send(res,{...r,...(r.ok&&clubJoinEnabled(process.env,p.body.restaurantId)?{club:{join:true}}:{}),...(r.ok&&sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{})})}
+    /* C38 · el socio del QR ve su tarjeta y puede salir del club (30/12): dormido salvo SELLOS_TEST y CLUB_ALTA_QR_TEST */
+    if(p.body.action==='socio-tarjeta')return send(res,await sellosService({rpc:p.rpc,restaurantId:p.body.restaurantId,secret:env('TRACKING_SECRET')}).socio(p.body.code));
+    if(p.body.action==='socio-salir')return send(res,await sociosForget({rpc:p.rpc,restaurantId:p.body.restaurantId,code:p.body.code}));
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     /* C9 · pedir desde la mesa y pagar en el móvil (30/12): dormido salvo PEDIR_MESA_TEST */
@@ -360,6 +363,7 @@ export async function orders(req,res){
       if(b.action==='me-erase')return send(res,await c.erase(user,{confirm:b.confirm}));
       const stamps=()=>sellosService({rpc:p.rpc,restaurantId:b.restaurantId,secret:env('TRACKING_SECRET')});   /* C5: dormida salvo SELLOS_TEST */
       if(b.action==='me-sellos')return send(res,await stamps().mine(user));
+      if(b.action==='me-socio')return send(res,await stamps().link(user,b.code));   /* C38: las visitas del móvil pasan a la cuenta */
       const games=()=>juegosService({rpc:p.rpc,restaurantId:b.restaurantId,secret:env('TRACKING_SECRET')});   /* C6: dormido salvo JUEGOS_TEST */
       if(b.action==='me-juegos')return send(res,b.event?await games().play(user,{event:b.event,accept:b.accept}):await games().mine(user));
       if(b.action==='customers'){
