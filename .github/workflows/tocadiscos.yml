@@ -68,7 +68,8 @@ jobs:
       - name: Instalar el navegador
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
-          npx playwright install --with-deps ${{ matrix.motor }}
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
       - name: El tocadiscos de las noches · con recursos locales
         env:
           MOTOR: ${{ matrix.motor }}

@@ -36,7 +36,8 @@ jobs:
           key: playwright-${{ runner.os }}-flotante-chromium
       - run: |
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          timeout 150 npx playwright install-deps chromium || echo "::warning::sin las tipografías extra del sistema"
       - run: node scripts/build-module-styles.mjs && git diff --exit-code styles-v20-public.css
       - run: node tests/class16-location-maps-contract.mjs && node tests/class17-social-reputation-contract.mjs && node tests/class18-whatsapp-contact-contract.mjs
       - run: node tests/class19-motion-library-e2e.mjs
