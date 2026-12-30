@@ -23,7 +23,8 @@ permissions:
   contents: read
 jobs:
   acciones:
-    runs-on: ubuntu-24.04
+    # Safari, en Mac: en Linux necesita 221 MB de bibliotecas del sistema, y el 30/12 no llegaron a tiempo
+    runs-on: ${{ matrix.motor == 'webkit' && 'macos-15' || 'ubuntu-24.04' }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -73,17 +74,19 @@ jobs:
         with:
           node-version: 24
       - name: Preparar entorno desechable
+        timeout-minutes: 5
         run: |
           mkdir -p "$FOTOS"
-          timeout 300 npm install --prefix "$RUNNER_TEMP/ar" --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3 pg@8
+          npm install --prefix "$RUNNER_TEMP/ar" --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3 pg@8
           ln -s "$RUNNER_TEMP/ar/node_modules" node_modules
-          pg_config --bindir >> "$GITHUB_PATH"
+          if [ "$RUNNER_OS" = Linux ]; then pg_config --bindir >> "$GITHUB_PATH"; fi
       - name: Navegador
         if: matrix.parte != 'base-y-dos-conexiones'
+        timeout-minutes: 10
         run: |
-          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
-          timeout 240 node_modules/.bin/playwright install ${{ matrix.motor }}
-          timeout 300 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin todas las bibliotecas del sistema"
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          node_modules/.bin/playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
       - name: Pruebas
         run: |
           for prueba in ${{ matrix.pruebas }}; do
