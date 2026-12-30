@@ -1,0 +1,21 @@
+@import url('../chef-mentalista/chef.css');
+:host{--face:EX03Display,Georgia,serif;--gold:#ffda8b}
+section{background:radial-gradient(ellipse at 50% 27%,#682942,transparent 58%),#230f21}
+main{max-width:620px;padding-top:clamp(22px,6vh,68px)}
+h1{font-size:clamp(36px,5vw,57px);text-wrap:balance}
+.envelope{width:clamp(148px,26vh,230px);aspect-ratio:1.75;background:linear-gradient(135deg,#e1ae6d,#fff1bf);margin:0 auto 30px;position:relative;border-radius:6px;box-shadow:0 12px 35px #22061188;transform:rotate(-5deg)}
+.envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(#fff1c9,#edbb79);clip-path:polygon(0 0,100% 0,50% 65%)}
+.envelope b{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(#bf4751,#751729);border-radius:50%;width:26%;aspect-ratio:1;display:grid;place-items:center;color:#ffdd93;font-size:26px;box-shadow:0 3px 6px #64332088,inset 0 0 0 3px #8a192a}
+form{display:grid;gap:12px;justify-items:center}
+input{width:190px;background:#1f0a1c88;border:1px solid var(--gold);color:var(--gold);border-radius:14px;font:38px var(--face);letter-spacing:.25em;padding:7px 0 7px .25em;text-align:center}
+input:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
+small{font-size:14px;color:#ffe7c0}
+#error{color:#ffcca7;font-weight:600}#error:empty{display:none}
+.board,.ticket{border:1px solid #e8c081;border-radius:18px;margin:32px auto;padding:32px 5px;color:var(--gold);font:clamp(25px,6vw,48px) var(--face);background:#240d21a6}
+.ticket{background:#ffedc5;color:#522135;outline:1px dashed #aa7653;outline-offset:-9px;max-width:340px;font-size:24px;transform:rotate(-2deg)}
+.ticket small{color:#652f33;text-transform:uppercase;letter-spacing:.1em}
+.ticket strong{display:block;font:86px var(--face);color:#902844}
+details{margin:24px auto}summary{cursor:pointer;min-height:44px;padding:10px}
+.text{display:block;margin:10px auto}
+@media(prefers-reduced-motion:no-preference){.ticket{animation:appear .65s ease-out}}
+@media(max-height:700px){main{padding-top:18px}.envelope{width:136px;margin-bottom:15px}}
