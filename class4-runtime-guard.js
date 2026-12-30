@@ -854,6 +854,18 @@ window.RestaurantLocal=Object.freeze({id(){
     await script('studio-palabras-datos.js','studioPalabrasDataRuntime');await script('studio-palabras.js','studioPalabrasRuntime');
   })().catch(()=>{studioPalabrasPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioPalabras()},true);
+  /* Traducción pendiente (C13, 30/12): en «Español e inglés», lo que ha cambiado en español y no tiene su inglés al día. DORMIDO: pregunta al abrir el Studio
+     (TRADUCCIONES_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/TRADUCCION-PENDIENTE.md */
+  let traduccionesPromise=null;
+  const loadTraducciones=()=>traduccionesPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'traducciones-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await script('studio-traducciones.js','traduccionesRuntime');
+  })().catch(()=>{traduccionesPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadTraducciones()},true);
   /* la ventana de entrar sale antes que el Studio */
   if(new URLSearchParams(location.search).get('cloud')==='1'){loadStudioLegible();loadStudioPalabras()}
 
