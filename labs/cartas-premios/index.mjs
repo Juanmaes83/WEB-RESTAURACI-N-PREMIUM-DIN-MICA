@@ -31,7 +31,7 @@ export function mount(host,options){
         button(main,t('Enseñar mi código','Show my code'),async()=>{
           if(busy)return;
           busy=true;status.textContent='';
-          try{await options.onAction({experience:'EX06',action:'codigo',ids:[options.receipt.id]})}
+          try{await options.onAction({experience:'EX06',action:'codigo',ids:[options.receipt.id],...(options.ref?{ref:options.ref}:{})})}
           catch{status.textContent=t('Inténtalo de nuevo','Please try again')}
           finally{busy=false}
         },'primary');

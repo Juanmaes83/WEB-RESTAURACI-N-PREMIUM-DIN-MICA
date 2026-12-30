@@ -1,6 +1,6 @@
 # EX09 · Paisajes sonoros
 
-options.places admite es/en, track y dishId opcional. Al cambiar de lugar, idioma o cerrar se descarga el audio. Al ocultar la página se pausa. Pistas propias según assets/biblioteca/musica-casa/PROVENANCE.md. Revisar uso público antes de activar.
+options.places admite es/en, track y dishId opcional. La imagen image es opcional. Al traducir sigue la misma pista en bucle. Al cambiar de lugar o cerrar se descarga el audio. Al ocultar la página se pausa. Pistas propias según assets/biblioteca/musica-casa/PROVENANCE.md. Revisar uso público antes de activar.
 
 Se adapta el modelo de espacios de Juanmaes83/places-have-sound c9460413842d38da289f6effc2430304c1dd365f en app/soundscapes.ts y el ciclo play/stop/destroy de tocadiscos.js de Food Studio e954f924. Se omite la persistencia de app/listening.ts. player.mjs se comparte con EX10.
 

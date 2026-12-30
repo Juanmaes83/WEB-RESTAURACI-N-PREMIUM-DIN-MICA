@@ -11,3 +11,4 @@ Importar mount de index.mjs y llamar `const cerrar=mount(host,options)`. Ejecuta
 
 Motor y recorridos de Chromium comprobados en escritorio a 320/390/1200 px, ES/EN, teclado, movimiento reducido a 320 y desmontaje. [Vídeo](evidence/partida.webm) y capturas en evidence. WebKit pendiente por HTTP 403 del CDN. Pendientes dispositivo físico, lector de pantalla, revisión visual de Juanma y auditoría de Claude sobre permisos, CSP, ciclo de vida e integración apagada. Sin producción ni activación.
 La revisión visual detectó pies de foto fuera del marco por una altura heredada. Corregido con altura automática y una aserción de contención en tests/ui.mjs.
+title opcional con es/en. El muro carga lotes de doce, con carga diferida y retirada completa de tarjetas fallidas.
