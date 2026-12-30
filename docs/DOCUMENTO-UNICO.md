@@ -121,7 +121,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
 | **V6 + V14** | Vuelta atrás en un minuto, y copia de seguridad ensayada | `restaurant_public_release.sql` y #196: escrito, sin usar | En una base en memoria, un error se retira y un local se recupera sin tocar a otro. Producción, con el sí de Juan |
-| **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main` | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
+| **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). Falta lo legal | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
 | **C10** | Franja horaria, entrega y canje de puntos al pagar | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba |
 | **C38** | Que quien entra al club por el QR sume puntos y visitas | `reward_moves`, sellos y pedidos | Un socio del QR ve subir sus puntos y sus visitas. «Marcado a Fuego» deja de ser vista previa |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |

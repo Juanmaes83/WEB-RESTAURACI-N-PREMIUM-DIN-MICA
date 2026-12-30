@@ -16,7 +16,7 @@
   const el=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   const fill=(s,v)=>v?s.replace(/\{(\w+)\}/g,(m,k)=>Object.hasOwn(v,k)?v[k]:m):s,tr=(es,v,l)=>I()?.t(es,v,l)??fill(es,v);
   const HOUSE={dia:'assets/immersive-visit/sala.webp',noche:'assets/biblioteca/momentos-oficio/sala-noche.webp'},A='assets/biblioteca/entrada-cuerda/';
-  const FONTS='https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Playfair+Display:wght@600;800&display=swap';
+  const FONTS='assets/fuentes/css/entrada.css';
   const STATE={confirmed:'Confirmada',seated:'Confirmada',pending:'Sin confirmar',requested:'Sin confirmar'};
   I()?.add({
     'Confirmada':'Confirmed','Sin confirmar':'Not confirmed','Prueba':'Test','Vendrás':"You're coming",

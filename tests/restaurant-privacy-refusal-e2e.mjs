@@ -16,7 +16,7 @@ try {
     const {hostname,origin,protocol}=new URL(req.url());
     if(!/^https?:$/.test(protocol)||origin===new URL(url).origin)return;
     hosts.add(hostname);
-    if(!['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com','d8j0ntlcm91z4.cloudfront.net'].includes(hostname)) optional.push(hostname);
+    if(!['cdn.jsdelivr.net','d8j0ntlcm91z4.cloudfront.net'].includes(hostname)) optional.push(hostname);
   });
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.set && window.RestaurantProductDetail?.open);
