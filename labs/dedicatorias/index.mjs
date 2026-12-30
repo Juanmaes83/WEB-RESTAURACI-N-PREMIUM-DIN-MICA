@@ -80,10 +80,14 @@ function png(canvas,message,brand){
  ctx.font=font;
  const lines=[];
  for(const paragraph of message.split('\n')){
+   // Se corta por palabras. Solo una palabra más ancha que la hoja se parte por letras.
    let line='';
-   for(const c of paragraph){
-     if(ctx.measureText(line+c).width>850){lines.push(line);line=''}
-     line+=c;
+   for(const word of paragraph.split(/(?<=\s)/)){
+     if(line&&ctx.measureText((line+word).trimEnd()).width>850){lines.push(line.trimEnd());line=''}
+     for(const c of word){
+       if(ctx.measureText((line+c).trimEnd()).width>850){lines.push(line);line=''}
+       line+=c;
+     }
    }
    lines.push(line);
  }

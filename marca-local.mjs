@@ -32,6 +32,7 @@ const OWN={
   'tu-fiesta':`/* va encima de la foto de la sala: siempre blanco */.fi-aviso{color:#fff}.cb-fiesta{background:var(--bg);color:var(--fg)}.cb-fiesta :is(h1,h2,h3),.cb-fiesta .fi-gran{font-family:var(--serif);font-weight:inherit}:where(.cb-fiesta) .cb-main{${BTN}}.cb-fiesta .cb-bar .idiomas button{border-color:var(--mk-edge);color:var(--fg)}.cb-fiesta .cb-bar .idiomas button[aria-pressed=true]{background:var(--fg);color:var(--bg)}.cb-fiesta :is(.fi-sala,.fi-op span){border-color:var(--mk-edge)}.cb-fiesta .fi-op:has(input:checked) span{${BTN}}.cb-fiesta .fi-r{accent-color:var(--mk-btn-edge)}.cb-fiesta .fi-n{border-bottom-color:var(--mk-edge);background:none!important}.cb-fiesta :is(button,a,input,label):focus-visible,.cb-fiesta label:has(input:focus-visible){outline-color:var(--mk-focus)}#marca-cab{width:auto;max-width:none;padding-inline:16px}`
 };
 OWN['sumiller-ensayo']=OWN.sumiller;
+OWN.experiencias=`body{align-content:start}.ex-b{border-color:var(--mk-edge)}#app :focus-visible{outline-color:var(--mk-focus)}#marca-cab{width:min(66rem,100%)}`;
 /* un logotipo oscuro sobre fondo oscuro no se ve: se mide lo pintado y, si no destaca, lleva una placa del otro tono */
 function plate(img,p,other){
   try{const c=doc.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,40,40);

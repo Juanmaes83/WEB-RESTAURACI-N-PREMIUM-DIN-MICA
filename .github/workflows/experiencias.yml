@@ -1,0 +1,103 @@
+name: Juegos con tu carta
+
+# C35 (30/12/2026): los juegos de Codex (labs/), conectados a la carta. Dormidos salvo EXPERIENCIAS_TEST. Ver docs/JUEGOS-CON-TU-CARTA.md.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiencias*'
+      - 'commerce/experiencias.mjs'
+      - 'server/experiencias.mjs'
+      - 'server/commerce-http.mjs'
+      - 'server/accesos.mjs'
+      - 'studio-experiencias.mjs'
+      - 'labs/**'
+      - 'mesa-screen.mjs'
+      - 'restaurant-reading.js'
+      - 'accesos-datos.js'
+      - 'dos-idiomas.js'
+      - 'marca-local.mjs'
+      - 'class32-order-model.js'
+      - 'assets/fuentes/**'
+      - 'tests/experiencias*.mjs'
+      - '.github/workflows/experiencias.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  experiencias:
+    runs-on: ${{ matrix.motor == 'webkit' && 'macos-15' || 'ubuntu-24.04' }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [chromium, webkit]
+        parte: [web, studio, labs-1, labs-2, labs-3]
+    name: juegos (${{ matrix.parte }}, ${{ matrix.motor }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: La web y el servidor
+        if: matrix.parte == 'web'
+        env: {MOTOR: '${{ matrix.motor }}', FOTOS: tests/screenshots/experiencias}
+        run: |
+          node --import ./tests/support/local-resources.mjs tests/experiencias.mjs
+          node --import ./tests/support/local-resources.mjs tests/experiencias-e2e.mjs pagina juegos entradas
+      - name: El Studio
+        if: matrix.parte == 'studio'
+        env: {MOTOR: '${{ matrix.motor }}', FOTOS: tests/screenshots/experiencias}
+        run: node --import ./tests/support/local-resources.mjs tests/experiencias-e2e.mjs studio
+      - name: Las piezas sueltas, con sus propias pruebas
+        if: startsWith(matrix.parte, 'labs')
+        env: {MOTOR: '${{ matrix.motor }}'}
+        run: |
+          case ${{ matrix.parte }} in
+            labs-1) L='chef-mentalista oraculo numero-imposible cuadrado-magico';;
+            labs-2) L='plato-ideal muro-detective cartas-premios muro-fotos';;
+            labs-3) L='paisajes-sonoros recuerdos-sonoros dedicatorias campanas-eventos';;
+          esac
+          for l in $L; do for f in labs/$l/tests/*.mjs; do case $f in */demo.mjs|*/server.mjs) ;; *) echo "== $f"; node "$f";; esac; done; done
+      - name: Capturas
+        if: always() && !startsWith(matrix.parte, 'labs')
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiencias-${{ matrix.parte }}-${{ matrix.motor }}
+          path: tests/screenshots/experiencias/
+          retention-days: 7
+          if-no-files-found: ignore
