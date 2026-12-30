@@ -153,14 +153,14 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 **Relevo de Codex (30/12, recibido).** Bodas lo sigue Claude desde `06e70736` (#479). Fuentes: `BODAS-RSVP.md` y `BODAS-PROGRAMA.md` en esa rama, y `BODAS-86.md` en `docs/bodas-86`. Las ideas 9, 10 y 11 están **a medias**:
 
 - Hecho por Codex, en ensayo: enlace por familia que se puede retirar, confirmar y cambiar, acompañantes con nombre, alergias por persona con permiso, panel de pendientes y consulta cada 30 segundos. Dice 17 comprobaciones de PostgreSQL y dos recorridos en Chromium. Sin probar en Safari.
-- Falta 1: que una familia no cuente dos veces por usar el enlace general y el suyo, reemitir un enlace sin duplicar plazas, tope de acompañantes por familia y cerrar las respuestas sin enlace propio.
-- Falta 2: permiso para la pareja y vista mínima para cocina. El enlace de quien organiza y el de la puerta (E2) ya existen: **se amplían, no se hacen otros.**
-- Falta 3: menores y tutor, accesibilidad, transporte, canción y recuperar un borrador.
+- ~~Falta 1: que una familia no cuente dos veces, reemitir un enlace, tope por familia y cerrar las respuestas sin enlace propio.~~ Hecha en `clientes/bodas-lote1`.
+- ~~Falta 2: la pareja y la cocina.~~ Hecha ampliando los enlaces de E2.
+- ~~Falta 3: menores, cuidados, autobús, canción y borrador.~~ Hecha. **Falta que Juan la vea en imágenes y su PR.** Las alergias y los datos de menores, con la asesoría antes de encender.
 - Después: mesas y llegada. La llegada sin cobertura **ya está hecha en E2**.
 
 **Orden:**
 
-1. Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.
+1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ Construido en `clientes/bodas-lote1` (30/12), dormido.
 2. Invitación y respuestas: B04, B08, B12, B13, B36, B37 y B38.
 3. Mesas y llegada, encima de E2: B27, B28, B29, B43 a B48, B51, B52 y B63.
 4. Fotos y recuerdos, con el motor de E5: B17 a B24, B39, B40, B42 y B54 a B59.
