@@ -31,6 +31,10 @@ await recorrer(server,async(p,press,shot)=>{
  assert.deepEqual(await p.evaluate(()=>[aviso.ref.id,aviso.image.type,aviso.image instanceof Blob]),['ensayo','image/png',true]);
  await p.evaluate(()=>window.fallo=false);await press('Dejarla en el libro');
  await p.getByText('Solicitud recibida.').waitFor();
+ // Volver sin cambiar nada no permite mandar la misma dos veces.
+ await press('Editar');await press('Vista previa');
+ await p.getByText('Solicitud recibida.').waitFor();
+ assert.ok(await p.getByText('Dejarla en el libro').isDisabled());assert.ok(await boxConsent.isDisabled());
  await press('Editar');await press('Borrar');
  assert.equal(await p.locator('textarea').inputValue(),'');
  await press('Deshacer');
