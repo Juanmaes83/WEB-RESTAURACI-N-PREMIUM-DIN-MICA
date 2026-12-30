@@ -41,6 +41,7 @@ ${AR},#gallery:not([hidden]),#invite:not([hidden]),.dates+#invite:not([hidden]),
 .body a,${AR} button,#prize .code{${BTN}}${AR} button{border:1px solid var(--mk-btn-edge)}${AR} .plain{background:transparent;color:var(--fg);border-color:var(--mk-edge)}#entry .pick{background:var(--mk-field);border-color:var(--mk-edge)}#entry .pick:focus-within{outline-color:var(--mk-focus)}#gallery .mine{background:var(--mk-field)}.photos strong{color:var(--ok)}.photos .favourite img{outline-color:var(--mk-btn-edge)}#game li{border-color:var(--mk-edge)}`;
 OWN['sumiller-ensayo']=OWN.sumiller;
 OWN.experiencias=`body{align-content:start}.ex-b{border-color:var(--mk-edge)}#app :focus-visible{outline-color:var(--mk-focus)}#marca-cab{width:min(66rem,100%)}`;
+OWN.noches=OWN.experiencias;
 /* un logotipo oscuro sobre fondo oscuro no se ve: se mide lo pintado y, si no destaca, lleva una placa del otro tono */
 function plate(img,p,other){
   try{const c=doc.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,40,40);

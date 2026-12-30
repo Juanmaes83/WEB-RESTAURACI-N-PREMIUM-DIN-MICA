@@ -24,6 +24,7 @@ import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
 import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {experiencias,experienciasEnabled} from './experiencias.mjs';
+import {noches,nochesEnabled} from './noches.mjs';
 import {carneStatus} from './carne.mjs';
 import {sellosService,sellosStatus} from './sellos.mjs';
 import {juegosService,juegosStatus} from './juegos.mjs';
@@ -141,6 +142,9 @@ export async function quotes(req,res){
     /* Juegos con tu carta (EX01–EX12): EXPERIENCIAS_TEST, nunca en Producción sin la lista. Solo lee. Ver docs/JUEGOS-CON-TU-CARTA.md */
     if(p.body.action==='experiencias')return send(res,await experiencias({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     if(p.body.action==='experiencias-status')return send(res,{status:200,ok:true,enabled:experienciasEnabled(process.env,p.body.restaurantId)});
+    /* Próximas noches (EX12): NOCHES_TEST, nunca en Producción sin la lista. Solo lee. Ver docs/PROXIMAS-NOCHES.md */
+    if(p.body.action==='noches')return send(res,await noches({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
+    if(p.body.action==='noches-status')return send(res,{status:200,ok:true,enabled:nochesEnabled(process.env,p.body.restaurantId)});
     /* Todo conectado (29/12): qué servicios tiene listos este local. ACCESOS_TEST, nunca en Producción sin la lista */
     if(p.body.action==='accesos-status')return send(res,await accesos({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     /* C17 · la marca publicada del local, para que sus páginas se parezcan a su web. MARCA_TEST, nunca en Producción sin la lista */

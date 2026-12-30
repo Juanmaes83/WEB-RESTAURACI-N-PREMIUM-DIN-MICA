@@ -908,6 +908,18 @@ window.RestaurantLocal=Object.freeze({id(){
     await import(new URL('./studio-experiencias.mjs',document.baseURI).href);
   })().catch(()=>{juegosPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadExperiencias()},true);
+  /* Próximas noches (30/12): el cartel público de las noches especiales. DORMIDO: se pregunta al abrir el Studio (NOCHES_TEST). En localhost no se pregunta. Ver docs/PROXIMAS-NOCHES.md */
+  let nochesPromise=null;
+  const loadNoches=()=>nochesPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'noches-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await window.RestaurantProgressiveRuntime?.loadOrder?.();
+    await import(new URL('./studio-noches.mjs',document.baseURI).href);
+  })().catch(()=>{nochesPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadNoches()},true);
   /* la ventana de entrar sale antes que el Studio */
   if(new URLSearchParams(location.search).get('cloud')==='1'){loadStudioLegible();loadStudioPalabras()}
 

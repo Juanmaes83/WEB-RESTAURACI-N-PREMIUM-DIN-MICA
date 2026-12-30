@@ -13,7 +13,7 @@ El problema es otro: **algunas repiten lo que Food Studio ya tiene.** La regla d
 | **EX09** Paisajes sonoros | Apta, **repite** | El tocadiscos, con las mismas tres músicas | No conectarla aparte: sería el segundo reproductor |
 | **EX10** Recuerdos sonoros | Apta, **repite** | El pasillo de los recuerdos y el tocadiscos | No conectarla aparte: enseñan los mismos recuerdos |
 | **EX11** Dedicatorias | Apta, corregida | El taller de invitaciones ya usa su trazo. El libro lo rellena el local | Que el invitado deje su dedicatoria en el libro. Pide un buzón con revisión del local: base nueva |
-| **EX12** Campañas y eventos | Apta | Invitaciones privadas (C33 y E1) | Cartel **público** de una noche, con programa y platos. Los datos los pone el local |
+| **EX12** Campañas y eventos | Apta. **Conectada y dormida** ([`PROXIMAS-NOCHES.md`](PROXIMAS-NOCHES.md)) | Invitaciones privadas (C33 y E1) | Cartel **público** de una noche, con programa y platos. Los datos los pone el local |
 
 ## La música
 

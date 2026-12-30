@@ -7,10 +7,11 @@ import {partyFrom} from '../commerce/fiesta.mjs';
 import {templatesFrom} from '../commerce/configurator.mjs';
 import {list} from '../commerce/sumiller.mjs';
 import {revisa} from '../commerce/experiencias.mjs';
+import {revisa as revisaNoches,publicas} from '../commerce/noches.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js'),cellarModel=require('../class36-cellar-model.js'),orderModel=require('../class32-order-model.js');
 const NIL='00000000-0000-4000-8000-000000000000';
 export const accesosEnabled=(e=process.env,id)=>moduleOn('ACCESOS_TEST',id,e);
-export const SERVICES=Object.freeze(['reservar','pedir','plato','espera','jugar','sumiller','fiesta','club','opinion']);
+export const SERVICES=Object.freeze(['reservar','pedir','plato','espera','jugar','sumiller','fiesta','noches','club','opinion']);
 
 export async function accesos({rpc,restaurantId:id,env=process.env,now=()=>new Date()}){
   if(!accesosEnabled(env,id))return {status:200,ok:true,enabled:false};
@@ -31,6 +32,7 @@ export async function accesos({rpc,restaurantId:id,env=process.env,now=()=>new D
     jugar:!on('EXPERIENCIAS_TEST')?'modulo':revisa(c,{base:'https://food-studio.invalid/',modelo:orderModel}).juegos.some(j=>j.on&&!j.falta)?'':'juegos',
     sumiller:!on('SUMILLER_TEST')?'modulo':c.modules?.cellar?.enabled!==true?'bodega':list(cellarModel.normalize(c.modules.cellar,dishes),dishes,c.modules?.order?.unavailable).length?'':'vinos',
     fiesta:!on('CELEBRACIONES_TEST')?'modulo':partyFrom(c)?'':'fiesta',
+    noches:!on('NOCHES_TEST')?'modulo':publicas(revisaNoches(c,{base:'https://food-studio.invalid/',modelo:orderModel,now:now()})).length?'':'noches',
     club:['CARNE_TEST','SELLOS_TEST','CLUB_ALTA_QR_TEST','CLUB_REPEAT_TEST'].some(on)?'':'modulo',opinion:''};
   return {status:200,ok:true,enabled:true,services:SERVICES.map(k=>row(k,why[k]))};
 }
