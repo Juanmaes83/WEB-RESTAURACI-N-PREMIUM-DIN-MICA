@@ -32,3 +32,5 @@ El encargo del 29/12 pide también **pedir por rondas desde la mesa** y **dividi
 ## Prueba
 
 `tests/carta-reacciona-e2e.mjs`: reglas, servidor, web, Studio, inglés, 320 px, teclado y apagada. En Chromium y en el motor de Safari (`.github/workflows/carta-reacciona.yml`).
+
+**Corregido el 30/12:** si el pedido se repintaba justo al pulsar «Añadir», el botón se destruía y el toque se perdía. Ahora, con esta pieza encendida, el bloque de un plato que sigue agotado no se vacía. Con la pieza apagada, el pedido se pinta como siempre. Lo vigila su prueba.

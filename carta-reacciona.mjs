@@ -35,24 +35,25 @@ export function arranca(){
   const M=W.RestaurantOrderModel,cfg=()=>M.normalize(C()?.get?.('modules.order')||{}),catalogo=()=>M.catalog(platos(),cfg(),[]);
   const otro=id=>{const cat=catalogo();return sustituto(id,{platos:platos(),elegidos:C()?.get?.('modules.order.sustitutos'),sePide:x=>O()?.orderable?.(x)===true&&O()?.batch?.(x)?.soldOut!==true,precio:x=>cat.get(x)?.price??null})};
 
-  /* la ficha del plato agotado */
+  /* la ficha del plato agotado. Si el pedido vacía su bloque y nada ha cambiado, vuelve la misma caja, con su aviso */
+  const cajas=new WeakMap();
   function ficha(){
     for(const b of D.querySelectorAll('[data-order-block]')){
-      const id=b.dataset.dish,no=!b.hidden&&(b.querySelector('[data-order-reason=unavailable]')||b.dataset.orderSoldOut==='1'),d=no?otro(id):null,ya=b.querySelector('.rea'),marca=d?d.id+I.lang():'';
-      if(ya&&ya.dataset.para===marca)continue;ya?.remove();if(!d)continue;
-      const x=catalogo().get(d.id),caja=h('div','rea'),fila=h('div','rea-f'),dato=h('div'),al=dicho(d,'allergens'),dice=h('p','rea-di');caja.dataset.para=marca;caja.dataset.por=d.id;dice.setAttribute('role','status');
+      const id=b.dataset.dish,no=!b.hidden&&(b.querySelector('[data-order-reason=unavailable]')||b.dataset.orderSoldOut==='1'),d=no?otro(id):null,ya=b.querySelector('.rea'),x=d&&catalogo().get(d.id),marca=d?JSON.stringify([id,d.id,I.lang(),dicho(d,'name'),dicho(d,'allergens'),x?.image,x?.price,x?.variants,cfg().currency]):'',de=cajas.get(b);
+      if(ya&&de?.marca===marca)continue;ya?.remove();if(!d)continue;if(de?.marca===marca){b.append(de.caja);continue}
+      const caja=h('div','rea'),fila=h('div','rea-f'),dato=h('div'),al=dicho(d,'allergens'),dice=h('p','rea-di');caja.dataset.por=d.id;dice.setAttribute('role','status');
       if(x?.image){const i=h('img');i.alt='';i.src=x.image;fila.append(i)}
       dato.append(h('p','rea-n',dicho(d,'name')),h('p','',x?.variants?.length?x.variants.map(v=>`${v.label} ${M.format(v.price,cfg())}`).join(' · '):M.format(x.price,cfg())),h('p','',al?t('Alérgenos: {a}',{a:al}):t('Alérgenos: pregúntanos')));fila.append(dato);
       const bs=h('div','rea-b');
       /* con tamaños que elegir se manda a la ficha: aquí no se elige por el cliente */
       if(!x?.variants?.length)bs.append(boton('Añadir','anadir',()=>{if(O().add(d.id))dice.textContent=t('Añadido a tu pedido.')}));
       bs.append(boton('Ver el plato','ver',()=>{W.RestaurantProductDetail?.close?.();setTimeout(()=>W.RestaurantProductDetail?.open?.(d.id),350)}));
-      caja.append(h('p','rea-t',t('Se ha acabado por hoy. ¿Y este?')),fila,bs,dice);b.append(caja);
+      caja.append(h('p','rea-t',t('Se ha acabado por hoy. ¿Y este?')),fila,bs,dice);cajas.set(b,{marca,caja});b.append(caja);
     }
   }
-  let pide=0;const pronto=()=>{if(!pide)pide=setTimeout(()=>{pide=0;try{ficha()}catch(e){console.error("[reacciona]",e)}},16)};
-  new MutationObserver(l=>{if(l.some(m=>{const e=m.target;return e.closest?.('[data-order-block]')||[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('[data-order-block]')||n.querySelector('[data-order-block]')))}))pronto()}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-order-sold-out']});
-  D.addEventListener('restaurant:config-applied',pronto);W.addEventListener('restaurant:batch-change',pronto);I.onChange(pronto);pronto();
+  let pide=0;const ya=()=>{try{ficha()}catch(e){console.error('[reacciona]',e)}},pronto=()=>{if(!pide)pide=setTimeout(()=>{pide=0;ya()},16)};
+  new MutationObserver(l=>{if(l.some(m=>{const e=m.target;return e.closest?.('[data-order-block]')||[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches('[data-order-block]')||n.querySelector('[data-order-block]')))}))ya()}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-order-sold-out']});
+  D.addEventListener('restaurant:config-applied',pronto);W.addEventListener('restaurant:batch-change',pronto);W.addEventListener('restaurant:order-ready',pronto);I.onChange(pronto);pronto();
 
   /* lo que estaba en el pedido y se acaba, se dice: nadie descubre en la puerta que falta un plato */
   let aviso=null;
