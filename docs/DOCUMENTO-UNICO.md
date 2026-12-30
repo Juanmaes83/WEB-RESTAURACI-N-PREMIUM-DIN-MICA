@@ -506,20 +506,20 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
 | **B26** · Marcasitios luminoso | Sin construir | Imprimir puesto y sincronizar señal de sala | Dos navegadores y un solo registro de llegada |
-| **B27** · Plano de mesas | Tiene base | Distribuir confirmados por arrastre o toque y deshacer | Cerrar sin duplicados ni sobreaforo |
-| **B28** · Conflictos | Sin construir | Avisar de familias separadas, menores y restricciones | Sala solo recibe alertas operativas |
-| **B29** · Plano imprimible | Tiene base | Separar montaje, cocina y cartel con revisión | Reabrir invalida revisión y cartel excluye salud |
+| **B27** · Plano de mesas | **Construida en rama (lote 2)** | Distribuir confirmados por arrastre o toque y deshacer | Cerrar sin duplicados ni sobreaforo |
+| **B28** · Conflictos | **Construida en rama (lote 2)**: familias separadas y menores sin un adulto suyo; la alergia se marca en su silla | Avisar de familias separadas, menores y restricciones | Sala solo recibe alertas operativas |
+| **B29** · Plano imprimible | **Construida en rama (lote 2)**: cartel, hoja de montaje y cocina por mesas. Falta marcar una versión como revisada | Separar montaje, cocina y cartel con revisión | Reabrir invalida revisión y cartel excluye salud |
 | **B32** · Salón 3D | Sin construir | Escalar sala, obstáculos, giros y salida 2D | Bloquear salidas y marcar plano sin escala |
-| **B43** · Bandeja de pendientes | Tiene base | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
-| **B44** · Buscar mesa | Sin construir | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
+| **B43** · Bandeja de pendientes | **Construida en rama (lote 2)** | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
+| **B44** · Buscar mesa | **A medias en rama (lote 2)**: el invitado ve su mesa en su enlace y la puerta la busca por nombre. Sin buscador público | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
 | **B45** · Excel de invitados | Sin construir | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
-| **B46** · Asignar silla | Sin construir | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
+| **B46** · Asignar silla | **Construida en rama (lote 2)** | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
 | **B47** · Plano desde hoja | Sin construir | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
 | **B48** · Plano desde texto | Sin construir | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
 | **B49** · Papel y QR | Tiene base | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
 | **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
 | **B51** · Check-in | En construcción con E2 | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
-| **B52** · Cartel de entrada | Sin construir | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
+| **B52** · Cartel de entrada | **A medias en rama (lote 2)**: A4, en el idioma del Studio. Faltan A3 y las dos lenguas juntas | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
 | **B53** · Plano en pantalla | Tiene base | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
 | **B63** · Ruta a la mesa | Sin construir | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
 
