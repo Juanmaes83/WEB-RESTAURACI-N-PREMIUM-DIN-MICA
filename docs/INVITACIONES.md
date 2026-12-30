@@ -41,6 +41,42 @@ Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llav
 - El motor de Safari, un móvil de verdad y un lector de pantalla están **sin probar** con este diseño.
 - La PR #475 (bodas, B01) se hizo sobre el diseño antiguo. Hay que rehacerla encima de este.
 
+## E2 y E3 · El día del evento y lo que va unido (30/12/2026)
+
+Misma llave, `CELEBRACIONES_TEST`. La escena de la tele pide además `SALA_TEST`. **Dormido y sin la tabla aplicada en ninguna base.**
+
+### E2 · Dos enlaces nuevos, en Studio → Fiestas, dentro de cada invitación
+
+- **Para quien organiza.** Ve quién viene, qué come cada uno, quién ha llegado y el presupuesto. **No ve las alergias y no cambia nada.**
+- **Para la puerta.** El equipo marca en el móvil quién llega: la familia entera, de uno en uno, o deshacer. También apunta a quien no había avisado. Donde hay alergia pone «avisa a cocina», sin decir cuál.
+- **Sin cobertura se sigue marcando.** Se guarda en ese móvil y se envía al volver. Si dos personas marcan lo mismo, manda lo último.
+- La puerta marca el día del evento y el siguiente. Antes, solo se mira.
+- **Las llaves.** Nacen en el navegador del dueño y van detrás de la almohadilla del enlace. La base guarda solo la huella. El enlace se enseña una vez. Hacer otro anula el anterior.
+- Quien llega sin avisar no cuenta como «vienen»: sale aparte.
+
+### E3 · Lo que va unido al evento
+
+| Pieza | Qué hace | Lo que no hace |
+|---|---|---|
+| Presupuesto | Se pega el enlace de «Tu fiesta». Compara las personas con las que vienen y dice si hoy costaría otra cosa | No reserva ni cobra |
+| Pantalla del local | Ese día da la bienvenida con foto, nombres y hora. Se retira a medianoche | No enseña invitados ni el enlace |
+| Libro | Se empieza con el nombre y la fecha puestos y queda unido al guardarlo | No pisa otro libro a medias |
+| Recuerdos (donde vive el tocadiscos) | Crea el recuerdo con nombre, fecha y sitio | Queda **apagado** y sin fotos hasta que el dueño las ponga |
+
+### Límites de hoy
+
+- La base se prueba con PostgreSQL en memoria, sin dos conexiones a la vez.
+- Falta un móvil de verdad sin cobertura en la puerta.
+- Si la tele se queda sin red, sigue con el evento guardado hasta la medianoche del local.
+- Lo guardado en el móvil de la puerta (nombres y quién llegó) se borra al abrir la página otro día o al retirar el enlace. No antes.
+- La zona horaria del evento es la de la península.
+
+**Archivos:** `evento.html`, `evento.css`, `evento-pagina.mjs`, `evento-demo.mjs`, `studio-evento.mjs`, `commerce/evento.mjs` y `supabase/candidates/restaurant_invitation_day.sql` (va encima de `restaurant_invitations.sql`).
+
+**Ensayo:** `evento.html` y `evento.html?papel=puerta`, con `&cuando=antes`, `&estilo=noche` o `&estado=sin-red|caducado|no-vale|vacio`. La tele, `pantalla.html?estado=evento`.
+
+**Pruebas:** `tests/evento-pg.mjs`, `tests/evento-e2e.mjs` (organiza, puerta y panel), `tests/sala-pg.mjs` y `tests/sala-e2e.mjs`.
+
 ## Reglas
 
 - Con el enlace se ve la invitación, pero nunca quién más viene, cuántos son ni el aforo.
@@ -60,6 +96,9 @@ Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llav
 - `node tests/invitaciones-pg.mjs`: PostgreSQL en memoria, sin probar dos conexiones simultáneas.
 - `node --import ./tests/support/local-resources.mjs tests/invitaciones-e2e.mjs`: invitado y panel, en inglés, a 320 px y con teclado. El motor de Safari se prueba en GitHub.
 - `invitacion.html` sin parámetros es un ensayo con datos ficticios. `?estado=cerrada|llena|sin-red|no-existe`.
+
+- `tests/invitaciones-familias-e2e.mjs`: del Studio a la familia, la pareja y la cocina, con servicio y Postgres de verdad.
+- `tests/support/textos.mjs`: cada pantalla que se fotografía se mide. Falla si un texto se sale, se recorta, pisa otro o queda montado en un borde. Nace de un fallo que vio Juan el 30/12.
 
 ## Falta
 
