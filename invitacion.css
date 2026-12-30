@@ -23,3 +23,28 @@
 .inv-guia p{white-space:pre-line;overflow-wrap:anywhere;line-height:1.75}
 .inv-papel:has(.inv-guia){align-content:start;min-width:0}
 @media(max-width:860px){.inv-dos:has(.inv-guia) .inv-foto{height:min(22svh,48vw)}}
+/* B02 · El grano de algodón de Celebraciones se comparte con la invitación. */
+.lac-fondo{background:none;color:#fff9ed;max-width:100%;width:100%;max-height:100%;border:0;padding:0;overflow:auto}
+.lac-fondo::backdrop{background:radial-gradient(ellipse at 42% 23%,#503e30,#201912 72%)}
+.lac-centro{display:grid;justify-items:center;padding:clamp(72px,17vh,155px) 0 32px;gap:12px}
+.lac-carta{--papel:url('./assets/biblioteca/celebraciones/hoja.webp');position:relative;width:min(86vw,540px);aspect-ratio:1.55;background:#cdbb98 var(--papel) center/400px;background-blend-mode:multiply;box-shadow:0 28px 45px #100a07aa,0 2px 3px #100a07;perspective:1200px;margin-bottom:32px}
+.lac-carta>*{position:absolute;inset:0}
+.lac-hoja{inset:4%;padding:6% 3%;background:#fffcf2 var(--papel) center/400px;text-align:center;color:#392317;font:600 clamp(17px,4vw,32px) 'Playfair Display',serif;overflow:hidden;overflow-wrap:anywhere;box-shadow:inset 0 0 0 8px #fff9ee,inset 0 0 0 9px #b9995b}
+.lac-bolsillo,.lac-solapa{background:linear-gradient(145deg,#fffdfa,#e0cba6),var(--papel) center/400px;background-blend-mode:multiply;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.lac-bolsillo:after{content:'';position:absolute;inset:0;background:linear-gradient(20deg,#faf1dc,#d0bfa5),var(--papel) center/400px;background-blend-mode:multiply;clip-path:polygon(0 100%,50% 42%,100% 100%)}
+.lac-solapa{background-color:#faebd2;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;backface-visibility:hidden}
+.lac-sello{width:24%;min-width:64px;aspect-ratio:1;height:auto;inset:52% auto auto 50%;transform:translate(-50%,-50%);background:transparent;border:0;filter:drop-shadow(2px 5px 3px #37221277);cursor:pointer}
+.lac-sello span{position:absolute;inset:0;display:grid;place-items:center;color:#ffe1a2;font:600 clamp(18px,4vw,34px) 'Playfair Display',serif;text-shadow:0 -1px 2px #280c05;border-radius:49% 53% 48% 54% / 52% 47% 54% 46%;background:radial-gradient(circle,#ffffff14 43%,#0007 46%,#fff5 49%,transparent 53%,#0006 56%,transparent 60%),linear-gradient(145deg,#fff7,transparent 35%,#0004 80%),var(--cera);box-shadow:inset 2px 4px 4px #fff5,inset -2px -5px 5px #0007}
+.lac-sello .izq{clip-path:polygon(0 0,54% 0,48% 41%,55% 56%,46% 100%,0 100%)}
+.lac-sello .der{clip-path:polygon(53% 0,100% 0,100% 100%,45% 100%,54% 56%,47% 41%)}
+.lac-fondo button:focus-visible{outline:3px solid #ffc870;outline-offset:6px}
+.lac-abrir,.lac-saltar{color:inherit;background:transparent;min-height:48px;padding:8px 20px;font:inherit;cursor:pointer;border:0}
+.lac-abrir{border:1px solid #f7e6c1;font-weight:600}
+.lac-saltar{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+ .abriendo .lac-sello span{transition:transform .42s,opacity .45s;opacity:0}
+ .abriendo .izq{transform:translate(-28%,25%) rotate(-24deg)}
+ .abriendo .der{transform:translate(28%,25%) rotate(24deg)}
+ .abriendo .lac-solapa{transition:transform .65s .22s;transform:rotateX(165deg)}
+ .abriendo .lac-hoja{transition:transform .6s .72s;transform:translateY(-39%)}
+}
