@@ -8,7 +8,7 @@ Convertir la carta, las historias y los recuerdos autorizados de cada restaurant
 
 ## Punto de partida verificable
 
-**8 de 12 desarrolladas en laboratorio. Siguiente EX09. Guía en PR #459.** Los controles en verde de una PR no acreditan integración. Ninguna de estas entregas se considera activada. Los identificadores EX son independientes de AR01–20. Claude mantiene [la integración AR #456](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/456) y [C25 #455](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/455). No retomar la antigua cadena AR desde AR08.
+**9 de 12 desarrolladas en laboratorio. Siguiente EX10. Guía en PR #459.** Los controles en verde de una PR no acreditan integración. Ninguna de estas entregas se considera activada. Los identificadores EX son independientes de AR01–20. Claude mantiene [la integración AR #456](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/456) y [C25 #455](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/455). No retomar la antigua cadena AR desde AR08.
 
 | Ficha | Código, estado y dependencias | Validación observada |
 |---|---|---|
@@ -85,3 +85,7 @@ Borrador codex/muro-detective sobre codex/cartas-premios. [Contrato, procedencia
 ### [EX08 · Muro de fotografías](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/466)
 
 Borrador codex/muro-fotos sobre codex/muro-detective. [Contrato, procedencia y pruebas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/010ee8a37adb67c5fa91c5d4c2c5c33b7c8c1cda/labs/muro-fotos/README.md) en `010ee8a37adb67c5fa91c5d4c2c5c33b7c8c1cda`. En labs/muro-fotos se incluyen index.mjs, engine.mjs, style.css, tests y [evidencias](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/010ee8a37adb67c5fa91c5d4c2c5c33b7c8c1cda/labs/muro-fotos/evidence/partida.webm). Motor y Chromium a tres anchos correctos. Pendiente WebKit (403), móvil físico y auditoría de Claude. Juanma revisa el resultado visual. Sin integrar ni activar. Continuar con EX09 según la tabla de contratos y comprobar primero el hilo #456.
+
+### [EX09 · Paisajes sonoros](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/467)
+
+Borrador codex/paisajes-sonoros sobre codex/muro-fotos. [Contrato, procedencia y pruebas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/97a50678a8e4ae6a5e1f474fd05667d8c55f6754/labs/paisajes-sonoros/README.md) en `97a50678a8e4ae6a5e1f474fd05667d8c55f6754`. En labs/paisajes-sonoros se incluyen index.mjs, engine.mjs, style.css, tests y [evidencias](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/97a50678a8e4ae6a5e1f474fd05667d8c55f6754/labs/paisajes-sonoros/evidence/partida.webm). Motor y Chromium a tres anchos correctos. Pendiente WebKit (403), móvil físico y auditoría de Claude. Juanma revisa el resultado visual. Sin integrar ni activar. Continuar con EX10 según la tabla de contratos y comprobar primero el hilo #456.
