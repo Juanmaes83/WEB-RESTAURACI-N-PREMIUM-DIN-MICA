@@ -27,9 +27,10 @@
 
 1. **Acciones, 20 fichas (#456).** Diseño aprobado y fusión autorizada por Juan el 30/12, dormida. Las PR #425 a #447 son sus piezas sueltas: ya van dentro.
 2. **Juegos con tu carta (C35), con las piezas de Codex (#457 a #471).** Nueve juegos integrados y dormidos (`EXPERIENCIAS_TEST`). Juan autorizó el 30/12 integrarlos apagados si estaban bien. Visto bueno visual de Juan el 30/12.
-3. **E1, un evento con un solo enlace.** Construida. Espera el visto bueno visual de Juan.
+3. **E1, un evento con un solo enlace.** Juan rechazó el primer diseño. El segundo está hecho y subido en `clientes/evento-un-enlace`, sin PR. Espera su visto bueno visual.
 4. **C9, pedir desde la mesa.** Construida y con el visto bueno visual. Va detrás de la E1.
-5. **Las otras seis piezas de Codex (EX06 y EX08 a EX12).** Entregadas y revisadas. Necesitan datos de otros módulos: club, fotos, recuerdos, celebraciones y eventos. Van en una segunda PR.
+5. **Dos PR sin auditar:** #474 (Memory Maker y EX13) y #475 (Bodas B01, hecha sobre el diseño antiguo de la E1).
+6. **Las otras seis piezas de Codex (EX06 y EX08 a EX12).** Entregadas y revisadas. Necesitan datos de otros módulos: club, fotos, recuerdos, celebraciones y eventos. Van en una segunda PR.
 
 **Auditoría doble.** Juan recorre todo en la Preview `review/escaparates-todo`; Claude hace la suya con Playwright. Luego se comparan y se decide qué se mejora.
 
@@ -244,6 +245,7 @@ Mientras Juan resuelve V1, V2, V5 y J1, Claude termina lo abierto (apartado 1), 
 2. Mirar en GitHub las PR abiertas.
 3. Decir a Juan en diez líneas cómo está todo.
 4. Seguir por «Abierto ahora en GitHub» (apartado 1) y el resto del apartado 4.1.
+5. Hay un texto listo para pegar en [`PROMPT-CONTINUAR-30-12.md`](PROMPT-CONTINUAR-30-12.md).
 
 | Si necesitas… | Anexo |
 |---|---|
