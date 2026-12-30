@@ -22,7 +22,7 @@ const CSS=`.cv-idioma .idiomas{margin:0 0 18px}.cv-idioma .idiomas button{border
 .se-qr{margin-top:14px;padding:16px;border-radius:14px;background:#fff;color:#171714;text-align:center}.se-qr p{color:#171714!important;font-size:.95rem;line-height:1.4}.se-qr svg{display:block;width:min(100%,280px);height:auto;margin:0 auto 10px}.se-voz{min-height:1.4em;margin-top:8px!important;color:var(--ok,#7bd88f)!important}`;
 const style=()=>{if(!document.getElementById('se-css'))document.head.append(Object.assign(h('style',{id:'se-css'}),{textContent:CSS}))};
 const EVERY=4000,OPEN_MS=5*60e3;
-export function mount(host,{brand,I,ask,last=null,every=EVERY,openFor=OPEN_MS}){
+export function mount(host,{brand,I,ask,last=null,note='Un sello por día, cuando vienes al local o cuando recoges o recibes un pedido de la web. Caducan a los 12 meses.',every=EVERY,openFor=OPEN_MS}){
   const t=I.t,en=()=>I.lang()==='en',prize=()=>S?(en()&&S.prizeEn||S.prize):'',loc=()=>en()?'en-GB':'es-ES';
   const title=h('h2',{id:'se-t'}),caja=h('div',{class:'se-caja'}),dice=h('p',{class:'se-dice'}),nota=h('small'),voz=h('p',{class:'se-voz',role:'status'}),b=h('button',{type:'button'}),qr=h('div',{class:'se-qr',hidden:true}),mesa=h('div',{class:'se-mesa'},h('div',{class:'se-giro'},caja)),box=h('section',{class:'se','data-sellos':'','aria-labelledby':'se-t'},title,mesa,dice,nota,b,qr,voz);
   let S=last,code=null,until=0,open=0,timer=0,dead=false,failed=false,said='',shown='';host.replaceChildren(box);const art=create(caja,{accent:brand.accent,brand:brand.name,prize});
@@ -33,7 +33,7 @@ export function mount(host,{brand,I,ask,last=null,every=EVERY,openFor=OPEN_MS}){
     const p=prize(),more=S.extra%S.goal;
     dice.replaceChildren(h('strong',{},S.rewards>1?t('Tienes {n} premios listos: {p}.',{n:S.rewards,p}):S.rewards?t('Premio listo: {p}.',{p}):t('Llevas {n} de {m} sellos.',{n:S.stamps,m:S.goal})),
       S.rewards?t('Enseña tu código cuando quieras usarlo.')+(more?' '+t('Y {n} de {m} sellos para el siguiente.',{n:more,m:S.goal}):''):S.toGo===1?t('Te falta 1 sello para {p}.',{p}):t('Te faltan {n} sellos para {p}.',{n:S.toGo,p}));
-    nota.textContent=[S.today?t('Hoy ya tienes tu sello.'):'',S.expiresAt?t('El primero caduca el {d}.',{d:new Date(S.expiresAt).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}):'',t('Un sello por día, cuando vienes al local o cuando recoges o recibes un pedido de la web. Caducan a los 12 meses.')].filter(Boolean).join(' ');
+    nota.textContent=[S.today?t('Hoy ya tienes tu sello.'):'',S.expiresAt?t('El primero caduca el {d}.',{d:new Date(S.expiresAt).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}):'',t(note)].filter(Boolean).join(' ');
     b.textContent=t(open?'Esconder el código':'Enseñar mi código');b.setAttribute('aria-expanded',String(!!open));
     if(open&&code)paintCode();
   }

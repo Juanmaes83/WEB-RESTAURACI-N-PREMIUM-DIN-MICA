@@ -115,7 +115,8 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 3 | ~~**EX13 y Memory Maker** (#481)~~ | Fusionada dormida el 30/12 | Nada |
 | 4 | ~~**EX06, EX08, EX11 y EX12** (#482)~~ | Fusionadas dormidas el 30/12. [Informe](AUDITORIA-CODEX-SEGUNDA-PARTE.md) | Nada |
 | 5 | ~~**Bodas: programa y respuesta por familia** (#477 y #479)~~ | Corregidas y fusionadas dormidas el 30/12 dentro de la #487 | Nada |
-| 6 | **Bodas: las mesas** (`clientes/bodas-mesas`) | Con el visto bueno visual de Juan. PR abierta | Que termine en verde y se fusiona dormida |
+| 6 | ~~**Bodas: las mesas** (#489)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
+| 7 | **C38, los socios del QR** (`tienda/club-suma`) | Construida y probada. PR en borrador | Que Juan la vea en imágenes |
 
 ### 4.2 Tanda 1 · Lo que está a medias
 
@@ -124,7 +125,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | ~~**V6 + V14**~~ | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Fusionado dormido** (30/12, #484), con el sí de Juan: tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Falta aplicar la tabla y ensayar con una copia real, con su sí |
 | **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: en `main`, en borrador y dormido** (#488, `LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
 | **C10** | Franja horaria, entrega y canje de puntos al pagar | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba |
-| **C38** | Que quien entra al club por el QR sume puntos y visitas | `reward_moves`, sellos y pedidos | Un socio del QR ve subir sus puntos y sus visitas. «Marcado a Fuego» deja de ser vista previa |
+| **C38** | Que quien entra al club por el QR sume puntos y visitas. **Construido en rama** (30/12), ver [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md): las visitas suben sin cuenta; los puntos, al entrar en «Mi cuenta» | `reward_moves`, sellos y pedidos | Un socio del QR ve subir sus puntos y sus visitas. «Marcado a Fuego» deja de ser vista previa |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |
 | ~~**C43**~~ | QR propio de cada plato (ficha 08). **Fusionado dormido** (30/12, #485): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
 | **C40** | Acciones: freno a altas y mensajes abusivos, y borrado por plazo. Después, reloj de la cola y redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
@@ -434,6 +435,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #489 (`8cac0dee`), Bodas, lote 2: las mesas. Dormida y con el sí de Juan. 74 comprobaciones en verde. Arregla también «Deshacer trazo» de la firma, que a veces dejaba el trazo a la vista | 22:49 UTC, versión `8cac0dee`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #487 (`62d8f480`), Bodas, lote 1: un enlace por familia, programa y hoja de cocina. Dormida y con el sí de Juan. 85 comprobaciones en verde. Antes de encender: abogado para alergias y menores, y sus tablas | 22:32 UTC, versión `62d8f480`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #488 (`5dbad6e9`), V4, los textos legales en borrador. Dormida y con el sí de Juan. 217 comprobaciones en verde. Faltan los nueve datos y el abogado | 22:28 UTC, versión `5dbad6e9`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #486 (`51fc54c5`), V4, las letras servidas desde casa. **Cambia la web pública**, con el sí de Juan. 201 comprobaciones en verde; una de Celebraciones se repitió con su permiso, sin saber la causa del primer fallo. El carril de platos sigue pidiendo las suyas a Google | 21:50 UTC, versión `51fc54c5`: lista, sirve las letras y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
@@ -515,20 +517,20 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
 | **B26** · Marcasitios luminoso | Sin construir | Imprimir puesto y sincronizar señal de sala | Dos navegadores y un solo registro de llegada |
-| **B27** · Plano de mesas | **Construida en rama (lote 2)** | Distribuir confirmados por arrastre o toque y deshacer | Cerrar sin duplicados ni sobreaforo |
-| **B28** · Conflictos | **Construida en rama (lote 2)**: familias separadas y menores sin un adulto suyo; la alergia se marca en su silla | Avisar de familias separadas, menores y restricciones | Sala solo recibe alertas operativas |
-| **B29** · Plano imprimible | **Construida en rama (lote 2)**: cartel, hoja de montaje y cocina por mesas. Falta marcar una versión como revisada | Separar montaje, cocina y cartel con revisión | Reabrir invalida revisión y cartel excluye salud |
+| **B27** · Plano de mesas | **En `main`, dormida** (#489) | Distribuir confirmados por arrastre o toque y deshacer | Cerrar sin duplicados ni sobreaforo |
+| **B28** · Conflictos | **En `main`, dormida** (#489): familias separadas y menores sin un adulto suyo; la alergia se marca en su silla | Avisar de familias separadas, menores y restricciones | Sala solo recibe alertas operativas |
+| **B29** · Plano imprimible | **En `main`, dormida** (#489): cartel, hoja de montaje y cocina por mesas. Falta marcar una versión como revisada | Separar montaje, cocina y cartel con revisión | Reabrir invalida revisión y cartel excluye salud |
 | **B32** · Salón 3D | Sin construir | Escalar sala, obstáculos, giros y salida 2D | Bloquear salidas y marcar plano sin escala |
-| **B43** · Bandeja de pendientes | **Construida en rama (lote 2)** | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
-| **B44** · Buscar mesa | **A medias en rama (lote 2)**: el invitado ve su mesa en su enlace y la puerta la busca por nombre. Sin buscador público | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
+| **B43** · Bandeja de pendientes | **En `main`, dormida** (#489) | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
+| **B44** · Buscar mesa | **A medias, en `main` y dormida** (#489): el invitado ve su mesa en su enlace y la puerta la busca por nombre. Sin buscador público | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
 | **B45** · Excel de invitados | Sin construir | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
-| **B46** · Asignar silla | **Construida en rama (lote 2)** | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
+| **B46** · Asignar silla | **En `main`, dormida** (#489) | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
 | **B47** · Plano desde hoja | Sin construir | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
 | **B48** · Plano desde texto | Sin construir | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
 | **B49** · Papel y QR | Tiene base | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
 | **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
 | **B51** · Check-in | En construcción con E2 | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
-| **B52** · Cartel de entrada | **A medias en rama (lote 2)**: A4, en el idioma del Studio. Faltan A3 y las dos lenguas juntas | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
+| **B52** · Cartel de entrada | **A medias, en `main` y dormida** (#489): A4, en el idioma del Studio. Faltan A3 y las dos lenguas juntas | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
 | **B53** · Plano en pantalla | Tiene base | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
 | **B63** · Ruta a la mesa | Sin construir | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
 

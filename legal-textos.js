@@ -106,7 +106,7 @@ const GUARDA=[
   {n:['food-studio.reserva.*','rubik.reservations.*','food-studio.entrada.*'],t:['Tu reserva y tu entrada','Your booking and ticket'],d:SIEMPRE},
   {n:['food-studio.espera.*'],t:['Tu sitio en la lista de espera','Your place on the waiting list'],d:SIEMPRE},
   {n:['rs-customer-session'],t:['Que has entrado en tu cuenta','That you are signed in'],d:CIERRA},
-  {n:['club-qr*'],t:['El alta en el club, para no repetirla','Joining the club, so it is not repeated'],d:SIEMPRE},
+  {n:['club-qr*'],t:['El alta en el club y tu tarjeta de sellos','Joining the club and your stamp card'],d:SIEMPRE},
   {n:['fs-puerta:*'],t:['La llave de la puerta de un evento, para el equipo','The key to an event’s door, for staff'],d:SIEMPRE},
   {n:['fs-invitacion:*','fs-inv-*','configurador:*','fiesta-*'],t:['Tu respuesta a una invitación o el menú de tu fiesta','Your reply to an invitation or your party menu'],d:SIEMPRE},
   {n:['accion:*','accion-*','momentos-conserva:*'],t:['Tu participación en un juego o un sorteo','Your entry in a game or draw'],d:SIEMPRE},

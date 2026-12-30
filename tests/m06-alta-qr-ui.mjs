@@ -120,6 +120,7 @@ try{
       assert.match(join.requestId,/^[0-9a-f-]{36}$/);
       assert.equal((await members()).at(-1).comms_consent,false);assert.deepEqual(errors,[]);
     });
+    await ok(`encendido ${label} · sin tarjeta de sellos en el local no se ofrece ninguna`,async()=>{await page.waitForTimeout(200);assert.equal(await page.getByRole('link',{name:'Ver mi tarjeta de sellos'}).count(),0)});
     await page.getByRole('button',{name:'Seguir'}).click();await page.waitForURL(/opinion\.html/,{timeout:10000});
     await page.goBack();
     await ok(`encendido ${label} · «Seguir» lleva al destino y el salto no queda en el historial`,async()=>assert.ok(!/q\.html/.test(page.url()),page.url()));
@@ -149,6 +150,16 @@ try{
       assert.equal(await page.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('club-qr-peticion')).length),0);
       assert.deepEqual(errors,[]);
     });
+    await ctx.close();
+  }
+  /* C38 · con la tarjeta de sellos del local puesta */
+  {
+    const {ctx,page,errors}=await open({viewport:{width:320,height:640}});
+    await page.route('**/api/quotes',(route,q)=>JSON.parse(q.postData()).action==='sellos-status'?route.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,enabled:true,ready:true,socios:true})}):route.fallback());
+    await scan(page);await form(page).waitFor();await page.getByLabel('Nombre o apodo').fill('Hugo');await page.getByRole('button',{name:'Unirme'}).click();
+    const link=page.getByRole('link',{name:'Ver mi tarjeta de sellos'});await link.waitFor();
+    await ok('C38 · al unirse, el socio puede abrir su tarjeta de sellos; el botón cabe a 320 px y llega a 44',async()=>{assert.equal(await link.getAttribute('href'),'./cuenta.html?r='+R);assert.ok((await link.boundingBox()).height>=44);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);assert.deepEqual(errors,[])});
+    if(process.env.FOTOS)await page.screenshot({path:process.env.FOTOS+'/alta.png'});
     await ctx.close();
   }
   {

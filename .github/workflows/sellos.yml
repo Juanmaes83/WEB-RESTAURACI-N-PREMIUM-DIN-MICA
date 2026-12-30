@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'sellos*.mjs'
+      - 'socio-qr.mjs'
+      - 'club-join-qr.mjs'
       - 'studio-sellos.mjs'
       - 'studio-juegos.mjs'
       - 'sellos-ensayo.html'
@@ -18,7 +20,9 @@ on:
       - 'commerce/sellos.mjs'
       - 'server/sellos.mjs'
       - 'supabase/candidates/club_borrado.sql'
+      - 'supabase/candidates/club_qr_visits.sql'
       - 'tests/sellos*.mjs'
+      - 'tests/socios-qr.mjs'
       - '.github/workflows/sellos.yml'
   workflow_dispatch:
 
@@ -43,8 +47,9 @@ jobs:
       matrix:
         include:
           - {parte: cuentas-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: sellos, pruebas: ''}
-          - {parte: cliente-y-local, maquina: ubuntu-24.04, motor: chromium, archivo: sellos-e2e, pruebas: cliente local dormida}
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: sellos-e2e, pruebas: cliente local dormida}
+          - {parte: socios-del-qr, maquina: ubuntu-24.04, motor: chromium, archivo: socios-qr, pruebas: ''}
+          - {parte: cliente-y-local, maquina: ubuntu-24.04, motor: chromium, archivo: sellos-e2e, pruebas: cliente local socio dormida}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: sellos-e2e, pruebas: cliente local socio dormida}
     name: sellos (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
@@ -59,7 +64,7 @@ jobs:
         with:
           node-version: 22
       - name: Caché de los navegadores de Playwright
-        if: matrix.archivo != 'sellos'
+        if: matrix.archivo == 'sellos-e2e'
         uses: actions/cache@v4
         with:
           path: |
@@ -71,7 +76,7 @@ jobs:
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
       - name: Instalar el navegador
-        if: matrix.archivo != 'sellos'
+        if: matrix.archivo == 'sellos-e2e'
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
           npx playwright install ${{ matrix.motor }}
