@@ -33,15 +33,15 @@ Después mira las PR abiertas y dile a Juan en diez líneas cómo está todo.
 
 | Orden | Pieza | PR, rama y versión | Qué falta |
 |---|---|---|---|
-| 1 | **Acciones**, 20 fichas | #456 `clientes/acciones-integracion` `31bdf33a` | Todo en verde y fusionar dormida. **Autorizado** |
-| 2 | **Juegos con tu carta** | #473 `clientes/experiencias` `b00c1271` | Igual, detrás de la 456. **Autorizado** |
-| 3 | **E1, un evento, un enlace** | #478 `clientes/evento-un-enlace` `d7da9007` | Igual, detrás de la 473. **Autorizado** |
+| 1 | **Acciones**, 20 fichas | #456 `clientes/acciones-integracion` `faf611a5` | Todo en verde y fusionar dormida. **Autorizado** |
+| 2 | **Juegos con tu carta** | #473 `clientes/experiencias` `13eefabe` | Igual, detrás de la 456. **Autorizado** |
+| 3 | **E1, un evento, un enlace** | #478 `clientes/evento-un-enlace` `e477e279` | Igual, detrás de la 473. **Autorizado** |
 | 4 | **C9, pedir desde la mesa** | `mesa/pedir-y-pagar`, sin PR | Con visto bueno visual. Traer lo nuevo, PR en borrador, verde y fusión dormida |
 | 5 | **EX13 y Memory Maker** | #474 `experiencias/ex13-portada` `60c464eb` | **Auditada: APTO PARA INTEGRACIÓN.** Falta el visto bueno visual de Juan. Se integra detrás de la 473 |
 | 6 | **Bodas** | #475 `e5bc0ba7`, #476 `24b915dd`, #477 `eabc6d6c`, #479 `06e70736` | **Sin auditar.** 475 y 476 parten del diseño antiguo de E1; 477 y 479, del taller E1. Hay dos versiones de «programa» (475 y 477): elegir una, no duplicar |
 | 7 | **Segunda parte de Codex** | #464, #466, #467, #469, #470 y #471 (EX06, EX08 a EX12) | Revisadas. Se conectan a club, fotos, recuerdos, celebraciones y eventos |
 
-A las 13:46 UTC las tres primeras acababan de empezar sus comprobaciones, sin ningún rojo. En la 456 falló una prueba en Safari de Mac: allí se llega a los botones con Alt+Tab. Está arreglado en las tres ramas.
+A las 14:00 UTC las tres primeras vuelven a empezar sus comprobaciones. En la 456 falló dos veces una prueba en Safari de Mac: allí se llega a los botones con Alt+Tab. El primer arreglo no llegaba a aplicarse; el segundo está en las tres ramas, comprobado en Chromium. **Falta verlo pasar en Safari: mira primero «acciones (motor-de-safari-1)».**
 
 Las PR #425 a #447 van dentro de la 456. Las de los juegos EX01 a EX05 y EX07 (#457, #458, #460, #461, #463 y #465) van dentro de la 473. No se tocan ni se rehacen.
 
