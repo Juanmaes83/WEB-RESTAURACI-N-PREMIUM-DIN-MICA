@@ -5,11 +5,14 @@
    · El enlace es el de la web, limpio: sin mesa, sin campaña y sin nada de quien comparte.
    DORMIDO: solo se descarga si la publicación dice compartir:true, o desde el Studio (COMPARTIR_PLATO_TEST). Ver docs/COMPARTIR-UN-PLATO.md */
 import {normalize,font,palette} from './marca-datos.mjs';
+/* las medidas, el corte de palabras y la entrega son los de Memory Maker. El dibujo es de aquí: sabe de platos recortados */
+import {FORMATOS,parte as corta} from './labs/memory-maker/calculo.mjs';
+import {comparte,descarga,nombreArchivo,puedeCompartir} from './labs/memory-maker/entrega.mjs';
 const D=document,I=window.RestaurantIdiomas,C=()=>window.RestaurantStudioConfig,t=(s,v)=>I.t(s,v);
 I.add({'Compartir':'Share','Compartir este plato':'Share this dish','Historia':'Story','Mensaje':'Message','Descargar':'Download','Forma de la imagen':'Image shape','Compartir imagen':'Share image','Descargar imagen':'Download image','Copiar enlace':'Copy link','Enlace copiado':'Link copied',
   'No se ha podido copiar. El enlace es: {url}':'It could not be copied. The link is: {url}','Preparando la imagen…':'Preparing the image…','Imagen descargada':'Image downloaded','No se ha podido preparar la imagen. Puedes copiar el enlace.':'The image could not be prepared. You can copy the link.',
   'No se ha podido compartir. Prueba a descargarla.':'It could not be shared. Try downloading it.','La foto no se ha podido usar: sale sin ella.':'The photo could not be used, so the image goes without it.','Cerrar':'Close','Imagen orientativa':'Illustrative image','{plato}, en {local}':'{plato}, at {local}','Imagen para compartir: {texto}':'Image to share: {texto}'});
-export const FORMAS=Object.freeze({historia:Object.freeze({w:1080,h:1920,foto:1090,pie:290}),mensaje:Object.freeze({w:1080,h:1350,foto:800,pie:76})});
+export const FORMAS=Object.freeze({historia:Object.freeze({w:FORMATOS.historia.w,h:FORMATOS.historia.h,foto:1090,pie:290}),mensaje:Object.freeze({w:FORMATOS.mensaje.w,h:FORMATOS.mensaje.h,foto:800,pie:76})});
 const texto=v=>String(v??'').replace(/\s+/g,' ').trim(),lienzo=(w,h)=>Object.assign(D.createElement('canvas'),{width:w,height:h});
 
 /* ───────── el plato que se está viendo: lo mismo que enseña la ficha, en su idioma ───────── */
@@ -37,8 +40,7 @@ async function foto(src){
 }
 const letras=new Map();
 async function letra(f){if(f.file&&!letras.has(f.family)){const l=new FontFace(f.family,`url("${f.file}")`,{weight:String(f.weight),sizeAdjust:f.size+'%'});letras.set(f.family,l.load().then(()=>D.fonts.add(l)).catch(()=>{}))}await letras.get(f.family)}
-/* parte por palabras; si una sola no cabe, por letras */
-function parte(x,s,max){const L=[];let l='';for(const w of s.split(' ')){const q=l?l+' '+w:w;if(x.measureText(q).width<=max){l=q;continue}if(l)L.push(l);l='';for(const c of w){if(l&&x.measureText(l+c).width>max){L.push(l);l=''}l+=c}}if(l)L.push(l);return L}
+const parte=(x,s,max)=>corta(s,max,q=>x.measureText(q).width);
 function cabe(x,s,css,desde,min,filas,max){for(let k=desde;;k-=4){x.font=css(k);const L=parte(x,s,max);if(L.length<=filas||k<=min){if(L.length>filas){let z=L[filas-1];while(z&&x.measureText(z+'…').width>max)z=z.slice(0,-1);L.length=filas;L[filas-1]=z.trimEnd()+'…'}return {k,L}}}}
 export async function dibuja(p,forma='historia',dir=direccion()){
   const F=FORMAS[forma],f=font(p.marca.font),g=palette(p.marca,'oscuro'),c=lienzo(F.w,F.h),x=c.getContext('2d',{alpha:false}),M=84,max=F.w-M*2,sans=(k,w=500)=>`${w} ${k}px system-ui,-apple-system,"Segoe UI",sans-serif`;
@@ -60,7 +62,7 @@ export async function dibuja(p,forma='historia',dir=direccion()){
   const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('imagen')),'image/jpeg',.92));c.width=c.height=0;
   return {blob,w:F.w,h:F.h,sinFoto:sin&&!!p.src,medida:{y,fin,hueco,filas:n.L.length,letra:n.k}};
 }
-const nombre=(p,forma)=>[p.local,p.nombre,forma].map(s=>texto(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)).filter(Boolean).join('-')+'.jpg';
+const nombre=(p,forma)=>nombreArchivo(p.local,p.nombre,forma);
 
 /* ───────── la ventana ───────── */
 const CSS=`.cpl-abre{font:600 16px/1 system-ui,sans-serif;min-height:48px;padding:0 20px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
@@ -80,17 +82,16 @@ export function abre(vuelve){
   const h=pon('h2','',t('Compartir este plato')),marco=pon('div','cpl-vista'),di=pon('p','cpl-di');h.id='cpl-t';d.setAttribute('aria-labelledby','cpl-t');di.setAttribute('role','status');const dice=s=>{di.textContent=s};
   const cierra=()=>d.close(),cab=pon('div','cpl-cab'),x=boton('cpl-x','×',cierra);x.setAttribute('aria-label',t('Cerrar'));cab.append(h,x);
   const formas=pon('div','cpl-formas');formas.setAttribute('role','group');formas.setAttribute('aria-label',t('Forma de la imagen'));for(const [k,s] of [['historia','Historia'],['mensaje','Mensaje']]){const b=boton('',t(s),()=>elige(k));b.dataset.forma=k;formas.append(b)}
-  const puede=f=>{try{return !!navigator.share&&navigator.canShare?.({files:[f]})===true}catch{return false}};
-  const baja=()=>{if(!lista)return;const a=pon('a'),u=URL.createObjectURL(lista);a.href=u;a.download=lista.name;D.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);dice(t('Imagen descargada'))};
+  const baja=()=>{if(!lista)return;descarga(lista);dice(t('Imagen descargada'))};
   /* la imagen ya está hecha cuando se toca: Safari solo deja compartir justo después del toque */
-  const manda=async()=>{if(!lista)return;if(!puede(lista))return baja();try{await navigator.share({files:[lista],text:frase+'\n'+url})}catch(e){if(e?.name!=='AbortError')dice(t('No se ha podido compartir. Prueba a descargarla.'))}};
+  const manda=async()=>{if(!lista)return;if(!puedeCompartir(lista))return baja();if(await comparte(lista,frase+'\n'+url)==='fallo')dice(t('No se ha podido compartir. Prueba a descargarla.'))};
   const copia=async()=>{try{await navigator.clipboard.writeText(url);dice(t('Enlace copiado'))}catch{dice(t('No se ha podido copiar. El enlace es: {url}',{url}))}};
   const si=boton('cpl-si',t('Compartir imagen'),manda),mas=pon('div','cpl-mas'),bj=boton('',t('Descargar'),baja),cp=boton('',t('Copiar enlace'),copia);si.dataset.cpl='compartir';bj.dataset.cpl='bajar';cp.dataset.cpl='copiar';mas.append(bj,cp);
   async function elige(k){
     forma=k;for(const b of formas.children)b.setAttribute('aria-pressed',String(b.dataset.forma===k));lista=null;si.disabled=bj.disabled=true;d.dataset.estado='haciendo';dice(t('Preparando la imagen…'));
     try{if(!hechas.has(k))hechas.set(k,dibuja(p,k));const r=await hechas.get(k);if(forma!==k||ventana!==d)return;
       lista=new File([r.blob],nombre(p,k),{type:'image/jpeg'});URL.revokeObjectURL(vista);vista=URL.createObjectURL(r.blob);const i=pon('img');i.alt=t('Imagen para compartir: {texto}',{texto:frase});i.src=vista;marco.replaceChildren(i);
-      const s=puede(lista);si.textContent=t(s?'Compartir imagen':'Descargar imagen');bj.hidden=!s;si.disabled=bj.disabled=false;d.dataset.estado='lista';dice(r.sinFoto?t('La foto no se ha podido usar: sale sin ella.'):'');
+      const s=puedeCompartir(lista);si.textContent=t(s?'Compartir imagen':'Descargar imagen');bj.hidden=!s;si.disabled=bj.disabled=false;d.dataset.estado='lista';dice(r.sinFoto?t('La foto no se ha podido usar: sale sin ella.'):'');
     }catch(e){console.error('[compartir]',e);hechas.delete(k);if(forma!==k||ventana!==d)return;d.dataset.estado='fallo';dice(t('No se ha podido preparar la imagen. Puedes copiar el enlace.'))}
   }
   /* Escape cierra esta ventana y no la ficha de debajo, que escucha en el documento */

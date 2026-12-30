@@ -14,7 +14,9 @@ export const JUEGOS=Object.freeze([
   ['detective','EX07','El ingrediente secreto','Tres pistas para descubrir qué lleva un plato.',1,Infinity,0],
   ['menu-oraculo','EX02','Tu menú sorpresa','Tres montones, tres cartas y sale tu menú.',3,Infinity,3],
   ['menu-numero','EX03','Tu número es tu menú','Tres cifras cualesquiera deciden qué comes.',3,Infinity,3],
-  ['menu-cuadrado','EX04','Diez menús en un cuadrado','Dieciséis platos. Cada línea es un menú.',16,Infinity,4]
+  ['menu-cuadrado','EX04','Diez menús en un cuadrado','Dieciséis platos. Cada línea es un menú.',16,Infinity,4],
+  /* no usa la carta: usa la marca. Sin el nombre del local no hay portada, y nunca se inventa */
+  ['portada','EX13','La portada de tu noche','Pon una foto de tu mesa y llévate vuestra portada.',0,Infinity,0]
 ].map(([id,ex,nombre,frase,min,tope,grupos])=>Object.freeze({id,ex,nombre,frase,min,tope,grupos})));
 export const PARES=Object.freeze([['salty','sweet'],['hot','cold'],['light','rich']].map(Object.freeze));
 export const CASOS=Object.freeze([['ajo','Ajo'],['limon','Limón'],['azafran','Azafrán'],['tomate','Tomate'],['aceite','Aceite de oliva'],['chocolate','Chocolate']].map(Object.freeze));
@@ -28,6 +30,7 @@ export function ajustes(raw){
     prediccion:txt(s.prediccion),caso:{caso:CASOS.some(([k])=>k===c.caso)?c.caso:'',dishId:txt(c.dishId),confirmado:c.confirmado===true},
     grupos:[0,1,2,3].map(i=>txt((Array.isArray(s.grupos)?s.grupos:[])[i],80))};
 }
+export const nombreLocal=config=>txt(config?.brand?.name||config?.brand?.logoText,60);
 /* las categorías de la carta, en su orden */
 export const categorias=config=>[...new Set((config?.dishes||[]).filter(d=>d?.id&&d.enabled!==false).map(d=>txt(d.category,80)).filter(Boolean))];
 
@@ -53,6 +56,7 @@ export function revisa(config,opts){
   const a=ajustes(config?.modules?.experiencias),{menu,apartados}=platos(config,opts),por=new Map(menu.map(d=>[d.id,d])),de=g=>menu.filter(d=>g&&d.categoria===g),etiquetados=menu.filter(d=>d.tags.length===3).length;
   const falta=j=>{
     if(menu.length<j.min)return 'platos';
+    if(j.id==='portada')return nombreLocal(config)?'':'nombre';
     if(j.id==='numero'&&!por.has(a.prediccion))return 'plato';
     if(j.id==='ideal'&&etiquetados<6)return 'etiquetas';
     if(j.id==='detective')return !a.caso.caso||!por.has(a.caso.dishId)?'caso':a.caso.confirmado?'':'confirmar';
@@ -64,7 +68,7 @@ export function revisa(config,opts){
 
 /* solo lo que necesita ESE juego; al azar entre toda la carta cuando no cabe entera, para que no salgan siempre los mismos */
 export function opciones(id,r,{lang='es',brand='',azar=Math.random}={}){
-  const j=JUEGOS.find(x=>x.id===id);if(!j)return null;
+  const j=JUEGOS.find(x=>x.id===id);if(!j)return null;if(id==='portada')return {lang,brand,marca:r.marca||null};
   const mezcla=l=>{const m=[...l];for(let i=m.length-1;i>0;i--){const k=Math.floor(azar()*(i+1));[m[i],m[k]]=[m[k],m[i]]}return m},o={lang,brand,menu:r.menu};
   if(Number.isFinite(j.tope)&&o.menu.length>j.tope)o.menu=mezcla(o.menu).slice(0,j.tope);
   if(id==='numero')o.prediccion=r.ajustes.prediccion;
