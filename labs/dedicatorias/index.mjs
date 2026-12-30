@@ -4,6 +4,9 @@ import {carta} from '../comun/conexion.mjs';
 export function mount(host,options={}){
  const book=draft(),dish=carta(options.menu,0).find(d=>d.id===options.dishId);
  let message='',preview=false;
+ const cleared=[];
+ const canSave=options.allowDownload===true;
+ const canBook=options.allowBook===true&&!!options.ref?.id&&typeof options.onAction==='function';
  const close=escena(host,options,'EX11',new URL('./style.css',import.meta.url),({main,draw,t,button,result})=>{
    node(main,'h1',preview?t('Para ti','For you'):t('Una dedicatoria','A dedication'));
    const canvas=node(main,'canvas');
@@ -21,6 +24,7 @@ export function mount(host,options={}){
    paint();
    if(preview){
      node(main,'p',message,'message');
+     sharing({main,canvas,message,button,t,options,canSave,canBook});
      button(main,t('Editar','Edit'),()=>{preview=false;draw()});
      if(dish)result([dish]);
      return;
@@ -29,7 +33,7 @@ export function mount(host,options={}){
    input.placeholder=t('Escribe aquí tu mensaje','Type your message');
    input.setAttribute('aria-label',input.placeholder);
    input.maxLength=180;input.value=message;
-   const update=()=>{show.disabled=!message.trim()&&!book.strokes.length;undo.disabled=!book.strokes.length};
+   const update=()=>{show.disabled=!message.trim()&&!book.strokes.length;undo.disabled=!book.strokes.length&&!cleared.length};
    input.oninput=()=>{message=input.value;update()};
    let active=null;
    const pos=e=>point(e.clientX,e.clientY,canvas.getBoundingClientRect());
@@ -44,11 +48,83 @@ export function mount(host,options={}){
      segment(stroke.at(-1),p);stroke.push(p);
    };
    canvas.onlostpointercapture=e=>{if(active===e.pointerId)active=null};
-   const undo=button(main,t('Deshacer','Undo'),()=>{active=null;book.undo();paint();update()});
-   button(main,t('Borrar','Clear'),()=>{active=null;book.clear();message=input.value='';paint();update()});
+   const undo=button(main,t('Deshacer','Undo'),()=>{
+     active=null;
+     if(book.strokes.length)book.undo();
+     else if(cleared.length){
+       const previous=cleared.pop();
+       book.strokes.push(...previous.strokes);
+       message=input.value=previous.message;
+     }
+     paint();update();
+   });
+   button(main,t('Borrar','Clear'),()=>{
+     active=null;
+     if(message||book.strokes.length)cleared.push({message,strokes:book.strokes.slice()});
+     book.clear();message=input.value='';paint();update();
+   });
    const show=button(main,t('Vista previa','Preview'),()=>{preview=true;draw()},'primary');
    update();
-   node(main,'p',t('Solo en esta pantalla. No se guarda ni se envía.','Only on this screen. Nothing is saved or sent.'));
+   node(main,'p',canBook?t('En la vista previa puedes dar permiso para compartir la imagen con el libro.','In preview you can agree to share the image with the guestbook.'):
+     canSave?t('Puedes guardar la imagen en tu dispositivo.','You can save the image on your device.'):t('Solo en esta pantalla. No se guarda ni se envía.','Only on this screen. Nothing is saved or sent.'));
  });
- return ()=>{message='';book.clear();close()};
+ return ()=>{message='';cleared.length=0;book.clear();close()};
+}
+
+// El lienzo de exportación es independiente del editor y solo contiene datos locales.
+function png(canvas,message,brand){
+ const out=document.createElement('canvas');
+ out.width=960;
+ const ctx=out.getContext('2d');
+ const font='36px serif';
+ ctx.font=font;
+ const lines=[];
+ for(const paragraph of message.split('\n')){
+   let line='';
+   for(const c of paragraph){
+     if(ctx.measureText(line+c).width>850){lines.push(line);line=''}
+     line+=c;
+   }
+   lines.push(line);
+ }
+ out.height=640+lines.length*50;
+ ctx.fillStyle='#ffedd5';ctx.fillRect(0,0,out.width,out.height);
+ ctx.drawImage(canvas,30,30);
+ ctx.fillStyle='#64243c';ctx.font=font;ctx.textAlign='center';
+ lines.forEach((s,i)=>ctx.fillText(s,480,525+i*50,860));
+ ctx.font='bold 30px sans-serif';ctx.fillText(brand||'',480,out.height-48,860);
+ return new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(Error('PNG')),'image/png'));
+}
+
+function sharing({main,canvas,message,button,t,options,canSave,canBook}){
+ const status=node(main,'p');status.role='status';
+ if(canSave)button(main,t('Guardar imagen','Save image'),async()=>{
+   try{
+     const blob=await png(canvas,message,options.brand);
+     if(!main.isConnected)return;
+     const link=document.createElement('a');
+     link.href=URL.createObjectURL(blob);link.download='dedicatoria.png';
+     link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+   }catch{status.textContent=t('No se pudo guardar la imagen.','Could not save image.')}
+ });
+ if(!canBook)return;
+ const label=node(main,'label');
+ const consent=node(label,'input');consent.type='checkbox';consent.checked=false;
+ node(label,'span',t('Autorizo compartir esta imagen con el libro de celebraciones.','I agree to share this image with the celebration book.'));
+ const send=button(main,t('Dejarla en el libro','Add to guestbook'),async()=>{
+   if(!consent.checked||send.disabled)return;
+   send.disabled=consent.disabled=true;
+   status.textContent='';
+   try{
+     const image=await png(canvas,message,options.brand);
+     if(!main.isConnected||!consent.checked)return;
+     await options.onAction({experience:'EX11',action:'libro',ids:[],ref:options.ref,image});
+     status.textContent=t('Solicitud recibida.','Request received.');
+   }catch{
+     status.textContent=t('No se pudo compartir. Puedes volver a intentarlo.','Could not share. Please try again.');
+     send.disabled=consent.disabled=false;
+   }
+ },'primary');
+ send.disabled=true;
+ consent.onchange=()=>{send.disabled=!consent.checked};
 }
