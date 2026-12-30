@@ -16,6 +16,7 @@ on:
       - 'commerce/menu-ocr.mjs'
       - 'class36-cellar-model.js'
       - 'vendor/zxing/**'
+      - 'vendor/tesseract/**'
       - 'tests/bodega-movil*.mjs'
       - 'tests/fixtures/bodega-ficticia.xlsx'
       - 'tests/support/ean13.mjs'
@@ -75,7 +76,8 @@ jobs:
       - name: Instalar el navegador
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
-          npx playwright install --with-deps ${{ matrix.motor }}
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
       - name: Reglas, servidor y catálogo (sin red)
         run: node tests/bodega-movil.mjs
       - name: Catálogo guardado · no se pregunta dos veces (Postgres)

@@ -50,7 +50,7 @@ try{
     await page.route('**/api/quotes',async route=>{
       const b=JSON.parse(route.request().postData());
       /* los juegos de la espera (lote E) preguntan si están despiertos; aquí, dormidos */
-      if(b.action==='sala-status')return route.fulfill({json:{ok:true,enabled:false}});posts++;
+      if(b.action==='sala-status'||b.action==='marca-status')return route.fulfill({json:{ok:true,enabled:false}});posts++;
       assert.equal(b.restaurantId,R);assert.equal(b.code,C);
       if(b.action==='table')return route.fulfill({status:200,contentType:'application/json',
         body:JSON.stringify({ok:true,label:'Mesa 1',calls:Object.entries(calls).map(([kind,c])=>({kind,status:c.status,waitingSeconds:c.wait}))})});
@@ -90,7 +90,7 @@ try{
     const ctx=await browser.newContext({viewport:{width:390,height:800}});const page=await ctx.newPage();
     const errs=[];page.on('pageerror',e=>errs.push(e.message));
     const sent=[];
-    await page.route('**/api/quotes',async route=>{sent.push(JSON.parse(route.request().postData()));
+    await page.route('**/api/quotes',async route=>{const b=JSON.parse(route.request().postData());/* la marca del local (C17) pregunta si está despierta; aquí, dormida */if(b.action==='marca-status')return route.fulfill({json:{ok:true,enabled:false}});sent.push(b);
       await route.fulfill({status:404,contentType:'application/json',body:JSON.stringify({status:404,ok:false,reason:'qr'})})});
     await page.route('**/?restaurantSite=**',route=>route.fulfill({status:200,contentType:'text/html',body:'<p>carta</p>'}));
     await page.goto(`${BASE}/mesa.html?r=${R}&c=${C}`);

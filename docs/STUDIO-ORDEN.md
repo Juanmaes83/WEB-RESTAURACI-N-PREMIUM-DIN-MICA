@@ -46,7 +46,9 @@ Una pestaña nueva que nadie coloque sale en **«Sin colocar»**, y la prueba de
 - **Quién ve qué** (punto 6 del plan) espera a un cambio en la base de datos. Está explicado en «Fase 2». El servidor sigue mandando igual que hoy.
 - Los efectos **no se ordenan por tipo de local**: el tipo no está guardado de forma fiable. Cada uno dice para quién va bien.
 
-## Fase 2 · juntar (C23, 29/12, dormida con el mismo `STUDIO_ORDEN_TEST`)
+## Fase 2 · juntar (C23, 29/12, fusionada en #423 y dormida con el mismo `STUDIO_ORDEN_TEST`)
+
+Comprobado después de fusionar: Producción publicada, sin errores y sin ningún módulo encendido.
 
 - **Cada parte, sola.** «Traer tu carta», «Alérgenos», «Para montar», «Tu tienda» y «La entrada» ya no salen al fondo de «Pedido» o de «Reservas». Se tapa lo demás; no se mueve ni se borra nada. Si una parte no tiene ficha para ese local, se queda donde estaba, a la vista.
 - **Nada se pierde a medias.** La prueba teclea en cada pestaña de cada grupo, se va a otras dos y vuelve. Al hacerla salió un fallo de la fase 1: al volver a «Alérgenos», lo escrito se borraba. Arreglado.
@@ -61,7 +63,7 @@ Una pestaña nueva que nadie coloque sale en **«Sin colocar»**, y la prueba de
 ## Lo que sigue pendiente
 
 - Entrada del equipo al Studio de ordenador (ver arriba): cambio en la base, con permiso de Juan.
-- Fase 3: dentro de cada sección la letra sigue siendo pequeña.
+- La letra pequeña de dentro se arregló en la fase 3 ([`STUDIO-LEGIBLE.md`](STUDIO-LEGIBLE.md)) y los textos, en la fase 4 ([`STUDIO-PALABRAS.md`](STUDIO-PALABRAS.md)).
 
 ## Ficheros
 

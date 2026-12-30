@@ -2,8 +2,8 @@
    POST /api/quotes {restaurantId, action:'site'} → {projectId, version, snapshot, media:{ref:urlFirmada}}.
    Solo la última versión publicada (site_publication); las fotos del bucket privado se sirven con URLs firmadas
    de 1 hora y solo si pertenecen a ese restaurante. */
-import {moduleOn} from './encendido.mjs';
 import {accesosEnabled} from './accesos.mjs';
+import {moduleOn} from './encendido.mjs';
 import {groups} from '../kitchen-review.mjs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
@@ -38,13 +38,25 @@ export function storageSigner({url,secretKey,fetchImpl=globalThis.fetch,bucket='
 }
 
 export function siteService({rpc,sign=async()=>({}),reviews}){
-  return {async site(restaurantId){
+  return {
+    /* C31 · solo la lista de agotados de la última publicación: ni la carta entera, ni fotos, ni nada interno */
+    async agotados(restaurantId){
+      if(!UUID.test(String(restaurantId||'')))return {status:422,ok:false,reason:'restaurant'};
+      const p=await rpc('site_publication',{p_restaurant:restaurantId});
+      if(!p?.snapshot)return {status:404,ok:false,reason:'unpublished'};
+      const l=projectModel.toRuntime(p.snapshot).config?.modules?.order?.unavailable;
+      return {status:200,ok:true,version:p.version,agotados:(Array.isArray(l)?l:[]).filter(x=>typeof x==='string'&&x.length<=160).slice(0,600)};
+    },
+    async site(restaurantId){
     if(!UUID.test(String(restaurantId||'')))return {status:422,ok:false,reason:'restaurant'};
     const p=await rpc('site_publication',{p_restaurant:restaurantId});
     if(!p?.snapshot)return {status:404,ok:false,reason:'unpublished'};
     const config=projectModel.toRuntime(p.snapshot).config||{};
     const media=await sign(mediaRefs(config,p.projectId)).catch(()=>({}));
     const result={status:200,ok:true,projectId:p.projectId,version:p.version,snapshot:sinInternos(p.snapshot),media};   /* existencias y lotes son de la casa */
+    if(moduleOn('MARCA_TEST',restaurantId))result.marca=true;
+    if(moduleOn('COMPARTIR_PLATO_TEST',restaurantId))result.compartir=true;
+    if(moduleOn('CARTA_REACCIONA_TEST',restaurantId))result.reacciona=true;
     if(accesosEnabled(process.env,restaurantId))result.accesos=true;   /* la web no pregunta nada más si está dormido */
     if((reviews??moduleOn('RESTAURANT_KITCHEN_REVIEW_TEST',restaurantId))&&UUID.test(p.projectId)&&Number.isSafeInteger(p.version)&&p.version>0){
       result.kitchen=[];

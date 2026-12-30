@@ -49,11 +49,11 @@ Pedidos, reservas y sala: lo de cada servicio. A todo el ancho. La vista previa 
 | Nombre nuevo | Hoy | Clave | Lleva dentro (módulo) |
 |---|---|---|---|
 | Pedidos y cobros | Pedidos y cobros | `negocio-pedidos` | Bandeja de pedidos; Cobros; Repetir el último pedido (`M09_TEST`); Parejas de productos con tu TPV (`TPV_PAREJAS_TEST`); Envío al TPV (`TPV_ENVIO_TEST`) |
-| Reservas · «Libro» | Reservas y espera | `negocio-reservas` | Libro de reservas (`RESERVATIONS_BOOK_TEST`); Reservas desde la web (`RESERVAS_PUBLICAS_TEST`); Lista de espera (`WAITLIST_TEST`) |
+| Reservas · «Libro» | Reservas y espera | `negocio-reservas` | Libro de reservas (`RESERVATIONS_BOOK_TEST`); Reservas desde la web (`RESERVAS_PUBLICAS_TEST`), con el recordatorio (`RECORDATORIO_TEST`); Lista de espera (`WAITLIST_TEST`) |
 | Reservas · «Plano y horarios» | Reservas | `reservations` | Zonas, mesas y tiempos |
 | Reservas · «La entrada» | Reservas, al final | `reservations, una parte` | La entrada de la reserva (`ENTRADA_CUERDA_TEST`) |
 | Sala | Mesa y sala | `negocio-mesa` | QR de cada mesa y sus avisos (`RESTAURANT_QR_TEST`); Pantalla del local y juegos para la espera (`SALA_TEST`) |
-| Fiestas | Fiestas | `negocio-fiestas` | Libro de la celebración y presupuesto (`CELEBRACIONES_TEST`) |
+| Fiestas | Fiestas | `negocio-fiestas` | Invitación en un enlace, libro de la celebración y presupuesto (`CELEBRACIONES_TEST`) |
 | Turnos y averías | Turnos | `operations` | — |
 
 ### Clientes
@@ -62,7 +62,8 @@ Quién viene, qué escribe y cómo vuelve. A todo el ancho. La vista previa se a
 
 | Nombre nuevo | Hoy | Clave | Lleva dentro (módulo) |
 |---|---|---|---|
-| Clientes, puntos y sellos | Clientes y club | `negocio-clientes` | Carné del club (`CARNE_TEST`); Alta en el club con el QR (`CLUB_ALTA_QR_TEST`); Clientes que repiten (`CLUB_REPEAT_TEST`); Volver a invitar (`REACTIVATION_TEST`); Tarjeta de sellos (`SELLOS_TEST`) |
+| Clientes, puntos y sellos | Clientes y club | `negocio-clientes` | Carné del club (`CARNE_TEST`); Alta en el club con el QR (`CLUB_ALTA_QR_TEST`); Clientes que repiten (`CLUB_REPEAT_TEST`); Volver a invitar (`REACTIVATION_TEST`); Tarjeta de sellos (`SELLOS_TEST`); Juegos del club: ruleta, rasca y gana y sorteo (`JUEGOS_TEST`) |
+| Cupones | — (nueva, C25) | `cupones` | Cupones (`CUPONES_TEST`) |
 | Mensajes y opiniones · «Mensajes» | Mensajes y opiniones | `negocio-mensajes` | Mensajes; Caritas en la opinión (`M07_TEST`); Probar respuestas automáticas (`ATENCION_RESPUESTAS_TEST`); Conseguir más reseñas |
 | Mensajes y opiniones · «Contestar reseñas» | Reseñas | `reviews` | — |
 | Vídeos para tus redes · «Con tus fotos» (dentro de «Publicar en redes» si el local la tiene) | Vídeo de tus platos | `video-platos` | Vídeo de tus platos (`VIDEO_PLATOS_TEST`) |
@@ -140,7 +141,7 @@ Publicar, copias, equipo y plan.
 
 | Nombre nuevo | Hoy | Clave | Lleva dentro (módulo) |
 |---|---|---|---|
-| Publicar y copias | Proyecto | `project` | Mis restaurantes, publicar y ver la publicada; Deshacer, rehacer e historial; Descargar, traer y restaurar una copia; Letra legible en todo el Studio (`STUDIO_LEGIBLE_TEST`) |
+| Publicar y copias | Proyecto | `project` | Mis restaurantes, publicar y ver la publicada; Deshacer, rehacer e historial; Descargar, traer y restaurar una copia; Letra legible en todo el Studio (`STUDIO_LEGIBLE_TEST`); Textos claros en español e inglés (`STUDIO_PALABRAS_TEST`) |
 | Equipo y plan | Equipo y plan | `negocio-equipo` | Equipo y permisos (`EQUIPO_TEST`); Plan del restaurante |
 | Empezar desde un ejemplo | Galería | `gallery` | — |
 | Lo próximo | Servicios | `services` | — |
@@ -152,9 +153,9 @@ El orden nuevo no toca ninguna.
 
 | Grupo | Desde dónde se abren | Páginas |
 |---|---|---|
-| Las que ve tu cliente | Tu web, un QR o un mensaje | `index.html`, `reservar.html`, `espera.html`, `cuenta.html`, `q.html`, `mesa.html`, `opinion.html`, `sumiller.html`, `tu-fiesta.html`, `configurador.html`, `seguimiento.html`, `mientras-esperas.html`, `libro.html` |
+| Las que ve tu cliente | Tu web, un QR o un mensaje | `index.html`, `reservar.html`, `espera.html`, `cuenta.html`, `q.html`, `mesa.html`, `opinion.html`, `sumiller.html`, `tu-fiesta.html`, `configurador.html`, `seguimiento.html`, `mientras-esperas.html`, `libro.html`, `invitacion.html`, `accion.html` |
 | Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html` |
-| Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html` |
+| Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html` |
 | Catálogos de portadas y escenas | Su contenido está en Portadas de cine y en Escenas de tu casa | `heroes-wow.html`, `heroes-wow-lote2.html`, `heroes-wow-lote3.html`, `heroes-wow-lote4.html`, `heroes-wow-lote5.html`, `heroes-wow-lote6.html`, `momentos-antojo.html`, `momentos-cena.html`, `momentos-horas.html`, `momentos-mantel.html`, `momentos-oficio.html`, `momentos-vista.html`, `momentos-volver.html` |
 | Las de Food Studio | Herramientas comerciales y nuestras pruebas | `home-comercial.html`, `visita.html`, `prepago.html`, `reservas.html` |
 
@@ -215,11 +216,11 @@ Cada una va dormida, con pruebas y con capturas de antes y después. La siguient
 |---|---|---|
 | 0 · C22 · **hecha** | La foto de antes: el censo y la prueba que lo compara | Se pasa dos veces y sale igual |
 | 1 · C22 · **hecha y fusionada, dormida (#421)** | Orden y nombres: zonas, Inicio, galería de efectos, imágenes, estado, fuera el cursor de adorno | Las 59 a 3 pulsaciones o menos, el censo cuadra y no hay jerga en menús ni títulos |
-| 2 · C23 (hecha y dormida el 29/12, menos «quién ve qué»: necesita un cambio en la base) | Las seis parejas y las piezas de «Pedido», con pestañas. Quién ve qué, según su permiso. Día a día y Clientes a todo el ancho. En «Vinos», un paso claro al móvil para escanear botellas | No se pierde nada a medias al cambiar de pestaña |
-| 3 · C16 | Letra legible. Prototipo en `studio/legible`: de 6.421 textos pequeños a 66 | Cero por debajo de 12 px y de 4,5 de contraste |
-| 4 · C24 | Textos por dentro: ayudas, avisos, botones y las 80 casillas sin etiqueta | Alguien de fuera lo entiende sin preguntar |
-| 5 · C17 y C19 | Tu marca en todas partes y manual A4 | Se distinguen tres locales sin leer el nombre |
-| 6 · C18 | Habilidad propia con todas las reglas y prueba automática | Una pieza sin zona, con jerga o con letra pequeña no pasa |
+| 2 · C23 (fusionada y dormida el 29/12, #423, menos «quién ve qué»: necesita un cambio en la base) | Las seis parejas y las piezas de «Pedido», con pestañas. Quién ve qué, según su permiso. Día a día y Clientes a todo el ancho. En «Vinos», un paso claro al móvil para escanear botellas | No se pierde nada a medias al cambiar de pestaña |
+| 3 · C16 · **aprobada por Juan, fusionada y dormida (29/12, #424)** | Letra legible: ni un texto por debajo de 12 px (eran 5.661). Ver [`STUDIO-LEGIBLE.md`](STUDIO-LEGIBLE.md) | Cero por debajo de 12 px y de 4,5 de contraste |
+| 4 · C24 · **aprobada por Juan, fusionada y dormida (29/12, #433)**. Ver [`STUDIO-PALABRAS.md`](STUDIO-PALABRAS.md) | Textos por dentro: ayudas, avisos, botones y las 80 casillas sin etiqueta | Alguien de fuera lo entiende sin preguntar |
+| 5 · C17 y C19 · **aprobada por Juan y dormida (29/12)**. Ver [`TU-MARCA.md`](TU-MARCA.md) | Tu marca en todas partes y manual A4 | Se distinguen tres locales sin leer el nombre |
+| 6 · C18 · **hecha (29/12)**. Ver [`REGLAS-DE-LA-CASA.md`](REGLAS-DE-LA-CASA.md) | Habilidad propia con todas las reglas y prueba automática | Una pieza sin zona, con jerga o con letra pequeña no pasa |
 
 ## Publicar en redes (C26, pedido por Juan el 29/12)
 

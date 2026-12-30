@@ -80,13 +80,15 @@ figcaption{margin-top:2mm;font-weight:700;font-size:12pt;line-height:1.25;text-a
   .page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;break-after:page;page-break-after:always}
   .page:last-child{break-after:auto;page-break-after:auto}
 }`;
-export function sheetHtml(items,{title='QR de mesa · hoja A4',date=''}={}){
+/* C17 · con la marca despierta (marca-studio.mjs), cada QR lleva el nombre del local en su letra y una raya de su color. El código sigue en negro sobre blanco: así lo leen todos los teléfonos */
+const brandCss=b=>b?`${b.face||''}.marca{margin:0 0 1.5mm;width:100%;padding-bottom:1mm;border-bottom:.9mm solid ${b.accent};font-family:${b.stack};font-weight:${b.weight};font-size:12pt;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-print-color-adjust:exact;print-color-adjust:exact}.code{width:38mm;height:38mm}figcaption{margin-top:1mm}`:'';
+export function sheetHtml(items,{title='QR de mesa · hoja A4',date='',brand=null}={}){
   const pages=[];for(let i=0;i<items.length;i+=SHEET_PER_PAGE)pages.push(items.slice(i,i+SHEET_PER_PAGE));
   const n=items.length;
-  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${SHEET_CSS}</style></head><body>`
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${SHEET_CSS}${brandCss(brand)}</style></head><body>`
     +`<header class="bar"><p><strong>${n} ${n===1?'mesa':'mesas'}</strong>${date?` · ${esc(date)}`:''}. Imprime en A4 al 100 % (tamaño real), sin «ajustar a la página». `
     +`Cada QR lleva la dirección fija de su mesa: cambiar el destino desde Studio no obliga a reimprimir.</p><button type="button" onclick="print()">Imprimir</button></header>`
-    +pages.map(p=>`<section class="page"><div class="grid">${p.map(i=>`<figure class="qr" data-qr-code="${esc(i.code)}"><div class="code">${i.svg}</div><figcaption>${esc(i.label)}</figcaption></figure>`).join('')}</div></section>`).join('')
+    +pages.map(p=>`<section class="page"><div class="grid">${p.map(i=>`<figure class="qr" data-qr-code="${esc(i.code)}">${brand?`<p class="marca">${esc(brand.name)}</p>`:''}<div class="code">${i.svg}</div><figcaption>${esc(i.label)}</figcaption></figure>`).join('')}</div></section>`).join('')
     +`</body></html>`;
 }
 /* M07 · «opiniones por cada 100 escaneos» (dormida salvo M07_TEST, nunca en Producción). Cruza los escaneos de 30 días de los QR
@@ -223,7 +225,8 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
     const sheet=codes.length?h('button',{type:'button',class:'rs-bill__ghost','data-qr-sheet':''},`Hoja A4 para imprimir (${codes.length} ${codes.length===1?'mesa':'mesas'})`):null;
     if(sheet)sheet.onclick=async()=>{
       try{const qr=await loadQr();
-        const html=sheetHtml(sheetItems(qr,codes,{origin,projectId}),{date:new Date(now()).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})});
+        let brand=null;const m=window.RestaurantMarca?.brand?.();if(m?.name)try{const M=await import('./marca-datos.mjs'),f=M.font(m.font);brand={name:m.name,accent:m.accent,stack:f.stack,weight:f.weight,face:M.face(f,origin+'/')}}catch{}
+        const html=sheetHtml(sheetItems(qr,codes,{origin,projectId}),{brand,date:new Date(now()).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})});
         if(sheetUrl)URL.revokeObjectURL(sheetUrl);
         sheetUrl=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
         sheetSlot.replaceChildren(h('a',{href:sheetUrl,target:'_blank',class:'rs-bill__ghost','data-qr-sheet-link':''},'Abrir la hoja A4'));

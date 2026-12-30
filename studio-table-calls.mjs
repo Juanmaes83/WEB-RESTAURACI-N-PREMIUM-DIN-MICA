@@ -71,10 +71,10 @@ export function mount(panel,{request,projectId,now=()=>Date.now(),poll=POLL,doc=
       h('thead',{},h('tr',{},h('th',{},'Hoy'),h('th',{},'Avisos atendidos'),h('th',{},'Respuesta (mediana)'))),
       h('tbody',{},...sum.byKind.map(k=>h('tr',{'data-kind':k.kind},h('td',{},KIND[k.kind]),h('td',{},String(k.count)),h('td',{},fmt(k.median)))),
         ...sum.byTable.map(t=>h('tr',{'data-table':t.code},h('td',{},t.label),h('td',{},String(t.count)),h('td',{},fmt(t.median))))));
-    box.replaceChildren(h('h3',{id:'rs-calls-title'},'Avisos de mesa'),
+    box.replaceChildren(...[h('h3',{id:'rs-calls-title'},'Avisos de mesa'),
       h('p',{class:'rs-bill__lead'},'Cuando un cliente pulsa en su móvil, el aviso aparece aquí una sola vez. Márcalo «En camino» al ir y «Atendido» al llegar.'),
       open.length?list:h('p',{},'No hay avisos abiertos.'),table,
-      sum.reminded?h('p',{class:'rs-bill__live'},`${sum.reminded} ${sum.reminded===1?'aviso tuvo':'avisos tuvieron'} que reiterarse hoy.`):null,live);
+      sum.reminded?h('p',{class:'rs-bill__live'},`${sum.reminded} ${sum.reminded===1?'aviso tuvo':'avisos tuvieron'} que reiterarse hoy.`):null,live].filter(Boolean));
     if(!doc.hidden)timer=setTimeout(render,poll);
   }
   doc.addEventListener?.('visibilitychange',()=>{if(!doc.hidden)render()});

@@ -1,0 +1,83 @@
+name: Carta que reacciona
+
+# C31 (30/12/2026): agotado sin recargar y plato de recambio. Dormida salvo CARTA_REACCIONA_TEST. Ver docs/CARTA-QUE-REACCIONA.md.
+# Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'carta-reacciona*.mjs'
+      - 'dos-idiomas.js'
+      - 'class32-order*.js'
+      - 'server/site.mjs'
+      - 'class4-runtime-guard.js'
+      - 'project-model.js'
+      - 'server/encendido.mjs'
+      - 'server/commerce-http.mjs'
+      - 'tests/carta-reacciona-e2e.mjs'
+      - '.github/workflows/carta-reacciona.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  carta-reacciona:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: chrome, maquina: ubuntu-24.04, motor: chromium}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit}
+    name: carta-reacciona (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        run: |
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Carta que reacciona · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/carta-reacciona
+        run: node --import ./tests/support/local-resources.mjs tests/carta-reacciona-e2e.mjs
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carta-reacciona-${{ matrix.parte }}
+          path: tests/screenshots/carta-reacciona/
+          retention-days: 7
+          if-no-files-found: ignore

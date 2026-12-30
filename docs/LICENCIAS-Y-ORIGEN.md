@@ -9,7 +9,7 @@
 | GSAP: base, ScrollTrigger, Observer y Flip | 3.13.0 | **«Standard No Charge» de GSAP. No es MIT** | `vendor/gsap/` | En casa desde el 29/12. Archivos oficiales, sin tocar y con su aviso. **Leer el punto siguiente** |
 | zxing-wasm, el lector de códigos de barras | 3.1.9 | MIT. Por dentro, zxing-cpp, Apache-2.0 | `vendor/zxing/` | Con su `LICENSE` |
 | qrcode-generator, de Kazuhiko Arase | 1.4.4 | MIT | `vendor/qrcode-generator.js` | El aviso va en el archivo |
-| tesseract.js, el lector de textos en fotos | 7.0.0 | Apache-2.0 | **Fuera:** cdn.jsdelivr.net | Solo se descarga en el Studio, al elegir una foto. La foto no sale del aparato. Es lo único de jsDelivr que queda |
+| tesseract.js, el lector de textos en fotos | 7.0.0 | Apache-2.0. El idioma español, MIT según su paquete | `vendor/tesseract/` | En casa desde el 30/12, con su `LICENSE`. Solo se descarga en el Studio, al elegir una foto. La foto no sale del aparato. A jsDelivr ya no se le pide nada |
 
 ### GSAP: gratis, con un límite que toca de cerca a un Studio
 Leída el 29/12/2026 en https://gsap.com/standard-license (en vigor desde el 30/04/2025).
@@ -41,7 +41,7 @@ Regla de la casa (REA + SCULPT): se entiende y se rehace propio. Sin licencia, n
 
 Doce familias de Google Fonts, todas con licencia **SIL OFL**, comprobada el 29/12 en `google/fonts`: Playfair Display, Anton, Caveat, Caveat Brush, DM Sans, Italiana, Archivo, Dela Gothic One, Shippori Mincho, Zen Kaku Gothic New, Instrument Sans y Barlow Condensed.
 
-Solo Playfair Display está en casa (`assets/fuentes/`, con su licencia). **Las demás se piden a Google**, que recibe la dirección IP de cada visitante. Es un tema de privacidad que falta decidir: ver `PRIVACIDAD-04.md`.
+En casa, en `assets/fuentes/` y cada una con su licencia: Playfair Display y, desde el 29/12, Italiana, DM Serif Display, Fraunces, Bebas Neue y Caveat (bajadas de los paquetes npm de Fontsource, para «Tu marca»). DM Serif Display, Fraunces y Bebas Neue son nuevas y también son SIL OFL. **La web sigue pidiendo las demás a Google**, que recibe la dirección IP de cada visitante. Es un tema de privacidad que falta decidir: ver `PRIVACIDAD-04.md`.
 
 ## Imágenes, vídeo y sonido
 
@@ -60,4 +60,4 @@ La auditoría de ese día pedía un exportador fiable. **Ya lo era desde el 28/1
 1. Preguntar por el límite de la licencia de GSAP. Juan.
 2. Confirmar o cambiar las fotos de ejemplo de LÚMINA. Juan decide.
 3. Letras de Google: servirlas desde casa o avisar en la política de privacidad.
-4. tesseract.js desde casa, cuando se encienda el lector de cartas.
+4. ~~tesseract.js desde casa.~~ Hecho el 30/12.

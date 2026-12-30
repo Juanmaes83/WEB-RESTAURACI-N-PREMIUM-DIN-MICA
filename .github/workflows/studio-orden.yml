@@ -11,6 +11,13 @@ on:
       - 'accesos-*.js'
       - 'dos-idiomas.js'
       - 'app-v4.js'
+      - 'app-*.js'
+      - 'class*.js'
+      - 'motion-*.js'
+      - 'entrada-cuerda-web.js'
+      - 'restaurant-*.js'
+      - 'review-replies.js'
+      - 'styles*.css'
       - 'index.html'
       - 'class4-runtime-guard.js'
       - 'server/encendido.mjs'
@@ -18,6 +25,7 @@ on:
       - 'assets/platform/studio-orden/**'
       - 'docs/STUDIO-CENSO-29-12.json'
       - 'tests/studio-orden-e2e.mjs'
+      - 'tests/support/reglas.mjs'
       - '.github/workflows/studio-orden.yml'
   workflow_dispatch:
 

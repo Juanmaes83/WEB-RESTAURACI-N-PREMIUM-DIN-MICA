@@ -23,7 +23,7 @@
   function stateCopy(){return api().snapshot();}
   function ensureIntelligenceState(){return;}
   function openSeoSection(label,path=''){
-    const target=[...panel.querySelectorAll('.seo-card')].find(card=>card.querySelector('summary')?.textContent.includes(label));
+    const target=[...panel.querySelectorAll('.seo-card')].find(card=>{const s=card.querySelector('summary');return (window.RestaurantStudioPalabras?.original(s)??s?.textContent)?.includes(label)});
     if(target){target.open=true;target.scrollIntoView({behavior:'smooth',block:'start'});}
     if(path)setTimeout(()=>panel.querySelector(`[data-seo-path="${path}"]`)?.focus(),120);
   }

@@ -13,6 +13,7 @@ export const EN={
 'Sello puesto.':'Stamp added.','Premio entregado. ¡Que aproveche!':'Reward handed over. Enjoy!'};
 const h=(tag,a={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(a)){if(v==null||v===false)continue;if(k.startsWith('on'))n[k]=v;else n.setAttribute(k,v===true?'':v)}for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);return n};
 const script=(src,name)=>window[name]||globalThis[name]?Promise.resolve():new Promise((ok,no)=>{const s=h('script',{src:new URL(src,import.meta.url).href});s.onload=ok;s.onerror=()=>{s.remove();no(new Error(name))};document.head.append(s)});
+export {h,script};   /* los usa también juegos.mjs */
 export const idiomas=()=>script('./dos-idiomas.js','RestaurantIdiomas').then(()=>{const I=window.RestaurantIdiomas;I.add(CUENTA);I.add(EN);style();return I});
 const CSS=`.cv-idioma .idiomas{margin:0 0 18px}.cv-idioma .idiomas button{border-color:#8d8678;color:#f4efe6}.cv-idioma .idiomas button[aria-pressed=true]{background:#f4efe6;color:#080807}
 .se{margin:6px 0 8px}.se p{margin:0}.se-mesa{position:relative;border-radius:14px;overflow:hidden;background:#1a0f08 url(./assets/momentos/mesa.webp) center/cover;padding:7% 6%;isolation:isolate}.se-mesa::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 90% at 30% 20%,#0000 30%,#0009 100%)}

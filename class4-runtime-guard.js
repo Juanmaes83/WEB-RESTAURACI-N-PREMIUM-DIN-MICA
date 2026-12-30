@@ -762,6 +762,56 @@ window.RestaurantLocal=Object.freeze({id(){
     document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadAccesosStudio()},true);
   }
 
+  /* Tu marca en todas partes (C17 y C19, 29/12): la letra del local y botones que se leen en su web, y en Studio › Marca, cómo salen sus páginas y el manual en A4. DORMIDO:
+     en la web solo se descarga si la publicación dice que está encendido; en el Studio pregunta al abrirlo (MARCA_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/TU-MARCA.md */
+  let marcaPromise=null;
+  const loadMarcaStudio=()=>marcaPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'marca-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import('./marca-studio.mjs');
+  })().catch(()=>{marcaPromise=null});
+  if(window.parent===window){
+    document.addEventListener('restaurant:config-applied',()=>{if(root.dataset.marca==='on'&&root.dataset.restaurantId)import('./marca-web.mjs').catch(()=>{})});
+    document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadMarcaStudio()},true);
+  }
+
+  /* Compartir un plato (C11, 30/12): un botón en la ficha hace una imagen para historias o WhatsApp, en el móvil del cliente. DORMIDO: en la web solo se descarga si la publicación
+     dice compartir:true y al abrir una ficha; con el Studio pregunta al abrirlo (COMPARTIR_PLATO_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/COMPARTIR-UN-PLATO.md */
+  let compartirPromise=null,compartirOn=false;
+  const loadCompartir=()=>compartirPromise??=(async()=>{
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import('./compartir-plato.mjs');
+  })().catch(e=>{compartirPromise=null;console.error('[progressive] compartir',e)});
+  if(window.parent===window){
+    for(const e of ['restaurant:dish-detail-open','restaurant:product-detail-open'])window.addEventListener(e,()=>{if(compartirOn||(root.dataset.compartir==='on'&&root.dataset.restaurantId))loadCompartir()});
+    document.addEventListener('click',e=>{
+      if(!e.target.closest?.('.studio-open')||compartirOn||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+      fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'compartir-status'})})
+        .then(r=>r.ok?r.json():{}).then(d=>{compartirOn=d.ok===true&&d.enabled===true}).catch(()=>{});
+    },true);
+  }
+
+  /* La carta que reacciona (C31, 30/12): lo que se acaba deja de pedirse sin recargar, y la ficha ofrece otro plato. DORMIDA: en la web solo se descarga si la publicación
+     dice reacciona:true y el Pedido está montado; con el Studio pregunta al abrirlo (CARTA_REACCIONA_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/CARTA-QUE-REACCIONA.md */
+  let reaccionaPromise=null,reaccionaAsk=false;
+  const loadReacciona=studio=>reaccionaPromise=(reaccionaPromise||Promise.resolve()).then(async()=>{
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import('./carta-reacciona.mjs');if(studio)await import('./carta-reacciona-studio.mjs');
+  }).catch(e=>{reaccionaPromise=null;console.error('[progressive] carta que reacciona',e)});
+  if(window.parent===window){
+    const enWeb=()=>{if(!reaccionaPromise&&root.dataset.reacciona==='on'&&root.dataset.restaurantId)loadReacciona(false)};
+    window.addEventListener('restaurant:order-ready',e=>{if(e.detail?.mounted)enWeb()});if(window.RestaurantOrder?.state?.().mounted)enWeb();
+    document.addEventListener('click',e=>{
+      if(!e.target.closest?.('.studio-open')||reaccionaAsk||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+      reaccionaAsk=true;
+      fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'reacciona-status'})})
+        .then(r=>r.ok?r.json():{}).then(d=>{if(d.ok===true&&d.enabled===true)loadReacciona(true);else if(d.ok!==true)reaccionaAsk=false}).catch(()=>{reaccionaAsk=false});
+    },true);
+  }
+
   /* El Studio por zonas (C22, 29/12). DORMIDO: pregunta al abrir el Studio (STUDIO_ORDEN_TEST; en Producción, solo por la lista) y necesita ACCESOS, que es quien
      separa Pedidos, Reservas y Clientes. Si ya se vio encendido aquí, el menú de antes no asoma mientras llega. En localhost no se pregunta. Ver docs/STUDIO-ORDEN.md */
   let studioOrdenPromise=null,studioOrdenAsk=null;
@@ -799,6 +849,55 @@ window.RestaurantLocal=Object.freeze({id(){
       b.id='abrir-studio';b.type='button';name();new MutationObserver(name).observe(root,{attributes:true,attributeFilter:['data-locale','lang']});b.addEventListener('click',()=>document.querySelector('.studio-open')?.click());document.head.append(s);document.body.append(b);
     })();
   }
+
+  /* Studio legible (C16, 29/12): una sola escala de letra, un gris que se lee y controles de 44 px en todo el Studio. DORMIDO: pregunta al abrir el Studio o la ventana de entrar
+     (STUDIO_LEGIBLE_TEST, nunca en Producción sin la lista). En localhost no se pregunta. La web del local no cambia. Ver docs/STUDIO-LEGIBLE.md */
+  let studioLegiblePromise=null;
+  const loadStudioLegible=()=>studioLegiblePromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'studio-legible-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok===true&&d.enabled===true)await script('studio-legible.js','studioLegibleRuntime');
+  })().catch(()=>{studioLegiblePromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioLegible()},true);
+  /* Studio en claro (C24, 29/12): lo que se lee dentro, en palabras de restaurante y en los dos idiomas. Solo cambia lo que se ve, nunca lo que se guarda. DORMIDO: pregunta al abrir el Studio
+     (STUDIO_PALABRAS_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/STUDIO-PALABRAS.md */
+  let studioPalabrasPromise=null;
+  const loadStudioPalabras=()=>studioPalabrasPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'studio-palabras-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true&&d.textos==='claros'))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await script('studio-palabras-datos.js','studioPalabrasDataRuntime');await script('studio-palabras.js','studioPalabrasRuntime');
+  })().catch(()=>{studioPalabrasPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioPalabras()},true);
+  /* Traducción pendiente (C13, 30/12): en «Español e inglés», lo que ha cambiado en español y no tiene su inglés al día. DORMIDO: pregunta al abrir el Studio
+     (TRADUCCIONES_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/TRADUCCION-PENDIENTE.md */
+  let traduccionesPromise=null;
+  const loadTraducciones=()=>traduccionesPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'traducciones-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await script('studio-traducciones.js','traduccionesRuntime');
+  })().catch(()=>{traduccionesPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadTraducciones()},true);
+  /* Cupones (C25, 30/12): la pantalla para crear códigos de descuento. DORMIDA: pregunta al abrir el Studio (CUPONES_TEST, nunca en Producción sin la lista).
+     El cálculo ya estaba (commerce/promotions.mjs). En localhost no se pregunta. Ver docs/CUPONES.md */
+  let cuponesPromise=null;
+  const loadCupones=()=>cuponesPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'cupones-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import(new URL('./studio-cupones.mjs',document.baseURI).href);
+  })().catch(()=>{cuponesPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadCupones()},true);
+  /* la ventana de entrar sale antes que el Studio */
+  if(new URLSearchParams(location.search).get('cloud')==='1'){loadStudioLegible();loadStudioPalabras()}
 
   /* La Entrada y La Cuerda de la Casa (28/12, lote B). DORMIDO: nada se descarga hasta que hay una reserva hecha aquí, la cuerda
      está elegida en Recuerdos o se abre el Studio, y solo si entrada-status responde encendido (ENTRADA_CUERDA_TEST, nunca en

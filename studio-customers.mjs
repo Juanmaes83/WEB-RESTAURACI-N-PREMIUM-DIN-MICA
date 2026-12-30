@@ -64,5 +64,9 @@ export function mount(panel,{token,projectId,fetchImpl=fetch}){
   /* C5 · tarjeta de sellos: dormida salvo SELLOS_TEST; sin ella no se carga nada más. La primera respuesta sin permiso quita el panel entero */
   fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:projectId,action:'sellos-status'})}).then(r=>r.json()).then(async j=>{
     if(j?.enabled===true&&'ready' in j&&box.isConnected)await (await import('./studio-sellos.mjs')).mount(box,{call,before:live});
+  }).catch(()=>0)
+  /* C6 · juegos del club: dormidos salvo JUEGOS_TEST. Van detrás porque usan el lector de la tarjeta de sellos si está */
+  .then(()=>fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:projectId,action:'juegos-status'})})).then(r=>r.json()).then(async j=>{
+    if(j?.enabled===true&&'ready' in j&&box.isConnected)await (await import('./studio-juegos.mjs')).mount(box,{call,before:live});
   }).catch(()=>0);
 }

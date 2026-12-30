@@ -46,7 +46,8 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
       - run: |
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          timeout 150 npx playwright install-deps chromium || echo "::warning::sin las tipografías extra del sistema"
       - run: QA_DIR=qa-fotos node tests/photo-editor-33-e2e.mjs
       - uses: actions/upload-artifact@v4
         if: always()

@@ -24,7 +24,10 @@ import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
 import {sellosService,sellosStatus} from './sellos.mjs';
+import {juegosService,juegosStatus} from './juegos.mjs';
+import {recordatorioService,recordatorioEnabled} from './recordatorio.mjs';
 import {accesos} from './accesos.mjs';
+import {marcaStatus} from './marca.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
@@ -134,7 +137,10 @@ export async function quotes(req,res){
     if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
     /* Todo conectado (29/12): qué servicios tiene listos este local. ACCESOS_TEST, nunca en Producción sin la lista */
     if(p.body.action==='accesos-status')return send(res,await accesos({rpc:p.rpc,restaurantId:p.body.restaurantId}));
+    /* C17 · la marca publicada del local, para que sus páginas se parezcan a su web. MARCA_TEST, nunca en Producción sin la lista */
+    if(p.body.action==='marca-status')return send(res,await marcaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     if(p.body.action==='sellos-status')return send(res,await sellosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
+    if(p.body.action==='juegos-status')return send(res,await juegosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
@@ -142,6 +148,10 @@ export async function quotes(req,res){
     if(p.body.action==='bodega-movil-status')return send(res,{status:200,ok:true,enabled:bodegaMovilEnabled(process.env,p.body.restaurantId)});
     /* C4 · la tienda con dirección limpia (?tienda=1) y la firma de cocina en el Studio normal: dormidas */
     if(p.body.action==='studio-orden-status'){const enabled=moduleOn('STUDIO_ORDEN_TEST',p.body.restaurantId);return send(res,{status:200,ok:true,enabled,menu:enabled?'zonas':'pestanas'})}
+    if(p.body.action==='studio-legible-status')return send(res,{status:200,ok:true,enabled:moduleOn('STUDIO_LEGIBLE_TEST',p.body.restaurantId)});
+    if(p.body.action==='traducciones-status')return send(res,{status:200,ok:true,enabled:moduleOn('TRADUCCIONES_TEST',p.body.restaurantId)});   /* C13: docs/TRADUCCION-PENDIENTE.md */
+    if(p.body.action==='cupones-status')return send(res,{status:200,ok:true,enabled:moduleOn('CUPONES_TEST',p.body.restaurantId)});   /* C25: docs/CUPONES.md */
+    if(p.body.action==='studio-palabras-status'){const enabled=moduleOn('STUDIO_PALABRAS_TEST',p.body.restaurantId);return send(res,{status:200,ok:true,enabled,textos:enabled?'claros':'de-siempre'})}
     if(p.body.action==='tienda-status')return send(res,{status:200,ok:true,enabled:moduleOn('TIENDA_TEST',p.body.restaurantId)});
     if(p.body.action==='cocina-status')return send(res,{status:200,ok:true,enabled:moduleOn('RESTAURANT_KITCHEN_REVIEW_TEST',p.body.restaurantId)});
     if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId)});
@@ -153,6 +163,9 @@ export async function quotes(req,res){
       return send(res,await serviceDemand({rpc:p.rpc,userResolver}).handle(p.body,{authorization:req.headers.authorization}));
     }
     if(p.body.action==='reservas-ensayo-status')return send(res,{status:200,ok:true,enabled:env('RESERVAS_ENSAYO_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    /* La carta que reacciona (C31): lo que se ha acabado en la última carta publicada. Dormida: CARTA_REACCIONA_TEST */
+    if(p.body.action==='reacciona-status')return send(res,{status:200,ok:true,enabled:moduleOn('CARTA_REACCIONA_TEST',p.body.restaurantId)});
+    if(p.body.action==='agotados')return send(res,moduleOn('CARTA_REACCIONA_TEST',p.body.restaurantId)?await siteService({rpc:p.rpc}).agotados(p.body.restaurantId):{status:404,ok:false,reason:'reacciona'});
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
     if(p.body.action==='qr-status'){
@@ -217,6 +230,8 @@ export async function quotes(req,res){
     if(p.body.action==='entrada-status')return send(res,{status:200,ok:true,enabled:entradaCuerdaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='taller-status')return send(res,{status:200,ok:true,enabled:tallerEnabled()});
     /* Publicar en redes (C26, 29/12): pestaña del Studio; dormida salvo PUBLICAR_REDES_TEST. No manda ni publica nada */
+    /* Compartir un plato (C11, 30/12): botón de la ficha; dormido salvo COMPARTIR_PLATO_TEST. La web pública lo sabe por la publicación */
+    if(p.body.action==='compartir-status')return send(res,{status:200,ok:true,enabled:moduleOn('COMPARTIR_PLATO_TEST',p.body.restaurantId)});
     if(p.body.action==='redes-status')return send(res,{status:200,ok:true,enabled:moduleOn('PUBLICAR_REDES_TEST',p.body.restaurantId)});
     if(p.body.action==='video-status')return send(res,{status:200,ok:true,enabled:videoPlatosEnabled(process.env,p.body.restaurantId)});
     if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'espera'});
@@ -227,6 +242,9 @@ export async function quotes(req,res){
       if(!entradaCuerdaEnabled(process.env,p.body.restaurantId)||!reservasPublicasEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'reservas'});
       return send(res,await reservasPublicasService({rpc:p.rpc}).ticket(p.body.restaurantId,p.body));
     }
+    /* C7 · el recordatorio de la reserva (30/12): dormido salvo RECORDATORIO_TEST. No envía nada; el cliente puede cancelar la suya */
+    if(p.body.action==='recordatorio-status')return send(res,{status:200,ok:true,enabled:recordatorioEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='reservaCancel')return send(res,await recordatorioService({rpc:p.rpc,restaurantId:p.body.restaurantId}).cancel(p.body));
     if(p.body.action==='reservaSlots')return send(res,await reservasPublicasService({rpc:p.rpc}).slots(p.body.restaurantId,p.body));
     if(p.body.action==='reservaBook')return send(res,await reservasPublicasService({rpc:p.rpc}).book(p.body.restaurantId,p.body));
     if(p.body.action==='reservaLookup')return send(res,await reservasPublicasService({rpc:p.rpc}).lookup(p.body.restaurantId,p.body));
@@ -321,11 +339,14 @@ export async function orders(req,res){
       if(b.action==='me-erase')return send(res,await c.erase(user,{confirm:b.confirm}));
       const stamps=()=>sellosService({rpc:p.rpc,restaurantId:b.restaurantId,secret:env('TRACKING_SECRET')});   /* C5: dormida salvo SELLOS_TEST */
       if(b.action==='me-sellos')return send(res,await stamps().mine(user));
+      const games=()=>juegosService({rpc:p.rpc,restaurantId:b.restaurantId,secret:env('TRACKING_SECRET')});   /* C6: dormido salvo JUEGOS_TEST */
+      if(b.action==='me-juegos')return send(res,b.event?await games().play(user,{event:b.event,accept:b.accept}):await games().mine(user));
       if(b.action==='customers'){
         if(!user)return send(res,{status:401,ok:false,reason:'session'});
         const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
         const actor={kind:'staff',userId:user.id,orgId:b.restaurantId,roles,mfaAt:user.aal==='aal2'?Date.now():null};
         if(b.sellos){const s=stamps(),op={leer:s.read,poner:s.stamp,canjear:s.redeem}[b.sellos];return send(res,op?await op(actor,b.code):{status:422,ok:false,reason:'sellos'})}
+        if(b.juegos){const g=games(),op={leer:()=>g.read(actor,b.code),entregar:()=>g.give(actor,b.code,b.ticket),ver:()=>g.report(actor,b.game),sortear:()=>g.draw(actor,b.game)}[b.juegos];return send(res,op?await op():{status:422,ok:false,reason:'juegos'})}
         if(b.club)return send(res,await c.club(actor));
         if(b.reactivation)return send(res,await c.reactivation(actor,{days:b.days}));
         return send(res,await c.staffSearch(actor,b.q,{full:b.full===true}));
@@ -441,6 +462,11 @@ export async function kitchen(req,res){
     if(p.body.action==='reservations-status')return send(res,{status:200,ok:true,enabled:reservationsBookEnabled(process.env,p.body.restaurantId)});
     /* M17 · ajustes de la reserva pública en el Studio (26/12): mismo interruptor, con sesión */
     if(p.body.action==='reservas-publicas-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled(process.env,p.body.restaurantId)});
+    /* C7 · el recordatorio en el Studio (30/12): solo el dueño, simulado, dormido salvo RECORDATORIO_TEST */
+    if(p.body.action==='recordatorio'||p.body.action==='recordatorio-guardar'){
+      const c=recordatorioService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+      return send(res,p.body.action==='recordatorio'?await c.panel(user):await c.save(user,p.body));
+    }
     /* Momentos · Pizarra en vivo (27/12): leer y escribir el menú de hoy, con sesión y rol; mismo interruptor */
     if(p.body.action==='pizarra-leer'||p.body.action==='pizarra-guardar'){
       if(!heroesEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'pizarra'});

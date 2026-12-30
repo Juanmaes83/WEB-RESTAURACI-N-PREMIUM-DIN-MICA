@@ -29,6 +29,21 @@ Los ids del TPV se traducen con una tabla por local (`mapping.products`, `mappin
 - **Importes en céntimos enteros.** `total` debe ser igual a la suma de las líneas.
 - Respuestas: `200` aceptado o duplicado idéntico; `409` mismo `eventId` con otro contenido (no se sobrescribe); `422` errores de validación; `401` firma no válida.
 
+## Si no contestamos: reintentar
+
+Un servidor puede tardar en despertar o cortarse. Nos pasó una vez, el 29/12/2026, en la primera llamada de una versión nueva. Por eso el TPV **debe reintentar**, y puede hacerlo sin miedo:
+
+| Qué recibe el TPV | Qué hace |
+|---|---|
+| `200` | Nada más. Está guardado, ahora o de antes (`duplicate`) |
+| Sin respuesta, `500`, `502`, `503` o `504` | **Repite el mismo aviso**, con el mismo `eventId` y el mismo cuerpo, al minuto y cada vez más espaciado |
+| `401`, `409`, `413` o `422` | No repite: hay algo que corregir. Lo enseña a una persona |
+
+- **No se duplica.** El restaurante, el TPV y el `eventId` son la clave única de la tabla. Aunque lleguen dos avisos iguales a la vez, se guarda uno.
+- **El `eventId` no cambia al reintentar.** Si el TPV pone uno nuevo, para nosotros es otra venta.
+
+**Qué se miró (30/12/2026, C12).** Vercel guarda un solo corte en siete días. Nuestro código carga en unos 50 ms en el equipo de pruebas (cuatro medidas, de 47 a 90) y no espera a nada al arrancar: ni base de datos ni archivos. No parece la causa, pero **la causa exacta no se conoce**: Vercel no da más detalle. Si se repite, se vuelve a mirar.
+
 ## Cierre y conciliación
 
 `reconcile(libro, cierreZ)` compara las ventas, devoluciones y número de tickets del cierre del TPV con el libro, y **cada diferencia queda identificada**:

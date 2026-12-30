@@ -14,14 +14,55 @@ on:
       - 'tests/support/acciones*.mjs'
       - 'commerce/access.mjs'
       - '.github/workflows/acciones.yml'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   acciones:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parte: base-y-dos-conexiones
+            motor: chromium
+            opciones: ''
+            pruebas: tests/acciones-modelo.mjs tests/acciones-cupon.mjs tests/acciones-redes.mjs tests/acciones-pg.mjs tests/acciones-ficha.mjs tests/acciones-qr.mjs tests/acciones-participar.mjs tests/acciones-entradas.mjs tests/acciones-sorteo.mjs tests/acciones-premios.mjs tests/acciones-jurado.mjs tests/acciones-fotos.mjs tests/acciones-informe.mjs tests/acciones-referidos.mjs tests/acciones-juego.mjs tests/acciones-fuentes.mjs tests/acciones-mensajes.mjs tests/acciones-publicaciones.mjs tests/acciones-atencion.mjs tests/acciones-parada.mjs tests/acciones-concurrencia.mjs
+          - parte: chrome-1
+            motor: chromium
+            opciones: ''
+            pruebas: tests/acciones-ficha-ui.mjs tests/acciones-participar-ui.mjs tests/acciones-entradas-ui.mjs tests/acciones-sorteo-ui.mjs tests/acciones-premios-ui.mjs
+          - parte: chrome-2
+            motor: chromium
+            opciones: ''
+            pruebas: tests/acciones-jurado-ui.mjs tests/acciones-fotos-ui.mjs tests/acciones-informe-ui.mjs tests/acciones-referidos-ui.mjs tests/acciones-juego-ui.mjs
+          - parte: chrome-3
+            motor: chromium
+            opciones: ''
+            pruebas: tests/acciones-fuentes-ui.mjs tests/acciones-mensajes-ui.mjs tests/acciones-publicaciones-ui.mjs tests/acciones-atencion-ui.mjs tests/acciones-parada-ui.mjs
+          - parte: motor-de-safari-1
+            motor: webkit
+            opciones: ''
+            pruebas: tests/acciones-ficha-ui.mjs tests/acciones-participar-ui.mjs tests/acciones-entradas-ui.mjs tests/acciones-sorteo-ui.mjs tests/acciones-premios-ui.mjs
+          - parte: motor-de-safari-2
+            motor: webkit
+            opciones: ''
+            pruebas: tests/acciones-jurado-ui.mjs tests/acciones-fotos-ui.mjs tests/acciones-informe-ui.mjs tests/acciones-referidos-ui.mjs tests/acciones-juego-ui.mjs
+          - parte: motor-de-safari-3
+            motor: webkit
+            opciones: ''
+            pruebas: tests/acciones-fuentes-ui.mjs tests/acciones-mensajes-ui.mjs tests/acciones-publicaciones-ui.mjs tests/acciones-atencion-ui.mjs tests/acciones-parada-ui.mjs
+          - parte: studio-y-bolsa
+            motor: chromium
+            opciones: '--import ./tests/support/local-resources.mjs'
+            pruebas: tests/acciones-e2e.mjs tests/acciones-bolsa.mjs
+    name: acciones (${{ matrix.parte }})
     env:
       FOTOS: qa-acciones
+      MOTOR: ${{ matrix.motor }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,63 +73,24 @@ jobs:
       - name: Preparar entorno desechable
         run: |
           mkdir -p "$FOTOS"
-          npm install --prefix "$RUNNER_TEMP/ar" --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3 pg@8
+          timeout 300 npm install --prefix "$RUNNER_TEMP/ar" --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3 pg@8
           ln -s "$RUNNER_TEMP/ar/node_modules" node_modules
           pg_config --bindir >> "$GITHUB_PATH"
-      - name: Contratos y PostgreSQL en memoria
+      - name: Navegador
+        if: matrix.parte != 'base-y-dos-conexiones'
         run: |
-          for test in modelo cupon redes pg ficha qr participar entradas sorteo premios jurado fotos informe referidos juego fuentes mensajes publicaciones atencion parada; do
-            node "tests/acciones-$test.mjs"
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          timeout 240 node_modules/.bin/playwright install ${{ matrix.motor }}
+          timeout 300 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin todas las bibliotecas del sistema"
+      - name: Pruebas
+        run: |
+          for prueba in ${{ matrix.pruebas }}; do
+            echo "== $prueba"
+            node ${{ matrix.opciones }} "$prueba"
           done
-      - name: Dos conexiones en PostgreSQL local
-        run: node tests/acciones-concurrencia.mjs
-      - name: Preparar motores
-        run: node_modules/.bin/playwright install --with-deps chromium webkit
-      - name: Ficha y participación en Chromium
-        run: |
-          node tests/acciones-ficha-ui.mjs
-          node tests/acciones-participar-ui.mjs
-          node tests/acciones-entradas-ui.mjs
-          node tests/acciones-sorteo-ui.mjs
-          node tests/acciones-premios-ui.mjs
-          node tests/acciones-jurado-ui.mjs
-          node tests/acciones-fotos-ui.mjs
-          node tests/acciones-informe-ui.mjs
-          node tests/acciones-referidos-ui.mjs
-          node tests/acciones-juego-ui.mjs
-          node tests/acciones-fuentes-ui.mjs
-          node tests/acciones-mensajes-ui.mjs
-          node tests/acciones-publicaciones-ui.mjs
-          node tests/acciones-atencion-ui.mjs
-          node tests/acciones-parada-ui.mjs
-      - name: Ficha y participación en WebKit
-        env:
-          MOTOR: webkit
-          FOTOS: qa-acciones/webkit
-        run: |
-          mkdir -p "$FOTOS"
-          node tests/acciones-ficha-ui.mjs
-          node tests/acciones-participar-ui.mjs
-          node tests/acciones-entradas-ui.mjs
-          node tests/acciones-sorteo-ui.mjs
-          node tests/acciones-premios-ui.mjs
-          node tests/acciones-jurado-ui.mjs
-          node tests/acciones-fotos-ui.mjs
-          node tests/acciones-informe-ui.mjs
-          node tests/acciones-referidos-ui.mjs
-          node tests/acciones-juego-ui.mjs
-          node tests/acciones-fuentes-ui.mjs
-          node tests/acciones-mensajes-ui.mjs
-          node tests/acciones-publicaciones-ui.mjs
-          node tests/acciones-atencion-ui.mjs
-          node tests/acciones-parada-ui.mjs
-      - name: Studio y bolsa
-        run: |
-          node --import ./tests/support/local-resources.mjs tests/acciones-e2e.mjs
-          node --import ./tests/support/local-resources.mjs tests/acciones-bolsa.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: acciones-ar20
+          name: acciones-${{ matrix.parte }}
           path: qa-acciones/
           retention-days: 7

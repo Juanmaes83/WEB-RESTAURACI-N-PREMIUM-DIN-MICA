@@ -47,7 +47,8 @@ jobs:
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save @electric-sql/pglite@0.6.3 playwright
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
+          timeout 150 npx playwright install-deps chromium || echo "::warning::sin las tipografías extra del sistema"
       - run: for f in espera.mjs studio-waitlist.mjs server/waitlist.mjs server/commerce-http.mjs; do node --check "$f"; done
       - name: C05 · candidata en Postgres (PGlite) y ruta POST /api/quotes
         run: node tests/c05-espera-pg.mjs

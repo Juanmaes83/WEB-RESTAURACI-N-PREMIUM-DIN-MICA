@@ -4,7 +4,7 @@
    · igual: se cuentan los mandos de cada sección con el menú de antes y con el nuevo. Tienen que ser los mismos, uno a uno.
    · juntar (fase 2): cada parte sale sola, nada se pierde a medias, «Día a día» y «Clientes» a todo el ancho, el contacto que no cuadra y el paso al móvil.
    · menu y movil: se llega, se vuelve, se busca, con teclado, en inglés, a 1440, 390 y 320 px. */
-import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {mkdir,readFile,readdir,access} from 'node:fs/promises';import {startServer} from './static-server.mjs';
+import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {mkdir,readFile,readdir,access} from 'node:fs/promises';import {startServer} from './static-server.mjs';import {pestanas} from './support/reglas.mjs';
 const require=createRequire(import.meta.url),pw=require('playwright'),D=require('../studio-orden-datos.js')||globalThis.RestaurantStudioOrdenDatos,DATOS=D.SECCIONES?D:globalThis.RestaurantStudioOrdenDatos;
 const MOTOR=process.env.MOTOR||'chromium',FOTOS=process.env.FOTOS||'',want=process.argv.slice(2),part=k=>!want.length||want.includes(k);if(FOTOS)await mkdir(FOTOS,{recursive:true});
 const {url,server}=await startServer(0),port=new URL(url).port,SAFARI=MOTOR==='webkit'||!!process.env.COMO_SAFARI,HOST=SAFARI?`http://localhost:${port}`:`http://pr.test:${port}`,root=new URL('../',import.meta.url);
@@ -36,8 +36,8 @@ if(part('contrato')){
   const censo=CENSO,duena=SECCIONES.filter(s=>!s.en).map(s=>s.panel);
   await ok('contrato · las 58 secciones del censo tienen un sitio, y solo uno',()=>{assert.equal(censo.length,58);assert.deepEqual(censo.filter(k=>!duena.includes(k)),[]);assert.deepEqual(duena.filter((k,i)=>duena.indexOf(k)!==i),[]);assert.equal(new Set(SECCIONES.map(s=>s.id)).size,SECCIONES.length)});
   await ok('contrato · toda pestaña que crea el código está colocada: si alguien añade una, esto lo dice',async()=>{
-    const F=(await readdir(root)).filter(f=>/\.(m?js|html)$/.test(f)&&!f.startsWith('studio-orden')),k=new Set();for(const f of F){const s=await readFile(new URL(f,root),'utf8');if(f==='index.html')for(const m of s.slice(s.indexOf('studio-nav'),s.indexOf('studio-scroll')).matchAll(/data-panel="([\w-]+)"/g))k.add(m[1]);else if(/studio-nav/.test(s))for(const m of s.matchAll(/(?:\bb|btn|tab|button|\w*Btn|\w*Button)\.dataset\.panel\s*=\s*['"]([\w-]+)['"]/g))k.add(m[1])}
-    assert.ok(k.size>=30,[...k].join());assert.deepEqual([...k].filter(x=>!duena.includes(x)),[])});
+    const A=new Map();for(const f of await readdir(root))if(/\.(m?js|html)$/.test(f))A.set(f,await readFile(new URL(f,root),'utf8'));const k=pestanas(A);
+    assert.ok(k.size>=30,[...k.keys()].join());assert.deepEqual([...k.keys()].filter(x=>!duena.includes(x)),[])});
   await ok('contrato · cada texto está en inglés, cada foto existe y cada atajo lleva a algún sitio',async()=>{
     const T=[...ZONAS.flatMap(z=>[z[1],z[2]]),...GRUPOS.flat(),...SECCIONES.flatMap(s=>[s.nombre,s.frase,s.tab,s.va]),...ENCARGOS.map(e=>e[0]),...DENTRO.map(d=>d[1])].filter(Boolean);assert.deepEqual([...new Set(T.filter(x=>!EN[x]))],[]);
     for(const s of SECCIONES)if(!s.ico)await access(new URL(`assets/platform/studio-orden/${s.foto||s.id}.webp`,root));const id=new Set([...SECCIONES.map(s=>s.id),...ZONAS.map(z=>z[0])]);assert.deepEqual([...ENCARGOS.map(e=>e[1]),...DENTRO.map(d=>d[0]),...SECCIONES.map(s=>s.de).filter(Boolean)].filter(x=>!id.has(x)),[]);

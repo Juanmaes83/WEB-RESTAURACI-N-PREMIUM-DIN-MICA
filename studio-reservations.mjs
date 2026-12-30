@@ -69,7 +69,7 @@ export function mount(panel,{request,projectId,date=today()}){
       h('strong',{},hhmm(r.at_time)),' ',`${r.party} pers. · ${r.table_label||'sin mesa'} · ${r.guest} · ${CHANNEL[r.channel]||r.channel}`,
       ' ',h('span',{'data-res-status':''},STATUS[r.status]||r.status),r.notes?h('small',{},' — '+r.notes):null,
       ...NEXT[r.status].map(to=>{const b=h('button',{type:'button',class:'rs-bill__ghost'},STATUS[to]);
-        b.onclick=async()=>{try{await request(`/rest/v1/restaurant_reservations?id=eq.${r.id}`,{method:'PATCH',body:{status:to}});live.textContent=`${r.guest}: ${STATUS[to].toLowerCase()}.`}
+        b.onclick=async()=>{try{await request(`/rest/v1/restaurant_reservations?id=eq.${r.id}`,{method:'PATCH',body:{status:to}});live.textContent=`${r.guest}: ${STATUS[to].toLowerCase()}.`;document.dispatchEvent(new Event('reservas:cambio'))}
           catch{live.textContent='Ese cambio de estado no se pudo guardar.'}load()};return b})))
       :[h('li',{},'Sin reservas este día.')]));
   }

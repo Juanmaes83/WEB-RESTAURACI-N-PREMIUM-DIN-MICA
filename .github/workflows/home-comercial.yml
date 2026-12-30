@@ -28,7 +28,7 @@ env:
 jobs:
   home-comercial:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20 # el 29/12 la réplica de Ubuntu iba a 100 kB/s y se cortaba a mitad de descarga
     steps:
       - uses: actions/checkout@v4
         id: repo
@@ -52,7 +52,8 @@ jobs:
           npm install --no-save playwright@1.55.0
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium webkit
+          npx playwright install chromium webkit
+          for i in 1 2 3; do sudo timeout -k 10 240 env "PATH=$PATH" npx playwright install-deps chromium webkit && break; [ $i = 3 ] && exit 1; sudo dpkg --configure -a; done
       - name: Chromium
         run: node tests/home-comercial-e2e.mjs
       - name: WebKit

@@ -1,14 +1,15 @@
 /* M04 · Lector de la foto y acceso desde el Studio normal (sin ?tienda=ensayo) — Chromium, datos ficticios, sin red.
-   El lector (tesseract.js en jsDelivr) se sustituye por un módulo falso servido en su misma URL: aquí se prueba la
-   integración; la calidad real de lectura se mide aparte con tests/m04-ocr-real.mjs (en local, con red).
+   El lector (tesseract.js, en vendor/tesseract desde el 30/12) se sustituye por un módulo falso servido en su misma URL: aquí se prueba la
+   integración. El lector de verdad: tests/m04-lector-en-casa-e2e.mjs.
      node tests/m04-lector-foto-e2e.mjs · QA_DIR=<carpeta para capturas, opcional> */
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFileSync,mkdirSync} from 'node:fs';
 import {startServer} from './static-server.mjs';
-import {TESSERACT_URL,TESSERACT_VERSION,confidenceNote} from '../commerce/menu-ocr.mjs';
+import {TESSERACT_URL as EN_DISCO,TESSERACT_VERSION,confidenceNote} from '../commerce/menu-ocr.mjs';
 
 const {server,url:local}=await startServer(0);
+const TESSERACT_URL='/vendor/tesseract/tesseract.esm.min.js';
 const url=local.replace(/\/\/(127\.0\.0\.1|localhost)/,'//ensayo.test');
 const out=process.env.QA_DIR||'';if(out)mkdirSync(out,{recursive:true});
 /* nombre de host propio: en localhost el Studio no pregunta por M04 (ahí corren las pruebas estáticas sin /api) */
@@ -28,7 +29,7 @@ async function newPage(viewport,{m04=true,ocr='fake',base=url}={}){
   const calls=[];
   await ctx.route('**/*',async r=>{
     const u=r.request().url();
-    if(u===TESSERACT_URL){
+    if(u===base+TESSERACT_URL){
       if(ocr==='fake')return r.fulfill({status:200,contentType:'application/javascript',headers:{'access-control-allow-origin':'*'},body:FAKE});
       return r.abort();
     }
@@ -56,7 +57,7 @@ async function newPage(viewport,{m04=true,ocr='fake',base=url}={}){
 const block=p=>p.locator('.fs-m04-admin');
 
 try{
-  assert.equal(TESSERACT_VERSION,'7.0.0');assert.match(TESSERACT_URL,/^https:\/\/cdn\.jsdelivr\.net\/npm\/tesseract\.js@7\.0\.0\/dist\/tesseract\.esm\.min\.js$/);
+  assert.equal(TESSERACT_VERSION,'7.0.0');assert.ok(EN_DISCO.endsWith(TESSERACT_URL),'servido desde casa');
   assert.match(confidenceNote(40),/con dificultad/);assert.match(confidenceNote(65),/aceptable/);assert.equal(confidenceNote(90),'');assert.equal(confidenceNote(NaN),'');
   const http=readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
   assert.match(http,/action==='m04-status'\)return send\(res,\{status:200,ok:true,enabled:moduleOn\('M04_TEST',p\.body\.restaurantId\)\}\)/);

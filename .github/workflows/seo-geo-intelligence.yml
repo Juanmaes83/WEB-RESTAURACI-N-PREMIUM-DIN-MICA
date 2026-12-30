@@ -33,5 +33,6 @@ jobs:
           key: playwright-${{ runner.os }}-1.55.0-chromium-webkit
       - run: |
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium webkit
+          npx playwright install chromium webkit
+          for i in 1 2 3; do sudo timeout -k 10 240 env "PATH=$PATH" npx playwright install-deps chromium webkit && break; [ $i = 3 ] && exit 1; sudo dpkg --configure -a; done
       - run: node tests/seo-geo-release-c-studio-e2e.mjs
