@@ -8,6 +8,7 @@ on:
       - 'studio-shell.js'
       - 'styles-v4.css'
       - 'styles-v5.css'
+      - 'studio-cupones.mjs'
       - 'tests/class51-studio-nav-groups-e2e.mjs'
       - '.github/workflows/class51-studio-nav-groups.yml'
   workflow_dispatch:
