@@ -6,3 +6,4 @@
  .resultado{animation:flip .5s ease-out}
  @keyframes flip{from{transform:perspective(700px) rotateY(90deg)}}
 }
+main .resultado>img{display:block;width:min(64vw,280px);height:min(32vh,260px);margin:12px auto;object-fit:contain}
