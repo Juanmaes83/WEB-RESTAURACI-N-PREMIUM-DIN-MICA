@@ -8,7 +8,7 @@ Convertir la carta, las historias y los recuerdos autorizados de cada restaurant
 
 ## Punto de partida verificable
 
-**4 de 12 desarrolladas en laboratorio. Siguiente EX05. Guía en PR #459.** Los controles en verde de una PR no acreditan integración. Ninguna de estas entregas se considera activada. Los identificadores EX son independientes de AR01–20. Claude mantiene [la integración AR #456](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/456) y [C25 #455](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/455). No retomar la antigua cadena AR desde AR08.
+**5 de 12 desarrolladas en laboratorio. Siguiente EX06. Guía en PR #459.** Los controles en verde de una PR no acreditan integración. Ninguna de estas entregas se considera activada. Los identificadores EX son independientes de AR01–20. Claude mantiene [la integración AR #456](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/456) y [C25 #455](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/455). No retomar la antigua cadena AR desde AR08.
 
 | Ficha | Código, estado y dependencias | Validación observada |
 |---|---|---|
@@ -28,7 +28,7 @@ Las revisiones iniciales de la tabla anterior son históricas. Las siguientes ra
 
 Node 24 y Chromium local con Playwright 1.55. Pasaron 9 pruebas de motor, 12 recorridos base y 9 de menús a 320/390/1200, con ES/EN y movimiento reducido a 320. En EX01 ejecutar también tests/conexion.mjs y en EX04 tests/menus.mjs. Se corrigió el desbordamiento vertical del botón de EX04 a 320 × 640. Capturas y vídeos en evidence de cada pieza con prefijo carta. La descarga de WebKit devolvió HTTP 403. Repetir allí y en dispositivo físico. Juanma revisa presentación y textos. Claude revisa permisos, CSP, callbacks, datos por local, lector de pantalla y CI. Sin activar ni fusionar. Antes de EX12 acordar alcance con Claude por Grupos y eventos.
 
-### Punto de reanudación · EX05
+### Referencia inicial · EX05
 
 Leer [style-oracle/app.js](https://github.com/Juanmaes83/Rubik-Sota-Director-de-Orquesta/blob/dcf4b7ac9cd3b52008667effe47b47748b7dd4da/gesture-lab/zoltan/style-oracle/app.js) y revisar el menú de EX01. En labs/plato-ideal, puerto 4177, recomendar según preferencias explícitas. Fijar primero casos de resultado único, empate determinista, ausencia de opciones y reinicio. No inferir alérgenos. Repetir regresión EX04 y validar ES/EN en los tres anchos. Comprobar antes si existe trabajo paralelo.
 
@@ -69,3 +69,7 @@ Son propuestas de implementación. Antes de empezar verificar que la necesidad p
 ## Cierre de la serie
 
 Por ficha distinguir diseñada, desarrollada en laboratorio, auditada, integrada y activada. Al llegar a EX12 reconciliar PR y main, listar funciones apagadas y motivos, revisar la matriz de pruebas y entregar a Juanma las decisiones de publicación, derechos y piloto. Nunca convertir el porcentaje de laboratorios en porcentaje comercial.
+
+### [EX05 · Tu plato ideal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/463)
+
+Borrador codex/plato-ideal sobre codex/cuadrado-magico. [Contrato, procedencia y pruebas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/dea31dfe816ff2e62be493515c8e94deb07d92d6/labs/plato-ideal/README.md) en . En labs/plato-ideal se incluyen index.mjs, engine.mjs, style.css, tests y [evidencias](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/dea31dfe816ff2e62be493515c8e94deb07d92d6/labs/plato-ideal/evidence/partida.webm). Motor y Chromium a tres anchos correctos. Pendiente WebKit (403), móvil físico y auditoría de Claude. Juanma revisa el resultado visual. Sin integrar ni activar. Continuar con EX06 según la tabla de contratos y comprobar primero el hilo #456.
