@@ -1,6 +1,7 @@
 // AR14 · Aceptar una invitación o crear la propia. La cuenta se comprueba en el servidor; el enlace solo lleva un código.
 import {rutaFicha} from './commerce/acciones-ficha.mjs';
 import {session,get,node} from './accion-participar.mjs';
+import {calma} from './accion-freno.mjs';
 
 const motivos={
   propio:['Es tu propio enlace. No puedes invitarte a ti.','This is your own link. You cannot invite yourself.'],
@@ -70,6 +71,7 @@ export function invitaciones(root,ref,t){
         busy=false;paint();
         message=['Accede con una cuenta verificada.','Sign in with a verified account.'];
       }else if(res.ok&&r.ok){data=r;if(paso==='aceptar')message=['Invitación aceptada.','Invitation accepted.']}
+      else if(calma(r))message=calma(r);
       else if(motivos[r.reason])message=motivos[r.reason];
       else throw Error();
     }catch{message=['No se pudo completar. Vuelve a intentarlo.','Could not complete. Please try again.']}

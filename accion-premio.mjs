@@ -1,6 +1,7 @@
 // AR10 · Quien participó con su cuenta consulta su resultado. El código se pide aparte y caduca pronto.
 import {rutaPropia} from './commerce/acciones-ficha.mjs';
 import {session,get,node,pedirAcceso} from './accion-participar.mjs';
+import {calma} from './accion-freno.mjs';
 
 const textos={
   sin_entrada:['Esta cuenta no tiene ninguna participación aquí.','This account has no entry here.'],
@@ -72,6 +73,7 @@ export function resultadoPropio(root,ref,t){
       paint();
       message=['Accede con una cuenta verificada.','Sign in with a verified account.'];
     }else if(r.reason==='premio'){data=null;message=['Tu resultado ha cambiado. Consúltalo de nuevo.','Your result has changed. Please check it again.']}
+    else if(calma(r))message=calma(r);
     else if(res.ok&&r.ok&&(r.estado==='adjudicada'||textos[r.estado]))data=r;
     else throw Error();
   });
