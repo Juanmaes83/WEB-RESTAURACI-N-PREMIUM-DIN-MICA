@@ -14,3 +14,6 @@ Imágenes de la home comercial (28/12/2026). La mano con el móvil está generad
 | panel-platos.webp | Panel del Studio: gestor de platos, captura | captura propia del producto | `captura-2026-12-28` | `9fc72978ff6e` |
 | panel-carta-viva.webp | Panel del Studio: Carta Viva, captura | captura propia del producto | `captura-2026-12-28` | `4e097f8d0cff` |
 | panel-portada.webp | Panel del Studio: portadas, captura | captura propia del producto | `captura-2026-12-28` | `364a3f20c6cb` |
+| studio-inicio.webp | Studio: inicio con las tareas de cada día y la web al lado, captura | captura propia del producto | `captura-2026-12-31` | `bbccc39bbaa4` |
+| studio-carta.webp | Studio: la carta por apartados y la web al lado, captura | captura propia del producto | `captura-2026-12-31` | `0d96e545ffa4` |
+| studio-efectos.webp | Studio: catálogo de efectos y la web al lado, captura | captura propia del producto | `captura-2026-12-31` | `693209bcd076` |

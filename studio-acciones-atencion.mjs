@@ -1,5 +1,5 @@
 // AR19 · Conversaciones de las acciones para quien atiende. El texto de cada persona se pinta siempre como texto.
-const idiomas={
+const idiomas={'Esta persona ha escrito demasiado seguido. Espera unos minutos.':'This person has written too often in a row. Wait a few minutes.',
   'Conversaciones de las acciones':'Action conversations','Ensayo: nadie recibe estos mensajes.':'Trial: nobody receives these messages.','Todavía no hay conversaciones.':'No conversations yet.',
   'Abiertas':'Open','Resuelta':'Resolved','Abierta':'Open','La llevas tú':'Assigned to you','La lleva otra persona':'Assigned to someone else','Sin asignar':'Unassigned','Volver a las conversaciones':'Back to conversations',
   'Asignármela':'Assign to me','Soltar':'Release','Marcar resuelta':'Mark as resolved','Reabrir':'Reopen','Acción relacionada':'Related action','Ninguna':'None','Guardar relación':'Save link',
@@ -18,7 +18,7 @@ const idiomas={
 };
 const estados={pendiente:'Esperando en la cola',enviado:'Aceptado en el ensayo',entregado:'Entregado',leido:'Leído',incierto:'Sin confirmar',fallido:'No enviado',retenido:'Detenido'};
 const motivos={baja:'Pidió la baja.',sin_permiso:'No tiene permiso comercial.',permiso:'La red retiró el permiso de la cuenta.',rechazo:'La red lo rechazó.',red:'No se pudo consultar la red.',ventana:'Pasó el tiempo que la red permite para contestar.',premio:'El premio ya no está pendiente.'};
-const errores={sin_permiso:'No tiene permiso comercial.',baja:'Esta persona pidió la baja. No se le envían promociones.',datos:'Usa minúsculas, números o guiones en el nombre.',conversacion:'Esta conversación ya no está disponible.',role:'No tienes permiso para esta operación.'};
+const errores={freno:'Esta persona ha escrito demasiado seguido. Espera unos minutos.',sin_permiso:'No tiene permiso comercial.',baja:'Esta persona pidió la baja. No se le envían promociones.',datos:'Usa minúsculas, números o guiones en el nombre.',conversacion:'Esta conversación ya no está disponible.',role:'No tienes permiso para esta operación.'};
 const estilo=`
 #studio .fs-acciones .ar-atencion h4{margin:14px 0 0;font:650 17px/1.3 system-ui;color:#211e18}
 #studio .fs-acciones .ar-atencion .ar-hilos{list-style:none;margin:0;padding:0;display:grid;gap:8px}

@@ -52,8 +52,8 @@ jobs:
       matrix:
         include:
           - {parte: servidor, maquina: ubuntu-24.04, motor: chromium, archivo: mesa-pedir, pruebas: ''}
-          - {parte: paginas-y-studio, maquina: ubuntu-24.04, motor: chromium, archivo: mesa-pedir-e2e, pruebas: flujo estados aspecto studio}
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: mesa-pedir-e2e, pruebas: flujo estados aspecto studio}
+          - {parte: paginas-y-studio, maquina: ubuntu-24.04, motor: chromium, archivo: mesa-pedir-e2e, pruebas: flujo elegir estados aspecto studio}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: mesa-pedir-e2e, pruebas: flujo elegir estados aspecto studio}
     name: pedir-mesa (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4

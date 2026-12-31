@@ -1,5 +1,6 @@
 // AR15 · Ruleta y rasca. Primero responde el servidor; el movimiento solo enseña ese resultado.
 import {session,get,node} from './accion-participar.mjs';
+import {calma} from './accion-freno.mjs';
 const errores={plazo:['El plazo para jugar ha terminado.','The time to play is over.'],agotado:['No quedan jugadas.','There are no plays left.'],participa:['Primero participa y acepta las bases.','Enter and accept the terms first.']};
 const SVG='http://www.w3.org/2000/svg',COLORES=['#e2af62','#9e3b18','#5f8a6d','#c9772f','#2f6f73','#b98a3e'];
 const forma=(tag,datos)=>{const n=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(datos))n.setAttribute(k,v);return n};
@@ -123,6 +124,7 @@ export function juegoInmediato(root,ref,t,alGanar){
         busy=false;paint();
         message=['Accede con una cuenta verificada.','Sign in with a verified account.'];
       }else if(res.ok&&r.ok)data=r;
+      else if(calma(r))message=calma(r);
       else if(errores[r.reason])message=errores[r.reason];
       else throw Error();
     }catch{message=['No se pudo confirmar. Repite: tu jugada no cambia.','Could not confirm. Try again: your play does not change.']}

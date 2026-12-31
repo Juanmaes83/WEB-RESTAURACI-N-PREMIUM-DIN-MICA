@@ -168,6 +168,54 @@
     "job": "captura-2026-12-28",
     "prompt": "Studio con Casa Aurora, local ficticio"
    }
+  },
+  "studio-inicio": {
+   "archivo": "studio-inicio.webp",
+   "es": "Studio: inicio con las tareas de cada día y la web al lado, captura",
+   "en": "Studio: home with everyday tasks and the website beside it, screenshot",
+   "tamano": [
+    1240,
+    775
+   ],
+   "bytes": 62834,
+   "sha256": "bbccc39bbaa439434a9b3970562875adef0b27efc238bc0b48203a332d53e47f",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-31",
+    "prompt": "Studio ordenado con LÚMINA, local ficticio"
+   }
+  },
+  "studio-carta": {
+   "archivo": "studio-carta.webp",
+   "es": "Studio: la carta por apartados y la web al lado, captura",
+   "en": "Studio: the menu by sections with the website beside it, screenshot",
+   "tamano": [
+    1240,
+    775
+   ],
+   "bytes": 63436,
+   "sha256": "0d96e545ffa4578386ab62bd5f7f0fa1c0821b88a2770c82b06d60d026241b36",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-31",
+    "prompt": "Studio ordenado con LÚMINA, local ficticio"
+   }
+  },
+  "studio-efectos": {
+   "archivo": "studio-efectos.webp",
+   "es": "Studio: catálogo de efectos y la web al lado, captura",
+   "en": "Studio: effects catalogue with the website beside it, screenshot",
+   "tamano": [
+    1240,
+    775
+   ],
+   "bytes": 89864,
+   "sha256": "693209bcd0766d98c015f46f0264b5e3c3a49cad23ebebaa33242126f8181c09",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-31",
+    "prompt": "Studio ordenado con LÚMINA, local ficticio"
+   }
   }
  }
 }

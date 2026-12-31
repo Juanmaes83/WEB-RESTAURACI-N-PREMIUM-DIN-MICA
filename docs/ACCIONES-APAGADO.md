@@ -32,7 +32,7 @@ Para recuperar un premio después del apagado, activar la parada otra vez. El c�
 - No devuelve ni cancela cobros.
 - No permite jugar a quien se inscribió en una ruleta o un rasca y no había jugado. Pierde la jugada mientras dure. Por eso conviene esperar al final.
 - No permite que una persona retire su foto desde la web. Tiene que pedirlo al restaurante, que la retira en Studio.
-- No borra conversaciones ni fotos. Falta decidir los plazos de conservación.
+- No borra conversaciones ni fotos. Mientras dura, el borrado por plazo de [`ACCIONES-FRENO.md`](ACCIONES-FRENO.md) también se detiene.
 
 ## Comprobación después de apagar
 

@@ -19,6 +19,7 @@
 <header class="hc-top">
   <a class="hc-brand" href="#inicio" data-brand>Food Studio</a>
   <nav aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#como">Cómo funciona</a><a href="#demo">Demo</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+  <div class="hc-idioma" role="group" aria-label="Idioma / Language"><button type="button" data-idioma="es" lang="es" aria-label="Español" aria-pressed="true">ES</button><button type="button" data-idioma="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
   <a class="hc-btn hc-btn-s" href="#informe">Pedir informe de mi carta</a>
 </header>
 
@@ -40,7 +41,7 @@
       </div>
       <div class="hc-plato" inert>
         <img alt="" width="900" height="900" id="plato-foto">
-        <div class="hc-plato-t"><p id="plato-nombre"></p><p id="plato-texto"></p><p id="plato-al"></p><b id="plato-precio"></b><button type="button" id="plato-volver">Volver a la carta</button></div>
+        <div class="hc-plato-t"><p id="plato-nombre" data-vivo></p><p id="plato-texto" data-vivo></p><p id="plato-al" data-vivo></p><b id="plato-precio"></b><button type="button" id="plato-volver">Volver a la carta</button></div>
       </div>
     </div>
   </div>
@@ -83,7 +84,7 @@
       <time datetime="15:10">15:10</time><h3>Se acaba el arroz y se sigue vendiendo</h3>
       <p>La cocina lo sabe, la sala no y la carta tampoco. Toca volver a la mesa a pedir perdón.</p>
       <p class="hc-sol">Lo marcas agotado en un toque y desaparece de la carta. Sala y cocina miran lo mismo.</p>
-      <p class="hc-mod">Pedidos, cocina y agotados <span data-e="ensayo"></span></p>
+      <p class="hc-mod">Pedidos, barra, cocina y agotados <span data-e="ensayo"></span></p>
     </article>
     <article class="hc-comanda" data-hora="18:00" data-foto="merienda">
       <time datetime="18:00">18:00</time><h3>No sabes quién ha vuelto</h3>
@@ -122,7 +123,7 @@
   <div class="hc-esc-t"><h2 id="t-esc">Una portada que abre el apetito</h2>
   <p>Elige qué local tienes. Son escenas reales del producto, con platos y nombres de ejemplo.</p>
   <div class="hc-tipos" role="group" aria-label="Tipo de local"></div>
-  <p class="hc-esc-d" id="esc-texto" aria-live="polite"></p><p><span data-e="ensayo"></span></p></div>
+  <p class="hc-esc-d" id="esc-texto" data-vivo aria-live="polite"></p><p><span data-e="ensayo"></span></p></div>
   <figure><img id="esc-foto" width="1280" height="800" loading="lazy" alt=""></figure>
 </section>
 
@@ -136,11 +137,11 @@
 <section class="hc-studio" id="studio" aria-labelledby="t-studio">
   <div class="hc-studio-t"><h2 id="t-studio">Lo cambias tú, sin llamar a nadie</h2>
   <p>El panel tiene al lado la vista de tu web. Tocas un precio, una foto o una portada y ves cómo queda antes de publicar.</p>
-  <p>Carta, QR, reservas, cocina, clientes, reseñas, cobros, equipo y biblioteca de imágenes, en el mismo sitio.</p></div>
+  <p>Seis zonas y un buscador: el día a día, los clientes, la carta, la web, los efectos y los ajustes.</p></div>
   <ul class="hc-paneles" tabindex="0" aria-label="Capturas del panel">
-    <li><img src="./assets/biblioteca/home-comercial/panel-platos.webp" width="840" height="1236" loading="lazy" alt="Panel de platos: lista con foto, precio y estado de cada plato"><p>Tus platos</p></li>
-    <li><img src="./assets/biblioteca/home-comercial/panel-carta-viva.webp" width="840" height="1236" loading="lazy" alt="Panel de Carta Viva con la carta de ejemplo en estilo pop"><p>El estilo de tu carta</p></li>
-    <li><img src="./assets/biblioteca/home-comercial/panel-portada.webp" width="840" height="1236" loading="lazy" alt="Panel de portada con la galería de escenas para elegir"><p>La portada de tu web</p></li>
+    <li><img src="./assets/biblioteca/home-comercial/studio-inicio.webp" width="1240" height="775" loading="lazy" alt="Inicio del panel: «Cambiar un precio», «Se ha acabado un plato» y otras tareas, con la web al lado"><p>Lo de cada día, a un toque</p></li>
+    <li><img src="./assets/biblioteca/home-comercial/studio-carta.webp" width="1240" height="775" loading="lazy" alt="Tu carta en el panel: platos, extras, bebidas, vinos y envases, con la web al lado"><p>Tu carta, por apartados</p></li>
+    <li><img src="./assets/biblioteca/home-comercial/studio-efectos.webp" width="1240" height="775" loading="lazy" alt="Catálogo de efectos del panel, cada uno con su foto, con la web al lado"><p>Los efectos, con su foto</p></li>
   </ul>
 </section>
 
@@ -157,7 +158,7 @@
     <p>Pon tus números. Se quedan en esta página: no se envían ni se guardan.</p>
     <label>Comensales al mes que te llegan con comisión<input id="c-com" inputmode="numeric" autocomplete="off" maxlength="6"></label>
     <label>Comisión por comensal, en euros<input id="c-eur" inputmode="decimal" autocomplete="off" maxlength="6"></label>
-    <output id="c-res" for="c-com c-eur">Rellena los dos datos y verás la cuenta.</output>
+    <output id="c-res" data-vivo for="c-com c-eur">Rellena los dos datos y verás la cuenta.</output>
   </form>
 </section>
 
@@ -188,7 +189,7 @@
   <div><h2 id="t-inf">Informe gratuito de tu carta</h2>
   <p>Nos envías tu carta y te devolvemos tres mejoras concretas, revisadas por una persona. Sin compromiso y sin darte de alta.</p>
   <p class="hc-aviso">Todavía no se puede enviar: faltan el correo de contacto y la política de privacidad. Mientras tanto, repásala tú aquí mismo.</p></div>
-  <form id="repaso" novalidate><h3>Repasa tu carta en un minuto</h3><div id="repaso-q"></div><div id="repaso-r" role="status"></div><p class="hc-nota">Tus respuestas no salen de esta página.</p></form>
+  <form id="repaso" novalidate><h3>Repasa tu carta en un minuto</h3><div id="repaso-q"></div><div id="repaso-r" data-vivo role="status"></div><p class="hc-nota">Tus respuestas no salen de esta página.</p></form>
 </section>
 </main>
 

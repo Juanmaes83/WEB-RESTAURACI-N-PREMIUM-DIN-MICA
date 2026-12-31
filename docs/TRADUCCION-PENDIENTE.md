@@ -21,7 +21,7 @@ La huella solo se escribe cuando hace falta. La web pública no la usa.
 ## Lo que no hace
 
 - **Lo cambiado antes de encenderlo.** Si el español se cambió entonces y el inglés viene de una plantilla que no es la de muestra (LÚMINA), no hay forma de saberlo. Se avisa desde el siguiente cambio.
-- **El Studio del móvil** no avisa. Lo que se cambie allí sale al abrir el del ordenador solo si ese texto ya tenía huella o se quedó sin inglés.
+- **El Studio del móvil** también avisa (C44, 31/12). Sale en el plato, en Portada y en Horario, justo donde se cambia el español, y la lista entera está en «Tu web → Textos en inglés». El servidor apunta a qué español correspondía el inglés, así que lo pendiente es lo mismo en los dos sitios. Los alérgenos en inglés piden que alguien los haya revisado. Unos alérgenos nuevos en español no se copian dentro del inglés: se vacían y la web enseña el español hasta que se traduzcan.
 - Lo que no lleva letras, como «19:30 — 00:30», no cuenta: no hay nada que traducir.
 - La dirección y el contacto no se cuentan: se escriben igual.
 - Mira los textos principales y las fichas de los platos. No mira los textos propios de cada efecto.

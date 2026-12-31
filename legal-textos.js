@@ -111,7 +111,7 @@ const GUARDA=[
   {n:['fs-invitacion:*','fs-inv-*','configurador:*','fiesta-*'],t:['Tu respuesta a una invitación o el menú de tu fiesta','Your reply to an invitation or your party menu'],d:SIEMPRE},
   {n:['accion:*','accion-*','momentos-conserva:*'],t:['Tu participación en un juego o un sorteo','Your entry in a game or draw'],d:SIEMPRE},
   {n:['food-studio.marca.*','food-studio.web.*'],t:['Los colores del local y el botón de volver','The restaurant’s colours and the back button'],d:CIERRA},
-  {n:['restaurant-premium-studio','restaurant-premium-media-v1','restaurant-class4-*','studio-orden*','studio-movil:*','lumina-class3-config','restaurant-studio-preview:*','restaurant-operations.*','restaurant.pairing.*','restaurant.media.*','restaurant.fs02.*','restaurant.m04.*','restaurant.prepayment-*','restaurant.reservation-ledger.*','food-studio-redes:*','food-studio.pantalla.*'],
+  {n:['restaurant-premium-studio','restaurant-premium-media-v1','restaurant-class4-*','studio-orden*','studio-movil:*','fs-puesto:*','lumina-class3-config','restaurant-studio-preview:*','restaurant-operations.*','restaurant.pairing.*','restaurant.media.*','restaurant.fs02.*','restaurant.m04.*','restaurant.prepayment-*','restaurant.reservation-ledger.*','food-studio-redes:*','food-studio.pantalla.*'],
     t:['El cajón del panel del restaurante. Si eres cliente, está vacío','The restaurant panel’s drawer. If you are a customer, it is empty'],d:SIEMPRE,borrar:false}];
 const casa=(n,nombre)=>n.endsWith('*')?nombre.startsWith(n.slice(0,-1)):n===nombre;
 const deQuien=nombre=>GUARDA.find(g=>g.n.some(n=>casa(n,nombre)));

@@ -17,6 +17,7 @@ import {plato,qrPlatoEnabled} from './plato.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
 import {moduleOn} from './encendido.mjs';   /* donde más abajo dice «nunca en Producción»: desde el 29/12, salvo en el local que nombre MODULES_BY_RESTAURANT */
 import {quotesService} from './quotes.mjs';
+import {conAgotados,agotadoService,agotadoEnabled} from './agotado.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
 import {logFailure} from './stripe-errors.mjs';
@@ -47,6 +48,7 @@ function gate(){
 export let rpcFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   try{return url&&key?rpcSupabase({url,secretKey:key}):null}catch{return null}};
 export const setRpcFactory=f=>{rpcFactory=f};
+const base=()=>{const r=rpcFactory();return r?conAgotados(r):null};   /* C46: a la carta publicada se le suma lo que se acaba de agotar */
 export let signerFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
 export const setSignerFactory=f=>{signerFactory=f};
@@ -63,7 +65,7 @@ const readJson=req=>new Promise(ok=>{let n=0;const c=[];
 async function prepare(req,res){
   if(req.method!=='POST'){send(res,{status:405,ok:false,reason:'method'});return null}
   const g=gate();if(g){send(res,{status:503,ok:false,reason:g});return null}
-  const rpc=rpcFactory();if(!rpc){send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});return null}
+  const rpc=base();if(!rpc){send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});return null}
   const body=await readJson(req);
   if(body?.__tooLarge){send(res,{status:413,ok:false,reason:'too-large'});return null}
   if(!body||typeof body!=='object'){send(res,{status:400,ok:false,reason:'body'});return null}
@@ -75,7 +77,7 @@ async function prepare(req,res){
 /* GET /api/quotes?pagina=<local> · la página de un local ya con su nombre y su foto (V15). La llama middleware.js por dentro.
    Las mismas puertas que el resto: si algo no deja pasar, la página sale sin la muestra y sin datos de nadie */
 async function page(req,res,{sitePage},id){
-  const r=await sitePage({rpc:gate()||!restaurantAllowed(id)?null:rpcFactory(),sign:signerFactory(),id,host:req.headers?.['x-forwarded-host']||req.headers?.host});
+  const r=await sitePage({rpc:gate()||!restaurantAllowed(id)?null:base(),sign:signerFactory(),id,host:req.headers?.['x-forwarded-host']||req.headers?.host});
   res.statusCode=r.status;res.setHeader('Content-Type','text/html; charset=utf-8');
   res.setHeader('Cache-Control',r.found?'public, max-age=0, s-maxage=60, stale-while-revalidate=300':'no-store');
   res.end(req.method==='HEAD'?undefined:r.html);
@@ -91,6 +93,9 @@ const juegoOn=id=>participarOn(id)&&moduleOn('ACCIONES_JUEGO_TEST',id);
 const referidosOn=id=>participarOn(id)&&moduleOn('ACCIONES_REFERIDOS_TEST',id);
 const consultasOn=id=>process.env.VERCEL_ENV!=='production'&&fichaOn(id)&&moduleOn('ACCIONES_ATENCION_TEST',id);
 const almacenDe=async id=>participarOn(id)&&moduleOn('ACCIONES_FOTOS_TEST',id)?almacenFactory():null;
+const frenoOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FRENO_TEST',id),limpiezaOn=id=>process.env.VERCEL_ENV!=='production'&&accionesOn(id)&&moduleOn('ACCIONES_LIMPIEZA_TEST',id);
+/* C40 · una avalancha de altas o de toques se frena antes de llegar a la base de la acción */
+const frenoAcciones=async(p,user,cosa)=>frenoOn(p.body.restaurantId)?(await import('./acciones-freno.mjs')).frena({rpc:p.rpc,restaurantId:p.body.restaurantId,user,cosa}):null;
 const accionDesconocida={status:422,ok:false,reason:'action'};
 export async function quotes(req,res){
   if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
@@ -226,6 +231,10 @@ export async function quotes(req,res){
     /* C05 · lista de espera por QR (en rama): apuntarse, ver la posición y responder a la oferta de mesa */
     if(p.body.action==='espera-status')return send(res,{status:200,ok:true,enabled:waitlistEnabled(process.env,p.body.restaurantId)});
     /* Panel «Equipo y permisos» (#257): dormido salvo EQUIPO_TEST, nunca en Producción */
+    /* C45 · el equipo entra en el Studio del ordenador, cada uno con lo suyo (EQUIPO_STUDIO_TEST) */
+    if(p.body.action==='equipo-studio-status')return send(res,{status:200,ok:true,enabled:moduleOn('EQUIPO_STUDIO_TEST',p.body.restaurantId)});
+    /* V11 · hoja de una página para el equipo del local (HOJA_LOCAL_TEST) */
+    if(p.body.action==='hoja-local-status')return send(res,{status:200,ok:true,enabled:moduleOn('HOJA_LOCAL_TEST',p.body.restaurantId)});
     if(p.body.action==='equipo-status')return send(res,{status:200,ok:true,enabled:teamEnabled(process.env,p.body.restaurantId)});
     /* Heroes WOW (24/12): Portal QR, Levitating Banquet y Pizza Cyclone en heroes-wow.html; dormidos salvo HEROES_WOW_TEST, nunca en Producción */
     /* Home comercial (28/12): home-comercial.html; dormida salvo HOME_COMERCIAL_TEST, nunca en Producción. Solo encendida entrega los precios */
@@ -308,6 +317,7 @@ export async function orders(req,res){
     try{
       const {participar}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'alta');if(freno)return send(res,freno);
       return send(res,await participar({...p,user,juegoOn:juegoOn(p.body.restaurantId),almacen:await almacenDe(p.body.restaurantId)}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -317,6 +327,7 @@ export async function orders(req,res){
       if(!almacen)return send(res,{status:404,ok:false,reason:'accion'});
       const {obraPropia}=await import('./acciones-medios.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'gesto');if(freno)return send(res,freno);
       return send(res,await obraPropia({...p,user,almacen}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -325,6 +336,7 @@ export async function orders(req,res){
     try{
       const {invitacion}=await import('./acciones-referidos.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'gesto');if(freno)return send(res,freno);
       return send(res,await invitacion({...p,user}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -333,6 +345,7 @@ export async function orders(req,res){
     try{
       const {jugar}=await import('./acciones-juego.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'gesto');if(freno)return send(res,freno);
       return send(res,await jugar({...p,user}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -341,6 +354,7 @@ export async function orders(req,res){
     try{
       const {miPremio}=await import('./acciones-entrega.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'gesto');if(freno)return send(res,freno);
       return send(res,await miPremio({...p,user}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -350,7 +364,7 @@ export async function orders(req,res){
     try{
       const {accionesStudio}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await accionesStudio({...p,user,parada,fichaOn:fichaOn(id),referidosOn:referidosOn(id),juegoOn:juegoOn(id),
+      return send(res,await accionesStudio({...p,user,parada,frenoOn:frenoOn(id),limpiezaOn:limpiezaOn(id),fichaOn:fichaOn(id),referidosOn:referidosOn(id),juegoOn:juegoOn(id),
         fuentesOn:parada||moduleOn('ACCIONES_FUENTES_TEST',id),mensajesOn:!parada&&moduleOn('ACCIONES_MENSAJES_TEST',id),atencionOn:parada||moduleOn('ACCIONES_ATENCION_TEST',id),
         copias:ensayo&&!parada&&moduleOn('ACCIONES_PUBLICAR_TEST',id)?await almacenFactory():null,almacen:parada?await almacenFactory():await almacenDe(id),
         base:'https://'+String(req.headers.host||'ensayo.invalid').replace(/[^\w.:-]/g,'')}));
@@ -387,7 +401,7 @@ export async function orders(req,res){
   /* FS13: {restaurantId, action:'track', ref, token} — seguimiento del cliente; no necesita Stripe */
   if(p.body.action==='track'){
     const secret=env('TRACKING_SECRET');if(!secret)return send(res,{status:503,ok:false,reason:'seguimiento no configurado'});
-    try{const r=await trackingService({rpc:p.rpc,secret}).view(String(p.body.ref||''),String(p.body.token||''),{restaurantId:p.body.restaurantId});
+    try{const r=await trackingService({rpc:p.rpc,secret,puestos:moduleOn('BARRA_COCINA_TEST',p.body.restaurantId)}).view(String(p.body.ref||''),String(p.body.token||''),{restaurantId:p.body.restaurantId});
       if(!r.ok)return send(res,r);
       /* Web Push: con el mismo enlace válido, el cliente puede activar avisos en su móvil */
       if(p.body.subscribe){
@@ -419,7 +433,7 @@ export async function orders(req,res){
 export async function paymentEvents(req,res){
   if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
   const g=gate()||stripeGate();if(g)return send(res,{status:503,ok:false,reason:g});
-  const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+  const rpc=base();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
   const raw=await new Promise(ok=>{const c=[];req.on('data',d=>c.push(d));req.on('end',()=>ok(Buffer.concat(c)));req.on('error',()=>ok(Buffer.alloc(0)))});
   try{
     const r=await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET'));
@@ -454,6 +468,7 @@ export async function connectRoute(req,res){
 
 /* POST /api/kitchen  {restaurantId, action:'list'|'transition'|'since', ...} · personal con sesión de Supabase (FS08+FS12) */
 import {kitchenService} from './kitchen.mjs';
+import {reparto} from '../commerce/puestos.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
 import {signAttention} from './atencion-link.mjs';
 import {pizarraService} from './pizarra.mjs';
@@ -509,7 +524,7 @@ export async function kitchen(req,res){
     if(String(p.body.action||'').startsWith('movil-')){
       if(!movilEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'movil'});
       const url=serverSupabaseUrl(),b=p.body;
-      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(process.env,p.body.restaurantId),lookup:savedLookup({rpc:p.rpc}),awake:id=>movilEnabled(process.env,id),
+      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(process.env,p.body.restaurantId),agotar:agotadoEnabled(process.env,b.restaurantId),marca:moduleOn('MARCA_TEST',b.restaurantId),idiomas:moduleOn('TRADUCCIONES_TEST',b.restaurantId),lookup:savedLookup({rpc:p.rpc}),awake:id=>movilEnabled(process.env,id),
         team:(u,x)=>kitchenService({rpc:p.rpc,restaurantId:b.restaurantId,sites:[]}).team(u,x)}).handle(user,req.headers.authorization,b));
     }
     /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
@@ -537,13 +552,15 @@ export async function kitchen(req,res){
     }
     const ctx=await p.rpc('quotes_context',{p_restaurant:p.body.restaurantId});
     const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
-    const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});
+    const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites,
+      puestos:ctx?.publication&&moduleOn('BARRA_COCINA_TEST',p.body.restaurantId)?reparto(ctx.publication.snapshot):null});   /* C39 */
     const b=p.body;
-    if(b.action==='transition'){
-      const r=await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')});
+    if(b.action==='transition'||b.action==='part'){
+      const r=b.action==='part'?await k.part(user,String(b.orderId||''),{station:String(b.station||''),from:String(b.from||''),to:String(b.to||'')})
+        :await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')});
       /* recogido o entregado → petición de opinión, solo si el cliente la aceptó */
       if(r.ok&&['picked_up','delivered'].includes(r.order?.status))await notify(p.rpc).review(r.order.ref).catch(()=>null);
-      if(r.ok)await pushStatus({rpc:p.rpc,push:push(),ref:r.order.ref,status:r.order.status,mesa:!!r.order.mesa,
+      if(r.ok&&(b.action!=='part'||r.order.status==='ready'))await pushStatus({rpc:p.rpc,push:push(),ref:r.order.ref,status:r.order.status,mesa:!!r.order.mesa,
         url:`/seguimiento.html?r=${encodeURIComponent(b.restaurantId)}&pedido=${encodeURIComponent(r.order.ref)}`}).catch(()=>null);
       return send(res,r);
     }
@@ -552,7 +569,13 @@ export async function kitchen(req,res){
       if(!Object.values(roles).some(r=>['owner','manager','editor'].includes(r)))return send(res,{status:403,ok:false,reason:'role'});
       return send(res,await placesClient({apiKey:env('GOOGLE_PLACES_API_KEY'),fetchImpl:placesFetch}).search(b.q));
     }
-    if(b.action==='locations')return send(res,await k.locations(user));
+    const agotar=agotadoEnabled(process.env,b.restaurantId);   /* C46 */
+    if(b.action==='agotados'||b.action==='agotar'){
+      if(!agotar)return send(res,{status:404,ok:false,reason:'off'});
+      const x=agotadoService({rpc:rpcFactory(),restaurantId:b.restaurantId});
+      return send(res,b.action==='agotados'?await x.lista(user):await x.pon(user,{dishId:b.dishId,out:b.out,manana:b.manana}));
+    }
+    if(b.action==='locations'){const l=await k.locations(user);return send(res,l.ok&&agotar?{...l,agotar:true}:l)}
     if(b.action==='team')return send(res,await k.team(user,{op:b.op,email:b.email,locationId:b.locationId,role:b.role,userId:b.userId}));
     if(b.action==='since')return send(res,await k.since(user,String(b.locationId||''),Number(b.lastSeq)||0));
     const board=await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null});
@@ -586,7 +609,7 @@ export async function pos(req,res){
   if(req.method==='GET'&&new URL(req.url||'/','http://x').searchParams.get('ronda')==='1'){
     if(!roundKey(req.headers.authorization,env('CRON_SECRET')))return send(res,{status:404,ok:false,reason:'method'});
     const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
-    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const rpc=base();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
     const mail=a=>a.email?ownerMail()({to:a.email,...alertMail(a,env('PUBLIC_BASE_URL'))}):{ok:false};
     try{return send(res,await round({rpc,mail:async a=>mail(a)}))}catch{return send(res,{status:502,ok:false,reason:'retry'})}
   }
@@ -595,7 +618,7 @@ export async function pos(req,res){
   const sqSig=req.headers['x-square-hmacsha256-signature'];
   if(sqSig){
     const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
-    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const rpc=base();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
     const u=new URL(req.url||'/','http://x'),rid=u.searchParams.get('restaurant')||'';
     if(!UUID.test(rid))return send(res,{status:422,ok:false,reason:'restaurant'});
     const raw=await new Promise(ok=>{const c=[];let n=0;req.on('data',d=>{n+=d.length;if(n<=MAX_POS)c.push(d)});req.on('end',()=>ok(n>MAX_POS?null:Buffer.concat(c).toString('utf8')));req.on('error',()=>ok(''))});
@@ -611,7 +634,7 @@ export async function pos(req,res){
   const sig=req.headers['x-signature'];
   if(sig){
     const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
-    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const rpc=base();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
     const rid=new URL(req.url||'/','http://x').searchParams.get('restaurant')||'';
     if(!UUID.test(rid))return send(res,{status:422,ok:false,reason:'restaurant'});
     const raw=await new Promise(ok=>{const c=[];let n=0;req.on('data',d=>{n+=d.length;if(n<=MAX_POS)c.push(d)});req.on('end',()=>ok(n>MAX_POS?null:Buffer.concat(c).toString('utf8')));req.on('error',()=>ok(''))});

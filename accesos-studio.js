@@ -17,7 +17,7 @@
     ['negocio-mensajes','Mensajes y opiniones','Lo que te escriben, cómo conseguir reseñas y las respuestas automáticas.',['rs-inbox-title','rs-reviews-title','rs-atencion-title','rs-respuestas-title']],
     ['negocio-fiestas','Fiestas','El libro de una celebración y el precio de una fiesta antes de pagarla.',['inv-t','cel-l','cel-f']],
     ['negocio-envases','Envases','Cómo sale tu comida para llevar.',['env-h']],
-    ['negocio-equipo','Equipo y plan','Quién entra en el Studio, con qué permiso, y tu plan.',['[data-team]','rs-bill-title']]
+    ['negocio-equipo','Equipo y plan','Quién entra en el Studio, con qué permiso, y tu plan.',['[data-team]','qv-t','hj-t','rs-bill-title']]
   ];
   /* cada servicio: qué le falta (lo dice el servidor) → frase y pestaña donde se arregla. «order:montar» es una parte de esa pestaña: con el Studio por zonas se abre ella sola */
   const FALTA={local:['Entra con tu cuenta para conectarlo con tu local.','cuenta'],publicar:['Publica tu web primero.','project'],modulo:['Este módulo no está encendido para tu local.',''],base:['Falta preparar la base de datos de este local.',''],carta:['Pon platos en tu carta.','dishes'],plantilla:['Crea tu primer plato para montar.','order:montar'],bodega:['Enciende tu Bodega.','cellar'],vinos:['Escribe los vinos de tu Bodega.','cellar'],juegos:['Enciende un juego y prepáralo.','experiencias'],noches:['Anuncia tu primera noche.','noches'],fiesta:['Escribe los menús y las salas de «Tu fiesta».','negocio-fiestas'],

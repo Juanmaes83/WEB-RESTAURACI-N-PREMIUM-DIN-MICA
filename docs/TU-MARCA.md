@@ -54,4 +54,4 @@ La página pregunta `marca-status` y el servidor contesta solo nombre, colores, 
 - **Imprimir de verdad** en papel no se ha probado.
 - La letra solo cambia nombre y titulares. Los textos usan la del teléfono, que es la que mejor se lee.
 - El sumiller va siempre en oscuro: su botellero es de noche.
-- El Studio del móvil todavía no tiene este bloque.
+- En el Studio del móvil está en «Tu web → Marca» (C44, 31/12): las mismas letras, el mismo fondo, las muestras, los avisos de color y el manual A4. Usa las mismas cuentas (`marca-datos.mjs`) y se enciende con el mismo módulo. Solo lo cambia quien puede tocar los ajustes; se deshace en «Cambios».

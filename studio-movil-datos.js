@@ -38,6 +38,13 @@
   /* existencias y lotes: datos de la casa. No salen a la web publicada (server/site.mjs los quita con `sinInternos`) */
   const COUNT={stock:['Existencias',99999],low:['Avisar cuando queden',9999]},MAX_LOTS=12,INTERNAL=['stock','low','lots'];
 
+  /* C44 · el inglés de un texto y la marca. Las rutas son las de studio-traducciones.js, que decide qué está pendiente */
+  const EN_TEXT=/^(?:(?:hero|philosophy|origin|atmosphere|chef|visit)\.(?:kicker|line1|line2|body|body1|body2|cta|title|caption|quote|service)|dishes\.[A-Za-z0-9_-]{1,64}\.(?:name|meta|short|story|elaboration|ingredients|allergens|origin|technique|pairing|note))$/,EN_MAX=1200;
+  const EN_NAME={kicker:'Línea pequeña de arriba',line1:'Título, primera línea',line2:'Título, segunda línea',body:'Texto',body1:'Primer texto',body2:'Segundo texto',cta:'Botón',title:'Título',caption:'Pie de foto',quote:'Frase',service:'Horario',name:'Nombre',meta:'Procedencia',short:'Descripción',story:'Historia',elaboration:'Elaboración',ingredients:'Ingredientes',allergens:'Alérgenos',origin:'Origen',technique:'Técnica',pairing:'Maridaje',note:'Nota del chef'};
+  const EN_PLACE={hero:'Portada',philosophy:'Filosofía',origin:'Origen',atmosphere:'La sala',chef:'La cocina',visit:'Visita'};
+  const prose=v=>typeof v==='string'?v.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g,' ').trim():null;
+  const enOf=s=>obj(obj(obj(s.extensions).i18n).en),seals=s=>obj(obj(obj(s.extensions).traducciones).en);
+
   const line=v=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\s]+/g,' ').trim():null;
   const path=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
   const at=(o,...ks)=>ks.reduce((a,k)=>(a[k]=obj(a[k])),o);
@@ -83,6 +90,9 @@
     switch(c.k){
       case 'texto':return text(s,c.id);
       case 'color':return line(obj(s.brand).accent)||'';
+      case 'letra':return line(obj(s.brand).fontDisplay)||'';
+      case 'tono':return obj(mod.brandKit).tone==='claro'?'claro':'oscuro';
+      case 'ingles':{const [a,b,f]=String(c.id).split('.');if(a==='dishes'&&!find(s,b))return null;const o=a==='dishes'?obj(obj(enOf(s).dishes)[b])[f]:obj(enOf(s)[a])[b];return {en:prose(o)||'',sello:line(seals(s)[c.id])||''}}
       case 'plato.texto':return d?dishText(s,c.id,c.f):null;
       case 'plato.visible':return d?d.enabled!==false:null;
       case 'plato.agotado':return d?offList(s).includes(c.id):null;
@@ -104,7 +114,7 @@
     }
     return null;
   }
-  const need=c=>(c.k==='plato'||c.k==='vino')&&c.v===null?'delete':c.k==='texto'?TEXTS[c.id]?.[2]||'none':['color','resenas'].includes(c.k)?'settings':'draft';
+  const need=c=>(c.k==='plato'||c.k==='vino')&&c.v===null?'delete':c.k==='texto'?TEXTS[c.id]?.[2]||'none':['color','letra','tono','resenas'].includes(c.k)?'settings':'draft';
 
   /* valida lo que llega de fuera: devuelve el cambio limpio o {error} */
   function clean(raw,{project=''}={}){
@@ -115,6 +125,11 @@
     switch(c.k){
       case 'texto':{const t=Object.hasOwn(TEXTS,id)?TEXTS[id]:null,v=line(c.v);if(!t||v==null||v.length>t[1])return bad('texto');return id==='brand.name'&&!v?bad('nombre'):out(v)}
       case 'color':return /^#[0-9a-f]{6}$/i.test(c.v)?out(c.v.toLowerCase()):bad('color');
+      case 'letra':return typeof c.v==='string'&&/^[A-Za-z][A-Za-z -]{1,40}$/.test(c.v)?out(c.v):bad('letra');
+      case 'tono':return ['oscuro','claro'].includes(c.v)?out(c.v):bad('valor');
+      /* `sello` es la huella del español que se tenía delante: si mientras tanto cambia, sigue saliendo como pendiente */
+      case 'ingles':{const en=prose(obj(c.v).en);if(!EN_TEXT.test(id)||en==null||en.length>EN_MAX||!/^[0-9a-z]{1,8}$/.test(obj(c.v).sello||''))return bad('texto');
+        return en&&id.endsWith('.allergens')&&c.reviewed!==true?bad('revision-ingles'):out({en,sello:c.v.sello})}
       case 'plato.texto':{const t=Object.hasOwn(DISH_TEXT,c.f)?DISH_TEXT[c.f]:null,v=line(c.v);if(!t||v==null||v.length>t[1])return bad('texto');if(c.f==='name'&&!v)return bad('nombre');
         return c.f==='allergens'&&c.reviewed!==true?bad('revision'):out(v)}
       case 'plato.visible':case 'plato.agotado':return typeof c.v==='boolean'?out(c.v):bad('valor');
@@ -153,6 +168,9 @@
       case 'texto':{const [sec,key]=c.id.split('.');(sec==='brand'?at(s,'brand'):at(s,'content',sec))[key]=c.v;if(c.id==='brand.name'){if(s.brand.logoText)s.brand.logoText=c.v;s.name=c.v}
         if(TEXTS[c.id][3]){at(s,'extensions','i18n','es',sec)[key]=c.v}break}
       case 'color':at(s,'brand').accent=c.v;break;
+      case 'letra':at(s,'brand').fontDisplay=c.v;break;
+      case 'tono':at(s,'modules','brandKit').tone=c.v;break;
+      case 'ingles':{const k=c.id.split('.'),f=k.pop();if(c.v.en||read(s,c).en)at(s,'extensions','i18n','en',...k)[f]=c.v.en;const t=at(s,'extensions','traducciones','en');if(c.v.sello)t[c.id]=c.v.sello;else delete t[c.id];break}
       case 'plato.texto':{if(!d)return false;d[c.f]=c.v;const some=Object.values(lang).some(l=>obj(obj(l).dishes)[c.id]);
         if(some&&(c.f==='name'||c.f==='short'||Object.hasOwn(obj(obj(obj(lang.es).dishes)[c.id]),c.f)))at(s,'extensions','i18n','es','dishes',c.id)[c.f]=c.v;
         if(c.f==='ingredients')stale(c.id,c.f);
@@ -184,6 +202,8 @@
     return true;
   }
   const eq=(c,a,b)=>c.k==='plato'?same(a&&a.dish,b&&b.dish):c.k==='vino'?same(a&&a.wine,b&&b.wine):same(a,b);
+  /* dos personas chocan si han escrito un inglés distinto; el sello lo pone también el servidor y no es de nadie */
+  const kept=(c,now)=>c.k==='ingles'?same(now.en,obj(c.was).en||''):eq(c,now,c.was);
 
   /* un envío entero: o entra todo o no entra nada. trusted = deshacer, con valores del propio registro */
   function plan(snapshot,changes,{role,recent=false,project='',trusted=false}={}){
@@ -196,12 +216,12 @@
       const now=read(s,c);
       if(now===null&&!((c.k==='plato'||c.k==='vino')&&c.v)){conflicts.push({k:c.k,id:c.id,f:c.f,mine:c.v,theirs:null,gone:true});continue}
       if(eq(c,now,c.v))continue;
-      if(!eq(c,now,c.was)){conflicts.push({k:c.k,id:c.id,f:c.f,mine:c.v,theirs:now});continue}
+      if(!kept(c,now)){conflicts.push({k:c.k,id:c.id,f:c.f,mine:c.v,theirs:now});continue}
       if(c.k==='plato'&&c.v===null&&dishes(s).length<=MIN_DISHES)return no(422,'minimo');
       if(c.k==='plato.visible'&&c.v&&!dishText(s,c.id,'allergens'))return no(422,'alergenos',{change:{k:c.k,id:c.id}});
       if(c.k==='vino'&&c.v&&!trusted){if(wines(s).length>=MAX_WINES)return no(422,'bodega-llena');if(twin(wines(s),c.v.wine))return no(422,'repetido',{change:{k:c.k,id:c.id}})}
       if(c.k==='bodega'&&c.v&&wines(s).filter(w=>line(w?.name)).length<2)return no(422,'bodega-pocas');
-      const name=c.k.startsWith('vino')?line(wineOf(s,c.id)?.name)||line(c.v?.wine?.name)||'':c.id!=null&&c.k.startsWith('plato')?dishText(s,c.id,'name')||line(c.v?.dish?.name)||'':'';
+      const name=c.k.startsWith('vino')?line(wineOf(s,c.id)?.name)||line(c.v?.wine?.name)||'':c.k==='ingles'?dishText(s,c.id.split('.')[1],'name'):c.id!=null&&c.k.startsWith('plato')?dishText(s,c.id,'name')||line(c.v?.dish?.name)||'':'';
       apply(s,c);done.push({...c,was:now,...(name?{name}:{})});
     }
     if(conflicts.length)return no(409,'conflicto',{conflicts});
@@ -209,11 +229,11 @@
   }
   const inverse=changes=>[...list(changes)].reverse().map(c=>({k:c.k,...(c.id!=null?{id:c.id}:{}),...(c.f?{f:c.f}:{}),v:clone(c.was),was:clone(c.v)}));
 
-  /* lo que baja al móvil: solo lo que se edita aquí, no el proyecto entero */
-  function view(s){
-    const c=obj(s.content),es=esOf(s);
-    return clone({brand:obj(s.brand),content:{hero:obj(c.hero),visit:obj(c.visit)},media:Object.fromEntries([...Object.keys(SLOTS),'espacio1','espacio2','espacio3'].filter(k=>obj(s.media)[k]).map(k=>[k,s.media[k]])),menu:{dishes:dishes(s)},
-      modules:obj(s.modules),extensions:{i18n:{es:{hero:obj(es.hero),visit:obj(es.visit),dishes:obj(es.dishes)}}},english:!!obj(obj(s.extensions).i18n).en});
+  /* lo que baja al móvil: solo lo que se edita aquí, no el proyecto entero. Con el aviso de traducción, también sus textos en los dos idiomas */
+  function view(s,{idiomas=false}={}){
+    const c=obj(s.content),es=esOf(s),en=enOf(s),sec=o=>Object.fromEntries((idiomas?Object.keys(EN_PLACE):['hero','visit']).map(k=>[k,obj(o[k])]));
+    return clone({brand:obj(s.brand),content:sec(c),media:Object.fromEntries([...Object.keys(SLOTS),'espacio1','espacio2','espacio3'].filter(k=>obj(s.media)[k]).map(k=>[k,s.media[k]])),menu:{dishes:dishes(s)},
+      modules:obj(s.modules),extensions:{i18n:{es:{...sec(es),dishes:obj(es.dishes)},...(idiomas?{en:{...sec(en),dishes:obj(en.dishes)}}:{})},...(idiomas?{traducciones:{en:seals(s)}}:{})},english:!!obj(obj(s.extensions).i18n).en});
   }
 
   /* ── frases ── */
@@ -231,6 +251,8 @@
     switch(c.k){
       case 'texto':return `${TEXTS[c.id]?.[0]||c.id}: ${q(c.was)} → ${q(c.v)}`;
       case 'color':return `Color de la marca: ${c.was||'sin color'} → ${c.v}`;
+      case 'letra':return `Letra de la marca: ${c.was||'la de siempre'} → ${c.v}`;case 'tono':return `Fondo de tus páginas: ${c.was||'oscuro'} → ${c.v}`;
+      case 'ingles':{const k=String(c.id).split('.'),f=k.pop(),de=`Inglés de ${(EN_NAME[f]||f).toLowerCase()} · ${k[0]==='dishes'?n:EN_PLACE[k[0]]||k[0]}`;return obj(c.was).en===obj(c.v).en?`${de}: ${c.v.en?'vale como está':'se queda en español'}`:`${de}: ${q(obj(c.was).en)} → ${q(obj(c.v).en)}`}
       case 'plato.texto':return c.f==='price'?`Precio de ${n}: ${c.was||'sin precio'} → ${c.v||'sin precio'}`:c.f==='name'?`Nombre de plato: ${q(c.was)} → ${q(c.v)}`:`${DISH_TEXT[c.f][0]} de ${n}${c.reviewed?', revisados por una persona':''}: ${q(c.was)} → ${q(c.v)}`;
       case 'plato.visible':return c.v?`${n}: ahora está en la carta`:`${n}: ya no está en la carta`;
       case 'plato.agotado':return c.v?`${n}: agotado`:`${n}: vuelve a estar disponible`;
@@ -245,5 +267,5 @@
     }
     return 'Cambio';
   }
-  return Object.freeze({WINE,WINE_TYPES,MAX_WINES,MAX_LOTS,COUNT,count,short,sinInternos,gtin,twin,known,servings,wines,RECENT,SESSION,MIN_DISHES,ROLE,PERMS,roleOf,can,TEXTS,DISH_TEXT,SLOTS,PIECES,SKINS,DAYS,WEEK,line,text,dishText,schedule,scheduleText,read,need,clean,apply,plan,inverse,view,describe,same,yes});
+  return Object.freeze({EN_MAX,EN_NAME,EN_PLACE,WINE,WINE_TYPES,MAX_WINES,MAX_LOTS,COUNT,count,short,sinInternos,gtin,twin,known,servings,wines,RECENT,SESSION,MIN_DISHES,ROLE,PERMS,roleOf,can,TEXTS,DISH_TEXT,SLOTS,PIECES,SKINS,DAYS,WEEK,line,text,dishText,schedule,scheduleText,read,need,clean,apply,plan,inverse,view,describe,same,yes});
 });

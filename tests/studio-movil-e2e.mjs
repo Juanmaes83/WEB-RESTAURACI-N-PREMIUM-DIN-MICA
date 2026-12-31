@@ -1,6 +1,6 @@
 /* Studio móvil · la pantalla, con el servicio y la base de verdad en memoria y personas FICTICIAS.
      node tests/studio-movil-e2e.mjs                todas las partes (MOTOR=webkit para Safari)
-     node tests/studio-movil-e2e.mjs conexion       una o varias: dormida | entrar | carta | conexion | conflicto | fotos | publicar | roles | sesion | web | ajustes | servicio | medidas
+     node tests/studio-movil-e2e.mjs conexion       una o varias: dormida | entrar | carta | conexion | conflicto | fotos | publicar | roles | sesion | web | ajustes | servicio | marca | ingles | medidas
    Capturas en tests/screenshots/studio-movil/. Es un navegador de ordenador con tamaño de móvil: no sustituye a un móvil real. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ const SHOTS=path.join(path.dirname(fileURLToPath(import.meta.url)),'screenshots'
 const ENGINE=process.env.MOTOR==='webkit'?'webkit':'chromium',only=process.argv.slice(2);let pass=0;const ok=async(name,fn)=>{await fn();pass++;console.log('PASS',name)};
 const {server,url}=await startServer(0),BASE=new URL(url).origin,browser=await pw[ENGINE].launch();
 const SB='https://ficticio.supabase.co',PASS='ficticia-1',PNG=fs.readFileSync(new URL('../assets/biblioteca/momentos-antojo/gambas-al-ajillo.webp',import.meta.url));
-async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared}={}){
+async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mods={}}={}){
   B=B||await base();const ctx=await browser.newContext({viewport:{width:w,height:h},isMobile:w<900,hasTouch:true,deviceScaleFactor:2,locale:'es-ES',timezoneId:'Europe/Madrid'}),page=await ctx.newPage(),errors=[],net={down:false,lose:0,at:0,revoked:false,calls:[],upload:0,logout:''};
   page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load|ERR_|status of/.test(m.text()))errors.push(m.text())});page.on('dialog',d=>{net.dialog=d.message();net.deny?d.dismiss():d.accept()});
   const json=(r,status,body)=>r.fulfill({status,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'},body:JSON.stringify(body)});
@@ -33,10 +33,11 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared}={
     if(p.endsWith('/quotes'))return json(r,200,{ok:true,enabled:/^(movil|qr)-status$/.test(b.action)?enabled:false});
     if(b.action?.startsWith('movil-')){
       const a=q.headers().authorization||'';if(net.revoked||!a)return json(r,401,{ok:false,reason:'session'});const id=JSON.parse(Buffer.from(a.split('.')[1],'base64url')).sub;
-      const s=B.service(b.restaurantId,{sign:async l=>Object.fromEntries(l.map(k=>[k,SB+'/fotos/'+k])),signUpload:async k=>SB+'/subir/'+k}),x=await s.handle({id},a,b);
+      const s=B.service(b.restaurantId,{sign:async l=>Object.fromEntries(l.map(k=>[k,SB+'/fotos/'+k])),signUpload:async k=>SB+'/subir/'+k,...mods}),x=await s.handle({id},a,b);
       if(net.lose>0&&b.action==='movil-guardar'){net.lose--;return r.abort()}return json(r,x.status,x)}
     if(b.action==='locations')return json(r,200,{ok:true,locations:[{id:'centro',name:'Centro',role:who}]});
     if(b.action==='list')return json(r,200,{ok:true,rows:[{id:'o1',ref:'P-0001',status:'pending',version:1,mode:'pickup',promisedAt:new Date().toISOString(),prep:[{qty:2,name:'Croquetas de jamón'}],kitchenNote:'Sin prisa'}],lastSeq:1});
+    if(b.action==='agotados'||b.action==='agotar'){const w=(net.agota??=new Map([['gamb','hay'],['croq','hay'],['viejo','carta']]));if(b.action==='agotar')w.set(b.dishId,b.out?'ya':'hay');return json(r,200,{ok:true,locales:1,platos:[...w].map(([id,estado])=>({id,name:{gamb:'Gambas al ajillo',croq:'Croquetas de jamón',viejo:'Chuletón'}[id],category:'Carta',estado}))})}
     if(b.action==='team')return json(r,200,{ok:true,team:[]});if(b.action==='pizarra-leer')return json(r,200,{ok:true,board:null,live:false,published:true});
     if(b.action==='inbox')return json(r,200,{ok:true,messages:[{id:'m',subject:'reserva',message:'¿Tenéis terraza?',name:'Persona ficticia',createdAt:new Date().toISOString()}]});if(b.action==='customers')return json(r,200,{ok:true,rows:[]});
     return json(r,200,{ok:true,enabled:/status$/.test(b.action||'')})});
@@ -133,9 +134,35 @@ const PARTS={
       await lento.go('clientes');await lento.go('ajustes');const llega=lento.page.waitForResponse(/studio-customers\.mjs/);suelta();await llega;await lento.page.waitForTimeout(300);await lento.end()});
     await o.end();
   },
+  /* C44 · la marca y los textos en inglés, con las cuentas del ordenador */
+  async marca(){
+    const o=await open({mods:{marca:true}}),{page}=o;await o.go('marca');
+    await ok('marca · siete letras con su letra de verdad, dos fondos y tres páginas de ejemplo',async()=>{assert.equal(await page.locator('input[name=letra]').count(),7);assert.equal(await page.locator('input[name=tono]').count(),2);assert.equal(await page.locator('.sm-mk-p').count(),3);await o.shot('18-marca',true)});
+    await ok('marca · la letra y el fondo se guardan donde los lee el ordenador, y el foco no se pierde',async()=>{await page.locator('input[name=letra][value=Fraunces]').check();await o.saved();assert.equal(await page.evaluate(()=>document.activeElement.value),'Fraunces');await page.locator('input[name=tono][value=claro]').check();await o.saved();const s=(await o.B.row()).snapshot;assert.deepEqual([s.brand.fontDisplay,s.modules.brandKit.tone],['Fraunces','claro']);await o.shot('19-marca-clara',true)});
+    await ok('marca · el manual A4 se abre en otra pestaña con el nombre del local',async()=>{const [p]=await Promise.all([o.ctx.waitForEvent('page'),page.getByRole('button',{name:'Abrir el manual A4'}).click()]);await p.getByText('Casa Prueba').first().waitFor();await p.close()});
+    await ok('marca · se deshace desde Cambios',async()=>{await o.go('cambios');await page.getByText(/Fondo de tus páginas/).waitFor();await page.getByRole('button',{name:'Deshacer'}).first().click();await page.getByText('Deshecho después.').waitFor();assert.equal((await o.B.row()).snapshot.modules.brandKit.tone,'oscuro')});await o.end();
+    const d=await open();await ok('marca · apagada: ni letra ni fondo en pantalla, y el servidor no los acepta',async()=>{await d.go('marca');assert.equal(await d.page.locator('input[name=letra]').count(),0);const {version}=await d.B.row();const x=await d.B.call('owner','movil-guardar',{op:crypto.randomUUID(),changes:[{k:'tono',v:'claro',was:'oscuro'}]});assert.equal(x.status,404);assert.equal((await d.B.row()).version,version)});await d.end();
+  },
+  async ingles(){
+    const o=await open({mods:{idiomas:true}}),{page,B}=o,en=async()=>(await B.row()).snapshot.extensions;
+    await ok('inglés · al cambiar un español que ya tenía inglés, el plato lo avisa ahí mismo',async()=>{await o.go('plato/croq');const antes=await page.getByText('El inglés está pendiente').count();await page.getByLabel('Nombre').fill('Croquetas caseras');await page.getByLabel('Nombre').blur();await o.saved();await o.go('carta');await o.go('plato/croq');await page.getByText('El inglés está pendiente').waitFor();assert.ok(antes<=1);await o.shot('20-ingles-aviso',true)});
+    await ok('inglés · se traduce ahí, se guarda en el sitio del ordenador y desaparece de la lista',async()=>{await page.getByRole('button',{name:'Traducir ahora'}).click();const li=page.locator('[data-ruta="dishes.croq.name"]');await li.waitFor();assert.match(await li.innerText(),/Has cambiado el español/);await o.shot('21-ingles-lista',true);await li.getByLabel('En inglés').fill('Homemade croquettes');await li.getByRole('button',{name:'Guardar el inglés'}).click();await o.saved();assert.equal(await li.count(),0);const e=await en();assert.equal(e.i18n.en.dishes.croq.name,'Homemade croquettes');assert.ok(e.traducciones.en['dishes.croq.name'])});
+    await ok('inglés · los alérgenos piden que alguien los haya revisado; el servidor también',async()=>{await o.go('ingles/plato-gamb');const li=page.locator('[data-ruta="dishes.gamb.allergens"]');await li.waitFor();await li.getByLabel('En inglés').fill('Shellfish');const b=li.getByRole('button',{name:'Guardar el inglés'});assert.ok(await b.isDisabled());await li.getByRole('checkbox').check();await b.click();await o.saved();assert.equal((await en()).i18n.en.dishes.gamb.allergens,'Shellfish');
+      const x=await B.service(R1,{idiomas:true}).handle({id:WHO.owner},bearer('owner'),{action:'movil-guardar',op:crypto.randomUUID(),changes:[{k:'ingles',id:'dishes.chul.allergens',v:{en:'None',sello:'abc'},was:{en:'',sello:''}}]});assert.equal(x.status,422)});
+    await ok('inglés · un alérgeno nuevo en español no se queda escrito en español dentro del inglés',async()=>{await o.go('plato/croq');await page.getByLabel('Qué contiene').fill('Gluten, lácteos, huevo');await page.locator('#revisado').check();await page.locator('#guardar-alergenos').click();await o.saved();assert.notEqual((await en()).i18n.en.dishes.croq.allergens,'Gluten, lácteos, huevo');await o.go('ingles/plato-croq');await page.locator('[data-ruta="dishes.croq.allergens"]').waitFor()});await o.end();
+    const d=await open();await ok('inglés · apagado: sin entrada ni aviso, y el servidor no lo acepta',async()=>{await d.go('web');assert.equal(await d.page.getByText('Textos en inglés').count(),0);const x=await d.B.call('owner','movil-guardar',{op:crypto.randomUUID(),changes:[{k:'ingles',id:'dishes.gamb.name',v:{en:'Prawns',sello:'abc'},was:{en:'',sello:''}}]});assert.equal(x.status,404)});await d.end();
+  },
+  async agotar(){   /* C46 */
+    const o=await open({mods:{agotar:true}}),{page,B}=o;await ok('agotar · sin publicar todavía, se marca como siempre',async()=>{assert.equal(await page.locator('.ag').count(),0);assert.ok(await page.locator('[data-off=croq]').count())});
+    await B.publish(bearer('owner'),R1,(await B.row()).draft_version??(await B.row()).version);await page.reload();
+    await ok('agotar · con la web publicada, se agota al momento y el borrador no cambia',async()=>{await page.locator('.ag li').nth(2).waitFor();assert.equal(await page.locator('[data-off]').count(),0);const v=JSON.stringify((await B.row()).snapshot);await page.getByRole('switch',{name:/Croquetas/}).tap();await page.getByText('Croquetas de jamón: agotado. Vuelve solo mañana.').waitFor();
+      assert.equal(o.net.agota.get('croq'),'ya');assert.equal(JSON.stringify((await B.row()).snapshot),v);await o.go('carta');await o.go('hoy');assert.equal(await page.getByRole('switch',{name:/Croquetas/}).isChecked(),true)});
+    for(const w of [390,320]){await page.setViewportSize({width:w,height:844});await ok(`agotar · ${w} px: nada se sale, dedos de 44 y letra de 14`,async()=>{const x=await page.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,small:[...document.querySelectorAll('.ag :is(label,input[type=search])')].filter(b=>b.getBoundingClientRect().height<44).length,letra:[...document.querySelectorAll('.ag *')].filter(e=>e.getClientRects().length&&e.childElementCount===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<14).length}));assert.ok(x.over<=0);assert.deepEqual([x.small,x.letra],[0,0]);await o.shot('18-agotar-'+w,true)})}
+    await o.end();
+  },
   async medidas(){
-    for(const [w,h] of [[360,740],[844,390]]){const o=await open({w,h});await ok(`medidas · ${w}×${h}: nada se sale, dedos de 44 px y letra legible en todas las pantallas`,async()=>{
-      for(const r of ['hoy','carta','nuevo','plato/gamb','web','portada','hero','fotos','horario','viva','momentos','marca','servicio','pedidos','reservas','mesas','qr','mensajes','clientes','resenas','resumen','pizarra','ajustes','cambios','equipo','sesion','ordenador']){await o.go(r);await o.page.waitForTimeout(120);
+    for(const [w,h] of [[320,640],[360,740],[844,390]]){const o=await open({w,h,mods:{marca:true,idiomas:true}});await ok(`medidas · ${w}×${h}: nada se sale, dedos de 44 px y letra legible en todas las pantallas`,async()=>{
+      for(const r of ['hoy','carta','nuevo','plato/gamb','web','portada','hero','fotos','horario','viva','momentos','marca','ingles','servicio','pedidos','reservas','mesas','qr','mensajes','clientes','resenas','resumen','pizarra','ajustes','cambios','equipo','sesion','ordenador']){await o.go(r);await o.page.waitForTimeout(120);
         const x=await o.page.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,small:[...document.querySelectorAll('button,a[href],input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.sm-file')].filter(b=>b.getClientRects().length&&b.getBoundingClientRect().height<44&&!b.closest('p')).map(b=>b.outerHTML.slice(0,90)),tiny:[...document.querySelectorAll('main *')].filter(e=>e.getClientRects().length&&[...e.childNodes].some(t=>t.nodeType===3&&t.data.trim())&&parseFloat(getComputedStyle(e).fontSize)<14).map(e=>e.outerHTML.slice(0,90))}));assert.deepEqual({r,...x},{r,over:0,small:[],tiny:[]})}
       await o.go('hoy');await o.shot(`17-hoy-${w}`)});await o.end()}
   }

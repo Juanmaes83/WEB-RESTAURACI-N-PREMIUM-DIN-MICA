@@ -2,6 +2,7 @@
 import {rutaPropia} from './commerce/acciones-ficha.mjs';
 import {FOTO} from './commerce/acciones-imagen.mjs';
 import {session,get,node,pedirAcceso} from './accion-participar.mjs';
+import {calma} from './accion-freno.mjs';
 
 const LADO=1600;
 // Redibujar aplica el giro y elimina los metadatos antes de salir del dispositivo. El servidor lo repite.
@@ -159,6 +160,7 @@ export function galeriaPublica(root,ref,t){
     const r=await llamar('acciones-obra',ref,{paso:'votar',obra:id},who);
     if(r.ok){elegida=null;await cargar();message=['Voto guardado. Gracias.','Vote saved. Thank you.']}
     else if([401,403].includes(r.status)){sessionStorage.removeItem(session);who=null;message=['Accede con una cuenta verificada.','Sign in with a verified account.']}
+    else if(calma(r))message=calma(r);
     else if(errores[r.reason]){elegida=null;await cargar();message=errores[r.reason]}
     else throw Error();
   });

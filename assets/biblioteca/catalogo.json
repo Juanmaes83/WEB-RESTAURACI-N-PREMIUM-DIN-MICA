@@ -9637,6 +9637,39 @@
     "job": "captura-2026-12-28",
     "modelo": "captura propia del producto",
     "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-studio-inicio",
+    "es": "Studio: inicio con las tareas de cada día y la web al lado, captura",
+    "en": "Studio: home with everyday tasks and the website beside it, screenshot",
+    "file": "assets/biblioteca/home-comercial/studio-inicio.webp",
+    "sha256": "bbccc39bbaa439434a9b3970562875adef0b27efc238bc0b48203a332d53e47f",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-31",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-studio-carta",
+    "es": "Studio: la carta por apartados y la web al lado, captura",
+    "en": "Studio: the menu by sections with the website beside it, screenshot",
+    "file": "assets/biblioteca/home-comercial/studio-carta.webp",
+    "sha256": "0d96e545ffa4578386ab62bd5f7f0fa1c0821b88a2770c82b06d60d026241b36",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-31",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-studio-efectos",
+    "es": "Studio: catálogo de efectos y la web al lado, captura",
+    "en": "Studio: effects catalogue with the website beside it, screenshot",
+    "file": "assets/biblioteca/home-comercial/studio-efectos.webp",
+    "sha256": "693209bcd0766d98c015f46f0264b5e3c3a49cad23ebebaa33242126f8181c09",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-31",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
    }
   ],
   "katana-viva": [

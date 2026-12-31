@@ -33,6 +33,13 @@ Un día en tu local. La misma mesa y el mismo reloj de pared cambian de hora con
 
 La lista está en `home-comercial.js` (`servicios`). Al encender o retirar un módulo hay que cambiar ahí su estado.
 
+## Puesta al día (31/12/2026, V9)
+
+- **Inglés completo.** Botones ES y EN arriba, y `?lang=en`. El diccionario (`home-comercial-en.mjs`) solo se baja si alguien lo pide. No guarda nada en el aparato.
+- **El Studio de hoy.** Tres capturas nuevas con la web al lado. Las tres antiguas siguen en la biblioteca, sin usar en la página.
+- **Once servicios nuevos o cambiados en la carta:** marca, vídeos, bodega y sumiller, pantalla, pedir desde la mesa, fiestas, noches, recogida y reparto, tienda, cocina y barra, juegos y cupones. Todos «En ensayo».
+- **Sigue cerrada.** Ponerla en la dirección pública pide el sí de Juan, el nombre y el dominio (V1).
+
 ## Decisiones tomadas al construir
 
 - **«Desde el móvil» no se dice** del panel: el Studio móvil no se ha probado en móviles reales, y así lo pide el documento madre.

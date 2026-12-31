@@ -56,7 +56,7 @@ try{
     for(const action of ['acciones-participar','acciones-obra','acciones-referido','acciones-jugar','acciones-premio'])igual(await http({action,restaurantId:R1,slug:s},cliente),404,'accion');
   };
   await publicas();
-  const nuevas=['crear','guardar','activar','comprobarCupon','respuesta','probar','revisar','mensajes','publicaciones','material','programar','despachar','reintentar','anular','popular'];
+  const nuevas=['crear','guardar','activar','comprobarCupon','respuesta','probar','revisar','mensajes','publicaciones','material','programar','despachar','reintentar','anular','popular','limpieza'];
   const antes=(await sql('select count(*)::int n from public.accion_eventos'))[0].n;
   for(const op of nuevas){
     const r=await post(op,op==='crear'?{datos:datosSorteo}:{...abierta,datos:{}});
