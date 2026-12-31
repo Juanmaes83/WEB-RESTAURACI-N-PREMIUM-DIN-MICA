@@ -6,6 +6,8 @@
 import {moduleOn} from './encendido.mjs';
 import {randomUUID} from 'node:crypto';
 import D from '../studio-movil-datos.js';
+import T from '../studio-traducciones.js';
+import {FONTS} from '../marca-datos.mjs';
 import {mediaRefs} from './site.mjs';
 import {fromOff,internal} from '../commerce/botella.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,TYPES=['image/jpeg','image/png','image/webp'],MAX_PHOTO=15*1024*1024;
@@ -59,8 +61,21 @@ export function publisher({url,apikey,fetchImpl=globalThis.fetch}){
   };
 }
 
-export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=async()=>null,publish=async()=>({error:'off'}),team=null,cellar=false,awake=()=>true,lookup=offLookup(),now=()=>Date.now()}){
+/* C44 · el aviso de traducción. El borrador como lo leen las cuentas de studio-traducciones.js */
+const enConfig=s=>({...s.content,dishes:s.menu?.dishes,i18n:s.extensions?.i18n,traducciones:s.extensions?.traducciones});
+/* Al cambiar un español que ya tenía inglés se apunta a qué español correspondía ese inglés: así sale como pendiente aquí y en el ordenador.
+   Unos alérgenos nuevos no se quedan escritos en español dentro del inglés: se vacían, la web enseña el español y salen pendientes */
+export function sella(antes,ahora){
+  const viejo=new Map(T.lista(enConfig(antes)).map(x=>[x.ruta,x])),puestos={...ahora.extensions?.traducciones?.en};let toca=0;
+  for(const x of T.lista(enConfig(ahora))){const v=viejo.get(x.ruta);if(!v||v.es===x.es||!v.es)continue;
+    if(x.ruta.endsWith('.allergens')&&x.en&&x.en===x.es&&v.en!==v.es){ahora.extensions.i18n.en.dishes[x.ruta.split('.')[1]].allergens='';toca++;continue}
+    if(x.en&&x.en===v.en&&!puestos[x.ruta]){puestos[x.ruta]=T.huella(v.es);toca++}}
+  if(toca)ahora.extensions={...ahora.extensions,traducciones:{...ahora.extensions?.traducciones,en:puestos}};return ahora;
+}
+
+export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=async()=>null,publish=async()=>({error:'off'}),team=null,cellar=false,marca=false,idiomas=false,awake=()=>true,lookup=offLookup(),now=()=>Date.now()}){
   const id=String(restaurantId||'').toLowerCase(),no=(status,reason,x={})=>({status,ok:false,reason,...x});
+  const view=s=>D.view(s,{idiomas});
   const mediaOf=async s=>sign(mediaRefs({media:s.media,dishes:s.menu?.dishes},id)).catch(()=>({}));
   return {
     async handle(user,authorization,b){
@@ -75,29 +90,32 @@ export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=asy
       switch(b.action){
         case 'movil-abrir':{
           const p=await open();if(!p)return no(404,'restaurant');
-          const base={status:200,ok:true,id,name:p.name,role,expires:at+D.SESSION,...(cellar?{cellar:true}:{})};
+          const base={status:200,ok:true,id,name:p.name,role,expires:at+D.SESSION,...(cellar?{cellar:true}:{}),...(marca?{marca:true}:{}),...(idiomas?{idiomas:true}:{})};
           /* cocina y atención no reciben el borrador: no lo editan */
           if(!edits)return base;
-          return {...base,version:p.version,updatedAt:p.updatedAt,published:p.published||null,project:D.view(p.snapshot),media:await mediaOf(p.snapshot)};
+          return {...base,version:p.version,updatedAt:p.updatedAt,published:p.published||null,project:view(p.snapshot),media:await mediaOf(p.snapshot)};
         }
         case 'movil-guardar':case 'movil-deshacer':{
           if(!edits)return no(403,'role');if(!UUID.test(String(b.op||'')))return no(422,'op');
           const undo=b.action==='movil-deshacer';
           for(let i=0;i<4;i++){
             const p=await open(b.op);if(!p)return no(404,'restaurant');
-            if(p.done)return {status:200,ok:true,repeated:true,version:p.version,project:D.view(p.snapshot)};
+            if(p.done)return {status:200,ok:true,repeated:true,version:p.version,project:view(p.snapshot)};
             let changes=b.changes,target=null;
             if(!cellar&&!undo&&Array.isArray(changes)&&changes.some(c=>/^(vino|bodega)/.test(String(c?.k))))return no(404,'bodega');
+            if(!undo&&Array.isArray(changes)){if(!marca&&changes.some(c=>['letra','tono'].includes(c?.k)))return no(404,'marca');if(!idiomas&&changes.some(c=>c?.k==='ingles'))return no(404,'idiomas');
+              if(changes.some(c=>c?.k==='letra'&&!FONTS.some(f=>f.family===c.v)))return no(422,'letra')}
             if(undo){
               target=UUID.test(String(b.target||''))?(await rpc('restaurant_mobile_changes',{p_project:id,p_op:b.target}))?.[0]:null;
               if(!target||target.kind==='publicar')return no(404,'cambio');if(target.undone)return no(409,'deshecho');
               /* unos alérgenos anteriores tampoco vuelven solos: los revisa una persona dentro del plato */
-              if(target.changes.some(c=>c.f==='allergens'))return no(422,'alergenos-deshacer');
+              if(target.changes.some(c=>c.f==='allergens'||c.k==='ingles'&&String(c.id).endsWith('.allergens')))return no(422,'alergenos-deshacer');
               changes=D.inverse(target.changes);
             }
             const r=D.plan(p.snapshot,changes,{role,recent,project:id,trusted:undo});
-            if(!r.ok)return r.status===409?{...r,version:p.version,project:D.view(p.snapshot)}:r;
-            if(!r.changes.length)return {status:200,ok:true,version:p.version,project:D.view(p.snapshot)};
+            if(!r.ok)return r.status===409?{...r,version:p.version,project:view(p.snapshot)}:r;
+            if(!r.changes.length)return {status:200,ok:true,version:p.version,project:view(p.snapshot)};
+            if(idiomas)sella(p.snapshot,r.snapshot);
             let s;try{s=await rpc('restaurant_mobile_save',{p_project:id,p_actor:user.id,p_role:role,p_op:b.op,p_expected:p.version,p_snapshot:r.snapshot,p_name:D.text(r.snapshot,'brand.name').slice(0,120)||p.name,
               p_changes:r.changes,p_media:undo?[]:r.media,p_undoes:undo?b.target:null})}
             /* la base no admite el borrador (más de 1 MiB): no sirve de nada repetirlo */
@@ -105,7 +123,7 @@ export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=asy
             if(!s)return no(404,'restaurant');
             if(s.result==='conflict')continue;   /* alguien guardó entre medias: se vuelve a leer y se vuelve a comparar */
             if(s.result==='media')return no(422,'foto');if(s.result==='op')return no(422,'op');if(s.result==='undone')return no(409,'deshecho');
-            return {status:200,ok:true,version:s.version,repeated:s.result==='same',project:D.view(r.snapshot),media:undo?await mediaOf(r.snapshot):undefined};
+            return {status:200,ok:true,version:s.version,repeated:s.result==='same',project:view(r.snapshot),media:undo?await mediaOf(r.snapshot):undefined};
           }
           return no(503,'ocupado');
         }
