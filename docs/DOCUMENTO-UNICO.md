@@ -159,7 +159,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | Fase | Qué | Depende de | Terminada cuando |
 |---|---|---|---|
 | 1 | **Hecha en rama (31/12, `studio/web-evento`), falta que Juan la vea.** El recorrido entero en la demo, con selector de momento: `invitacion.html?web` | Guía de la invitación (#502) y aviso de mesa (#505), ya en `main` | La misma familia ve los tres momentos en la misma dirección, sin perder el formulario. La invitación real no cambia |
-| 2 | Web configurable desde Studio → Fiestas: bloques, «probar como», publicar y retirar | Fase 1. Tabla nueva `restaurant_event_web` y llave `WEB_EVENTO_TEST` | Publicar una boda no toca otra. Apagarla no enseña nada privado |
+| 2 | **Hecha en rama (31/12, `studio/web-evento-publicar`), falta que Juan la vea y aplicar su base.** Web configurable desde Studio → Fiestas: partes, horas, quién entra, «Pruébala», publicar y retirar. Sin cámara, voz ni álbum hasta la fase 4 | Fase 1. Tabla nueva `restaurant_event_web` y llave `WEB_EVENTO_TEST` | Publicar una boda no toca otra. Apagarla no enseña nada privado |
 | 3 | Llegada y sala | Fase 2, llegada (#505, en `main`) y `studio/fotos-sala` | Dos eventos el mismo día en el mismo local, sin mezclarse |
 | 4 | Cámara y voz a un toque, con pase de un solo uso por familia | Fase 2, `studio/camara-fiesta`, `studio/voz-fiesta`, `studio/fiesta-premium` y las tablas de voz, sin aplicar | Un pase no sirve dos veces ni en otra boda. La voz sigue privada |
 | 5 | Recuerdo y venta: álbum, libro y boda de ejemplo | Fase 4, `studio/fotos-descarga` y los plazos de borrado (abogado) | Probados los días 29, 30, 31, 90 y 91 |

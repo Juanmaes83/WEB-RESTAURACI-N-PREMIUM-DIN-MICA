@@ -227,6 +227,8 @@ export async function quotes(req,res){
     if(p.body.action==='versiones-status')return send(res,{status:200,ok:true,enabled:moduleOn('VUELTA_ATRAS_TEST',p.body.restaurantId)});
     /* Celebraciones (28/12, lote D): el libro privado y el presupuesto de una fiesta; dormidas salvo CELEBRACIONES_TEST, nunca en Producción */
     if(p.body.action==='celebraciones-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled(process.env,p.body.restaurantId)});
+    /* C49 · la web viva del evento necesita además las celebraciones */
+    if(p.body.action==='web-evento-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled(process.env,p.body.restaurantId)&&moduleOn('WEB_EVENTO_TEST',p.body.restaurantId)});
     if(CELEBRACIONES.includes(p.body.action))return send(res,celebracionesEnabled(process.env,p.body.restaurantId)?await celebraciones({rpc:p.rpc},p.body.restaurantId,p.body):{status:404,ok:false,reason:'celebraciones'});
     /* B54 y B55 · los mensajes de voz de la fiesta (31/12), con las llaves de la cámara. Dormidos salvo VOZ_FIESTA_TEST */
     if(/^voz[A-Z-]/.test(p.body.action)){const on=moduleOn('VOZ_FIESTA_TEST',p.body.restaurantId);if(p.body.action==='voz-status')return send(res,{status:200,ok:true,enabled:on});

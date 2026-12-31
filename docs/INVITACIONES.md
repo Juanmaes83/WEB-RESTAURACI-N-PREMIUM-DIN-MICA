@@ -143,8 +143,20 @@ Va dentro de cada invitación y tiene su documento: `docs/CAMARA-DE-LA-FIESTA.md
 ## La web viva del evento (C49, fase 1, 31/12)
 
 - **Qué es.** La misma invitación y la misma dirección, que cambia de portada, de orden y de primera acción según el momento: reservar la fecha, contestar, llegar, la fiesta, la mañana siguiente y los recuerdos.
-- **Dónde.** Solo en el ensayo: `invitacion.html?web`, y `&momento=reserva|invitacion|llegada|fiesta|noche|recuerdos`. Con un local de verdad, `?web` no hace nada: el servidor no contesta `web` hasta la fase 2.
+- **Dónde.** Solo en el ensayo: `invitacion.html?web`, y `&momento=reserva|invitacion|llegada|fiesta|noche|recuerdos`. Con un local de verdad, `?web` no hace nada: ahí manda lo que publique el dueño (fase 2).
 - **Las reglas** están en `commerce/web-evento.mjs`: fases, qué se enseña en cada una y cuál es la primera acción. Lo que no lleva un permiso exacto no sale. La fiesta acaba a su hora, no a medianoche. Quien dijo que no viene no ve mesa, cámara ni álbum.
 - **La página** es `web-evento-vista.mjs`: ordena los trozos que ya tenía la invitación, sin repetirlos. La cámara, la voz y el libro llevan de vuelta al mismo momento (`web-evento-vuelta.mjs`), solo en el ensayo.
 - **No hace todavía:** publicar, elegir bloques, ni entrar en la cámara con un toque. Las fotos y las copias son de muestra.
 - **Pruebas:** `tests/web-evento.mjs` y `tests/web-evento-e2e.mjs`, en Chromium, Firefox y Safari.
+
+### Fase 2 · la prepara y la publica el dueño (31/12, dormida)
+
+- **Interruptor.** `WEB_EVENTO_TEST`, módulo `web-evento`. Necesita además Celebraciones. Base: `supabase/candidates/restaurant_event_web.sql`, después de `restaurant_invitations.sql` y `restaurant_invitation_day.sql`. **Sin aplicar.**
+- **En el Studio** (`studio-web-evento.mjs`), dentro de cada invitación: «La web viva». Se eligen las partes (programa, cómo llegar, la mesa y el libro), a qué hora empieza y acaba, y quién entra. Delante está la página de verdad, con cuatro momentos y tres clases de invitado.
+- **Guardar no es publicar.** El invitado solo ve lo publicado. Si otra persona la ha cambiado mientras tanto, avisa y no pisa nada.
+- **«Solo cada familia, con el suyo»** lo cumple la base: el enlace general no recibe ni el título ni el sitio, y no puede contestar. Vale también con la web retirada o con el módulo apagado. Solo se abre volviendo a publicar «cualquiera con el enlace».
+- **Las horas van aparte del día:** si la fiesta cambia de fecha, se mueven con ella. Acabar antes de empezar es acabar de madrugada. Una hora que ese día no existe, por el cambio de hora, no se adivina: se ve la invitación de siempre.
+- **El libro** sale al acabar si está unido y elegido. Pide su código, como siempre.
+- **No lleva todavía** cámara, voz ni álbum: la base los conoce, pero el Studio no los ofrece hasta la fase 4.
+- **Con el módulo encendido, la página pregunta cada minuto** en qué momento está, y no toca nada mientras alguien escribe.
+- **Pruebas:** `tests/web-evento-pg.mjs` y `tests/web-evento-studio-e2e.mjs`.

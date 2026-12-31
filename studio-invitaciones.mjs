@@ -11,6 +11,7 @@ import {EN as EN3,css as CSS3,evento} from './studio-evento.mjs';
 import {EN as EN4,css as CSS4,familias} from './studio-familias.mjs';
 import {EN as EN5,css as CSS5,mesas} from './studio-mesas.mjs';
 import {EN as EN6,css as CSS6,camara} from './studio-camara.mjs';
+import {EN as EN7,css as CSS7,webEvento} from './studio-web-evento.mjs';
 import {templatesFrom} from './commerce/configurator.mjs';
 export {enabled};
 export const inviteUrl=(o,p,id)=>`${o}/invitacion.html?r=${encodeURIComponent(p)}&i=${encodeURIComponent(id)}`;
@@ -40,10 +41,10 @@ const css=()=>{if(document.getElementById('inv-css'))return;const s=document.cre
 .inv-ks span{gap:12px;min-height:64px;padding:0 12px 0 0;font-weight:600;line-height:1.25}.inv-ks img{flex:none;width:64px;height:64px;object-fit:cover}.inv-g textarea{line-height:1.45}.inv-e{background:#fff;padding:18px}
 .inv-vacio{list-style:none;margin:16px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:760px}[data-invitaciones] .inv-poster{display:block;width:100%;max-width:210px;padding:0;border:0;background:none;cursor:pointer}[data-invitaciones] .inv-sillas{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0;max-width:520px}.inv-sillas i{width:16px;height:16px;border-radius:50%;border:2px solid #8d8678}.inv-sillas .si{background:#35591f;border-color:#35591f}[data-invitaciones] .inv-barra{height:12px;margin:12px 0;max-width:520px;background:#ddd6c8}.inv-barra i{display:block;height:100%;background:#35591f}
 [data-invitaciones] .inv-pase-c h5{margin:14px 0 8px;font:650 16px/1.3 inherit;font-size:16px;letter-spacing:normal;text-transform:none}.inv-pase-c ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}[data-invitaciones] .inv-pase-c li{display:grid;justify-items:center;align-content:start;text-align:center;gap:2px;font-size:16px;line-height:1.25;overflow-wrap:anywhere}.inv-pase-c :is(img,.hueco){width:100%;height:76px;object-fit:contain}.inv-pase-c .hueco{width:62px;height:62px;margin:7px;border-radius:50%;border:2px dashed #8d8678}.inv-pase-c strong{font-size:28px;line-height:1.1}.inv-pase-c .cero{opacity:.62}.inv-pase-c .falta strong{color:#8a2b12}
-.inv-ini{flex:none;width:44px;height:44px;border-radius:50%;background:#35591f;color:#fff;display:grid;place-items:center}.inv-ini.no{background:#fff;color:#575045;box-shadow:inset 0 0 0 2px #8d8678}[data-invitaciones] .inv-q li{flex-wrap:nowrap}.inv-q li>span{flex:1}@media(min-width:760px){.inv-cab{grid-template-columns:210px minmax(0,1fr)!important;align-items:center;gap:28px}.inv-tj{grid-template-columns:320px minmax(0,1fr);column-gap:24px;align-items:start}.inv-tj img{grid-row:1/4}}`+CSS3+CSS4+CSS5+CSS6;document.head.append(s)};
+.inv-ini{flex:none;width:44px;height:44px;border-radius:50%;background:#35591f;color:#fff;display:grid;place-items:center}.inv-ini.no{background:#fff;color:#575045;box-shadow:inset 0 0 0 2px #8d8678}[data-invitaciones] .inv-q li{flex-wrap:nowrap}.inv-q li>span{flex:1}@media(min-width:760px){.inv-cab{grid-template-columns:210px minmax(0,1fr)!important;align-items:center;gap:28px}.inv-tj{grid-template-columns:320px minmax(0,1fr);column-gap:24px;align-items:start}.inv-tj img{grid-row:1/4}}`+CSS3+CSS4+CSS5+CSS6+CSS7;document.head.append(s)};
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
 export async function mount(panel,{request,projectId,origin=location.origin}){
-  if(!panel||panel.querySelector('[data-invitaciones]'))return;await need('dos-idiomas.js','RestaurantIdiomas');const I=window.RestaurantIdiomas,t=I.t;I.add({'Sin conexión. Se conserva la última lista.':'Offline. Showing the last list.','Actualizar cada 30 segundos':'Refresh every 30 seconds','para {u}':'for {u}','niño o niña':'child','bebé':'baby',...EN6,...EN5,...EN4,...EN3,...EN2,...EN});letras();css();
+  if(!panel||panel.querySelector('[data-invitaciones]'))return;await need('dos-idiomas.js','RestaurantIdiomas');const I=window.RestaurantIdiomas,t=I.t;I.add({'Sin conexión. Se conserva la última lista.':'Offline. Showing the last list.','Actualizar cada 30 segundos':'Refresh every 30 seconds','para {u}':'for {u}','niño o niña':'child','bebé':'baby',...EN7,...EN6,...EN5,...EN4,...EN3,...EN2,...EN});letras();css();
   const rpc=(n,b)=>request('/rest/v1/rpc/restaurant_invitation_'+n,{method:'POST',body:{p_project:projectId,...b}}),box=h('section',{class:'rs-bill','data-invitaciones':'','aria-labelledby':'inv-t'}),snap=()=>window.RestaurantStudioConfig?.snapshot?.()||{};
   let rows=null,why='',D=null,borra=()=>{},say='',sayV,busy=false,T=null;const abiertas=new Set();
   const B=(k,fn,x={})=>h('button',{type:'button',class:'rs-bill__ghost',onclick:fn,...x},t(k)),tell=(k,v)=>{say=k;sayV=v;const p=box.querySelector('[data-inv-dice]');if(p)p.textContent=k?t(k,v):''};
@@ -75,6 +76,7 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
   }
   const cocina=(r,s)=>[r.content.title+' · '+dayText(r.event,I.lang()),...tally(r.replies,r.content.choose).flatMap(x=>['',x.label,...x.options.map(o=>`${o.n} × ${o.label}`),...(x.none?[`${x.none} × ${t('sin elegir')}`]:[])]),...(s.diets.length?['',t('Alergias para cocina'),...s.diets.map(x=>`${x.name}: ${x.diet}`),t('Las ha escrito cada invitado. Confírmalas antes de cocinar.')]:[])].join('\n');
   const CM=camara({box,request,projectId,origin,t,lang:I.lang,tell,copy,redraw:()=>{if(rows&&!D)repinta()}});
+  const WE=webEvento({box,request,projectId,t,I,tell,redraw:()=>{if(rows&&!D)repinta()}});
   const MS=mesas({box,rpc,t,lang:I.lang,load,redraw:()=>{if(rows&&!D)repinta()},ultima:id=>rows?.find(x=>x.id===id)});
   const FM=familias({box,rpc,t,load,tell,copia:x=>navigator.clipboard?.writeText(x).then(()=>true,()=>false)??Promise.resolve(false),redraw:()=>{if(rows&&!D)repinta()},url:r=>inviteUrl(origin,projectId,r.id),texto:r=>{const c=soloFecha(contentFrom(r.content));return `${c.title}. ${dayText(r.event,I.lang())}${c.time?', '+c.time:''}. ${t(c.avance?'Guárdate el día:':'Dinos si vienes:')}`}});
   const quien=(x,i)=>{const g=i&&x.guests?.[i-1];return i?(g?.name||t('Acompañante {n}',{n:i}))+(g?.age?` (${t(g.age==='bebe'?'bebé':'niño o niña')})`:''):x.name};
@@ -92,6 +94,7 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
       FM.resumen(r),
       FM.bloque(r,off),
       MS.bloque(r),
+      WE.bloque(r),
       EV.bloque(r),
       CM.bloque(r),
       r.replies.length?h('details',{open:abiertas.has(r.id),ontoggle:e=>{abiertas[e.target.open?'add':'delete'](r.id)}},h('summary',{},t('Ver quién ha contestado')),h('ul',{class:'inv-q'},r.replies.map(x=>h('li',{},h('b',{class:x.coming?'inv-ini':'inv-ini no','aria-hidden':'true'},[...x.name][0]?.toUpperCase()),h('span',{},h('strong',{},x.name),' · ',t(x.door?'Apuntado en la puerta':!x.coming?'No viene':x.extra?'Viene, con {n} más':'Viene',{n:x.extra}),x.unit&&x.unit!==x.name?' · '+t('para {u}',{u:x.unit}):null,x.coming&&!c.choose.length&&x.extra?h('small',{},Array.from({length:x.extra},(_,i)=>quien(x,i+1)).join(', ')):null,suyo(x,c.choose)),B('Quitar',()=>{if(confirm(t('¿Quitar la respuesta de {n}?',{n:x.name})))act(r,{p_what:'reply',p_reply:x.id},'Guardado.')},{'aria-label':t('Quitar la respuesta de {n}',{n:x.name})}))))):null,
