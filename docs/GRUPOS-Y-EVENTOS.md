@@ -1,6 +1,10 @@
 # C34 · Grupos y eventos: «La casa llena»
 
-30/12/2026. **Auditoría. El E1 está hecho y dormido desde el 30/12 ([`INVITACIONES.md`](INVITACIONES.md)); el resto, sin construir.** Sale de dos apartados del documento común de trabajo (30/12, 00:45 y 00:48). El propio encargo dice que cada lote necesita el OK de Juan antes de fusionarse.
+**Para continuar** · [Web de cada celebración antes, durante y después](WEB-VIVA-EVENTO.md) · [Guía de implementación para Claude](WEB-VIVA-EVENTO-IMPLEMENTACION.md). El corte de main 43f4173a incluye organización, familias y mesas. La rama de fiesta añade más piezas. Consultar la guía para distinguir código, piloto y propuesta.
+
+## Auditoría histórica del 30/12/2026
+
+El inventario y los pasos siguientes reflejan el plan de origen. Sale de dos apartados del documento común de trabajo (30/12, 00:45 y 00:48). El propio encargo dice que cada lote necesita el OK de Juan antes de fusionarse.
 
 **La idea:** un evento, un enlace y un QR. Va de la invitación al recuerdo, sin aplicación, y cada persona ve solo lo suyo.
 
