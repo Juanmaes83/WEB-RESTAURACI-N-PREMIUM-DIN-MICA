@@ -2,13 +2,17 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
-import {serverLines} from '../online-checkout.mjs';
+import {serverLines,notaCocina} from '../online-checkout.mjs';
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const RID='11111111-2222-4333-8444-555555555555';
 await ok('la bolsa se traduce a líneas del servidor (platos y menús); lo demás no se envía',async()=>{
   assert.deepEqual(serverLines([{dishId:'p1',qty:2},{type:'combo',offerId:'menu-1',qty:1},{type:'regalo',qty:1},{dishId:'x',qty:0}]),
     [{kind:'item',id:'p1',qty:2},{kind:'combo',id:'menu-1',qty:1}]);
   assert.deepEqual(serverLines([{dishId:'p1',qty:1,variant:'entera',extras:['pan'],unit:0.01}]),[{kind:'item',id:'p1',qty:1,variant:'entera',extras:['pan']}],'con su tamaño y sus extras, y sin precio');
+});
+await ok('la nota de cada plato y la del pedido llegan juntas a cocina',()=>{
+  assert.equal(notaCocina([{name:'Pulpo',variantLabel:'Entera',note:'sin pimentón'},{name:'Arroz'}],' Llegamos\ntarde '),'Pulpo (Entera): sin pimentón · Llegamos tarde');
+  assert.equal(notaCocina([{name:'Arroz'}],'  '),'');assert.equal(notaCocina([],'x'.repeat(2000)).length,1000);
 });
 const browser=await chromium.launch(process.env.RESTAURANT_CHROMIUM?{executablePath:process.env.RESTAURANT_CHROMIUM}:{});
 async function open(api,options={}){
