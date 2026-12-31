@@ -1,0 +1,53 @@
+# La cámara de la fiesta (E5)
+
+Cada invitado tiene un carrete en su móvil. Hace las fotos y no las ve: se revelan todas a la vez, a la hora que decide quien celebra.
+Cubre B17, B18, B19, B39, B42 y B66, el orden por horas de B59 y la base de B20. Dormida con `CAMARA_FIESTA_TEST`.
+
+## Cómo va
+
+1. **El Studio.** En cada invitación, «La cámara de la fiesta»: 12, 24 o 36 fotos por móvil, como de carrete o tal cual, y cuándo se revelan. Salen dos enlaces y una tarjeta con QR para las mesas.
+2. **Quien viene** abre `camara.html`, pone su nombre si quiere, marca que pregunta antes de hacer una foto y dispara. Sin permiso de cámara usa la de su móvil o elige una foto que ya tenga.
+3. **Quien revisa** abre el otro enlace, ve todas desde el primer momento y decide cuáles se verán.
+4. **Al llegar la hora** la página cambia sola: el rollo de todos, por horas. Cada foto se puede ver grande y guardar.
+
+## Reglas
+
+- **Nadie ve nada antes de la hora.** La dice la base, no el móvil. Antes de la hora el servidor no da la dirección de ninguna foto a los invitados.
+- **Todas se revisan.** Una foto sin mirar no sale, tampoco después de la hora. Quien la hizo sí ve la suya.
+- **Permiso.** La casilla es obligatoria: pedir permiso y, con menores, a su familia. No es un consentimiento firmado: es un aviso y un compromiso.
+- **Retirar la propia, siempre.** Se borra el archivo, y el enlace de antes deja de abrir.
+- **Una foto que no llega no gasta el carrete.** Se descuenta al subir. Dos toques seguidos no la duplican.
+- **Sin cobertura se sigue.** Las fotos esperan en el móvil y salen solas, también si se cierra la página. Se admiten hasta tres días después de la fiesta.
+- **Sin ubicación.** El móvil la rehace y el servidor la limpia otra vez antes de guardarla.
+- **Se borran a los noventa días** de la fiesta.
+- **Las dos llaves no se guardan.** La base solo tiene su huella. Si se pierden, se hacen otras y las viejas dejan de valer.
+
+## Lo que hay que saber
+
+- **El carrete es por móvil, no por persona.** Quien abra el enlace en dos móviles, o borre los datos del navegador, tiene dos carretes. No hay cuentas.
+- Si se borra un local entero, los archivos de sus fotos pueden quedarse en el almacén: la limpieza va local por local. Hay que resolverlo antes de abrirla a clientes.
+- El carácter de carrete se aplica en el móvil al hacer la foto. No se puede quitar después.
+
+## Archivos
+
+| Qué | Dónde |
+|---|---|
+| Página del invitado y de quien revisa | `camara.html`, `camara.css`, `camara-pagina.mjs`, `camara-cola.mjs`, `camara-foto.mjs` |
+| Ensayo con fotos de la casa | `camara-demo.mjs`: `?ver=espera`, `album` o `mesa` |
+| Apartado del Studio | `studio-camara.mjs`, dentro de `studio-invitaciones.mjs` |
+| Reglas | `commerce/camara-fiesta.mjs` |
+| Servidor | `server/camara-fiesta.mjs`, por `/api/quotes` |
+| Base | `supabase/candidates/restaurant_party_camera.sql`, **sin aplicar** |
+
+## Pruebas
+
+- `tests/camara-fiesta.mjs`: reglas, base y servidor.
+- `tests/camara-fiesta-e2e.mjs`: la página en Chromium y Safari. La cámara es simulada.
+- `tests/camara-fiesta-studio-e2e.mjs`: del Studio a dos móviles y a quien revisa, con servicio y Postgres de verdad.
+
+## Falta
+
+1. Aplicar la tabla y el almacén privado en Supabase. Hasta entonces el Studio no la enseña.
+2. Probarla con la cámara de un móvil de verdad, sobre todo en iPhone.
+3. Decisiones de Juan: la hora de revelado que se propone (hoy, el día siguiente a las 12:00) y qué se hace con las fotos de menores. El texto, con el abogado.
+4. B20: capítulos por mesa y por autor. B59: descargar una selección entera.

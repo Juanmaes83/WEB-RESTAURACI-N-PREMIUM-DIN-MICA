@@ -148,7 +148,7 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 | ~~**E2**~~ | El organizador y la llegada. **Fusionado dormido** (30/12, #483) | E1 | Quien organiza ve quién viene sin entrar en el Studio y sin ver alergias. El equipo marca quién llega, también sin cobertura |
 | ~~**E3**~~ | Unir presupuesto, pantalla, libro y tocadiscos al mismo evento. **Fusionado dormido** (30/12, #483) | Tu fiesta, pantalla del local, libro y recuerdos | Cada pieza toma el nombre y la fecha del evento sola |
 | **E4** | Sorteo entre asistentes | Motor de Acciones (C30), sin hacer otro | Solo entran quienes han llegado y quieren. Premios de verdad, con la gestoría |
-| **E5** | Cámara de un solo uso, con revelado. Es la misma que B17 a B19, B39, B42, B59 y B66 | Libro y muro de fotos | Límite, permiso, revisión y retirada funcionan. Juan decide cuándo se revela y qué pasa con los menores |
+| **E5** | **Hecha y dormida la cámara** (31/12, `studio/camara-fiesta`). Cámara de un solo uso, con revelado. Es la misma que B17 a B19, B39, B42, B59 y B66 | Libro y muro de fotos | Límite, permiso, revisión y retirada funcionan. Juan decide cuándo se revela y qué pasa con los menores |
 
 ### 4.4 Tanda 3 · Bodas (C41)
 
@@ -167,7 +167,7 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas en la rama `studio/bodas-invitacion`, sin fusionar (31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
 3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en la rama `studio/bodas-hoja` (31/12), ~~B44, B52 y B63~~ en `studio/bodas-llegada` (31/12). De B51 falta leer la llegada con la cámara.
-4. Fotos y recuerdos, con el motor de E5: B17 a B24, B39, B40, B42 y B54 a B59.
+4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). Faltan el resto de B20 y B59, B21 a B24, B40 y B54 a B58.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
 
@@ -549,24 +549,24 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
-| **B17** · Cámara QR | Sin construir | Permitir captura o galería con pausa y cola local | Negar cámara, reconectar sin duplicar |
-| **B18** · Carrete limitado | Sin construir | Reservar cupo por entrada y descontar al confirmar subida | Doble toque y segundo móvil conservan saldo |
-| **B19** · Revelado diferido | Sin construir | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
-| **B20** · Álbum de invitados | Tiene base | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
+| **B17** · Cámara QR | **Hecho y dormido** (31/12, `studio/camara-fiesta`): visor, la cámara del móvil o una foto ya hecha, y cola sin cobertura | Permitir captura o galería con pausa y cola local | Negar cámara, reconectar sin duplicar |
+| **B18** · Carrete limitado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): descuenta al subir. El carrete es por móvil, no por persona | Reservar cupo por entrada y descontar al confirmar subida | Doble toque y segundo móvil conservan saldo |
+| **B19** · Revelado diferido | **Hecho y dormido** (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
+| **B20** · Álbum de invitados | Tiene base: el álbum por horas de la cámara. Faltan los capítulos por mesa y por autor | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
 | **B21** · Descarga segmentada | Sin construir | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
 | **B22** · Selección de álbum | Tiene base | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
 | **B24** · Fotomatón | Sin construir | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
-| **B39** · Cámara de 25 | Sin construir | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
+| **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
 | **B40** · Galería en vivo | Sin construir | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
-| **B42** · Desechable con revelado | Sin construir | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
+| **B42** · Desechable con revelado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin previsualización | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
 | **B54** · Teléfono vintage | Sin construir | Empezar con grabación web y límite de duración | Micrófono denegado y escucha privada |
 | **B55** · Libro multimedia | Tiene base | Aceptar texto, audio o vídeo en quiosco aislado | Limpiar sesión entre autores |
 | **B56** · Cabina | Sin construir | Gestionar ocupación, turno y salida QR accesible | Equipo caído ofrece móvil |
 | **B57** · Cápsula | Sin construir | Sellar selección y abrir en aniversario | Reloj adelantado en cliente no abre |
 | **B58** · Tarjeta de galería | Sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
-| **B59** · Rollo colectivo | Sin construir | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
-| **B66** · Cámara de la noche | Sin construir | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
+| **B59** · Rollo colectivo | **Hecho el orden por horas** (31/12, `studio/camara-fiesta`). Falta descargar una selección | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
+| **B66** · Cámara de la noche | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin ubicación y con retirada propia | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
 | **B80** · Libro automático | Tiene base | Componer capítulos consentidos y revisar antes de entregar | Retirada ausente del archivo final |
 | **B82** · Vídeo del día siguiente | Tiene base | Montar 30 s verticales subtitulados con aprobación | Retirar plano antes de renderizar |
 
