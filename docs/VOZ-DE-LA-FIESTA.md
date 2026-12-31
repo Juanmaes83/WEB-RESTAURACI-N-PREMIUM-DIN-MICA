@@ -48,4 +48,5 @@ Quien viene deja un mensaje de un minuto. Quien no puede venir, también. Solo l
 ## Falta
 
 1. Un móvil de verdad con su micrófono, sobre todo un iPhone.
+   En Firefox 162 de verdad ya se ha probado aquí, con micrófono simulado (31/12).
 2. El resto de B55: vídeo y quiosco en la sala.
