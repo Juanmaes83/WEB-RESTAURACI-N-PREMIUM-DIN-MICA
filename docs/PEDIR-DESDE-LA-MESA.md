@@ -54,6 +54,6 @@ Cada persona de la mesa pide y paga lo suyo desde su móvil, las veces que quier
 
 **Comprobado el 31/12 (C46, tamaños y extras):** servidor y páginas, en Chromium y en el motor de Safari, a 390 y 320 px, en inglés y con teclado.
 
-**Encontrado, sin tocar:** la bolsa de la web con pago online no manda el tamaño ni los extras. Cobra el tamaño más barato y no cobra los extras; la nota de la bolsa solo avisa de los extras. El servidor ya sabe cobrarlos: falta que la bolsa los mande. Es web pública y cobros: pide el sí de Juan.
+**La bolsa de la web, arreglada** (31/12, con el sí de Juan). Con pago online no mandaba el tamaño ni los extras: cobraba el tamaño más barato. Ahora los manda, y el servidor cobra lo elegido. Si un plato con tamaños llega sin ninguno, no se cobra el más barato: se pide revisar la bolsa.
 
 **Sin comprobar:** el motor de Safari (corre en la PR), un móvil de verdad, un pago real y el ticket fiscal de cada pedido (depende de VeriFactu y del TPV del local).

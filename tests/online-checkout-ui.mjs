@@ -8,6 +8,7 @@ const RID='11111111-2222-4333-8444-555555555555';
 await ok('la bolsa se traduce a líneas del servidor (platos y menús); lo demás no se envía',async()=>{
   assert.deepEqual(serverLines([{dishId:'p1',qty:2},{type:'combo',offerId:'menu-1',qty:1},{type:'regalo',qty:1},{dishId:'x',qty:0}]),
     [{kind:'item',id:'p1',qty:2},{kind:'combo',id:'menu-1',qty:1}]);
+  assert.deepEqual(serverLines([{dishId:'p1',qty:1,variant:'entera',extras:['pan'],unit:0.01}]),[{kind:'item',id:'p1',qty:1,variant:'entera',extras:['pan']}],'con su tamaño y sus extras, y sin precio');
 });
 const browser=await chromium.launch(process.env.RESTAURANT_CHROMIUM?{executablePath:process.env.RESTAURANT_CHROMIUM}:{});
 async function open(api,options={}){
