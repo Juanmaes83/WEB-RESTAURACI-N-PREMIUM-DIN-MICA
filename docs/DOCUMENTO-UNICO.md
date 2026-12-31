@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #508 (`9f2fa18c`), llevarse las fotos de la fiesta en un `.zip`, solo las aprobadas y dejando fuera las que se quieran (B21 y B59). Pantalla aprobada por Juan. 23 comprobaciones en verde | 13:30 UTC, versión `9f2fa18c`: lista, responde y sin errores en la última hora. Sin probar la descarga con el almacén real |
 | 31/12 | #507 (`ab0832db`), la ficha del plato ya no da un salto al abrirse ni al cerrarse (P8). 60 comprobaciones en verde. Firefox encontró que, con movimiento reducido, el hueco de la foto tardaba un fotograma en guardarse; corregido antes de entrar | 11:59 UTC, versión `ab0832db`: lista, responde y sin errores en la última hora |
 | 31/12 | #506 (`bd3adf99`), la cámara de la fiesta: un carrete por móvil, revelado a la vez y revisión de la casa (E5; B17, B18, B19, B39, B42 y B66). 276 comprobaciones en verde. Se enciende sola en el local de prueba | 11:57 UTC, versión `bd3adf99`: lista, responde y sin errores en la última hora. Sin probar con navegador en Producción |
 | 31/12 | #505 (`c8fd5b05`), cada invitado encuentra su mesa: el camino, el buscador de la entrada y el cartel en dos lenguas (B44, B52 y B63). 96 comprobaciones en verde. Tres pruebas que iban más rápido que la pantalla esperan ahora a lo que se ve | 11:22 UTC, versión `c8fd5b05`: lista, responde y sin errores en la última hora |
