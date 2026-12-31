@@ -46,6 +46,11 @@ await ok('la bolsa de la web cobra el tamaño y los extras elegidos: lo que se v
   /* una página vieja que no dice el tamaño no cobra el más barato: se para */
   assert.equal((await crea({lines:L('tamanos')})).reason,'not-orderable');
   await db.query('delete from public.kitchen_orders');await B.publica({locations:[local()]})});
+await ok('la nota del cliente llega a cocina al pagar, y sin nota todo queda como estaba',async()=>{
+  await B.publica({locations:[local({capacityPerSlot:9})]});const {rows:antes}=await B.cocina({action:'list',locationId:'centro'},'dueno');assert.equal(antes.length,0);
+  for(const nota of ['Pulpo: sin cebolla','']){const r=await crea(nota?{kitchenNote:nota}:{});await q('confirm',{quoteId:r.quote.id,accept:r.quote.digest});assert.ok((await pide(r.quote.id)).url);await B.cobra()}
+  assert.deepEqual((await B.cocina({action:'list',locationId:'centro'},'dueno')).rows.map(x=>x.kitchenNote).sort(),['','Pulpo: sin cebolla']);
+  await db.query('delete from public.kitchen_orders');await B.publica({locations:[local()]})});
 await ok('entrega: la tarifa la pone el servidor; pide dirección y dice que no fuera de su zona',async()=>{
   const dir={street:'Calle Falsa, 2',postcode:'03001',floor:'3.º B'},r=await crea({mode:'delivery',address:dir,feeMinor:0});
   assert.equal(r.quote.breakdown.deliveryMinor,250);assert.equal(r.quote.breakdown.totalMinor,2050);assert.equal(r.quote.address.street,dir.street);
