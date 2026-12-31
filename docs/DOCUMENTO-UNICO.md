@@ -492,6 +492,8 @@ Antes del 29/12: punto 3.4 de `HANDOFF-29-12.md` y punto 0 de `PROMPT-MAESTRO-28
 
 ## 12. Las 86 ideas de Bodas
 
+**Propuesta transversal** · [La web de cada celebración antes, durante y después](WEB-VIVA-EVENTO.md) y [guía de ejecución](WEB-VIVA-EVENTO-IMPLEMENTACION.md). Agrupa las ideas en el enlace existente. Distingue la experiencia privada de la página de venta B16. Pendiente de implementación.
+
 Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los permisos, las imágenes y las referencias de cada una. «Tiene base» quiere decir que hay una pieza relacionada, no que la idea esté hecha.
 
 ### Invitación
