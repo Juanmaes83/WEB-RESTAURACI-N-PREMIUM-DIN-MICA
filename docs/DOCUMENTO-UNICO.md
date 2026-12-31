@@ -439,6 +439,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #499 (`20598e9e`), agotar un plato al momento, sin volver a publicar (C46). 254 comprobaciones en verde, también en un Mac. Encendido solo en el local de prueba | 09:25 UTC, versión `20598e9e`: lista, responde y sin errores en la última hora |
 | 31/12 | #500 (`d9d4deab`), la nota del cliente llega a cocina al pagar online. 85 comprobaciones en verde. Sin probar con un pago real de Stripe | 08:59 UTC, versión `d9d4deab`: lista, responde y sin errores en la última hora |
 | 31/12 | #498 (`21e88748`), la bolsa con pago online cobra el tamaño y los extras elegidos; también al pedir en mesa (C46). 44 comprobaciones en verde | 08:23 UTC, versión `21e88748`: lista, responde y sin errores en la última hora |
 | 31/12 | #497 (`9897db2b`), V9 y V11: portada comercial y hoja del local. 247 comprobaciones en verde. La hoja, solo en el local de prueba; la portada, cerrada | Lista; un minuto después la sustituye la de la #498 |

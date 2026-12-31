@@ -20,6 +20,9 @@ on:
       - 'hoja-local.*'
       - 'legal*'
       - 'studio-orden.js'
+      - 'studio-legible.js'
+      - 'studio-invitaciones.mjs'
+      - 'studio-celebraciones.mjs'
       - 'studio-agotado.mjs'
       - '.github/workflows/firefox.yml'
   workflow_dispatch:
