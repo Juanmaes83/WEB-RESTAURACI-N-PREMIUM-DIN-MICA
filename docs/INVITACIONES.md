@@ -139,3 +139,12 @@ Sin tablas ni llave nuevas: todo viaja dentro del contenido de la invitación, c
 ## La cámara de la fiesta (E5, 31/12)
 
 Va dentro de cada invitación y tiene su documento: `docs/CAMARA-DE-LA-FIESTA.md`.
+
+## La web viva del evento (C49, fase 1, 31/12)
+
+- **Qué es.** La misma invitación y la misma dirección, que cambia de portada, de orden y de primera acción según el momento: reservar la fecha, contestar, llegar, la fiesta, la mañana siguiente y los recuerdos.
+- **Dónde.** Solo en el ensayo: `invitacion.html?web`, y `&momento=reserva|invitacion|llegada|fiesta|noche|recuerdos`. Con un local de verdad, `?web` no hace nada: el servidor no contesta `web` hasta la fase 2.
+- **Las reglas** están en `commerce/web-evento.mjs`: fases, qué se enseña en cada una y cuál es la primera acción. Lo que no lleva un permiso exacto no sale. La fiesta acaba a su hora, no a medianoche. Quien dijo que no viene no ve mesa, cámara ni álbum.
+- **La página** es `web-evento-vista.mjs`: ordena los trozos que ya tenía la invitación, sin repetirlos. La cámara, la voz y el libro llevan de vuelta al mismo momento (`web-evento-vuelta.mjs`), solo en el ensayo.
+- **No hace todavía:** publicar, elegir bloques, ni entrar en la cámara con un toque. Las fotos y las copias son de muestra.
+- **Pruebas:** `tests/web-evento.mjs` y `tests/web-evento-e2e.mjs`, en Chromium, Firefox y Safari.

@@ -1,5 +1,6 @@
 /* La puerta del libro: código, pase y corte. El código no se guarda ni viaja en la dirección. Las fotos solo viven en la memoria de esta página */
 import {awake,pickApi,h} from './celebraciones-api.mjs';
+import {vuelta} from './web-evento-vuelta.mjs';
 import {EN as DEDICAR,dedicar} from './libro-dedicatoria.mjs';
 const I=window.RestaurantIdiomas,t=I.t,$=id=>document.getElementById(id),q=new URLSearchParams(location.search);
 I.add({'Ensayo · datos ficticios':'Rehearsal · made-up data','No disponible.':'Not available.','El libro de tu celebración':'Your celebration book','Te lo ha preparado el restaurante. Escribe el código que te dieron con el enlace.':'The restaurant made it for you. Type the code they gave you with the link.','Código':'Code','Abrir':'Open','Abriendo…':'Opening…',
@@ -23,7 +24,7 @@ const gate=k=>{$('gate').textContent=t(k);$('gate').hidden=false;$('cb').hidden=
       await read(r)}},
       h('h1',{},t('El libro de tu celebración')),h('p',{},t('Te lo ha preparado el restaurante. Escribe el código que te dieron con el enlace.')),h('label',{for:'codigo'},t('Código')),h('div',{class:'cb-fila'},input,go),
       demo?h('p',{class:'cb-nota'},t('Código de este ensayo: {c}',{c:demo.DEMO_CODE})):null,h('p',{class:'cb-say',id:'cb-say',role:'status'},msg?t(msg,vars):''));
-    main.replaceChildren(h('header',{class:'cb-bar'},demo?h('span',{},t('Ensayo · datos ficticios')):h('span',{}),I.picker()),form);
+    main.replaceChildren(h('header',{class:'cb-bar'},demo?h('span',{},t('Ensayo · datos ficticios')):h('span',{}),demo?vuelta(q):null,I.picker()),form);
   }
   const cut=why=>{msg=why;vars=null;door();main.querySelector('input')?.focus()};
   async function read(r){
@@ -32,7 +33,7 @@ const gate=k=>{$('gate').textContent=t(k);$('gate').hidden=false;$('cb').hidden=
     const box=h('div',{class:'cb-libro-caja'});
     /* solo si el local lo ha permitido en este libro */
     const leave=r.book.guests===true?h('button',{type:'button',class:'ld-abre','data-dedicar':'',onclick:e=>dedicar({I,back:e.currentTarget,brand:r.book.brand,send:x=>api.call('libroDedicar',{book:bookId,pass,...x})})},t('Deja tu dedicatoria')):null;
-    main.replaceChildren(h('header',{class:'cb-bar'},demo?h('span',{},t('Ensayo · datos ficticios')):h('span',{},r.book.house||''),leave,I.picker()),box);
+    main.replaceChildren(h('header',{class:'cb-bar'},demo?h('span',{},t('Ensayo · datos ficticios')):h('span',{},r.book.house||''),demo?vuelta(q):null,leave,I.picker()),box);
     const born=performance.now();book=window.LibroCelebracion.create(box,{book:r.book,brand:r.book.brand,photo,webgl:q.get('webgl')!=='0'});window.libro=book;await book.ready;if(gone)return cut(gone);document.title=r.book.title||t('El libro de tu celebración');document.documentElement.dataset.libro='abierto';box.querySelector('.lc3-vista').focus({preventScroll:true});
     /* el pase se comprueba mientras se lee: si el local cierra el libro, se cierra también aquí. Sin red no se expulsa a nadie */
     const check=async()=>{if(!book||document.hidden)return;let c;try{c=await api.call('libroFoto',{book:bookId,pass})}catch{return}if(book&&!c.ok)cut(performance.now()-born>7.1e6?'Tu visita ha caducado. Escribe el código para seguir.':'El restaurante ha cerrado el libro mientras lo leías.')};

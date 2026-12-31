@@ -51,7 +51,7 @@ export function editorPrograma(D,t,actualiza,repinta){
     }},t('Añadir momento')),h('p',{},t('El programa por horas sustituye al texto mientras tenga momentos.'))];
 }
 
-export function programaInvitado(v,d,t){
+export function programaInvitado(v,d,t,reloj=Date.now){
   const {filas=[]}=horario(v,d.event);
   const lista=h('ol',{class:'inv-horas'});
   const estados=filas.map(a=>{
@@ -68,7 +68,7 @@ export function programaInvitado(v,d,t){
       estado.textContent=valor==='actual'?t('Ahora'):'';
     };
   });
-  const pintar=()=>{const ahora=Date.now();estados.forEach(f=>f(ahora))};
+  const pintar=()=>{const ahora=reloj();estados.forEach(f=>f(ahora))};
   pintar();
   const detalle=(titulo,valor)=>valor?h('details',{class:'inv-preguntas'},h('summary',{},t(titulo)),h('p',{},valor)):null;
   return {pintar:filas.length?pintar:null,nodos:[
