@@ -167,7 +167,7 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas en la rama `studio/bodas-invitacion`, sin fusionar (31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
 3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en la rama `studio/bodas-hoja` (31/12), ~~B44, B52 y B63~~ en `studio/bodas-llegada` (31/12). De B51 falta leer la llegada con la cámara.
-4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). Faltan el resto de B20 y B59, B21 a B24, B40 y B54 a B58.
+4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). Faltan los capítulos de B20, B22 a B24, B40 y B54 a B58.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
 
@@ -554,7 +554,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B18** · Carrete limitado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): descuenta al subir. El carrete es por móvil, no por persona | Reservar cupo por entrada y descontar al confirmar subida | Doble toque y segundo móvil conservan saldo |
 | **B19** · Revelado diferido | **Hecho y dormido** (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
 | **B20** · Álbum de invitados | Tiene base: el álbum por horas de la cámara. Faltan los capítulos por mesa y por autor | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
-| **B21** · Descarga segmentada | Sin construir | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
+| **B21** · Descarga segmentada | **Hecha** (31/12, `studio/fotos-descarga`): por horas, por autor o de una en una. El ZIP se hace en el móvil de quien revisa y no caduca porque no queda en el servidor | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
 | **B22** · Selección de álbum | Tiene base | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
 | **B24** · Fotomatón | Sin construir | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
@@ -566,7 +566,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B56** · Cabina | Sin construir | Gestionar ocupación, turno y salida QR accesible | Equipo caído ofrece móvil |
 | **B57** · Cápsula | Sin construir | Sellar selección y abrir en aniversario | Reloj adelantado en cliente no abre |
 | **B58** · Tarjeta de galería | Sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
-| **B59** · Rollo colectivo | **Hecho el orden por horas** (31/12, `studio/camara-fiesta`). Falta descargar una selección | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
+| **B59** · Rollo colectivo | **Hecho el orden por horas** (31/12, `studio/camara-fiesta`). **Y la descarga de una selección** (`studio/fotos-descarga`): lo retirado no entra, ni a mitad | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
 | **B66** · Cámara de la noche | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin ubicación y con retirada propia | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
 | **B80** · Libro automático | Tiene base | Componer capítulos consentidos y revisar antes de entregar | Retirada ausente del archivo final |
 | **B82** · Vídeo del día siguiente | Tiene base | Montar 30 s verticales subtitulados con aprobación | Retirar plano antes de renderizar |
