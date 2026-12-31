@@ -16,10 +16,12 @@ export async function abre({q,id,gate,root,sleep}){
   const tele=h('div',{class:'pe'}),lee=h('p',{class:'pl-lee',role:'status'}),red=h('span',{class:'pl-red'}),plena=h('button',{type:'button',onclick:()=>document.fullscreenElement?document.exitFullscreen():html.requestFullscreen?.()}),mandos=h('div',{class:'pl-mandos'},demo?h('span',{class:'pl-ensayo'}):null,red,I.picker(),html.requestFullscreen?plena:null);
   root.replaceChildren(tele,lee,mandos);root.classList.add('pe-tele');
   const calla=txt=>{d=null;vista='';clave='';flap?.stop();flap=null;tele.replaceChildren();lee.textContent='';root.hidden=true;gate.hidden=false;sleep(t(txt))};
-  async function mira(){
+  let otra=0;async function mira(){
+    clearTimeout(otra);
     try{const x=await pide();if(x.ok){d=x.fiesta;clock.set(x.at);visto=performance.now();root.dataset.red='1';pinta()}else calla('Esta pantalla se enciende el día de la fiesta.')}
-    catch{root.dataset.red='0';if(!d)calla('Sin conexión. Vuelve sola en cuanto haya red.')}
-    setTimeout(mira,CADA);
+    catch{root.dataset.red='0';if(d)pinta();if(!d)calla('Sin conexión. Vuelve sola en cuanto haya red.')}
+    palabras();
+    clearTimeout(otra);otra=setTimeout(mira,CADA);
   }
   const en=()=>I.lang()==='en',titulo=()=>en()?d.titleEn:d.title,acto=a=>en()?a.tituloEn:a.titulo,dia=ms=>new Date(ms).toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
   const carton=(linea,...mas)=>h('div',{class:'pl-carton'},h('span',{class:'pl-sello','aria-hidden':'true'},d.seal),h('p',{},linea),h('h1',{class:titulo().length>34?'largo':''},titulo()),...mas);
@@ -58,5 +60,5 @@ export async function abre({q,id,gate,root,sleep}){
   /* cada segundo, por si toca otra cosa; cada minuto, unos píxeles de aquí para allá: una tele no debe quedarse con la imagen marcada */
   setInterval(()=>{pinta();if(++giro%60===0){const n=giro/60;root.style.setProperty('--dx',[0,5,-4,3][n%4]+'px');root.style.setProperty('--dy',[0,-4,3,5][n%4]+'px')}},1e3);
   const enciende=async()=>{try{if(!document.hidden)luz=await navigator.wakeLock?.request('screen')}catch{}};enciende();document.addEventListener('visibilitychange',enciende);
-  await mira();html.dataset.pantalla='viva';muestra();window.pantallaEvento={estado:()=>({d,ahora:ya(),flap:flap?.read?.()||null,cols})};
+  await mira();html.dataset.pantalla='viva';muestra();window.pantallaEvento={mira,estado:()=>({d,ahora:ya(),flap:flap?.read?.()||null,cols})};
 }
