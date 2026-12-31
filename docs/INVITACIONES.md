@@ -157,7 +157,19 @@ Va dentro de cada invitación y tiene su documento: `docs/CAMARA-DE-LA-FIESTA.md
 - **«Solo cada familia, con el suyo»** lo cumple la base: el enlace general no recibe ni el título ni el sitio, y no puede contestar. Vale también con la web retirada o con el módulo apagado. Solo se abre volviendo a publicar «cualquiera con el enlace».
 - **Las horas van aparte del día:** si la fiesta cambia de fecha, se mueven con ella. Acabar antes de empezar es acabar de madrugada. Una hora que ese día no existe, por el cambio de hora, no se adivina: se ve la invitación de siempre.
 - **El libro** sale al acabar si está unido y elegido. Pide su código, como siempre.
-- **No lleva todavía** cámara, voz ni álbum: la base los conoce, pero el Studio no los ofrece hasta la fase 4.
+- **Cámara, voz y álbum:** en la fase 4, abajo.
 - **Con el módulo encendido, la página pregunta cada minuto** en qué momento está, y no toca nada mientras alguien escribe.
 - **Pruebas:** `tests/web-evento-pg.mjs` y `tests/web-evento-studio-e2e.mjs`.
 - **La tele de su sala (fase 3, 31/12).** En «La web viva», al publicarla, sale la dirección de la pantalla de esa fiesta. Si cambia una mesa, el invitado la ve en su móvil sin recargar; la tele no la dice nunca. Ver [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md).
+
+### Fase 4 · la cámara, el álbum y la voz a un toque (31/12, dormida)
+
+- **Interruptores.** La web viva y Celebraciones, más `camara-fiesta` para la cámara y `voz-fiesta` para la voz. Base: `supabase/candidates/restaurant_event_pass.sql`, después de la web, la cámara y las voces. **Sin aplicar.**
+- **En el Studio** se eligen «La cámara y su álbum» y «Los mensajes de voz». Si falta poner la cámara o crear los enlaces de las familias, lo dice ahí mismo.
+- **El invitado** entra con el enlace de su familia y toca. No hay otro código. Al revelarse, el mismo sitio enseña el álbum, solo si hay fotos aprobadas. Con el enlace general se le dice dónde está el código de la sala.
+- **El pase.** Es de una familia y de una fiesta, dura tres días como mucho y se guarda solo en esa pestaña. No va en ninguna dirección: ni se copia, ni se reenvía. En la base queda su huella. La cámara no recibe nunca la llave de la familia.
+- **Se comprueba en cada operación, en la base.** Deja de valer en el acto si se anula o se cambia el enlace, si la familia dice que no viene, si se quita la cámara de la web o si se retira. Retirar lo propio se puede mientras el enlace de la familia valga.
+- **Con un pase no se revisa ni se oye a los demás.** Esas funciones no tienen paso por aquí.
+- **Cambio sobre la guía de Codex:** proponía un billete de un solo uso canjeado por una cookie. El billete hacía falta para viajar en la dirección; como el pase no viaja, sobra. El efecto es el mismo con menos piezas.
+- **Límites.** El carrete sigue siendo por móvil. Lo que esté esperando cobertura con el pase caducado sale al volver a entrar desde la web. A los treinta días se borran los enlaces de familia: desde entonces el álbum solo se abre con su enlace de siempre.
+- **Pruebas:** `tests/pase-evento-pg.mjs` y `tests/pase-evento-e2e.mjs`.

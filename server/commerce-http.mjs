@@ -85,6 +85,8 @@ async function page(req,res,{sitePage},id){
 
 /* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
 /* AR20 · la parada manda sobre todas las llaves de Acciones: cierra lo público y las altas, y deja en Studio lo que ya se debe */
+/* C49 · la web viva necesita además las celebraciones; un pase de familia solo vale con las dos encendidas */
+const webViva=id=>celebracionesEnabled(process.env,id)&&moduleOn('WEB_EVENTO_TEST',id),dePase=async(p,almacen)=>{const x=(await import('./pase-evento.mjs')).conPase(p.rpc,p.body,webViva(p.body.restaurantId));return [{rpc:x.rpc,almacen},p.body.restaurantId,x.b]};
 const paradaOn=id=>process.env.VERCEL_ENV!=='production'&&moduleOn('ACCIONES_PARADA_TEST',id);
 const accionesOn=id=>!paradaOn(id)&&moduleOn('PUBLICAR_REDES_TEST',id)&&moduleOn('ACCIONES_TEST',id);
 const fichaOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FICHA_TEST',id);
@@ -229,14 +231,14 @@ export async function quotes(req,res){
     /* Celebraciones (28/12, lote D): el libro privado y el presupuesto de una fiesta; dormidas salvo CELEBRACIONES_TEST, nunca en Producción */
     if(p.body.action==='celebraciones-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled(process.env,p.body.restaurantId)});
     /* C49 · la web viva del evento necesita además las celebraciones */
-    if(p.body.action==='web-evento-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled(process.env,p.body.restaurantId)&&moduleOn('WEB_EVENTO_TEST',p.body.restaurantId)});
+    if(p.body.action==='web-evento-status')return send(res,{status:200,ok:true,enabled:webViva(p.body.restaurantId)});
     if(CELEBRACIONES.includes(p.body.action))return send(res,celebracionesEnabled(process.env,p.body.restaurantId)?await celebraciones({rpc:p.rpc},p.body.restaurantId,p.body):{status:404,ok:false,reason:'celebraciones'});
     /* B54 y B55 · los mensajes de voz de la fiesta (31/12), con las llaves de la cámara. Dormidos salvo VOZ_FIESTA_TEST */
     if(/^voz[A-Z-]/.test(p.body.action)){const on=moduleOn('VOZ_FIESTA_TEST',p.body.restaurantId);if(p.body.action==='voz-status')return send(res,{status:200,ok:true,enabled:on});
-      const almacen=on?await almacenFactory('fiesta-voces',{tipo:'audio/wav',tope:3145728}):null;return send(res,almacen?await (await import('./voz-fiesta.mjs')).voz({rpc:p.rpc,almacen},p.body.restaurantId,p.body):{status:404,ok:false,reason:'voz'})}
+      const almacen=on?await almacenFactory('fiesta-voces',{tipo:'audio/wav',tope:3145728}):null;return send(res,almacen?await (await import('./voz-fiesta.mjs')).voz(...await dePase(p,almacen)):{status:404,ok:false,reason:'voz'})}
     /* E5 · la cámara de la fiesta (31/12): fotos de los invitados con carrete y revelado. Dormida salvo CAMARA_FIESTA_TEST */
     if(String(p.body.action).startsWith('camara')){const on=moduleOn('CAMARA_FIESTA_TEST',p.body.restaurantId);if(p.body.action==='camara-status')return send(res,{status:200,ok:true,enabled:on});
-      const almacen=on?await almacenFactory('fiesta-fotos'):null;return send(res,almacen?await (await import('./camara-fiesta.mjs')).camara({rpc:p.rpc,almacen},p.body.restaurantId,p.body):{status:404,ok:false,reason:'camara'})}
+      const almacen=on?await almacenFactory('fiesta-fotos'):null;return send(res,almacen?await (await import('./camara-fiesta.mjs')).camara(...await dePase(p,almacen)):{status:404,ok:false,reason:'camara'})}
     /* C05 · lista de espera por QR (en rama): apuntarse, ver la posición y responder a la oferta de mesa */
     if(p.body.action==='espera-status')return send(res,{status:200,ok:true,enabled:waitlistEnabled(process.env,p.body.restaurantId)});
     /* Panel «Equipo y permisos» (#257): dormido salvo EQUIPO_TEST, nunca en Producción */

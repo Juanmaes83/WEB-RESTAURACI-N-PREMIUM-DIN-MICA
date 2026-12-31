@@ -2,6 +2,7 @@
    La hora y el carrete los dice el servidor. Sin cobertura, las fotos esperan en el móvil y salen solas. Ver docs/CAMARA-DE-LA-FIESTA.md */
 import {h} from './celebraciones-api.mjs';
 import {vuelta} from './web-evento-vuelta.mjs';
+import {pase as elPase,vuelta as alaFiesta} from './web-evento-pase.mjs';
 import {FONTS,PHOTOS,inkOn} from './commerce/invitacion.mjs';
 import {falta,nombre,porHoras} from './commerce/camara-fiesta.mjs';
 import {deArchivo,revela} from './camara-foto.mjs';
@@ -26,23 +27,25 @@ const quedan=n=>n===1?t('Queda 1 foto'):t('Quedan {n} fotos',{n}),fotos=n=>n===1
 (async()=>{
   addEventListener('hashchange',()=>location.reload());
   const r=q.get('r')||'',id=r?q.get('i')||'':'ensayo',m=location.hash.match(/^#([fm])=([A-Za-z0-9_-]{32})$/),mesa=r?m?.[1]==='m':q.get('ver')==='mesa',enSala=!mesa&&q.get('vista')==='sala';if(r&&!UUID.test(r))return gate('No disponible.');
+  /* C49 · quien llega desde la web de su fiesta trae un pase en la pestaña; un enlace con llave manda siempre sobre él */
+  const P=r&&!m&&UUID.test(id)&&!enSala?elPase(id):null,sin=()=>{if(!P)return gate('Este enlace ya no vale. Pide otro en la fiesta.');gate('Vuelve a entrar desde la web de la fiesta.');$('gate').append(' ',alaFiesta(r,id))};
   const post=b=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
   try{const x=await post({restaurantId:r||'00000000-0000-4000-8000-000000000000',action:'camara-status'}),d=await x.json();if(!x.ok||d.enabled!==true)return gate('No disponible.')}catch{return gate('No hay conexión. Prueba otra vez.',true)}
-  if(r&&(!m||!UUID.test(id)))return gate('Este enlace ya no vale. Pide otro en la fiesta.');
+  if(r&&(!m&&!P||!UUID.test(id)))return sin();
   /* la pantalla de la sala no tiene carrete: entra con uno de paso y no guarda nada */
   const yo=enSala?{roll:clave()}:lee(id);yo.roll??=clave();if(!enSala)pon(id,yo);
-  const demo=r?null:(await import('./camara-demo.mjs')).demoApi(q),call=async(action,b={})=>{const c={...b,invitation:id,key:m?.[2]||'demo',...(mesa?{}:{roll:yo.roll})};if(demo)return demo(action,c);const x=await post({...c,restaurantId:r,action}),d=await x.json().catch(()=>null);if(!d||x.status>=500)throw new Error('servidor');return {...d,status:x.status}};
+  const demo=r?null:(await import('./camara-demo.mjs')).demoApi(q),call=async(action,b={})=>{const c={...b,invitation:id,...(P?{pass:P.pass}:{key:m?.[2]||'demo'}),...(mesa?{}:{roll:yo.roll})};if(demo)return demo(action,c);const x=await post({...c,restaurantId:r,action}),d=await x.json().catch(()=>null);if(!d||x.status>=500)throw new Error('servidor');return {...d,status:x.status}};
   const put=demo?demo.put:async(url,x)=>{const y=await fetch(url,{method:'PUT',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'image/jpeg'},body:x.bytes,signal:AbortSignal.timeout(6e4)});if(!y.ok)throw new Error('subida')};
-  const fuera=x=>gate(x.reason==='expired'?'Esta fiesta ya ha pasado y sus fotos se han borrado.':'Este enlace ya no vale. Pide otro en la fiesta.');
+  const fuera=x=>x.reason==='expired'?gate('Esta fiesta ya ha pasado y sus fotos se han borrado.'):sin();
   let d;try{d=await call(mesa?'camaraMesa':'camaraVer')}catch{return gate('No hay conexión. Prueba otra vez.',true)}if(!d.ok)return fuera(d);
   const main=$('cm'),c=d.content,k=c.color||c.brand||'#5b2230';main.style.setProperty('--marca',k);main.style.setProperty('--sobre-marca',inkOn(k));main.style.setProperty('--foto',`url("./${c.photo||PHOTOS[c.look]||PHOTOS.comedor}")`);main.style.setProperty('--letra',`"${FONTS[c.font]}"`);
   $('gate').hidden=true;main.hidden=false;document.documentElement.dataset.camara='awake';document.title=c.title;
-  const ctx={d,c,call,put,fuera,id,yo,demo:!!demo,main,desfase:d.now-Date.now()};if(enSala){try{(await import('./camara-sala.mjs')).sala(ctx,{hora})}catch{gate('No hay conexión. Prueba otra vez.',true)}return}
+  const ctx={d,c,call,put,fuera,id,yo,pase:P,demo:!!demo,main,desfase:d.now-Date.now()};if(enSala){try{(await import('./camara-sala.mjs')).sala(ctx,{hora})}catch{gate('No hay conexión. Prueba otra vez.',true)}return}
   /* B54: si el local tiene también los mensajes de voz, se llega desde aquí con la misma llave */
-  if(!demo)ctx.voz=post({restaurantId:r,action:'voz-status'}).then(x=>x.json()).then(x=>x.ok===true&&x.enabled===true?location.href.replace('camara.html','voz.html'):'').catch(()=>'');
+  if(!demo)ctx.voz=post({restaurantId:r,action:'voz-status'}).then(x=>x.json()).then(x=>x.ok===true&&x.enabled===true&&(!P||P.parts?.includes('voice'))?location.href.replace('camara.html','voz.html'):'').catch(()=>'');
   (mesa?revisa:invitado)(ctx);
 })();
-const barra=ctx=>{const b=ctx.barra??=h('header',{class:'cm-bar'},h('span',{}),I.picker());b.firstChild.textContent=ctx.demo?t('Ensayo · fotos de la casa'):ctx.c.house||'';if(ctx.demo&&!b.querySelector('[data-vuelta]')){const a=vuelta(q);if(a)b.firstChild.after(a)}return b};
+const barra=ctx=>{const b=ctx.barra??=h('header',{class:'cm-bar'},h('span',{}),I.picker());b.firstChild.textContent=ctx.demo?t('Ensayo · fotos de la casa'):ctx.c.house||'';if((ctx.demo||ctx.pase)&&!b.querySelector('[data-vuelta]')){const a=ctx.pase?alaFiesta(q.get('r'),ctx.id):vuelta(q);if(a)b.firstChild.after(a)}return b};
 /* cambiar de idioma repinta sin perder el botón */
 const alIdioma=pinta=>I.onChange(()=>{const a=document.activeElement;pinta();if(a?.dataset?.idioma)a.focus()});
 
@@ -94,7 +97,7 @@ function invitado(ctx){
     clearInterval(reloj);reloj=setInterval(async()=>{if(document.hidden)return;const x=JSON.stringify(falta(d.reveal-ahora()));if(x!==ultimo){ultimo=x;fuera.replaceChildren(...cifras())}if(ahora()>=d.reveal){clearInterval(reloj);try{await refresca();if(d.revealed){estrena=true;pinta(true)}else reloj=setTimeout(()=>pinta(),4000)}catch{}}},1000);cierra=()=>clearInterval(reloj);
     const quita=async(f,i)=>{if(!confirm(t('¿Quitar la foto {n}, de las {h}? No se revelará y no se recupera.',{n:i+1,h:hora(f.at)})))return;try{const x=await call('camaraQuitar',{shot:f.id});if(!x.ok)throw 0;await refresca();aviso=t('Quitada.');pinta();main.querySelector('.cm-tira button,h1')?.focus()}catch{di(t('No se ha podido quitar. Prueba otra vez.'))}};
     return h('section',{class:'cm-espera'},h('div',{class:'cm-hola-t'},h('p',{class:'cm-fiesta'},c.title),h('h1',{tabIndex:-1},t(puede?'Tus fotos':d.why==='before'&&!d.can?'La cámara se abre el día de la fiesta.':d.why==='paused'&&!d.can?'La cámara está en pausa.':acabado?'Se acabó el carrete':'Se están revelando')),h('p',{class:'cm-dice'},h('strong',{},t('Se revelan {c}.',{c:cuando(d.reveal)}))),fuera,h('p',{class:'cm-dice'},!n?(d.why==='before'?'':t('No hiciste ninguna desde este móvil. Podrás ver las de los demás.')):n===1?t('Hiciste 1 foto. Aún no se ve.'):t('Hiciste {n} fotos. Aún no se ven.',{n})),
-        h('div',{class:'cb-fila'},puede?h('button',{type:'button',class:'cm-abre','data-vuelve':'',onclick:()=>{ver='';pinta(true)}},t('Volver a la cámara')):null,h('button',{type:'button',class:'cb-sec',onclick:async()=>{try{await navigator.clipboard.writeText(location.href);di(t('Copiado.'))}catch{di(location.href)}}},t('Copiar el enlace')),aVoz(ctx,'Dejar un mensaje de voz')),h('p',{class:'cm-nota'},t('Guarda este enlace: aquí se verán.')),h('p',{'data-dice':'',role:'status'},aviso),h('p',{'data-cola':''},espera())),
+        h('div',{class:'cb-fila'},puede?h('button',{type:'button',class:'cm-abre','data-vuelve':'',onclick:()=>{ver='';pinta(true)}},t('Volver a la cámara')):null,ctx.pase?null:h('button',{type:'button',class:'cb-sec',onclick:async()=>{try{await navigator.clipboard.writeText(location.href);di(t('Copiado.'))}catch{di(location.href)}}},t('Copiar el enlace')),aVoz(ctx,'Dejar un mensaje de voz')),h('p',{class:'cm-nota'},t(ctx.pase?'Las verás aquí mismo, desde la web de la fiesta.':'Guarda este enlace: aquí se verán.')),h('p',{'data-dice':'',role:'status'},aviso),h('p',{'data-cola':''},espera())),
       n?h('div',{class:'cm-contactos'},h('ul',{class:'cm-tira'},mias.map((f,i)=>h('li',{},h('button',{type:'button','aria-label':t('Foto {n}, de las {h}',{n:i+1,h:hora(f.at)}),onclick:()=>quita(f,i)},h('i',{'aria-hidden':'true'})),h('span',{'aria-hidden':'true'},h('b',{},String(i+1)),hora(f.at))))),h('p',{class:'cm-nota'},t('Toca una para quitarla.'))):null);
   }
   let estrena=false;

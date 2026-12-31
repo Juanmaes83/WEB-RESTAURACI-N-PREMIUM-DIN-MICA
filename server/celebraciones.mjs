@@ -12,9 +12,11 @@
      {action:'invitacionBorrar', invitation, key} → borra la respuesta propia. Quién más viene no sale nunca por aquí; de la llave solo se guarda su huella.
    C34 · E2 y E3 (candidata restaurant_invitation_day.sql, reglas en commerce/evento.mjs):
      {action:'eventoVer', invitation, role:'organizer'|'door'|'kitchen', key} → el evento para quien organiza (sin alergias, con el presupuesto unido), para la puerta o para cocina (platos y alergias)
+     {action:'eventoAcceso', invitation, key, to:'camera'|'voice'} → el pase de esa familia para la cámara o las voces (C49, fase 4)
      {action:'eventoLlegada', invitation, key, marks} → apunta quién ha llegado y devuelve la lista al día
      El importe lo calcula siempre M13 con la carta publicada. No reserva mesas, no cobra y no guarda datos del cliente. */
 import {moduleOn} from './encendido.mjs';
+import {acceso} from './pase-evento.mjs';
 import {createRequire} from 'node:module';
 import {createHash,randomBytes} from 'node:crypto';
 import {partyFrom,partyQuote,standing} from '../commerce/fiesta.mjs';
@@ -25,7 +27,7 @@ import {QUOTE,boardFrom,marksFrom} from '../commerce/evento.mjs';
 import {webPublica} from '../commerce/web-evento.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
 export const celebracionesEnabled=(e=process.env,id)=>moduleOn('CELEBRACIONES_TEST',id,e);
-export const ACTIONS=['libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar','eventoVer','eventoLlegada'];
+export const ACTIONS=['eventoAcceso','libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar','eventoVer','eventoLlegada'];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,PASS=/^[A-Za-z0-9_-]{32}$/,SLOT=/^[a-z0-9]{1,12}$/,hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
 export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64url')}){
@@ -55,11 +57,14 @@ export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64ur
 /* la mesa solo va si el dueño ha querido enseñarla */
 const mio=m=>{if(!m)return null;const {tables,...x}=m,l=tablesFrom(tables,1+(x.extra||0));return l.length?{...x,tables:l}:x};
 /* C49 · la web viva: solo si el módulo está encendido en ese local y el dueño la ha publicado. «Solo familias» lo decide la base, encendida o no */
-export function invitacionService({rpc,web=()=>false,now=()=>Date.now()}){
+export function invitacionService({rpc,web=()=>false,medios=()=>({}),now=()=>Date.now()}){
   const gone=()=>fail(404,'invitation'),bad=b=>!UUID.test(String(b.invitation||'')),key=b=>typeof b.key==="string"&&/^[A-Za-z0-9_-]{43}$/.test(b.key)?"p"+hash(b.key):PASS.test(String(b.key||''))?hash(b.key):null;
+  /* fase 4 · la cámara y las voces, solo si están elegidas y encendidas. Si su base falla, la web sale sin ellas */
+  const media=async(id,b,w)=>{const m=medios(id),pone=k=>m[k]===true&&Array.isArray(w.blocks)&&w.blocks.includes(k);if(!pone('camera')&&!pone('voice'))return null;const k=key(b);
+    try{const x=await rpc('restaurant_event_web_media',{p_restaurant:id,p_id:b.invitation,p_unit_key:k?.[0]==='p'?k:null});return x?{...x,camera:pone('camera'),voz:pone('voice')}:null}catch{return null}};
   return {
     async get(id,b){if(bad(b))return gone();const r=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:key(b)});if(!r)return gone();if(r.family)return {status:200,ok:true,family:true};
-      const invitation=soloMesas(soloFecha(contentFrom(r.content)),r.mine?.tables),mine=mio(r.mine),w=r.web&&web(id)?webPublica(r.web,r.event,now(),{content:invitation,mine,open:r.open===true}):null;
+      const invitation=soloMesas(soloFecha(contentFrom(r.content)),r.mine?.tables),mine=mio(r.mine),on=r.web&&web(id),w=on?webPublica(r.web,r.event,now(),{content:invitation,mine,open:r.open===true,media:await media(id,b,r.web)}):null;
       return {status:200,ok:true,...(w?{web:w}:{}),...(r.unit?{unit:r.unit,...(r.seats?{seats:r.seats}:{})}:{}),...(r.personal?{personal:true}:{}),invitation,event:r.event,closes:r.closes,open:r.open===true,mine}},
     async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent,picks,guests=[],needs='',ride='',song=''}=r.reply;
       /* con «Reserva la fecha» todavía no se contesta: lo que se ve no dice dónde ni a qué hora */
@@ -102,6 +107,6 @@ export function fiestaService({rpc,now=()=>Date.now(),newId=()=>'f_'+randomBytes
   };
 }
 export async function celebraciones({rpc,env=process.env,now},id,body){
-  const L=libroService({rpc}),F=fiestaService({rpc}),V=invitacionService({rpc,web:x=>moduleOn('WEB_EVENTO_TEST',x,env),...(now?{now}:{})}),E=eventoService({rpc,quote:(r,b)=>F.get(r,b)});
-  switch(body.action){case 'eventoVer':return E.get(id,body);case 'eventoLlegada':return E.arrive(id,body);case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
+  const L=libroService({rpc}),F=fiestaService({rpc}),V=invitacionService({rpc,web:x=>moduleOn('WEB_EVENTO_TEST',x,env),medios:x=>({camera:moduleOn('CAMARA_FIESTA_TEST',x,env),voice:moduleOn('VOZ_FIESTA_TEST',x,env)}),...(now?{now}:{})}),E=eventoService({rpc,quote:(r,b)=>F.get(r,b)});
+  switch(body.action){case 'eventoAcceso':{const m={camera:'CAMARA_FIESTA_TEST',voice:'VOZ_FIESTA_TEST'}[body.to];return m&&moduleOn('WEB_EVENTO_TEST',id,env)&&moduleOn(m,id,env)?acceso({rpc},id,body):fail(403,'pass')}case 'eventoVer':return E.get(id,body);case 'eventoLlegada':return E.arrive(id,body);case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
 }

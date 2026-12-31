@@ -20,6 +20,13 @@ on:
       - 'studio-invitaciones.mjs'
       - 'server/celebraciones.mjs'
       - 'supabase/candidates/restaurant_event_web.sql'
+      - 'supabase/candidates/restaurant_event_pass.sql'
+      - 'supabase/candidates/restaurant_party_*.sql'
+      - 'server/pase-evento.mjs'
+      - 'server/camara-fiesta.mjs'
+      - 'server/voz-fiesta.mjs'
+      - 'studio-camara.mjs'
+      - 'tests/pase-evento*.mjs'
       - 'supabase/candidates/restaurant_invitation*.sql'
       - 'invitacion.html'
       - 'invitacion.css'
@@ -89,6 +96,7 @@ jobs:
         run: |
           node tests/web-evento-pg.mjs
           node tests/pantalla-evento.mjs
+          node tests/pase-evento-pg.mjs
       - name: Web viva · con recursos locales
         env:
           MOTOR: ${{ matrix.motor }}
@@ -104,6 +112,11 @@ jobs:
           MOTOR: ${{ matrix.motor }}
           FOTOS: tests/screenshots/web-evento
         run: node --import ./tests/support/local-resources.mjs tests/pantalla-evento-e2e.mjs
+      - name: De la web a la cámara y las voces · con el pase de la familia
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/web-evento
+        run: node --import ./tests/support/local-resources.mjs tests/pase-evento-e2e.mjs
       - name: Capturas
         if: always()
         uses: actions/upload-artifact@v4

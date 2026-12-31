@@ -2,6 +2,7 @@
    Las llaves y la clave del móvil son las de la cámara de la fiesta. Ver docs/VOZ-DE-LA-FIESTA.md */
 import {h} from './celebraciones-api.mjs';
 import {vuelta} from './web-evento-vuelta.mjs';
+import {pase as elPase,vuelta as alaFiesta} from './web-evento-pase.mjs';
 import {FONTS,PHOTOS,inkOn} from './commerce/invitacion.mjs';
 import {nombre} from './commerce/camara-fiesta.mjs';
 import {RAYAS,SEGUNDOS,limpiarWav,reloj} from './commerce/voz-fiesta.mjs';
@@ -29,18 +30,20 @@ const baja=(blob,name)=>{const u=URL.createObjectURL(blob),a=h('a',{href:u,downl
 (async()=>{
   addEventListener('hashchange',()=>location.reload());
   const r=q.get('r')||'',id=r?q.get('i')||'':'ensayo',m=location.hash.match(/^#([fm])=([A-Za-z0-9_-]{32})$/),mesa=r?m?.[1]==='m':q.get('ver')==='mesa';if(r&&!UUID.test(r))return gate('No disponible.');
+  /* C49 · quien llega desde la web de su fiesta trae un pase en la pestaña; un enlace con llave manda siempre sobre él */
+  const P=r&&!m&&UUID.test(id)?elPase(id):null,sin=()=>{if(!P)return gate('Este enlace ya no vale. Pide otro en la fiesta.');gate('Vuelve a entrar desde la web de la fiesta.');$('gate').append(' ',alaFiesta(r,id))};
   const post=b=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
   try{const x=await post({restaurantId:r||'00000000-0000-4000-8000-000000000000',action:'voz-status'}),d=await x.json();if(!x.ok||d.enabled!==true)return gate('No disponible.')}catch{return gate('No hay conexión. Prueba otra vez.',true)}
-  if(r&&(!m||!UUID.test(id)))return gate('Este enlace ya no vale. Pide otro en la fiesta.');
+  if(r&&(!m&&!P||!UUID.test(id)))return sin();
   const yo=lee(id);yo.roll??=clave();if(!mesa)pon(id,yo);
-  const demo=r?null:(await import('./voz-demo.mjs')).demoApi(q),call=async(action,b={})=>{const c={...b,invitation:id,key:m?.[2]||'demo',...(mesa?{}:{roll:yo.roll})};if(demo)return demo(action,c);const x=await post({...c,restaurantId:r,action}),d=await x.json().catch(()=>null);if(!d||x.status>=500)throw new Error('servidor');return {...d,status:x.status}};
+  const demo=r?null:(await import('./voz-demo.mjs')).demoApi(q),call=async(action,b={})=>{const c={...b,invitation:id,...(P?{pass:P.pass}:{key:m?.[2]||'demo'}),...(mesa?{}:{roll:yo.roll})};if(demo)return demo(action,c);const x=await post({...c,restaurantId:r,action}),d=await x.json().catch(()=>null);if(!d||x.status>=500)throw new Error('servidor');return {...d,status:x.status}};
   const put=demo?demo.put:async(url,x)=>{const y=await fetch(url,{method:'PUT',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'audio/wav'},body:x.bytes,signal:AbortSignal.timeout(9e4)});if(!y.ok)throw new Error('subida')};
-  const fuera=x=>{calla();gate(x.reason==='expired'?'Esta fiesta ya ha pasado y sus mensajes se han borrado.':'Este enlace ya no vale. Pide otro en la fiesta.')};
+  const fuera=x=>{calla();x.reason==='expired'?gate('Esta fiesta ya ha pasado y sus mensajes se han borrado.'):sin()};
   let d;try{d=await call(mesa?'vozMesa':'vozVer')}catch{return gate('No hay conexión. Prueba otra vez.',true)}if(!d.ok)return fuera(d);
   const main=$('cm'),c=d.content,k=c.color||c.brand||'#5b2230';main.style.setProperty('--marca',k);main.style.setProperty('--sobre-marca',inkOn(k));main.style.setProperty('--foto',`url("./${c.photo||PHOTOS[c.look]||PHOTOS.comedor}")`);main.style.setProperty('--letra',`"${FONTS[c.font]}"`);
-  $('gate').hidden=true;main.hidden=false;document.documentElement.dataset.voz='awake';document.title=c.title;(mesa?escucha:invitado)({d,c,call,put,fuera,id,yo,demo:!!demo,main});
+  $('gate').hidden=true;main.hidden=false;document.documentElement.dataset.voz='awake';document.title=c.title;(mesa?escucha:invitado)({d,c,call,put,fuera,id,yo,pase:P,demo:!!demo,main});
 })();
-const barra=ctx=>{const b=ctx.barra??=h('header',{class:'cm-bar'},h('span',{}),I.picker());b.firstChild.textContent=ctx.demo?t('Ensayo · voces inventadas'):ctx.c.house||'';if(ctx.demo&&!b.querySelector('[data-vuelta]')){const a=vuelta(q);if(a)b.firstChild.after(a)}return b};
+const barra=ctx=>{const b=ctx.barra??=h('header',{class:'cm-bar'},h('span',{}),I.picker());b.firstChild.textContent=ctx.demo?t('Ensayo · voces inventadas'):ctx.c.house||'';if((ctx.demo||ctx.pase)&&!b.querySelector('[data-vuelta]')){const a=ctx.pase?alaFiesta(q.get('r'),ctx.id):vuelta(q);if(a)b.firstChild.after(a)}return b};
 const alIdioma=pinta=>I.onChange(()=>{const a=document.activeElement;pinta();if(a?.dataset?.idioma)a.focus()});
 
 /* ══════════ quien deja el mensaje ══════════ */
