@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'home-comercial.*'
+      - 'home-comercial*'
       - 'server/commerce-http.mjs'
       - 'private/offer-prices.mjs'
       - 'assets/biblioteca/home-comercial/**'
@@ -57,7 +57,7 @@ jobs:
       - name: Chromium
         run: node tests/home-comercial-e2e.mjs
       - name: WebKit
-        run: MOTOR=webkit node tests/home-comercial-e2e.mjs escritorio movil
+        run: MOTOR=webkit node tests/home-comercial-e2e.mjs escritorio movil ingles
       - name: Capturas
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,5 +1,5 @@
 /* Home comercial dormida (home-comercial.html).
-     node tests/home-comercial-e2e.mjs [datos] [dormida] [escritorio] [movil]     (sin nombres, todo)
+     node tests/home-comercial-e2e.mjs [datos] [dormida] [escritorio] [movil] [ingles]     (sin nombres, todo)
    /api/quotes simulado: la única petición permitida es home-status. Capturas en tests/screenshots/home-comercial/. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,7 +40,7 @@ if(toca('datos')){
     for(const t of ['ancha','alta'])for(const k of ['desayuno','vermut','comida','merienda','cena'])usa.add(`assets/biblioteca/momentos-horas-grupos/horas-${t}-${k}.webp`);
     assert.ok(usa.size>=25);for(const f of usa){assert.ok(cat.has(f),f);assert.ok(fs.statSync(f).size<(/horas-/.test(f)?320:200)*1024,f)}});
 }
-if(!['dormida','escritorio','movil'].some(toca)){console.log(`${pass} comprobaciones superadas`);process.exit(0)}
+if(!['dormida','escritorio','movil','ingles'].some(toca)){console.log(`${pass} comprobaciones superadas`);process.exit(0)}
 
 const pw=await import('playwright'),motor=process.env.MOTOR||'chromium';
 const {server,url}=await startServer(0),browser=await pw[motor].launch();
@@ -109,5 +109,21 @@ if(toca('movil')){
   await ok('movimiento reducido · sin demostración sola ni agujas a medio camino, con todo el contenido',async()=>{
     const {ctx,page,errors}=await abre({width:390,height:844},{movil:true,calma:true});await page.locator('#movil').scrollIntoViewIfNeeded();await page.waitForTimeout(2000);assert.equal(await page.locator('#movil[data-abierto]').count(),0);
     await comanda(page,1);await page.evaluate(()=>scrollBy({top:innerHeight*.3,behavior:'instant'}));await page.waitForTimeout(300);assert.ok(['9:30','12:45','14:00'].includes(await page.evaluate(()=>document.querySelector('#problemas').dataset.hora)));assert.equal(await page.locator('.hc-comanda').count(),6);assert.deepEqual(errors,[]);await ctx.close()});
+}
+if(toca('ingles')){
+  const {textos}=await import('./support/textos.mjs'),EN=(await import('../home-comercial-en.mjs')).default;
+  await ok('inglés · el diccionario tiene todo lo de los datos, sin promesas que el español no hace',()=>{
+    const d=H.D;for(const x of [...d.servicios.flatMap(([t,b,l])=>[t,b,...l.flatMap(p=>p.slice(0,2))]),...d.locales.flatMap(l=>[l[0],l[2],l[3]]),...Object.values(d.platos).flatMap(p=>p.slice(0,3)),...d.repaso.flat(),...Object.values(d.estados)])assert.ok(EN[x],x);
+    for(const v of Object.values(EN)){assert.doesNotMatch(v,/[ñ¿¡]|\d\s*%|guarantee/i);assert.doesNotMatch(v,/\b(29|49|79)\b/)}});
+  await ok('inglés · todo cambia, no falta ninguna frase y se vuelve al español igual que estaba',async()=>{
+    const {ctx,page,errors,pide}=await abre({width:1440,height:900},{calma:true}),dice=()=>page.evaluate(()=>document.querySelector('#home').innerText);await page.locator('.hc-tipos button').nth(2).click();const antes=await dice();
+    await page.locator('[data-idioma=en]').click();await page.waitForFunction(()=>document.documentElement.lang==='en');assert.match(await page.locator('#t-hero').textContent(),/Your tables full/);assert.match(await page.locator('.hc-from').textContent(),/From 29 € a month\. No commission/);assert.match(page.url(),/lang=en/);assert.match(await page.title(),/^Food Studio: your tables full/);
+    for(let i=0;i<5;i++)await page.locator('.hc-tipos button').nth(i).click();for(const k of Object.keys(H.D.platos)){await page.locator(`[data-plato=${k}]`).click();await page.locator('#plato-volver').click()}
+    await page.locator('#c-com').fill('300');await page.locator('#c-eur').fill('2.5');assert.match(await page.locator('#c-res').textContent(),/€750 a month/);for(let i=0;i<6;i++)await page.locator(`[name=q${i}]`).nth(1).check({force:true});assert.match(await page.locator('#repaso-r').innerText(),/Start here, in this order/);
+    assert.deepEqual(await page.evaluate(()=>[...HomeComercial.faltan]),[]);const en=await dice();assert.doesNotMatch(en,/[ñ¿¡]|\b(carta|mesa|los|para|una)\b/i);assert.equal(await page.evaluate(()=>JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).inLanguage),'en');
+    await page.locator('#c-com').fill('');await page.locator('#c-eur').fill('');await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.home&&document.documentElement.lang==='en');await page.locator('[data-idioma=es]').click();await page.waitForFunction(()=>document.documentElement.lang==='es');await page.locator('.hc-tipos button').nth(2).click();assert.equal(await dice(),antes);assert.deepEqual(errors,[]);assert.deepEqual(pide,['home-status','home-status']);await ctx.close()});
+  await ok('inglés y español · a 320, 390 y 1440 px no se sale ni se corta nada; el selector mide 44 px',async()=>{
+    for(const w of [320,390,1440]){const {ctx,page}=await abre({width:w,height:800},{calma:true,movil:w<500});for(const l of ['es','en']){await page.locator(`[data-idioma=${l}]`).click();await page.waitForFunction(l=>document.documentElement.lang===l,l);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${w} ${l}`);assert.deepEqual(await textos(page),[],`${w} ${l}`);
+      assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('.hc-idioma button,.hc-top a.hc-btn')].filter(b=>{const r=b.getBoundingClientRect();return r.width&&(r.height<43.5||r.width<43.5||r.left<0||r.right>innerWidth)}).map(b=>b.textContent)),[]);await page.screenshot({path:`${SHOTS}/i-${l}-${w}.png`});await page.locator('.hc-paneles').scrollIntoViewIfNeeded();await page.waitForTimeout(250);await page.screenshot({path:`${SHOTS}/p-${l}-${w}.png`})}await ctx.close()}});
 }
 await browser.close();server.close();console.log(`${pass} comprobaciones superadas`);

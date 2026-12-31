@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La hoja de tu local</title>
+<!-- V11 (31/12/2026): una página para el equipo del local. Dormida salvo HOJA_LOCAL_TEST. Ver docs/HOJA-LOCAL.md -->
+<link rel="stylesheet" href="./hoja-local.css">
+</head>
+<body>
+<p id="puerta" role="status">Comprobando…</p>
+<div id="mandos" hidden></div>
+<main id="hoja" hidden></main>
+<script src="./dos-idiomas.js" defer></script>
+<script src="./studio-orden-datos.js" defer></script>
+<script src="./legal-datos.js" defer></script>
+<script src="./vendor/qrcode-generator.js" defer></script>
+<script type="module" src="./hoja-local.mjs"></script>
+</body>
+</html>
