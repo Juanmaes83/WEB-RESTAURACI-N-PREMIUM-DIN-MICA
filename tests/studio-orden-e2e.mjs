@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';import {createRequire} from 'node:module
 const require=createRequire(import.meta.url),pw=require('playwright'),D=require('../studio-orden-datos.js')||globalThis.RestaurantStudioOrdenDatos,DATOS=D.SECCIONES?D:globalThis.RestaurantStudioOrdenDatos;
 const MOTOR=process.env.MOTOR||'chromium',FOTOS=process.env.FOTOS||'',want=process.argv.slice(2),part=k=>!want.length||want.includes(k);if(FOTOS)await mkdir(FOTOS,{recursive:true});
 const {url,server}=await startServer(0),port=new URL(url).port,SAFARI=MOTOR==='webkit'||!!process.env.COMO_SAFARI,HOST=SAFARI?`http://localhost:${port}`:`http://pr.test:${port}`,root=new URL('../',import.meta.url);
-const br=await (MOTOR==='webkit'?pw.webkit.launch():pw.chromium.launch({args:['--host-resolver-rules=MAP pr.test 127.0.0.1']}));const SOLO=process.env.SOLO&&new RegExp(process.env.SOLO,'i');let n=0;const ok=async(t,f)=>{if(SOLO&&!SOLO.test(t))return;await f();n++;console.log('PASS',t)};
+const br=await (MOTOR==='webkit'?pw.webkit.launch():MOTOR==='firefox'?pw.firefox.launch({firefoxUserPrefs:{'network.dns.localDomains':'pr.test'}}):pw.chromium.launch({args:['--host-resolver-rules=MAP pr.test 127.0.0.1']}));const SOLO=process.env.SOLO&&new RegExp(process.env.SOLO,'i');let n=0;const ok=async(t,f)=>{if(SOLO&&!SOLO.test(t))return;await f();n++;console.log('PASS',t)};
 const {ZONAS,GRUPOS,SECCIONES,ENCARGOS,DENTRO,EN}=DATOS,NUEVOS=/studio-orden(-datos)?\.js/;
 
 /* el servidor de prueba: todo lo dormido, encendido; el orden nuevo, según `orden` */
