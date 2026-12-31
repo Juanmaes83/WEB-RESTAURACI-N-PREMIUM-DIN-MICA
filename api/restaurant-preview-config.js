@@ -24,7 +24,10 @@ function publicConfig(env = {}) {
   if (!SUPABASE_URL.test(url || '') || !PUBLISHABLE_KEY.test(key || '')) {
     return { error: env.VERCEL_ENV === 'preview' ? 'Sandbox de Preview no configurado' : 'Base de datos de producción no configurada' };
   }
-  return { url, key };
+  /* C45 · «Quién ve qué»: algún local lo usa. Sin esto, el Studio no pregunta a la base por los locales del equipo */
+  const equipo = env.VERCEL_ENV !== 'production' && env.EQUIPO_STUDIO_TEST === '1'
+    || /[:,]\s*equipo-studio\s*(?=[,;]|$)/i.test(env.MODULES_BY_RESTAURANT || '');
+  return equipo ? { url, key, equipo } : { url, key };
 }
 
 module.exports = (_req, res) => {
