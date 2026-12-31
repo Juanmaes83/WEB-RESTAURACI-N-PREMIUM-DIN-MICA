@@ -1,7 +1,7 @@
 # La cámara de la fiesta (E5)
 
 Cada invitado tiene un carrete en su móvil. Hace las fotos y no las ve: se revelan todas a la vez, a la hora que decide quien celebra.
-Cubre B17, B18, B19, B39, B42 y B66, el orden por horas de B59 y la base de B20. Dormida con `CAMARA_FIESTA_TEST`.
+Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con `CAMARA_FIESTA_TEST`.
 
 ## Cómo va
 
@@ -9,6 +9,8 @@ Cubre B17, B18, B19, B39, B42 y B66, el orden por horas de B59 y la base de B20.
 2. **Quien viene** abre `camara.html`, pone su nombre si quiere, marca que pregunta antes de hacer una foto y dispara. Sin permiso de cámara usa la de su móvil o elige una foto que ya tenga.
 3. **Quien revisa** abre el otro enlace, ve todas desde el primer momento y decide cuáles se verán.
 4. **Al llegar la hora** la página cambia sola: el rollo de todos, por horas. Cada foto se puede ver grande y guardar.
+5. **Llevárselas.** Quien revisa toca «Descargar las que se ven», deja fuera las que no quiera (de una en una, por horas o por autor) y se guarda un `.zip` ordenado por horas.
+6. **En la tele de la sala.** El mismo enlace de los invitados con `&vista=sala`; el Studio lo da hecho. Antes de la hora: cuánto falta y el QR. Después: las aprobadas, una tras otra, con su tira de película.
 
 ## Reglas
 
@@ -19,7 +21,9 @@ Cubre B17, B18, B19, B39, B42 y B66, el orden por horas de B59 y la base de B20.
 - **Una foto que no llega no gasta el carrete.** Se descuenta al subir. Dos toques seguidos no la duplican.
 - **Sin cobertura se sigue.** Las fotos esperan en el móvil y salen solas, también si se cierra la página. Se admiten hasta tres días después de la fiesta.
 - **Sin ubicación.** El móvil la rehace y el servidor la limpia otra vez antes de guardarla.
-- **Se borran a los noventa días** de la fiesta.
+- **Se borran a los noventa días** de la fiesta. Lo descargado, no: se avisa antes de descargar.
+- **Solo se descarga lo aprobado, y solo quien revisa.** La lista se pide otra vez al empezar y antes de guardar: una foto retirada o apartada entretanto no entra, y se dice cuántas. El `.zip` se hace en su aparato y no queda copia en el servidor. De 150 en 150, para que un móvil aguante.
+- **La pantalla de la sala no enseña nada que no vean los invitados.** Pregunta cada quince segundos (algo menos si hay muchas fotos): una recién aprobada pasa la primera y una retirada se quita, aunque se esté viendo. Con un minuto sin conexión deja de enseñar fotos, porque podría haberse retirado alguna, y vuelve sola. Se puede parar.
 - **Las dos llaves no se guardan.** La base solo tiene su huella. Si se pierden, se hacen otras y las viejas dejan de valer.
 
 ## Lo que hay que saber
@@ -33,11 +37,13 @@ Cubre B17, B18, B19, B39, B42 y B66, el orden por horas de B59 y la base de B20.
 | Qué | Dónde |
 |---|---|
 | Página del invitado y de quien revisa | `camara.html`, `camara.css`, `camara-pagina.mjs`, `camara-cola.mjs`, `camara-foto.mjs` |
-| Ensayo con fotos de la casa | `camara-demo.mjs`: `?ver=espera`, `album` o `mesa` |
+| Pantalla de la sala | `camara-sala.mjs` |
+| Descargar | `camara-rollo.mjs`, `commerce/zip.mjs` |
+| Ensayo con fotos de la casa | `camara-demo.mjs`: `?ver=espera`, `album` o `mesa` (`&n=320` para muchas); `?vista=sala` y `?vista=sala&ver=album` |
 | Apartado del Studio | `studio-camara.mjs`, dentro de `studio-invitaciones.mjs` |
 | Reglas | `commerce/camara-fiesta.mjs` |
 | Servidor | `server/camara-fiesta.mjs`, por `/api/quotes` |
-| Base | `supabase/candidates/restaurant_party_camera.sql`, **sin aplicar** |
+| Base | `supabase/candidates/restaurant_party_camera.sql`, aplicada en Producción el 31/12 |
 
 ## Pruebas
 
@@ -47,7 +53,8 @@ Cubre B17, B18, B19, B39, B42 y B66, el orden por horas de B59 y la base de B20.
 
 ## Falta
 
-1. Aplicar la tabla y el almacén privado en Supabase. Hasta entonces el Studio no la enseña.
-2. Probarla con la cámara de un móvil de verdad, sobre todo en iPhone.
-3. Decisiones de Juan: la hora de revelado que se propone (hoy, el día siguiente a las 12:00) y qué se hace con las fotos de menores. El texto, con el abogado.
-4. B20: capítulos por mesa y por autor. B59: descargar una selección entera.
+1. Probarla con la cámara de un móvil de verdad, sobre todo en iPhone.
+2. Decisiones de Juan: la hora de revelado que se propone (hoy, el día siguiente a las 12:00) y qué se hace con las fotos de menores. El texto, con el abogado.
+3. B20: capítulos por mesa en el álbum.
+4. La pantalla, en una tele de verdad: aquí se ha medido a 1920×1080, 1280×720 y de pie.
+5. La descarga, en un iPhone de verdad y con fotos del almacén real: aquí se ha probado con las de la casa.

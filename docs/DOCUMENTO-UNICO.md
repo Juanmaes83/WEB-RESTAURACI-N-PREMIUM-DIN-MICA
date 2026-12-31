@@ -128,15 +128,15 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: en `main`, en borrador y dormido** (#488, `LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
 | ~~**C10**~~ | **Hecho y dormido** (#491, 31/12): franja horaria, entrega y canje de puntos al pagar, ver [`PAGAR-COMPLETO.md`](PAGAR-COMPLETO.md). Su tabla está en Producción desde el 31/12 | — | Falta el ensayo con Stripe de prueba de verdad (de momento, solo simulado) |
 | ~~**C38**~~ | Que quien entra al club por el QR sume puntos y visitas. **Fusionado dormido** (30/12, #490), ver [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md): las visitas suben sin cuenta; los puntos, al entrar en «Mi cuenta» | `reward_moves`, sellos y pedidos | Sus tablas están en Producción desde el 31/12 |
-| **C39** | **Lo primero, en `main`** (#494, 31/12, dormido, `BARRA_COCINA_TEST`): la barra y la cocina marcan cada una su parte y el cliente la ve. Ver [`BARRA-Y-COCINA.md`](BARRA-Y-COCINA.md). Queda el permiso para guardar el historial | Aplicar `supabase/candidates/kitchen_parts.sql` | El texto del permiso, con abogado |
+| **C39** | **Lo primero, en `main`** (#494, 31/12, dormido, `BARRA_COCINA_TEST`): la barra y la cocina marcan cada una su parte y el cliente la ve. Ver [`BARRA-Y-COCINA.md`](BARRA-Y-COCINA.md). Queda el permiso para guardar el historial | ~~Aplicar `supabase/candidates/kitchen_parts.sql`~~ (31/12) | El texto del permiso, con abogado |
 | ~~**C43**~~ | QR propio de cada plato (ficha 08). **Fusionado dormido** (30/12, #485): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
 | **C40** | **Lo primero, hecho** (31/12, dormido): freno a altas y mensajes, y borrado por plazo. Ver [`ACCIONES-FRENO.md`](ACCIONES-FRENO.md). Quedan el reloj de la cola y las redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
 | ~~**C37**~~ | **Hecho.** Las dos pruebas ya corren en `main`, ampliadas: permisos con sesión anónima y restaurar un local sin tocar a otro | `supabase/checks/restaurant_project_roles.sql` y `tests/restaurant-recovery.mjs` | Nada |
 | ~~**C44**~~ | **Hecho** (31/12): la marca del local y el aviso de traducción, también en el Studio del móvil, con las llaves que ya existen (`MARCA_TEST` y `TRADUCCIONES_TEST`) | [`TU-MARCA.md`](TU-MARCA.md) y [`TRADUCCION-PENDIENTE.md`](TRADUCCION-PENDIENTE.md) | Falta verlo en un teléfono de verdad |
-| **C45** | «Quién ve qué»: que el equipo entre en el Studio del ordenador, cada uno con lo suyo **Construido y dormido** (31/12, `studio/quien-ve-que`). Ver [`QUIEN-VE-QUE.md`](QUIEN-VE-QUE.md) | Roles que ya usa el móvil | Probado en memoria. Falta aplicar su SQL. Reservas, sala y fiestas siguen siendo solo del dueño |
-| **V9 + V11** | Portada comercial terminada en Preview, y manual de una página para el local | Portada dormida | Juan las ve antes de publicar nada |
+| ~~**C45**~~ | **Fusionado dormido** (#496). «Quién ve qué»: que el equipo entre en el Studio del ordenador, cada uno con lo suyo **Construido y dormido** (31/12, `studio/quien-ve-que`). Ver [`QUIEN-VE-QUE.md`](QUIEN-VE-QUE.md) | Roles que ya usa el móvil | Probado en memoria. Su base, aplicada el 31/12. Reservas, sala y fiestas siguen siendo solo del dueño |
+| **V9 + V11** | **En `main`** (#497, 31/12). La hoja, encendida en el local de prueba; la portada no se abre hasta que Juan lo diga. Portada comercial terminada en Preview, y manual de una página para el local | Portada dormida | Juan las ve antes de publicar nada |
 | **C29** | Bajar lo viejo que no cumple las reglas | `node tests/reglas.mjs` | La lista baja. Lo que cambie la web pública, con el sí de Juan |
-| **C46** | Afinar lo ya hecho. ~~Agotar un plato sin volver a publicar~~ y ~~tamaños y extras al pedir en mesa~~: hechos el 31/12, dormidos. Queda: nombres en inglés de las 875 fotos y pedir en mesa con varios locales. **Con el sí de Juan:** que la bolsa de la web con pago online cobre el tamaño y los extras elegidos; hoy cobra el tamaño más barato | C9, C24 y C31 | Cada punto, probado |
+| **C46** | Afinar lo ya hecho. ~~Agotar un plato sin volver a publicar~~, ~~tamaños y extras al pedir en mesa~~ y ~~que la bolsa de la web con pago online los cobre~~: hechos el 31/12. Queda: nombres en inglés de las 875 fotos y pedir en mesa con varios locales | C9, C24 y C31 | Cada punto, probado |
 | **R9** (~~R10~~) | Firefox. Las páginas que sin datos solo enseñan un aviso ya se han mirado y corregido (31/12) | `REVISION-VISUAL-29-12.md` | Firefox, recorrido |
 
 ### 4.3 Tanda 2 · Eventos: «La casa llena» (C34)
@@ -167,7 +167,7 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas en la rama `studio/bodas-invitacion`, sin fusionar (31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
 3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en la rama `studio/bodas-hoja` (31/12), ~~B44, B52 y B63~~ en `studio/bodas-llegada` (31/12). De B51 falta leer la llegada con la cámara.
-4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). Faltan el resto de B20 y B59, B21 a B24, B40 y B54 a B58.
+4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). ~~B40~~ en `studio/fotos-sala` (31/12). Faltan los capítulos de B20, B22 a B24 y B54 a B58.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
 
@@ -439,6 +439,9 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #498 (`21e88748`), la bolsa con pago online cobra el tamaño y los extras elegidos; también al pedir en mesa (C46). 44 comprobaciones en verde | 08:23 UTC, versión `21e88748`: lista, responde y sin errores en la última hora |
+| 31/12 | #497 (`9897db2b`), V9 y V11: portada comercial y hoja del local. 247 comprobaciones en verde. La hoja, solo en el local de prueba; la portada, cerrada | Lista; un minuto después la sustituye la de la #498 |
+| 31/12 | #496 (`be7163df`), C45: quién ve qué en el Studio del ordenador. 241 comprobaciones en verde. Entró dormida; su base se aplicó ese mismo día | 07:52 UTC, versión `be7163df`: lista, responde y sin errores en la última hora |
 | 31/12 | #495 (`370c95e9`), C40: freno a los abusos y borrado por plazo de Acciones. 225 comprobaciones en verde. Dormida del todo: sus tablas no están aplicadas | 06:58 UTC, versión `370c95e9`: lista y sin errores en la última hora. De 156 variables se vieron 100: en Producción, la única llave es la del local de prueba |
 | 31/12 | #494 (`9f1ad9f5`), C39: la barra y la cocina marcan cada una su parte. 243 comprobaciones en verde. Dormida del todo: ni siquiera en el local de prueba, porque su tabla no está aplicada | 06:32 UTC, versión `9f1ad9f5`: lista, responde y sin errores en las últimas seis horas |
 | 31/12 | #493 (`7a7734a7`), C44: tu marca y los textos en inglés desde el Studio del móvil. 222 comprobaciones en verde. Encendido solo en el local de prueba, con las llaves que ya tenía | 01:16 UTC, versión `7a7734a7`: lista, responde y sin errores en la última hora |
@@ -553,19 +556,19 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B18** · Carrete limitado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): descuenta al subir. El carrete es por móvil, no por persona | Reservar cupo por entrada y descontar al confirmar subida | Doble toque y segundo móvil conservan saldo |
 | **B19** · Revelado diferido | **Hecho y dormido** (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
 | **B20** · Álbum de invitados | Tiene base: el álbum por horas de la cámara. Faltan los capítulos por mesa y por autor | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
-| **B21** · Descarga segmentada | Sin construir | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
+| **B21** · Descarga segmentada | **Hecha** (31/12, `studio/fotos-descarga`): por horas, por autor o de una en una. El ZIP se hace en el móvil de quien revisa y no caduca porque no queda en el servidor | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
 | **B22** · Selección de álbum | Tiene base | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
 | **B24** · Fotomatón | Sin construir | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
 | **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
-| **B40** · Galería en vivo | Sin construir | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
+| **B40** · Galería en vivo | **Hecha** (31/12, `studio/fotos-sala`): `camara.html` con `vista=sala`, para la tele. Lo aprobado entra solo y lo retirado se quita | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
 | **B42** · Desechable con revelado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin previsualización | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
 | **B54** · Teléfono vintage | Sin construir | Empezar con grabación web y límite de duración | Micrófono denegado y escucha privada |
 | **B55** · Libro multimedia | Tiene base | Aceptar texto, audio o vídeo en quiosco aislado | Limpiar sesión entre autores |
 | **B56** · Cabina | Sin construir | Gestionar ocupación, turno y salida QR accesible | Equipo caído ofrece móvil |
 | **B57** · Cápsula | Sin construir | Sellar selección y abrir en aniversario | Reloj adelantado en cliente no abre |
 | **B58** · Tarjeta de galería | Sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
-| **B59** · Rollo colectivo | **Hecho el orden por horas** (31/12, `studio/camara-fiesta`). Falta descargar una selección | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
+| **B59** · Rollo colectivo | **Hecho el orden por horas** (31/12, `studio/camara-fiesta`). **Y la descarga de una selección** (`studio/fotos-descarga`): lo retirado no entra, ni a mitad | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
 | **B66** · Cámara de la noche | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin ubicación y con retirada propia | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
 | **B80** · Libro automático | Tiene base | Componer capítulos consentidos y revisar antes de entregar | Retirada ausente del archivo final |
 | **B82** · Vídeo del día siguiente | Tiene base | Montar 30 s verticales subtitulados con aprobación | Retirar plano antes de renderizar |

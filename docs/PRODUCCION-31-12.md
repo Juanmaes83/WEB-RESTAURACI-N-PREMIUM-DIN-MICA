@@ -20,18 +20,20 @@ Nueve migraciones, aplicadas en este orden. Son los archivos de `supabase/candid
 
 **Comprobado:** la base de Producción es igual a la del ensayo en memoria en funciones, permisos, columnas, restricciones, índices y disparadores. El asesor de seguridad de Supabase no da ningún error.
 
+**Por la mañana, con Juan delante,** una más: `barra_equipo_agotado_camara`. Son cuatro archivos seguidos: `kitchen_parts` (C39), `equipo_studio` (C45), `agotado_ya` (C46) y `restaurant_party_camera` (E5). Las 19 funciones son idénticas a los archivos, letra a letra, y el asesor de seguridad no da ningún error. `equipo_studio` añade permisos en la tabla de locales, para todos: en ese momento había un solo local y nadie del equipo con puesto.
+
 **Sin aplicar, a propósito:**
 
 | Archivo | Por qué |
 |---|---|
 | `restaurant_kitchen_reviews` | Su cabecera lo limita a bases de prueba. Decide alérgenos: espera a la asesoría |
 | `restaurant_public_release` | Solo ensayo aislado: lo puede ejecutar cualquiera |
-| `acciones`, `acciones_qr` | Su cabecera pide no aplicarlos a bases compartidas |
+| `acciones`, `acciones_qr`, `acciones_freno` | Su cabecera pide no aplicarlos a bases compartidas. El freno (C40) va encima |
 | `attention_sync`, `food_studio_service_demand` | Sus módulos están cerrados en Producción |
 
 ## Los módulos
 
-`MODULES_BY_RESTAURANT` nombra 58 módulos para ese local. La variable solo actúa después de volver a desplegar.
+`MODULES_BY_RESTAURANT` nombra 58 módulos para ese local. Por la mañana se añadieron cinco: `barra-cocina`, `equipo-studio`, `hoja-local`, `agotado-ya` y `camara-fiesta`. Los tres últimos no hacen nada hasta que su código esté en `main`. La variable solo actúa después de volver a desplegar.
 
 **No están en la lista:** todo lo de Acciones, los alérgenos firmados por cocina y el envío al TPV, que no tiene TPV al otro lado. Los ocho cerrados de [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md) siguen cerrados.
 

@@ -13,6 +13,7 @@ on:
       - 'studio-invitaciones.mjs'
       - 'invitacion-tarjeta.mjs'
       - 'commerce/camara-fiesta.mjs'
+      - 'commerce/zip.mjs'
       - 'commerce/acciones-imagen.mjs'
       - 'server/camara-fiesta.mjs'
       - 'server/acciones-medios.mjs'
@@ -39,7 +40,7 @@ env:
 jobs:
   camara:
     runs-on: ${{ matrix.maquina }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
