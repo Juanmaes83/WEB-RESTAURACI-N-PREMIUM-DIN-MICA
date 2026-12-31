@@ -288,7 +288,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | **P5** | Cualquier cambio en la web pública | Lo ve un cliente |
 | **P6** | Programar la ronda del TPV en Vercel | Manda correos y puede tener coste |
 | **P7** | Bajar el gasto de comprobaciones y borrar las 315 ramas ya fusionadas (`DEUDA-26-12.md`) | Cambia las comprobaciones de todas las PR, y borra ramas |
-| **P8** | **La ficha del plato da un salto en el móvil.** Al abrir un plato, la foto vuela 0,8 s sin reservar su hueco. Al aterrizar empuja el texto unos 270 px, y un toque hecho en ese momento cae en otro sitio. Es de antes, no de Acciones. Arreglo: reservar el hueco desde el principio (`class6-product.js` y `app-v4.js`) | Cambia la web pública |
+| ~~**P8**~~ | **Hecho** (31/12), con el sí de Juan. La ficha del plato ya no da un salto: mientras la foto vuela se guarda su hueco, al abrir y al cerrar (`class6-product.js` y `app-v4.js`). En un móvil de 390 px el texto se movía 266 px; ahora, 0. Prueba: `tests/ficha-sin-salto-e2e.mjs` | Cambia la web pública |
 | **C14** | Quitar los textos de muestra que quedan en el código | Cambia la web pública |
 | **C20** | `opinion.html` y `espera.html` se salen 26 px a 320 | Páginas ya publicadas |
 | **C21** | Un enlace a un local que no existe enseña LÚMINA | Cambia la web pública |
@@ -458,6 +458,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #507 (`ab0832db`), la ficha del plato ya no da un salto al abrirse ni al cerrarse (P8). 60 comprobaciones en verde. Firefox encontró que, con movimiento reducido, el hueco de la foto tardaba un fotograma en guardarse; corregido antes de entrar | 11:59 UTC, versión `ab0832db`: lista, responde y sin errores en la última hora |
+| 31/12 | #506 (`bd3adf99`), la cámara de la fiesta: un carrete por móvil, revelado a la vez y revisión de la casa (E5; B17, B18, B19, B39, B42 y B66). 276 comprobaciones en verde. Se enciende sola en el local de prueba | 11:57 UTC, versión `bd3adf99`: lista, responde y sin errores en la última hora. Sin probar con navegador en Producción |
 | 31/12 | #505 (`c8fd5b05`), cada invitado encuentra su mesa: el camino, el buscador de la entrada y el cartel en dos lenguas (B44, B52 y B63). 96 comprobaciones en verde. Tres pruebas que iban más rápido que la pantalla esperan ahora a lo que se ve | 11:22 UTC, versión `c8fd5b05`: lista, responde y sin errores en la última hora |
 | 31/12 | #503 (`20998ca6`), los invitados y las mesas se traen desde una hoja, un Excel o un texto (B45, B47 y B48). 97 comprobaciones en verde. Antes de entrar se corrigió un choque de nombres que apagaba «La hoja de tu local». Lleva también C49 en la cola | 10:39 UTC, versión `20998ca6`: lista, responde y sin errores en la última hora |
 | 31/12 | #502 (`7632c747`), la invitación ayuda al invitado: reserva la fecha, qué ponerse, cómo llegar, textos en inglés y repaso antes de compartir (B04, B08, B36, B37 y B38). 95 comprobaciones en verde; una prueba de Safari falló una vez y pasó al repetirla, sin causa encontrada | 10:25 UTC, versión `7632c747`: lista, responde y sin errores en la última hora |
