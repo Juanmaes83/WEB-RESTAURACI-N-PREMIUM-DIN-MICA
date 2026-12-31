@@ -185,7 +185,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas y en `main` (#502, 31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
-3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en la rama `studio/bodas-hoja` (31/12), ~~B44, B52 y B63~~ en `studio/bodas-llegada` (31/12). De B51 falta leer la llegada con la cámara.
+3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en `main` (#503, 31/12), ~~B44, B52 y B63~~ en `studio/bodas-llegada` (31/12). De B51 falta leer la llegada con la cámara.
 4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). Faltan el resto de B20 y B59, B21 a B24, B40 y B54 a B58.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #503 (`20998ca6`), los invitados y las mesas se traen desde una hoja, un Excel o un texto (B45, B47 y B48). 97 comprobaciones en verde. Antes de entrar se corrigió un choque de nombres que apagaba «La hoja de tu local». Lleva también C49 en la cola | 10:39 UTC, versión `20998ca6`: lista, responde y sin errores en la última hora |
 | 31/12 | #502 (`7632c747`), la invitación ayuda al invitado: reserva la fecha, qué ponerse, cómo llegar, textos en inglés y repaso antes de compartir (B04, B08, B36, B37 y B38). 95 comprobaciones en verde; una prueba de Safari falló una vez y pasó al repetirla, sin causa encontrada | 10:25 UTC, versión `7632c747`: lista, responde y sin errores en la última hora |
 | 31/12 | #501 (`43f4173a`), las páginas del cliente repasadas con datos y con Firefox (R9 y R10). 113 comprobaciones en verde. Firefox destapó dos fallos del Studio, corregidos: el panel de fiestas se ensanchaba y las flechitas tapaban los números | 09:55 UTC, versión `43f4173a`: lista, responde y sin errores en la última hora |
 | 31/12 | #499 (`20598e9e`), agotar un plato al momento, sin volver a publicar (C46). 254 comprobaciones en verde, también en un Mac. Encendido solo en el local de prueba | 09:25 UTC, versión `20598e9e`: lista, responde y sin errores en la última hora |
@@ -560,10 +561,10 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B32** · Salón 3D | Sin construir | Escalar sala, obstáculos, giros y salida 2D | Bloquear salidas y marcar plano sin escala |
 | **B43** · Bandeja de pendientes | **En `main`, dormida** (#489) | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
 | **B44** · Buscar mesa | **Hecho y dormido** (31/12, `studio/bodas-llegada`): en la puerta, «Que cada uno busque su mesa». Pide tres letras, enseña cuatro como mucho y se borra solo. Busca por quien contestó: los acompañantes no llegan a la puerta | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
-| **B45** · Excel de invitados | Hecho en rama, sin fusionar | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
+| **B45** · Excel de invitados | Hecho, en `main` (#503) | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
 | **B46** · Asignar silla | **En `main`, dormida** (#489) | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
-| **B47** · Plano desde hoja | Hecho en rama, sin fusionar. Trae nombre, sillas y forma; el plano no guarda coordenadas ni zonas | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
-| **B48** · Plano desde texto | Hecho en rama, sin fusionar | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
+| **B47** · Plano desde hoja | Hecho, en `main` (#503). Trae nombre, sillas y forma; el plano no guarda coordenadas ni zonas | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
+| **B48** · Plano desde texto | Hecho, en `main` (#503) | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
 | **B49** · Papel y QR | Tiene base | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
 | **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
 | **B51** · Check-in | **En `main` y dormida** con E2: la puerta marca llegadas con cola sin conexión y apunta a quien no estaba. Falta leer un código con la cámara | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
