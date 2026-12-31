@@ -37,6 +37,7 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mo
       if(net.lose>0&&b.action==='movil-guardar'){net.lose--;return r.abort()}return json(r,x.status,x)}
     if(b.action==='locations')return json(r,200,{ok:true,locations:[{id:'centro',name:'Centro',role:who}]});
     if(b.action==='list')return json(r,200,{ok:true,rows:[{id:'o1',ref:'P-0001',status:'pending',version:1,mode:'pickup',promisedAt:new Date().toISOString(),prep:[{qty:2,name:'Croquetas de jamón'}],kitchenNote:'Sin prisa'}],lastSeq:1});
+    if(b.action==='agotados'||b.action==='agotar'){const w=(net.agota??=new Map([['gamb','hay'],['croq','hay'],['viejo','carta']]));if(b.action==='agotar')w.set(b.dishId,b.out?'ya':'hay');return json(r,200,{ok:true,locales:1,platos:[...w].map(([id,estado])=>({id,name:{gamb:'Gambas al ajillo',croq:'Croquetas de jamón',viejo:'Chuletón'}[id],category:'Carta',estado}))})}
     if(b.action==='team')return json(r,200,{ok:true,team:[]});if(b.action==='pizarra-leer')return json(r,200,{ok:true,board:null,live:false,published:true});
     if(b.action==='inbox')return json(r,200,{ok:true,messages:[{id:'m',subject:'reserva',message:'¿Tenéis terraza?',name:'Persona ficticia',createdAt:new Date().toISOString()}]});if(b.action==='customers')return json(r,200,{ok:true,rows:[]});
     return json(r,200,{ok:true,enabled:/status$/.test(b.action||'')})});
@@ -150,6 +151,14 @@ const PARTS={
       const x=await B.service(R1,{idiomas:true}).handle({id:WHO.owner},bearer('owner'),{action:'movil-guardar',op:crypto.randomUUID(),changes:[{k:'ingles',id:'dishes.chul.allergens',v:{en:'None',sello:'abc'},was:{en:'',sello:''}}]});assert.equal(x.status,422)});
     await ok('inglés · un alérgeno nuevo en español no se queda escrito en español dentro del inglés',async()=>{await o.go('plato/croq');await page.getByLabel('Qué contiene').fill('Gluten, lácteos, huevo');await page.locator('#revisado').check();await page.locator('#guardar-alergenos').click();await o.saved();assert.notEqual((await en()).i18n.en.dishes.croq.allergens,'Gluten, lácteos, huevo');await o.go('ingles/plato-croq');await page.locator('[data-ruta="dishes.croq.allergens"]').waitFor()});await o.end();
     const d=await open();await ok('inglés · apagado: sin entrada ni aviso, y el servidor no lo acepta',async()=>{await d.go('web');assert.equal(await d.page.getByText('Textos en inglés').count(),0);const x=await d.B.call('owner','movil-guardar',{op:crypto.randomUUID(),changes:[{k:'ingles',id:'dishes.gamb.name',v:{en:'Prawns',sello:'abc'},was:{en:'',sello:''}}]});assert.equal(x.status,404)});await d.end();
+  },
+  async agotar(){   /* C46 */
+    const o=await open({mods:{agotar:true}}),{page,B}=o;await ok('agotar · sin publicar todavía, se marca como siempre',async()=>{assert.equal(await page.locator('.ag').count(),0);assert.ok(await page.locator('[data-off=croq]').count())});
+    await B.publish(bearer('owner'),R1,(await B.row()).draft_version??(await B.row()).version);await page.reload();
+    await ok('agotar · con la web publicada, se agota al momento y el borrador no cambia',async()=>{await page.locator('.ag li').nth(2).waitFor();assert.equal(await page.locator('[data-off]').count(),0);const v=JSON.stringify((await B.row()).snapshot);await page.getByRole('switch',{name:/Croquetas/}).tap();await page.getByText('Croquetas de jamón: agotado. Vuelve solo mañana.').waitFor();
+      assert.equal(o.net.agota.get('croq'),'ya');assert.equal(JSON.stringify((await B.row()).snapshot),v);await o.go('carta');await o.go('hoy');assert.equal(await page.getByRole('switch',{name:/Croquetas/}).isChecked(),true)});
+    for(const w of [390,320]){await page.setViewportSize({width:w,height:844});await ok(`agotar · ${w} px: nada se sale, dedos de 44 y letra de 14`,async()=>{const x=await page.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,small:[...document.querySelectorAll('.ag :is(label,input[type=search])')].filter(b=>b.getBoundingClientRect().height<44).length,letra:[...document.querySelectorAll('.ag *')].filter(e=>e.getClientRects().length&&e.childElementCount===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<14).length}));assert.ok(x.over<=0);assert.deepEqual([x.small,x.letra],[0,0]);await o.shot('18-agotar-'+w,true)})}
+    await o.end();
   },
   async medidas(){
     for(const [w,h] of [[320,640],[360,740],[844,390]]){const o=await open({w,h,mods:{marca:true,idiomas:true}});await ok(`medidas · ${w}×${h}: nada se sale, dedos de 44 px y letra legible en todas las pantallas`,async()=>{

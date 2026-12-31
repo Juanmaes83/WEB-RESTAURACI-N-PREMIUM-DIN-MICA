@@ -26,7 +26,7 @@ Con la llave apagada, el equipo no entra en el Studio del ordenador, como hasta 
 ## Lo que falta
 
 - **Reservas, sala y fiestas para el encargado y la sala.** Sus tablas solo conocen al dueño. Hay que ampliarlas una a una.
-- Aplicar el SQL. Al hacerlo, encargados y editores pueden leer y guardar el borrador aunque la llave esté apagada, porque eso lo decide la base. Conviene aplicarlo cuando se vaya a encender.
+- ~~Aplicar el SQL.~~ Aplicado en Producción el 31/12. Desde entonces, encargados y editores pueden leer y guardar el borrador aunque la llave esté apagada, porque eso lo decide la base.
 - Los permisos de la ficha 02 (`restaurant_project_roles_reviewed`, `EQUIPO_TEST`) piden el identificador de la cuenta y guardan otra lista. Esto los sustituye con el correo y los puestos que ya se usan. **No hace falta aplicarlos.** No se han borrado.
 
 ## Prueba

@@ -33,7 +33,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,every=15000}){
   panel.append(box);
   let loc='',filter='active',timer=0,rows=[],sites=[];
   /* C39 (dormido salvo BARRA_COCINA_TEST): la tableta de la barra y la de cocina recuerdan qué puesto son */
-  let puestos=null,puesto='',repartoAbierto=false;const KEY='fs-puesto:'+projectId;
+  let agota=null,puestos=null,puesto='',repartoAbierto=false;const KEY='fs-puesto:'+projectId;
   const setPuesto=v=>{puesto=v;try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch{}render()};
   const deBarra=p=>p.st==='bar',mio=p=>!puesto||(puesto==='bar')===deBarra(p);
   const head=(title,id)=>h('header',{class:'rs-bill__head'},h('h4',{id},title));
@@ -85,7 +85,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,every=15000}){
       const n=rows.filter(o=>!done.includes(o.status)&&(o.puestos?o.puestos.some(p=>(!v||p.id===v)&&p.status!=='ready'):['pending','accepted','preparing'].includes(o.status)&&(!v||(o.prep||[]).some(p=>deBarra(p)===(v==='bar'))))).length;
       const b=h('button',{type:'button',class:'rs-kitchen__tab','aria-pressed':String(puesto===v),'data-ver':v||'todo'},l,n?h('span',{class:'rs-puestos__n'},String(n),h('span',{class:'rs-oculto'},n===1?' pedido por hacer':' pedidos por hacer')):null);b.onclick=()=>{setPuesto(v);box.querySelector(`[data-ver="${v||'todo'}"]`)?.focus()};return b})):null;
     box.replaceChildren(head('Bandeja de pedidos','rs-kitchen-title'),
-      h('div',{class:'rs-kitchen__bar'},sites.length>1?pick:h('span',{},sites[0]?.name||''),...tabs),...(sitios?[sitios]:[]),
+      h('div',{class:'rs-kitchen__bar'},sites.length>1?pick:h('span',{},sites[0]?.name||''),...tabs),...(sitios?[sitios]:[]),...(agota?[agota]:[]),
       shown.length?h('ol',{class:'rs-kitchen__list'},shown.map(card)):h('p',{class:'rs-bill__lead'},'No hay pedidos '+(filter==='active'?'en curso':'')+(puesto==='bar'?' para la barra':puesto==='kitchen'?' para la cocina':'')+' ahora mismo.'),
       ...[reparto(),live].filter(Boolean));
   }
@@ -105,7 +105,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,every=15000}){
       if(!sites.length){
         const s=await call({action:'locations'});
         if(!s.ok){box.replaceChildren(head('Bandeja de pedidos','rs-kitchen-title'),h('p',{class:'rs-bill__lead'},why(s)));return}
-        sites=s.locations;loc=sites[0]?.id||'';puestos=s.puestos||null;if(puestos)try{const v=localStorage.getItem(KEY);puesto=['bar','kitchen'].includes(v)?v:''}catch{}
+        sites=s.locations;loc=sites[0]?.id||'';puestos=s.puestos||null;if(s.agotar)try{agota=(await import('./studio-agotado.mjs')).agotado({call})}catch{}if(puestos)try{const v=localStorage.getItem(KEY);puesto=['bar','kitchen'].includes(v)?v:''}catch{}
         if(!sites.length){box.replaceChildren(head('Bandeja de pedidos','rs-kitchen-title'),h('p',{class:'rs-bill__lead'},'Publica la carta con al menos una sede para recibir pedidos.'));return}
         if(sites.some(x=>x.role==='owner'))team(panel,{call,sites});
       }

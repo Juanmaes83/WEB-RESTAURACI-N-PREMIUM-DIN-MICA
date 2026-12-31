@@ -143,7 +143,9 @@ function soldOut(){
     box.replaceChildren(...(hit.length?hit.map(d=>h('li',{},sw(D.dishText(P(),d.id,'name'),o.includes(d.id)?'Agotado':'Disponible',o.includes(d.id),v=>{const r=edit({k:'plato.agotado',id:d.id,v});paint();return r},{'data-off':d.id}))):[h('li',{class:'sm-log'},'Ningún plato se llama así.')]))};
   q.oninput=()=>{soldQuery=q.value;paint()};paint();return [q,box];
 }
-const HOY=()=>[h('h2',{},'Hoy'),publishCard(),h('h3',{},'¿Se ha acabado algo?'),h('p',{class:'sm-note'},'Marca el plato como agotado. En la carta de tu web se ve al publicar.'),soldOut(),
+/* C46: si está encendido y la web está publicada, se agota al momento; si no, al publicar, como siempre */
+let ahora=null;const alMomento=()=>{if(ahora?.id===me.id)return ahora.box;const box=h('div');ahora={id:me.id,box};import('./studio-agotado.mjs').then(m=>box.replaceChildren(m.agotado({fijo:true,call:async b=>{const {action,...x}=b;return api(action,x)}}))).catch(()=>{ahora=null;box.replaceChildren(...soldOut())});return box};
+const HOY=()=>[h('h2',{},'Hoy'),publishCard(),h('h3',{},'¿Se ha acabado algo?'),...(me.agotar&&me.published?[alMomento()]:[h('p',{class:'sm-note'},'Marca el plato como agotado. En la carta de tu web se ve al publicar.'),soldOut()]),
   rows(row('La pizarra de hoy',small('El menú del día. Esto se ve al momento, sin publicar.'),'pizarra','›'),can('orders')?row('Pedidos y cocina',small('Se ven y se mueven al momento.'),'pedidos','›'):null)];
 const CARTA=()=>{
   const list=h('ul',{class:'sm-list'}),q=h('input',{class:'sm-search',type:'search',placeholder:'Buscar en la carta','aria-label':'Buscar en la carta',value:cartaQuery});
@@ -288,7 +290,7 @@ async function enter(id){
   if(!r?.ok){main.replaceChildren(h('h2',{},r?.reason==='role'?'Tu cuenta no tiene acceso a este local':'No se ha podido abrir'),h('p',{},r?.reason==='role'?'Pide al dueño que te dé acceso con tu correo.':r?.reason==='restaurant'?'Este local ya no existe.':'Comprueba la conexión.'),btn('Volver a intentarlo',()=>enter(id),'go'),btn('Entrar con otra cuenta',()=>leave('local')));return}
   const lock=`studio-movil:${session.user.id}:${id}`;
   if(navigator.locks&&r.project){const free=await new Promise(ok=>navigator.locks.request(lock,{ifAvailable:true},l=>{ok(!!l);return l?new Promise(()=>{}):null}));if(!free){main.replaceChildren(h('h2',{},'Ya está abierto en otra pestaña'),h('p',{},'Ciérrala y vuelve aquí, para que no se pisen los cambios.'),btn('Ya la he cerrado',()=>enter(id),'go'));return}}
-  me={id,name:r.name,role:r.role,published:r.published};expires=r.expires;openedAt=Date.now();urls=r.media||{};$('local').textContent=r.name;$('rol').textContent=D.ROLE[r.role];document.title=r.name+' · Studio en tu móvil';
+  me={id,name:r.name,role:r.role,published:r.published,agotar:!!r.agotar};expires=r.expires;openedAt=Date.now();urls=r.media||{};$('local').textContent=r.name;$('rol').textContent=D.ROLE[r.role];document.title=r.name+' · Studio en tu móvil';
   if(r.project){
     queue=createQueue({D,key:lock,project:id,role:r.role,onChange:s=>onQueue(s),send:({op,changes})=>api('movil-guardar',{op,changes})});
     photos=createPhotos({key:lock,edit:c=>queue.edit(c),onChange:()=>{status();repaint()},sign:x=>api('movil-foto',x)});

@@ -17,6 +17,7 @@ import {plato,qrPlatoEnabled} from './plato.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
 import {moduleOn} from './encendido.mjs';   /* donde más abajo dice «nunca en Producción»: desde el 29/12, salvo en el local que nombre MODULES_BY_RESTAURANT */
 import {quotesService} from './quotes.mjs';
+import {conAgotados,agotadoService,agotadoEnabled} from './agotado.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
 import {logFailure} from './stripe-errors.mjs';
@@ -47,6 +48,7 @@ function gate(){
 export let rpcFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   try{return url&&key?rpcSupabase({url,secretKey:key}):null}catch{return null}};
 export const setRpcFactory=f=>{rpcFactory=f};
+const base=()=>{const r=rpcFactory();return r?conAgotados(r):null};   /* C46: a la carta publicada se le suma lo que se acaba de agotar */
 export let signerFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
 export const setSignerFactory=f=>{signerFactory=f};
@@ -63,7 +65,7 @@ const readJson=req=>new Promise(ok=>{let n=0;const c=[];
 async function prepare(req,res){
   if(req.method!=='POST'){send(res,{status:405,ok:false,reason:'method'});return null}
   const g=gate();if(g){send(res,{status:503,ok:false,reason:g});return null}
-  const rpc=rpcFactory();if(!rpc){send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});return null}
+  const rpc=base();if(!rpc){send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});return null}
   const body=await readJson(req);
   if(body?.__tooLarge){send(res,{status:413,ok:false,reason:'too-large'});return null}
   if(!body||typeof body!=='object'){send(res,{status:400,ok:false,reason:'body'});return null}
@@ -75,7 +77,7 @@ async function prepare(req,res){
 /* GET /api/quotes?pagina=<local> · la página de un local ya con su nombre y su foto (V15). La llama middleware.js por dentro.
    Las mismas puertas que el resto: si algo no deja pasar, la página sale sin la muestra y sin datos de nadie */
 async function page(req,res,{sitePage},id){
-  const r=await sitePage({rpc:gate()||!restaurantAllowed(id)?null:rpcFactory(),sign:signerFactory(),id,host:req.headers?.['x-forwarded-host']||req.headers?.host});
+  const r=await sitePage({rpc:gate()||!restaurantAllowed(id)?null:base(),sign:signerFactory(),id,host:req.headers?.['x-forwarded-host']||req.headers?.host});
   res.statusCode=r.status;res.setHeader('Content-Type','text/html; charset=utf-8');
   res.setHeader('Cache-Control',r.found?'public, max-age=0, s-maxage=60, stale-while-revalidate=300':'no-store');
   res.end(req.method==='HEAD'?undefined:r.html);
@@ -431,7 +433,7 @@ export async function orders(req,res){
 export async function paymentEvents(req,res){
   if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
   const g=gate()||stripeGate();if(g)return send(res,{status:503,ok:false,reason:g});
-  const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+  const rpc=base();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
   const raw=await new Promise(ok=>{const c=[];req.on('data',d=>c.push(d));req.on('end',()=>ok(Buffer.concat(c)));req.on('error',()=>ok(Buffer.alloc(0)))});
   try{
     const r=await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET'));
@@ -522,7 +524,7 @@ export async function kitchen(req,res){
     if(String(p.body.action||'').startsWith('movil-')){
       if(!movilEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'movil'});
       const url=serverSupabaseUrl(),b=p.body;
-      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(process.env,p.body.restaurantId),marca:moduleOn('MARCA_TEST',b.restaurantId),idiomas:moduleOn('TRADUCCIONES_TEST',b.restaurantId),lookup:savedLookup({rpc:p.rpc}),awake:id=>movilEnabled(process.env,id),
+      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(process.env,p.body.restaurantId),agotar:agotadoEnabled(process.env,b.restaurantId),marca:moduleOn('MARCA_TEST',b.restaurantId),idiomas:moduleOn('TRADUCCIONES_TEST',b.restaurantId),lookup:savedLookup({rpc:p.rpc}),awake:id=>movilEnabled(process.env,id),
         team:(u,x)=>kitchenService({rpc:p.rpc,restaurantId:b.restaurantId,sites:[]}).team(u,x)}).handle(user,req.headers.authorization,b));
     }
     /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
@@ -567,7 +569,13 @@ export async function kitchen(req,res){
       if(!Object.values(roles).some(r=>['owner','manager','editor'].includes(r)))return send(res,{status:403,ok:false,reason:'role'});
       return send(res,await placesClient({apiKey:env('GOOGLE_PLACES_API_KEY'),fetchImpl:placesFetch}).search(b.q));
     }
-    if(b.action==='locations')return send(res,await k.locations(user));
+    const agotar=agotadoEnabled(process.env,b.restaurantId);   /* C46 */
+    if(b.action==='agotados'||b.action==='agotar'){
+      if(!agotar)return send(res,{status:404,ok:false,reason:'off'});
+      const x=agotadoService({rpc:rpcFactory(),restaurantId:b.restaurantId});
+      return send(res,b.action==='agotados'?await x.lista(user):await x.pon(user,{dishId:b.dishId,out:b.out,manana:b.manana}));
+    }
+    if(b.action==='locations'){const l=await k.locations(user);return send(res,l.ok&&agotar?{...l,agotar:true}:l)}
     if(b.action==='team')return send(res,await k.team(user,{op:b.op,email:b.email,locationId:b.locationId,role:b.role,userId:b.userId}));
     if(b.action==='since')return send(res,await k.since(user,String(b.locationId||''),Number(b.lastSeq)||0));
     const board=await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null});
@@ -601,7 +609,7 @@ export async function pos(req,res){
   if(req.method==='GET'&&new URL(req.url||'/','http://x').searchParams.get('ronda')==='1'){
     if(!roundKey(req.headers.authorization,env('CRON_SECRET')))return send(res,{status:404,ok:false,reason:'method'});
     const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
-    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const rpc=base();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
     const mail=a=>a.email?ownerMail()({to:a.email,...alertMail(a,env('PUBLIC_BASE_URL'))}):{ok:false};
     try{return send(res,await round({rpc,mail:async a=>mail(a)}))}catch{return send(res,{status:502,ok:false,reason:'retry'})}
   }
@@ -610,7 +618,7 @@ export async function pos(req,res){
   const sqSig=req.headers['x-square-hmacsha256-signature'];
   if(sqSig){
     const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
-    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const rpc=base();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
     const u=new URL(req.url||'/','http://x'),rid=u.searchParams.get('restaurant')||'';
     if(!UUID.test(rid))return send(res,{status:422,ok:false,reason:'restaurant'});
     const raw=await new Promise(ok=>{const c=[];let n=0;req.on('data',d=>{n+=d.length;if(n<=MAX_POS)c.push(d)});req.on('end',()=>ok(n>MAX_POS?null:Buffer.concat(c).toString('utf8')));req.on('error',()=>ok(''))});
@@ -626,7 +634,7 @@ export async function pos(req,res){
   const sig=req.headers['x-signature'];
   if(sig){
     const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
-    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const rpc=base();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
     const rid=new URL(req.url||'/','http://x').searchParams.get('restaurant')||'';
     if(!UUID.test(rid))return send(res,{status:422,ok:false,reason:'restaurant'});
     const raw=await new Promise(ok=>{const c=[];let n=0;req.on('data',d=>{n+=d.length;if(n<=MAX_POS)c.push(d)});req.on('end',()=>ok(n>MAX_POS?null:Buffer.concat(c).toString('utf8')));req.on('error',()=>ok(''))});
