@@ -164,7 +164,7 @@
   }
 
   /* P8 · mientras la foto vuela no ocupa sitio: se guarda su hueco para que el texto no se mueva bajo el dedo */
-  const guardaHueco=v=>{if(!v)return()=>{};v.style.minHeight=v.offsetHeight+'px';return()=>{v.style.minHeight=''}};
+  const guardaHueco=v=>{if(!v)return()=>{};v.style.transition='none';v.style.minHeight=v.offsetHeight+'px';return()=>{v.style.minHeight=v.style.transition=''}};
   function openOwnedDetail(dish){
     if(!dish||ownedDetailSource||!dish.closest('#orbit-stage')){document.documentElement.dataset.class6OpenTrace+=':no-abre';return}
     const detail=$('#dish-detail'),visual=$('#detail-visual');if(!detail||!visual){document.documentElement.dataset.class6OpenTrace+=':sin-ficha';return}
