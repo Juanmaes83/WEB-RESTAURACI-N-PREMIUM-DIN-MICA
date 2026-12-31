@@ -211,10 +211,8 @@ export function monta(root=window){
   /* deshacer, importar o cambiar de proyecto: se pone al día sin borrar lo que se está escribiendo */
   doc.addEventListener('restaurant:config-applied',()=>{if(!host)return;if(JSON.stringify(todos())===firma){pintaVista();return}for(const id of [...borradores.keys()])if(!cambiado(id)&&id!==NUEVO)borradores.delete(id);if(cambiado(cual)&&(cual===NUEVO||guardado(cual))){firma=JSON.stringify(todos());estado();return}borradores.delete(cual);pinta()});
 
-  /* la barra de guardar se pega al borde: descuenta el hueco que deja debajo el panel del Studio, que cambia con el ancho */
-  const mideHueco=()=>{const sc=doc.querySelector('#studio-scroll');if(host&&sc)host.style.setProperty('--ent-pie','-'+root.getComputedStyle(sc).paddingBottom)};const vigila=new root.ResizeObserver(mideHueco);
   let btn=null,panel=null;
-  function show(){doc.querySelectorAll('#studio .studio-nav button').forEach(b=>b.classList.toggle('active',b===btn));doc.querySelectorAll('#studio .studio-panel').forEach(x=>{x.hidden=x!==panel});if(!host){host=panel.querySelector('.ent');pinta();vigila.observe(doc.querySelector('#studio-scroll'))}else pintaVista();mideHueco();const sc=doc.querySelector('#studio-scroll');if(sc)sc.scrollTop=0}
+  function show(){doc.querySelectorAll('#studio .studio-nav button').forEach(b=>b.classList.toggle('active',b===btn));doc.querySelectorAll('#studio .studio-panel').forEach(x=>{x.hidden=x!==panel});if(!host){host=panel.querySelector('.ent');pinta()}else pintaVista();const sc=doc.querySelector('#studio-scroll');if(sc)sc.scrollTop=0}
   function install(){
     const nav=doc.querySelector('#studio .studio-nav'),scroll=doc.querySelector('#studio-scroll');if(!nav||!scroll||btn)return !!btn;
     panel=el('section','studio-panel');panel.dataset.panel='entrega';panel.hidden=true;const intro=el('div','panel-intro'),h=el('h3'),p=el('p');intro.append(h,p);btn=el('button');btn.type='button';btn.dataset.panel='entrega';

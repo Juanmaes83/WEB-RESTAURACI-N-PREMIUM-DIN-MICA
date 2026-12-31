@@ -59,9 +59,9 @@
 #studio .ent .ent-especial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;width:100%;padding:0 0 14px;border-bottom:1px solid #d6cfc1}
 #studio .ent .ent-especial>button{min-height:48px}#studio .ent .ent-especial :is(.ent-turnos,.ent-mal){grid-column:1/-1}
 
-/* guardar, siempre a mano */
+/* guardar, al final del formulario: no tapa nada */
 #studio .ent .ent-quita{margin:0 0 20px}
-#studio .ent .ent-pie{position:sticky;bottom:var(--ent-pie,-90px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:12px 0;background:#f3efe6;border-top:1px solid #17140f}
+#studio .ent .ent-pie{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:12px 0;background:#f3efe6;border-top:1px solid #17140f}
 #studio .ent .ent-estado{flex:1 1 150px;font:600 15px/1.35 system-ui;color:#1f5c35}#studio .ent .ent-estado[data-e=falta]{color:#7a3a08}
 #studio .ent .ent-guarda{min-height:52px;padding:8px 28px;background:#17140f;color:#fff;font-size:17px}
 
