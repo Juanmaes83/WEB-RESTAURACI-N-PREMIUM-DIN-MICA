@@ -87,15 +87,27 @@ Misma llave, `CELEBRACIONES_TEST`. La escena de la tele pide además `SALA_TEST`
 - Cualquiera con el enlace puede contestar, y más de una vez desde otro navegador. El local puede quitar respuestas. Tope: 600 por invitación.
 - La foto lleva el letrero «Imagen orientativa».
 
+## Reserva la fecha, qué ponerse, guía, inglés y repaso (Bodas B04, B08, B36, B37 y B38)
+
+Sin tablas ni llave nuevas: todo viaja dentro del contenido de la invitación, con `CELEBRACIONES_TEST`.
+
+- **Reserva la fecha.** El invitado ve el nombre, el día y la ciudad. El servidor no manda el sitio, la hora, el menú ni la guía, y rechaza respuestas. El calendario, el WhatsApp y la tarjeta con QR tampoco los dicen. Al pasar a «La invitación completa», el mismo enlace lo enseña todo.
+- **Qué ponerse.** Cómo se viste la gente, hasta cinco colores en tela, cómo es el suelo y una nota. El invitado se guarda la tarjeta en PNG.
+- **Guía.** Cómo llegar, aparcar, autobús, dormir y un teléfono de ayuda. La dirección va siempre escrita, aunque el mapa no abra. El teléfono lo ve quien tenga el enlace: que sea del local.
+- **En inglés.** El dueño traduce frase a frase. Lo que no traduce sale como lo escribió. Si cambia la frase original, la traducción se esconde hasta que la revise. No traduce ninguna máquina.
+- **Repaso.** Dice qué falta y lleva hasta allí. Con el día pasado no deja guardar y no se pierde nada.
+- **A medias.** Lo que se está haciendo se guarda en ese navegador hasta 14 días. Se borra al guardar, al salir sin guardar o al empezar de nuevo. No lleva datos de invitados.
+- Tope: 15.000 bytes por invitación. Si se pasa, lo dice antes de guardar.
+
 ## Archivos
 
-`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `invitacion-tarjeta.mjs`, `studio-invitaciones.mjs`, `studio-invitacion-taller.mjs`, `commerce/invitacion.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
+`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `invitacion-tarjeta.mjs`, `studio-invitaciones.mjs`, `studio-invitacion-taller.mjs`, `studio-invitacion-guia.mjs`, `invitacion-guia.mjs`, `commerce/invitacion.mjs`, `commerce/invitacion-guia.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
 
 ## Pruebas
 
 - `node tests/invitaciones-pg.mjs`: PostgreSQL en memoria, sin probar dos conexiones simultáneas.
 - `node --import ./tests/support/local-resources.mjs tests/invitaciones-e2e.mjs`: invitado y panel, en inglés, a 320 px y con teclado. El motor de Safari se prueba en GitHub.
-- `invitacion.html` sin parámetros es un ensayo con datos ficticios. `?estado=cerrada|llena|sin-red|no-existe`.
+- `invitacion.html` sin parámetros es un ensayo con datos ficticios. `?estado=cerrada|llena|sin-red|no-existe`, `?avance` (reserva la fecha) y `?guia`.
 
 - `tests/invitaciones-familias-e2e.mjs`: del Studio a la familia, la pareja y la cocina, con servicio y Postgres de verdad.
 - `tests/support/textos.mjs`: cada pantalla que se fotografía se mide. Falla si un texto se sale, se recorta, pisa otro o queda montado en un borde. Nace de un fallo que vio Juan el 30/12.

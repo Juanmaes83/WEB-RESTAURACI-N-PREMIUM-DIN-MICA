@@ -14,12 +14,14 @@ on:
       - 'invitacion*'
       - 'studio-invitaciones.mjs'
       - 'studio-invitacion-taller.mjs'
+      - 'studio-invitacion-guia.mjs'
       - 'caja.mjs'
       - 'carta-pop.js'
       - 'labs/dedicatorias/engine.mjs'
       - 'studio-familias.mjs'
       - 'studio-mesas.mjs'
       - 'commerce/invitacion.mjs'
+      - 'commerce/invitacion-guia.mjs'
       # Bodas · el programa del día
       - 'commerce/programa-evento.mjs'
       - 'tests/programa-evento*.mjs'
@@ -65,8 +67,8 @@ jobs:
           - {parte: paginas-y-panel, maquina: ubuntu-24.04, motor: chromium, archivo: celebraciones-e2e, pruebas: puerta libro dedicar fiesta panel}
           - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: celebraciones-e2e, pruebas: puerta libro dedicar fiesta panel}
           - {parte: invitacion-base, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-pg, pruebas: ''}
-          - {parte: invitacion, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-e2e, pruebas: invitado panel}
-          - {parte: invitacion-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-e2e, pruebas: invitado panel}
+          - {parte: invitacion, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-e2e, pruebas: invitado guia panel}
+          - {parte: invitacion-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-e2e, pruebas: invitado guia panel}
           - {parte: familias, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-familias-e2e, pruebas: ''}
           - {parte: familias-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-familias-e2e, pruebas: ''}
           - {parte: mesas-reglas, maquina: ubuntu-24.04, motor: chromium, archivo: evento-mesas, pruebas: ''}

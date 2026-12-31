@@ -108,6 +108,7 @@ const GUARDA=[
   {n:['rs-customer-session'],t:['Que has entrado en tu cuenta','That you are signed in'],d:CIERRA},
   {n:['club-qr*'],t:['El alta en el club y tu tarjeta de sellos','Joining the club and your stamp card'],d:SIEMPRE},
   {n:['fs-puerta:*'],t:['La llave de la puerta de un evento, para el equipo','The key to an event’s door, for staff'],d:SIEMPRE},
+  {n:['fs-inv-taller:*'],t:['La invitación que el local está preparando en el Studio, para no perderla si se cierra','The invitation the restaurant is preparing in the Studio, so it is not lost if it closes'],d:['14 días, o hasta que se guarda','14 days, or until it is saved']},
   {n:['fs-invitacion:*','fs-inv-*','configurador:*','fiesta-*'],t:['Tu respuesta a una invitación o el menú de tu fiesta','Your reply to an invitation or your party menu'],d:SIEMPRE},
   {n:['accion:*','accion-*','momentos-conserva:*'],t:['Tu participación en un juego o un sorteo','Your entry in a game or draw'],d:SIEMPRE},
   {n:['food-studio.marca.*','food-studio.web.*'],t:['Los colores del local y el botón de volver','The restaurant’s colours and the back button'],d:CIERRA},
