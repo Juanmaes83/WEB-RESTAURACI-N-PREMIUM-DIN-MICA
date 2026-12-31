@@ -22,7 +22,7 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 68 módulos en `main` (69 con C10) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 69 módulos en `main` (70 con C48) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
@@ -117,8 +117,8 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 5 | ~~**Bodas: programa y respuesta por familia** (#477 y #479)~~ | Corregidas y fusionadas dormidas el 30/12 dentro de la #487 | Nada |
 | 6 | ~~**Bodas: las mesas** (#489)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
 | 7 | ~~**C38, los socios del QR** (#490)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
-| 8 | **C10, pagar completo** (`tienda/pagar-completo`) | Construida y probada, dormida (`PAGO_COMPLETO_TEST`). Visto bueno visual de Juan (30/12) | Todo en verde y fusionar. Aplicar `checkout_points.sql` |
-| 9 | **C48, «Recogida y entrega» en el Studio** | Sin construir. Es la siguiente | El dueño pone sus locales, horas, festivos, zonas, tarifa y cupo. Sin ella, C10 no se puede encender en un local real |
+| 8 | ~~**C10, pagar completo** (#491)~~ | Fusionada dormida el 31/12, con el visto bueno visual de Juan | Nada |
+| 9 | **C48, «Recogida y entrega» en el Studio** (`studio/recogida-entrega`) | Construida y probada, dormida (`ENTREGA_TEST`). Ver [`RECOGIDA-Y-ENTREGA.md`](RECOGIDA-Y-ENTREGA.md) | Todo en verde y fusionar. Juan la mira en la Preview, parada N13 |
 
 ### 4.2 Tanda 1 · Lo que está a medias
 
@@ -126,7 +126,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 |---|---|---|---|
 | ~~**V6 + V14**~~ | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Fusionado dormido** (30/12, #484), con el sí de Juan: tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Falta aplicar la tabla y ensayar con una copia real, con su sí |
 | **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: en `main`, en borrador y dormido** (#488, `LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
-| **C10** | Franja horaria, entrega y canje de puntos al pagar. **Construido en rama** (30/12), ver [`PAGAR-COMPLETO.md`](PAGAR-COMPLETO.md). Su pantalla del Studio es C48 (4.1) | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba (de momento, solo simulado) |
+| ~~**C10**~~ | **Hecho y dormido** (#491, 31/12): franja horaria, entrega y canje de puntos al pagar, ver [`PAGAR-COMPLETO.md`](PAGAR-COMPLETO.md). Su tabla está en Producción desde el 31/12 | — | Falta el ensayo con Stripe de prueba de verdad (de momento, solo simulado) |
 | ~~**C38**~~ | Que quien entra al club por el QR sume puntos y visitas. **Fusionado dormido** (30/12, #490), ver [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md): las visitas suben sin cuenta; los puntos, al entrar en «Mi cuenta» | `reward_moves`, sellos y pedidos | Falta aplicar `club_qr_join.sql` y `club_qr_visits.sql`, con su sí |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |
 | ~~**C43**~~ | QR propio de cada plato (ficha 08). **Fusionado dormido** (30/12, #485): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
@@ -437,6 +437,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #491 (`304a268e`), C10: hora, entrega y puntos al pagar. Dormida y con el sí de Juan. 250 comprobaciones en verde | 00:01 UTC, versión `304a268e`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 154) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #490 (`c1afcd15`), C38: los socios del QR suman visitas y puntos. Dormida y con el sí de Juan. 235 comprobaciones en verde; una de Safari, de «La carta que reacciona», falló a la primera y pasó al repetirla con su permiso | 23:33 UTC, versión `c1afcd15`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #489 (`8cac0dee`), Bodas, lote 2: las mesas. Dormida y con el sí de Juan. 74 comprobaciones en verde. Arregla también «Deshacer trazo» de la firma, que a veces dejaba el trazo a la vista | 22:49 UTC, versión `8cac0dee`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #487 (`62d8f480`), Bodas, lote 1: un enlace por familia, programa y hoja de cocina. Dormida y con el sí de Juan. 85 comprobaciones en verde. Antes de encender: abogado para alergias y menores, y sus tablas | 22:32 UTC, versión `62d8f480`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
