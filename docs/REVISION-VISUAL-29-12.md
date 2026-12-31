@@ -39,5 +39,10 @@ Están arreglados en #395, **en la web pública** desde el 29/12 (`eff90292`), c
 
 ## Lo que esta revisión no cubre
 
-- Páginas que sin datos o sin sesión solo enseñan un aviso: configurador, cuenta, espera, home comercial, mesa, vista de momentos, pizarra, prepago, código de mesa, reservar, reservas, seguimiento, Studio móvil, sumiller y visita. Tienen sus propias pruebas, pero aquí **no se han mirado**.
+- ~~Páginas que sin datos o sin sesión solo enseñan un aviso~~. **Miradas el 31/12 con datos dentro**, en Chromium y a 390 px, con sus propias pruebas. Se corrigió:
+  - Reservar: ya no queda un hueco grande entre el idioma y el título al confirmar.
+  - Configurador: los alérgenos y las notas suben a 14 px, y la barra del precio ya no deja ver el texto de debajo.
+  - Mesa: «Dejar tu opinión» se toca bien (48 px). Cuenta: las tres casillas miden igual. Espera y visita: letra de 14 y botones de 44.
+  - Sin tocar: la demo del prepago (`prepago.html`), que es una simulación antigua con letra pequeña, y el cajón del pedido de la web, con botones de 32 px: es web pública y pide el sí de Juan.
+  - En la lista de espera y en la mesa, el inglés solo aparece con «Sala» encendida.
 - Teléfonos, tabletas y televisores de verdad, Firefox y lectores de pantalla.
