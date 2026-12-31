@@ -22,7 +22,7 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 69 módulos en `main` (70 con C48) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 71 módulos en `main` que se pueden encender local a local. En Producción solo tiene módulos encendidos el local de prueba, desde el 31/12. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
@@ -93,7 +93,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 
 | Tanda | Qué | Cuánto | Quién |
 |---|---|---|---|
-| 0 | La cola abierta (4.1) | 2: fusionar C10 y construir C48 | Claude |
+| 0 | ~~La cola abierta (4.1)~~ | Hecha el 31/12 | Claude |
 | 1 | Lo que está a medias (4.2) | 8, sin contar lo hecho | Claude |
 | 2 | Eventos, E2 a E5 (4.3) | 4 | Claude. **E2 y E3, en `main`, dormidas**; faltan E4 y E5 |
 | 3 | Bodas (4.4 y 12) | 86 ideas: 1 hecha, 34 con base o en rama y 51 sin construir | Claude, con lo que suba Codex |
@@ -118,7 +118,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 6 | ~~**Bodas: las mesas** (#489)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
 | 7 | ~~**C38, los socios del QR** (#490)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
 | 8 | ~~**C10, pagar completo** (#491)~~ | Fusionada dormida el 31/12, con el visto bueno visual de Juan | Nada |
-| 9 | **C48, «Recogida y entrega» en el Studio** (`studio/recogida-entrega`) | Construida y probada, dormida (`ENTREGA_TEST`). Ver [`RECOGIDA-Y-ENTREGA.md`](RECOGIDA-Y-ENTREGA.md) | Todo en verde y fusionar. Juan la mira en la Preview, parada N13 |
+| 9 | ~~**C48, «Recogida y entrega» en el Studio** (#492)~~ | Fusionada el 31/12, dormida para todos salvo el local de prueba. Ver [`RECOGIDA-Y-ENTREGA.md`](RECOGIDA-Y-ENTREGA.md) | Que Juan la mire: parada N13 de la Preview |
 
 ### 4.2 Tanda 1 · Lo que está a medias
 
@@ -132,7 +132,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | ~~**C43**~~ | QR propio de cada plato (ficha 08). **Fusionado dormido** (30/12, #485): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
 | **C40** | Acciones: freno a altas y mensajes abusivos, y borrado por plazo. Después, reloj de la cola y redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
 | ~~**C37**~~ | **Hecho.** Las dos pruebas ya corren en `main`, ampliadas: permisos con sesión anónima y restaurar un local sin tocar a otro | `supabase/checks/restaurant_project_roles.sql` y `tests/restaurant-recovery.mjs` | Nada |
-| **C44** | Marca del local y aviso de traducción también en el Studio del móvil | C13 y C17 | Lo mismo que en el ordenador |
+| ~~**C44**~~ | **Hecho** (31/12): la marca del local y el aviso de traducción, también en el Studio del móvil, con las llaves que ya existen (`MARCA_TEST` y `TRADUCCIONES_TEST`) | [`TU-MARCA.md`](TU-MARCA.md) y [`TRADUCCION-PENDIENTE.md`](TRADUCCION-PENDIENTE.md) | Falta verlo en un teléfono de verdad |
 | **C45** | «Quién ve qué»: que el equipo entre en el Studio del ordenador, cada uno con lo suyo | Roles que ya usa el móvil | Probado en memoria. Aplicarlo pide P2 |
 | **V9 + V11** | Portada comercial terminada en Preview, y manual de una página para el local | Portada dormida | Juan las ve antes de publicar nada |
 | **C29** | Bajar lo viejo que no cumple las reglas | `node tests/reglas.mjs` | La lista baja. Lo que cambie la web pública, con el sí de Juan |
@@ -439,6 +439,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #492 (`7c9afd5d`), C48: «Recogida y entrega» en el Studio. 239 comprobaciones en verde. Con este despliegue empiezan a contar los 58 módulos del local de prueba | 00:50 UTC, versión `7c9afd5d`: lista, responde y sin errores en la última hora. Los módulos encendidos no se han comprobado aún con navegador en Producción: desde el entorno de Claude no se llega a esa dirección |
 | 31/12 | Base de Producción: nueve migraciones, y `MODULES_BY_RESTAURANT` con 58 módulos solo para «Casa Prueba M01». Orden de Juan. Ver [`PRODUCCION-31-12.md`](PRODUCCION-31-12.md) | La base coincide con el ensayo en memoria y el asesor de seguridad no da errores. Los módulos actúan en el siguiente despliegue |
 | 31/12 | #491 (`304a268e`), C10: hora, entrega y puntos al pagar. Dormida y con el sí de Juan. 250 comprobaciones en verde | 00:01 UTC, versión `304a268e`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 154) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #490 (`c1afcd15`), C38: los socios del QR suman visitas y puntos. Dormida y con el sí de Juan. 235 comprobaciones en verde; una de Safari, de «La carta que reacciona», falló a la primera y pasó al repetirla con su permiso | 23:33 UTC, versión `c1afcd15`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
@@ -699,7 +700,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 
 | Serie | Estado | Qué falta |
 |---|---|---|
-| FS01–FS18 | ✅ código | Franja, entrega y canje: construidos en C10. Falta C48 |
+| FS01–FS18 | ✅ código | Franja, entrega y canje: construidos en C10. C48, también |
 | FS19 Asistente | ⬜ solo contrato | Decidir si se hace |
 | AR01–AR20 Acciones | 🌙 (#456) | Conexiones reales con redes, reloj de la cola, borrado por plazo, freno a abusos, gestoría |
 | EX01–EX05 y EX07 | 🌙 (#473, 30/12) | Un móvil real |
