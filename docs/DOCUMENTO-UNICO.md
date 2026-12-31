@@ -148,7 +148,7 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 | ~~**E2**~~ | El organizador y la llegada. **Fusionado dormido** (30/12, #483) | E1 | Quien organiza ve quién viene sin entrar en el Studio y sin ver alergias. El equipo marca quién llega, también sin cobertura |
 | ~~**E3**~~ | Unir presupuesto, pantalla, libro y tocadiscos al mismo evento. **Fusionado dormido** (30/12, #483) | Tu fiesta, pantalla del local, libro y recuerdos | Cada pieza toma el nombre y la fecha del evento sola |
 | **E4** | Sorteo entre asistentes | Motor de Acciones (C30), sin hacer otro | Solo entran quienes han llegado y quieren. Premios de verdad, con la gestoría |
-| **E5** | Cámara de un solo uso, con revelado. Es la misma que B17 a B19, B39, B42, B59 y B66 | Libro y muro de fotos | Límite, permiso, revisión y retirada funcionan. Juan decide cuándo se revela y qué pasa con los menores |
+| **E5** | **Hecha y dormida la cámara** (31/12, `studio/camara-fiesta`). Cámara de un solo uso, con revelado. Es la misma que B17 a B19, B39, B42, B59 y B66 | Libro y muro de fotos | Límite, permiso, revisión y retirada funcionan. Juan decide cuándo se revela y qué pasa con los menores |
 
 #### C49 · La web viva del evento: antes, durante y después
 
@@ -158,9 +158,9 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 | Fase | Qué | Depende de | Terminada cuando |
 |---|---|---|---|
-| 1 | El recorrido entero en la demo, con selector de momento | Guía de la invitación (#502) y aviso de mesa (`studio/bodas-llegada`) en `main` | La misma familia ve los tres momentos en la misma dirección, sin perder el formulario. La invitación real no cambia |
+| 1 | El recorrido entero en la demo, con selector de momento | Guía de la invitación (#502) y aviso de mesa (#505), ya en `main` | La misma familia ve los tres momentos en la misma dirección, sin perder el formulario. La invitación real no cambia |
 | 2 | Web configurable desde Studio → Fiestas: bloques, «probar como», publicar y retirar | Fase 1. Tabla nueva `restaurant_event_web` y llave `WEB_EVENTO_TEST` | Publicar una boda no toca otra. Apagarla no enseña nada privado |
-| 3 | Llegada y sala | Fase 2, `studio/bodas-llegada` y `studio/fotos-sala` | Dos eventos el mismo día en el mismo local, sin mezclarse |
+| 3 | Llegada y sala | Fase 2, llegada (#505, en `main`) y `studio/fotos-sala` | Dos eventos el mismo día en el mismo local, sin mezclarse |
 | 4 | Cámara y voz a un toque, con pase de un solo uso por familia | Fase 2, `studio/camara-fiesta`, `studio/voz-fiesta`, `studio/fiesta-premium` y las tablas de voz, sin aplicar | Un pase no sirve dos veces ni en otra boda. La voz sigue privada |
 | 5 | Recuerdo y venta: álbum, libro y boda de ejemplo | Fase 4, `studio/fotos-descarga` y los plazos de borrado (abogado) | Probados los días 29, 30, 31, 90 y 91 |
 | 6 | Opcionales: pareja que edita, juegos, retos, pedir a mesa y volver | Fases 1 a 5, Acciones (C30) y E4 | Una ficha y un permiso por cada una. Nada se cobra, envía o apunta solo |
@@ -185,8 +185,8 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas y en `main` (#502, 31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
-3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en la rama `studio/bodas-hoja` (31/12), ~~B44, B52 y B63~~ en `studio/bodas-llegada` (31/12). De B51 falta leer la llegada con la cámara.
-4. Fotos y recuerdos, con el motor de E5: B17 a B24, B39, B40, B42 y B54 a B59.
+3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en `main` (#503, 31/12), ~~B44, B52 y B63~~ en `main` (#505, 31/12). De B51 falta leer la llegada con la cámara.
+4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). Faltan el resto de B20 y B59, B21 a B24, B40 y B54 a B58.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
 
@@ -458,6 +458,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #505 (`c8fd5b05`), cada invitado encuentra su mesa: el camino, el buscador de la entrada y el cartel en dos lenguas (B44, B52 y B63). 96 comprobaciones en verde. Tres pruebas que iban más rápido que la pantalla esperan ahora a lo que se ve | 11:22 UTC, versión `c8fd5b05`: lista, responde y sin errores en la última hora |
+| 31/12 | #503 (`20998ca6`), los invitados y las mesas se traen desde una hoja, un Excel o un texto (B45, B47 y B48). 97 comprobaciones en verde. Antes de entrar se corrigió un choque de nombres que apagaba «La hoja de tu local». Lleva también C49 en la cola | 10:39 UTC, versión `20998ca6`: lista, responde y sin errores en la última hora |
 | 31/12 | #502 (`7632c747`), la invitación ayuda al invitado: reserva la fecha, qué ponerse, cómo llegar, textos en inglés y repaso antes de compartir (B04, B08, B36, B37 y B38). 95 comprobaciones en verde; una prueba de Safari falló una vez y pasó al repetirla, sin causa encontrada | 10:25 UTC, versión `7632c747`: lista, responde y sin errores en la última hora |
 | 31/12 | #501 (`43f4173a`), las páginas del cliente repasadas con datos y con Firefox (R9 y R10). 113 comprobaciones en verde. Firefox destapó dos fallos del Studio, corregidos: el panel de fiestas se ensanchaba y las flechitas tapaban los números | 09:55 UTC, versión `43f4173a`: lista, responde y sin errores en la última hora |
 | 31/12 | #499 (`20598e9e`), agotar un plato al momento, sin volver a publicar (C46). 254 comprobaciones en verde, también en un Mac. Encendido solo en el local de prueba | 09:25 UTC, versión `20598e9e`: lista, responde y sin errores en la última hora |
@@ -559,40 +561,40 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B29** · Plano imprimible | **En `main`, dormida** (#489): cartel, hoja de montaje y cocina por mesas. Falta marcar una versión como revisada | Separar montaje, cocina y cartel con revisión | Reabrir invalida revisión y cartel excluye salud |
 | **B32** · Salón 3D | Sin construir | Escalar sala, obstáculos, giros y salida 2D | Bloquear salidas y marcar plano sin escala |
 | **B43** · Bandeja de pendientes | **En `main`, dormida** (#489) | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
-| **B44** · Buscar mesa | **Hecho y dormido** (31/12, `studio/bodas-llegada`): en la puerta, «Que cada uno busque su mesa». Pide tres letras, enseña cuatro como mucho y se borra solo. Busca por quien contestó: los acompañantes no llegan a la puerta | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
-| **B45** · Excel de invitados | Hecho en rama, sin fusionar | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
+| **B44** · Buscar mesa | **Hecho, en `main`** (#505): en la puerta, «Que cada uno busque su mesa». Pide tres letras, enseña cuatro como mucho y se borra solo. Busca por quien contestó: los acompañantes no llegan a la puerta | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
+| **B45** · Excel de invitados | Hecho, en `main` (#503) | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
 | **B46** · Asignar silla | **En `main`, dormida** (#489) | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
-| **B47** · Plano desde hoja | Hecho en rama, sin fusionar. Trae nombre, sillas y forma; el plano no guarda coordenadas ni zonas | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
-| **B48** · Plano desde texto | Hecho en rama, sin fusionar | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
+| **B47** · Plano desde hoja | Hecho, en `main` (#503). Trae nombre, sillas y forma; el plano no guarda coordenadas ni zonas | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
+| **B48** · Plano desde texto | Hecho, en `main` (#503) | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
 | **B49** · Papel y QR | Tiene base | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
 | **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
 | **B51** · Check-in | **En `main` y dormida** con E2: la puerta marca llegadas con cola sin conexión y apunta a quien no estaba. Falta leer un código con la cámara | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
-| **B52** · Cartel de entrada | **Hecho y dormido** (31/12, `studio/bodas-llegada`): A4 o A3, en español, en inglés o en las dos, y qué hacer si no te encuentras | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
+| **B52** · Cartel de entrada | **Hecho, en `main`** (#505): A4 o A3, en español, en inglés o en las dos, y qué hacer si no te encuentras | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
 | **B53** · Plano en pantalla | Tiene base | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
-| **B63** · Ruta a la mesa | **Hecho y dormido** (31/12, `studio/bodas-llegada`): una frase por mesa, y a cada invitado le llega solo la suya. El día de la fiesta se entera si le cambian de sitio | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
+| **B63** · Ruta a la mesa | **Hecho, en `main`** (#505): una frase por mesa, y a cada invitado le llega solo la suya. El día de la fiesta se entera si le cambian de sitio | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
 
 ### Fotos, voz y recuerdos
 
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
-| **B17** · Cámara QR | Sin construir | Permitir captura o galería con pausa y cola local | Negar cámara, reconectar sin duplicar |
-| **B18** · Carrete limitado | Sin construir | Reservar cupo por entrada y descontar al confirmar subida | Doble toque y segundo móvil conservan saldo |
-| **B19** · Revelado diferido | Sin construir | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
-| **B20** · Álbum de invitados | Tiene base | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
+| **B17** · Cámara QR | **Hecho y dormido** (31/12, `studio/camara-fiesta`): visor, la cámara del móvil o una foto ya hecha, y cola sin cobertura | Permitir captura o galería con pausa y cola local | Negar cámara, reconectar sin duplicar |
+| **B18** · Carrete limitado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): descuenta al subir. El carrete es por móvil, no por persona | Reservar cupo por entrada y descontar al confirmar subida | Doble toque y segundo móvil conservan saldo |
+| **B19** · Revelado diferido | **Hecho y dormido** (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
+| **B20** · Álbum de invitados | Tiene base: el álbum por horas de la cámara. Faltan los capítulos por mesa y por autor | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
 | **B21** · Descarga segmentada | Sin construir | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
 | **B22** · Selección de álbum | Tiene base | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
 | **B24** · Fotomatón | Sin construir | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
-| **B39** · Cámara de 25 | Sin construir | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
+| **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
 | **B40** · Galería en vivo | Sin construir | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
-| **B42** · Desechable con revelado | Sin construir | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
+| **B42** · Desechable con revelado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin previsualización | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
 | **B54** · Teléfono vintage | Sin construir | Empezar con grabación web y límite de duración | Micrófono denegado y escucha privada |
 | **B55** · Libro multimedia | Tiene base | Aceptar texto, audio o vídeo en quiosco aislado | Limpiar sesión entre autores |
 | **B56** · Cabina | Sin construir | Gestionar ocupación, turno y salida QR accesible | Equipo caído ofrece móvil |
 | **B57** · Cápsula | Sin construir | Sellar selección y abrir en aniversario | Reloj adelantado en cliente no abre |
 | **B58** · Tarjeta de galería | Sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
-| **B59** · Rollo colectivo | Sin construir | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
-| **B66** · Cámara de la noche | Sin construir | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
+| **B59** · Rollo colectivo | **Hecho el orden por horas** (31/12, `studio/camara-fiesta`). Falta descargar una selección | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
+| **B66** · Cámara de la noche | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin ubicación y con retirada propia | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
 | **B80** · Libro automático | Tiene base | Componer capítulos consentidos y revisar antes de entregar | Retirada ausente del archivo final |
 | **B82** · Vídeo del día siguiente | Tiene base | Montar 30 s verticales subtitulados con aprobación | Retirar plano antes de renderizar |
 

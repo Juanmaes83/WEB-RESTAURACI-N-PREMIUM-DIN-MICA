@@ -135,3 +135,7 @@ Sin tablas ni llave nuevas: todo viaja dentro del contenido de la invitación, c
 - **El buscador.** En la página de la puerta, «Que cada uno busque su mesa» llena la pantalla. Pide tres letras, enseña cuatro nombres como mucho y se borra a los treinta segundos. Solo nombre y mesa. Al salir pregunta, porque detrás está la lista; no es un candado: quien tenga el aparato puede decir que sí. Los acompañantes no se encuentran por su nombre, porque la puerta no los recibe a propósito.
 - **El cartel.** A4 o A3, en español, en inglés o en las dos lenguas. Los nombres no se traducen.
 - **Prueba:** `tests/evento-llegada-e2e.mjs`, y el cartel y el filtro del servidor en `tests/evento-mesas-e2e.mjs`.
+
+## La cámara de la fiesta (E5, 31/12)
+
+Va dentro de cada invitación y tiene su documento: `docs/CAMARA-DE-LA-FIESTA.md`.

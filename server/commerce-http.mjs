@@ -53,8 +53,8 @@ export let signerFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPAB
   return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
 export const setSignerFactory=f=>{signerFactory=f};
 /* AR12 · fotos de concursos en su propio cubo privado */
-export let almacenFactory=async()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
-  return url&&key?(await import('./acciones-medios.mjs')).almacenSupabase({url,secretKey:key}):null};
+export let almacenFactory=async cubo=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
+  return url&&key?(await import('./acciones-medios.mjs')).almacenSupabase({url,secretKey:key,...(cubo?{cubo}:{})}):null};
 export const setAlmacenFactory=f=>{almacenFactory=f};
 
 const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.statusCode=r?.status||500;res.end(JSON.stringify(r))};
@@ -228,6 +228,9 @@ export async function quotes(req,res){
     /* Celebraciones (28/12, lote D): el libro privado y el presupuesto de una fiesta; dormidas salvo CELEBRACIONES_TEST, nunca en Producción */
     if(p.body.action==='celebraciones-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled(process.env,p.body.restaurantId)});
     if(CELEBRACIONES.includes(p.body.action))return send(res,celebracionesEnabled(process.env,p.body.restaurantId)?await celebraciones({rpc:p.rpc},p.body.restaurantId,p.body):{status:404,ok:false,reason:'celebraciones'});
+    /* E5 · la cámara de la fiesta (31/12): fotos de los invitados con carrete y revelado. Dormida salvo CAMARA_FIESTA_TEST */
+    if(String(p.body.action).startsWith('camara')){const on=moduleOn('CAMARA_FIESTA_TEST',p.body.restaurantId);if(p.body.action==='camara-status')return send(res,{status:200,ok:true,enabled:on});
+      const almacen=on?await almacenFactory('fiesta-fotos'):null;return send(res,almacen?await (await import('./camara-fiesta.mjs')).camara({rpc:p.rpc,almacen},p.body.restaurantId,p.body):{status:404,ok:false,reason:'camara'})}
     /* C05 · lista de espera por QR (en rama): apuntarse, ver la posición y responder a la oferta de mesa */
     if(p.body.action==='espera-status')return send(res,{status:200,ok:true,enabled:waitlistEnabled(process.env,p.body.restaurantId)});
     /* Panel «Equipo y permisos» (#257): dormido salvo EQUIPO_TEST, nunca en Producción */

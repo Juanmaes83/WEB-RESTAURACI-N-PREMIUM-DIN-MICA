@@ -10,13 +10,13 @@ const CUBO='accion-obras',LECTURA=300;
 const huella=x=>createHash('sha256').update(x).digest('hex');
 
 // Cubo privado propio. No comparte objetos ni políticas con la biblioteca del restaurante.
-export function almacenSupabase({url,secretKey,fetchImpl=globalThis.fetch}){
-  const base=`${url}/storage/v1/object/${CUBO}`;
+export function almacenSupabase({url,secretKey,fetchImpl=globalThis.fetch,cubo=CUBO}){
+  const base=`${url}/storage/v1/object/${cubo}`;
   const headers={apikey:secretKey,...(String(secretKey).startsWith('sb_secret_')?{}:{Authorization:`Bearer ${secretKey}`})};
   const signal=()=>AbortSignal.timeout(15000);
   return {
-    subir:uploadSigner({url,secretKey,fetchImpl,bucket:CUBO}),
-    firmar:storageSigner({url,secretKey,fetchImpl,bucket:CUBO,seconds:LECTURA}),
+    subir:uploadSigner({url,secretKey,fetchImpl,bucket:cubo}),
+    firmar:storageSigner({url,secretKey,fetchImpl,bucket:cubo,seconds:LECTURA}),
     async leer(ruta){
       const r=await fetchImpl(`${base}/${ruta}`,{headers,signal:signal()});
       if([400,404].includes(r.status))return null;
