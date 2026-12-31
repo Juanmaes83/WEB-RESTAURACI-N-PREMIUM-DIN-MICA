@@ -28,6 +28,8 @@ ul,ol,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
 .hc-brand{font-weight:800;font-stretch:82%;font-size:24px;text-decoration:none;margin-right:auto;white-space:nowrap}
 .hc-top nav{display:flex;gap:26px;font-size:17px}.hc-top nav a{text-decoration:none;padding:10px 0}.hc-top nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
+.hc-idioma{display:flex;gap:4px}.hc-idioma button{min-width:44px;min-height:44px;border:0;border-radius:6px;background:transparent;color:var(--gris);font:600 16px/1 Archivo,Arial,sans-serif;cursor:pointer}.hc-idioma button[aria-pressed=true]{background:var(--niebla);color:var(--tinta)}
+
 /* ---------- primera pantalla: la foto y la carta de verdad dentro del móvil ---------- */
 .hc-hero{position:relative;height:max(620px,min(calc(100svh - var(--head)),940px));container-type:size;overflow:hidden;background:var(--cal)}
 .hc-stage{position:absolute;right:0;top:50%;width:max(100cqw,179.16cqh);aspect-ratio:2752/1536;transform:translateY(-50%);container-type:inline-size}
@@ -104,7 +106,7 @@ details[open]>summary::after{content:"–"}
 .hc-studio{background:var(--niebla);padding:clamp(72px,10vw,130px) 0 clamp(64px,9vw,110px) var(--pad);display:grid;grid-template-columns:minmax(280px,4fr) 8fr;gap:clamp(32px,5vw,80px);align-items:center;overflow:hidden}
 .hc-studio-t{display:grid;gap:20px}.hc-studio h2{font-size:clamp(34px,4vw,54px)}
 .hc-paneles{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px var(--pad) 10px 4px;scrollbar-width:thin}
-.hc-paneles li{flex:0 0 clamp(230px,24vw,350px);scroll-snap-align:start}.hc-paneles img{border-radius:4px;border:1px solid var(--linea)}.hc-paneles p{margin-top:10px;font-weight:600}
+.hc-paneles li{flex:0 0 clamp(300px,46vw,720px);scroll-snap-align:start}.hc-paneles img{border-radius:4px;border:1px solid var(--linea)}.hc-paneles p{margin-top:10px;font-weight:600}
 
 .hc-planes{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:0 clamp(24px,4vw,60px);margin:48px 0 26px;align-items:end}
 .hc-planes li{border-top:2px solid var(--linea);padding-top:18px}.hc-planes li:first-child{border-color:var(--botella);border-top-width:6px;padding-top:14px}
@@ -150,8 +152,9 @@ details[open]>summary::after{content:"–"}
   .hc-cierre-dia,.hc-pasos,.hc-esc,.hc-studio,.hc-preg,.hc-informe,.hc-cuenta{grid-template-columns:minmax(0,1fr)}
   .hc-esc figure{min-height:0;aspect-ratio:16/11;order:-1}.hc-esc-t{padding-top:36px}.hc-esc-d{min-height:6.2em}
   .hc-menu{columns:1}.hc-planes{grid-template-columns:1fr 1fr;gap:34px 24px}.hc-planes li:first-child{grid-column:1/-1}
-  .hc-paneles li{flex-basis:66vw}.hc-preg{padding-top:0}
+  .hc-paneles li{flex-basis:86vw}.hc-preg{padding-top:0}
   .hc-demo{background:linear-gradient(rgba(12,8,4,.55),rgba(12,8,4,.8)),url(./assets/biblioteca/momentos-oficio/sala-noche.webp) 50% 50%/cover}
 }
+@media (max-width:520px){.hc-top .hc-btn-s{display:none}}
 @media (max-width:460px){.hc-top{gap:12px}.hc-brand{font-size:20px}.hc-btn-s{font-size:15px;padding:6px 12px}.hc-informe fieldset{grid-template-columns:1fr}.hc-planes li:not(:first-child) b{font-size:44px}.hc-planes span{font-size:17px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
