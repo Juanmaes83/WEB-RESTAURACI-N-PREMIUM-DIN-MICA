@@ -85,9 +85,9 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,every=15000}){
       const n=rows.filter(o=>!done.includes(o.status)&&(o.puestos?o.puestos.some(p=>(!v||p.id===v)&&p.status!=='ready'):['pending','accepted','preparing'].includes(o.status)&&(!v||(o.prep||[]).some(p=>deBarra(p)===(v==='bar'))))).length;
       const b=h('button',{type:'button',class:'rs-kitchen__tab','aria-pressed':String(puesto===v),'data-ver':v||'todo'},l,n?h('span',{class:'rs-puestos__n'},String(n),h('span',{class:'rs-oculto'},n===1?' pedido por hacer':' pedidos por hacer')):null);b.onclick=()=>{setPuesto(v);box.querySelector(`[data-ver="${v||'todo'}"]`)?.focus()};return b})):null;
     box.replaceChildren(head('Bandeja de pedidos','rs-kitchen-title'),
-      h('div',{class:'rs-kitchen__bar'},sites.length>1?pick:h('span',{},sites[0]?.name||''),...tabs),sitios,
+      h('div',{class:'rs-kitchen__bar'},sites.length>1?pick:h('span',{},sites[0]?.name||''),...tabs),...(sitios?[sitios]:[]),
       shown.length?h('ol',{class:'rs-kitchen__list'},shown.map(card)):h('p',{class:'rs-bill__lead'},'No hay pedidos '+(filter==='active'?'en curso':'')+(puesto==='bar'?' para la barra':puesto==='kitchen'?' para la cocina':'')+' ahora mismo.'),
-      reparto(),live);
+      ...[reparto(),live].filter(Boolean));
   }
   /* el dueño dice qué categorías de su carta hace la barra. Solo en el Studio del ordenador, que es donde se guarda la web */
   function reparto(){
