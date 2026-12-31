@@ -24,7 +24,7 @@
 
 - **El permiso para guardar el historial** (la otra mitad de C39). Su texto tiene que verlo un abogado. No se ha escrito ni encendido nada.
 - Deshacer un «Listo» pulsado por error.
-- Aplicar su tabla en Producción, con el sí de Juan.
+- ~~Aplicar su tabla.~~ Aplicada en Producción el 31/12; encendida solo en el local de prueba.
 
 ## Prueba
 
