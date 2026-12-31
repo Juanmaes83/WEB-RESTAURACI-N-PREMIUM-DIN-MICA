@@ -23,18 +23,20 @@ const clave=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Arra
 const quedan=n=>n===1?t('Queda 1 foto'):t('Quedan {n} fotos',{n}),fotos=n=>n===1?t('1 foto'):t('{n} fotos',{n});
 (async()=>{
   addEventListener('hashchange',()=>location.reload());
-  const r=q.get('r')||'',id=r?q.get('i')||'':'ensayo',m=location.hash.match(/^#([fm])=([A-Za-z0-9_-]{32})$/),mesa=r?m?.[1]==='m':q.get('ver')==='mesa';if(r&&!UUID.test(r))return gate('No disponible.');
+  const r=q.get('r')||'',id=r?q.get('i')||'':'ensayo',m=location.hash.match(/^#([fm])=([A-Za-z0-9_-]{32})$/),mesa=r?m?.[1]==='m':q.get('ver')==='mesa',enSala=!mesa&&q.get('vista')==='sala';if(r&&!UUID.test(r))return gate('No disponible.');
   const post=b=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
   try{const x=await post({restaurantId:r||'00000000-0000-4000-8000-000000000000',action:'camara-status'}),d=await x.json();if(!x.ok||d.enabled!==true)return gate('No disponible.')}catch{return gate('No hay conexión. Prueba otra vez.',true)}
   if(r&&(!m||!UUID.test(id)))return gate('Este enlace ya no vale. Pide otro en la fiesta.');
-  const yo=lee(id);yo.roll??=clave();pon(id,yo);
+  /* la pantalla de la sala no tiene carrete: entra con uno de paso y no guarda nada */
+  const yo=enSala?{roll:clave()}:lee(id);yo.roll??=clave();if(!enSala)pon(id,yo);
   const demo=r?null:(await import('./camara-demo.mjs')).demoApi(q),call=async(action,b={})=>{const c={...b,invitation:id,key:m?.[2]||'demo',...(mesa?{}:{roll:yo.roll})};if(demo)return demo(action,c);const x=await post({...c,restaurantId:r,action}),d=await x.json().catch(()=>null);if(!d||x.status>=500)throw new Error('servidor');return {...d,status:x.status}};
   const put=demo?demo.put:async(url,x)=>{const y=await fetch(url,{method:'PUT',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'image/jpeg'},body:x.bytes,signal:AbortSignal.timeout(6e4)});if(!y.ok)throw new Error('subida')};
   const fuera=x=>gate(x.reason==='expired'?'Esta fiesta ya ha pasado y sus fotos se han borrado.':'Este enlace ya no vale. Pide otro en la fiesta.');
   let d;try{d=await call(mesa?'camaraMesa':'camaraVer')}catch{return gate('No hay conexión. Prueba otra vez.',true)}if(!d.ok)return fuera(d);
   const main=$('cm'),c=d.content,k=c.color||c.brand||'#5b2230';main.style.setProperty('--marca',k);main.style.setProperty('--sobre-marca',inkOn(k));main.style.setProperty('--foto',`url("./${c.photo||PHOTOS[c.look]||PHOTOS.comedor}")`);main.style.setProperty('--letra',`"${FONTS[c.font]}"`);
   $('gate').hidden=true;main.hidden=false;document.documentElement.dataset.camara='awake';document.title=c.title;
-  const ctx={d,c,call,put,fuera,id,yo,demo:!!demo,main,desfase:d.now-Date.now()};(mesa?revisa:invitado)(ctx);
+  const ctx={d,c,call,put,fuera,id,yo,demo:!!demo,main,desfase:d.now-Date.now()};if(enSala){try{(await import('./camara-sala.mjs')).sala(ctx,{hora})}catch{gate('No hay conexión. Prueba otra vez.',true)}return}
+  (mesa?revisa:invitado)(ctx);
 })();
 const barra=ctx=>{const b=ctx.barra??=h('header',{class:'cm-bar'},h('span',{}),I.picker());b.firstChild.textContent=ctx.demo?t('Ensayo · fotos de la casa'):ctx.c.house||'';return b};
 /* cambiar de idioma repinta sin perder el botón */

@@ -186,7 +186,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas y en `main` (#502, 31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
 3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en `main` (#503, 31/12), ~~B44, B52 y B63~~ en `main` (#505, 31/12). De B51 falta leer la llegada con la cámara.
-4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). Faltan los capítulos de B20, B22 a B24, B40 y B54 a B58.
+4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). ~~B40~~ en `studio/fotos-sala` (31/12). Faltan los capítulos de B20, B22 a B24 y B54 a B58.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
 
@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #508 (`9f2fa18c`), llevarse las fotos de la fiesta en un `.zip`, solo las aprobadas y dejando fuera las que se quieran (B21 y B59). Pantalla aprobada por Juan. 23 comprobaciones en verde | 13:30 UTC, versión `9f2fa18c`: lista, responde y sin errores en la última hora. Sin probar la descarga con el almacén real |
 | 31/12 | #507 (`ab0832db`), la ficha del plato ya no da un salto al abrirse ni al cerrarse (P8). 60 comprobaciones en verde. Firefox encontró que, con movimiento reducido, el hueco de la foto tardaba un fotograma en guardarse; corregido antes de entrar | 11:59 UTC, versión `ab0832db`: lista, responde y sin errores en la última hora |
 | 31/12 | #506 (`bd3adf99`), la cámara de la fiesta: un carrete por móvil, revelado a la vez y revisión de la casa (E5; B17, B18, B19, B39, B42 y B66). 276 comprobaciones en verde. Se enciende sola en el local de prueba | 11:57 UTC, versión `bd3adf99`: lista, responde y sin errores en la última hora. Sin probar con navegador en Producción |
 | 31/12 | #505 (`c8fd5b05`), cada invitado encuentra su mesa: el camino, el buscador de la entrada y el cartel en dos lenguas (B44, B52 y B63). 96 comprobaciones en verde. Tres pruebas que iban más rápido que la pantalla esperan ahora a lo que se ve | 11:22 UTC, versión `c8fd5b05`: lista, responde y sin errores en la última hora |
@@ -588,7 +589,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
 | **B24** · Fotomatón | Sin construir | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
 | **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
-| **B40** · Galería en vivo | Sin construir | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
+| **B40** · Galería en vivo | **Hecha** (31/12, `studio/fotos-sala`): `camara.html` con `vista=sala`, para la tele. Lo aprobado entra solo y lo retirado se quita | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
 | **B42** · Desechable con revelado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin previsualización | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
 | **B54** · Teléfono vintage | Sin construir | Empezar con grabación web y límite de duración | Micrófono denegado y escucha privada |
 | **B55** · Libro multimedia | Tiene base | Aceptar texto, audio o vídeo en quiosco aislado | Limpiar sesión entre autores |
