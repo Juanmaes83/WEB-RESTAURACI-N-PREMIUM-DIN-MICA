@@ -1,7 +1,7 @@
 /* Lote E · La pantalla del local (pantalla.html?r=<local>). Plato, precio, pizarra, letrero y QR, para verse desde lejos.
    · Cada segundo se comprueba qué sigue vigente con la hora del servidor: la pizarra se retira a su hora aunque no haya red.
    · Si no queda nada vigente, solo la marca. · Aquí no se escribe nada ni se guarda ningún dato de nadie. */
-import {awake,card,h,photo,plate,script} from './sala-api.mjs';
+import {awake,card,codigoQR,h,photo,plate,script} from './sala-api.mjs';
 import {playlist,still,serverClock,menuUrl} from './commerce/sala.mjs';
 import {createFlap,fitCols,wrap} from './tablilla.mjs';
 import {createSign} from './letrero.mjs';
@@ -12,6 +12,8 @@ const gate=document.getElementById('puerta'),root=document.getElementById('tele'
 const sleep=text=>{html.dataset.pantalla='dormida';gate.textContent=text};
 async function start(){
   if(!await awake(id))return sleep('Esta pantalla no está disponible ahora.');
+  /* C49 · con &i=<invitación>, la pantalla es de esa celebración (?ver=fiesta, el ensayo) */
+  if(q.has('i')||!id&&q.get('ver')==='fiesta')return (await import('./pantalla-evento.mjs')).abre({q,id,gate,root,sleep});
   const demo=id?null:await import('./sala-demo.mjs'),ask=demo?demo.demoCard(q):()=>card(id),KEY='food-studio.pantalla.'+id;
   let data=null,clock=serverClock(),seen=null,every=id?60000:4000,gone=false;
   const keep=()=>{if(id)try{localStorage.setItem(KEY,JSON.stringify({data,clock:clock.save()}))}catch{}};
@@ -28,11 +30,9 @@ async function start(){
   root.replaceChildren(h('div',{class:'pl-dos'},h('div',{class:'pl-izq'},mesa,tiza),h('div',{class:'pl-lado'},casa,h('div',{class:'pl-marco'},flapC),qrBox)),fiesta,letrero,lee,mandos);gate.hidden=true;root.hidden=false;
   const names=()=>[...data.dishes.flatMap(d=>[d.name,d.nameEn]),data.board?.menu.title||''].filter(Boolean),flap=createFlap(flapC,{cols:fitCols(names(),ROWS-1),rows:ROWS,calm}),sign=createSign(letrero,{calm});
   let now=null,at=-1,timer=0,board=null,turn=0,lang='es',plates=[],dead=false;
-  const QR=await script('vendor/qrcode-generator.js','qrcode').catch(()=>null);
   function qr(){
-    const url=menuUrl(location.origin,id||demo.DEMO_ID);if(!QR||qrBox.dataset.url===url)return;const c=QR(0,'M');c.addData(url);c.make();const n=c.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(c.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;
-    qrBox.dataset.url=url;const svg=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path fill="#0d0b0a" d="${d}"/></svg>`,'image/svg+xml').documentElement;
-    svg.setAttribute('role','img');svg.setAttribute('aria-label',t('Código QR de la carta'));qrBox.replaceChildren(svg,h('p',{},h('b',{lang:'es'},'La carta en tu móvil'),h('span',{lang:'en'},'The menu on your phone')));
+    const url=menuUrl(location.origin,id||demo.DEMO_ID);if(qrBox.dataset.url===url)return;qrBox.dataset.url=url;
+    codigoQR(url,t('Código QR de la carta')).then(svg=>{if(svg)qrBox.replaceChildren(svg,h('p',{},h('b',{lang:'es'},'La carta en tu móvil'),h('span',{lang:'en'},'The menu on your phone')))});
   }
   const nameOf=d=>lang==='en'?d.nameEn:d.name;
   const flaps=(text,price)=>{const l=wrap(text,flapCols,ROWS-1).lines.map(s=>({text:s}));while(l.length<ROWS-1)l.push({text:''});l.push({text:wrap(price||'',flapCols,1).lines[0]||'',ink:1,align:'right'});flap.set(l)};let flapCols=fitCols(names(),ROWS-1);

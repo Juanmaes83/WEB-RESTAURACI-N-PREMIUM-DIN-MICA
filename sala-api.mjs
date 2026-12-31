@@ -5,6 +5,8 @@ const post=b=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Cont
 export async function awake(id){try{const r=await post({restaurantId:UUID.test(id||'')?id:ZERO,action:'sala-status'}),d=await r.json();return r.ok&&d.ok===true&&d.enabled===true}catch{return false}}
 /* {ok:true,…} | {ok:false} si el local no la tiene · lanza si no hay red o el servidor falla */
 export async function card(id){if(!UUID.test(id||''))return {ok:false,reason:'restaurant'};const r=await post({restaurantId:id,action:'salaCarta'}),d=await r.json().catch(()=>null);if(!d||r.status>=500)throw new Error('servidor');return d}
+/* la pantalla de una celebración: la del enlace, no la de hoy */
+export async function evento(id,invitation){if(!UUID.test(id||'')||!UUID.test(invitation||''))return {ok:false,reason:'fiesta'};const r=await post({restaurantId:id,action:'salaEvento',invitation}),d=await r.json().catch(()=>null);if(!d||r.status>=500||r.status===429)throw new Error('servidor');return d}
 export const h=(tag,a={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(a)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else if(k in n&&typeof v!=='string')n[k]=v;else n.setAttribute(k,v===true?'':v)}for(const k of kids.flat(Infinity))if(k!=null&&k!==false)n.append(k);return n};
 export const script=(src,key)=>new Promise((ok,no)=>{if(window[key])return ok(window[key]);const s=document.createElement('script');s.src='./'+src;s.onload=()=>ok(window[key]);s.onerror=no;document.head.append(s)});
 /* foto de un plato, y si está recortada (con fondo transparente) o es una foto entera */
@@ -23,4 +25,9 @@ export function plate({img,cut},side,{shade=1}={}){
   const m=side/2,r=s/2,disc=(q,f)=>{g.beginPath();g.arc(m,m,q,0,7);g.fillStyle=f;g.fill()};drop(.055,.018,.035,.6,()=>disc(r,'#e9e5dc'));drop(.012,.003,.007,.7,()=>disc(r,'#e9e5dc'));
   const l=g.createLinearGradient(m-r,m-r,m+r,m+r);l.addColorStop(0,'#fffdf8');l.addColorStop(.5,'#ece8df');l.addColorStop(1,'#cfcabf');disc(r,l);const q=g.createRadialGradient(m,m,r*.74,m,m,r*.86);q.addColorStop(0,'rgba(70,60,45,.42)');q.addColorStop(1,'rgba(70,60,45,0)');disc(r*.86,q);
   g.save();g.beginPath();g.arc(m,m,r*.78,0,7);g.clip();const f=r*1.56/Math.min(img.naturalWidth,img.naturalHeight);g.drawImage(img,m-img.naturalWidth*f/2,m-img.naturalHeight*f/2,img.naturalWidth*f,img.naturalHeight*f);g.restore();return c;
+}
+/* el QR, dibujado en la página. null si la librería no llega */
+export async function codigoQR(url,label){
+  const QR=await script('vendor/qrcode-generator.js','qrcode').catch(()=>null);if(!QR)return null;const c=QR(0,'M');c.addData(url);c.make();const n=c.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(c.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;
+  const svg=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path fill="#0d0b0a" d="${d}"/></svg>`,'image/svg+xml').documentElement;svg.setAttribute('role','img');svg.setAttribute('aria-label',label);return svg;
 }

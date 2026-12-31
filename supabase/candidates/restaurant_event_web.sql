@@ -88,8 +88,16 @@ begin
   return public.restaurant_invitation_reply_base(p_restaurant, p_id, p_key_hash, p_name, p_coming, p_extra, p_diet, p_consent, p_picks, p_guests, p_more);
 end $$;
 
-revoke all on function public.restaurant_event_web_ok(jsonb), public.restaurant_event_web_list(uuid), public.restaurant_event_web_set(uuid, uuid, text, integer, jsonb),
+/* fase 3 · la pantalla de UNA celebración: la que dice su enlace, nunca «la de hoy». Solo con la web publicada y la casilla «Enseñarlo ese día».
+   Ni respuestas, ni mesas, ni nombres de invitados: el servidor aún quita el programa si la web es solo para familias */
+create function public.restaurant_event_web_screen(p_restaurant uuid, p_id uuid) returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('content', i.content, 'event', i.event_on, 'web', w.live || jsonb_build_object('audience', w.audience, 'revision', w.live_revision))
+    from public.restaurant_invitations i join public.restaurant_event_web w on w.invitation_id = i.id
+    where i.id = p_id and i.project_id = p_restaurant and w.live is not null and i.links->'screen' = 'true'::jsonb;
+$$;
+
+revoke all on function public.restaurant_event_web_ok(jsonb), public.restaurant_event_web_screen(uuid, uuid), public.restaurant_event_web_list(uuid), public.restaurant_event_web_set(uuid, uuid, text, integer, jsonb),
   public.restaurant_invitation_get(uuid, uuid, text), public.restaurant_invitation_reply(uuid, uuid, text, text, boolean, integer, text, boolean, jsonb, jsonb, jsonb),
   public.restaurant_invitation_get_base(uuid, uuid, text), public.restaurant_invitation_reply_base(uuid, uuid, text, text, boolean, integer, text, boolean, jsonb, jsonb, jsonb) from public, anon, authenticated, service_role;
 grant execute on function public.restaurant_event_web_list(uuid), public.restaurant_event_web_set(uuid, uuid, text, integer, jsonb) to authenticated;
-grant execute on function public.restaurant_invitation_get(uuid, uuid, text), public.restaurant_invitation_reply(uuid, uuid, text, text, boolean, integer, text, boolean, jsonb, jsonb, jsonb) to service_role;
+grant execute on function public.restaurant_event_web_screen(uuid, uuid), public.restaurant_invitation_get(uuid, uuid, text), public.restaurant_invitation_reply(uuid, uuid, text, text, boolean, integer, text, boolean, jsonb, jsonb, jsonb) to service_role;
