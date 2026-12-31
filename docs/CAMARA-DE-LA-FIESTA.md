@@ -37,7 +37,7 @@ Cubre B17, B18, B19, B39, B42 y B66, el orden por horas de B59 y la base de B20.
 | Apartado del Studio | `studio-camara.mjs`, dentro de `studio-invitaciones.mjs` |
 | Reglas | `commerce/camara-fiesta.mjs` |
 | Servidor | `server/camara-fiesta.mjs`, por `/api/quotes` |
-| Base | `supabase/candidates/restaurant_party_camera.sql`, **sin aplicar** |
+| Base | `supabase/candidates/restaurant_party_camera.sql`, aplicada en Producción el 31/12 |
 
 ## Pruebas
 
@@ -47,7 +47,6 @@ Cubre B17, B18, B19, B39, B42 y B66, el orden por horas de B59 y la base de B20.
 
 ## Falta
 
-1. Aplicar la tabla y el almacén privado en Supabase. Hasta entonces el Studio no la enseña.
-2. Probarla con la cámara de un móvil de verdad, sobre todo en iPhone.
-3. Decisiones de Juan: la hora de revelado que se propone (hoy, el día siguiente a las 12:00) y qué se hace con las fotos de menores. El texto, con el abogado.
-4. B20: capítulos por mesa y por autor. B59: descargar una selección entera.
+1. Probarla con la cámara de un móvil de verdad, sobre todo en iPhone.
+2. Decisiones de Juan: la hora de revelado que se propone (hoy, el día siguiente a las 12:00) y qué se hace con las fotos de menores. El texto, con el abogado.
+3. B20: capítulos por mesa y por autor. B59: descargar una selección entera.
