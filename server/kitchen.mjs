@@ -3,6 +3,7 @@
    commerce/kitchen-board.mjs. La base (supabase/migrations/20261216190000_kitchen_fs12.sql) guarda los pedidos
    cobrados, hace la transición atómica por versión y numera los eventos para recuperar el tiempo real.
    El actor se construye en cada petición con los roles vigentes: revocar un rol surte efecto inmediato. */
+import {notaLimpia} from '../commerce/quote.mjs';
 import {authorize} from '../commerce/access.mjs';
 import {allowed,project,businessDate} from '../commerce/kitchen-board.mjs';
 import {conPuesto,partes} from '../commerce/puestos.mjs';   /* C39 */
@@ -23,7 +24,7 @@ function ingestRow(p,{tzOf,puestos}){
     promisedAt:q.slot||p.createdAt,businessDate:businessDate(Date.parse(q.slot||p.createdAt),tzOf(loc)),
     lines:conPuesto((q.lines||[]).map(l=>({kind:l.kind,id:l.id,name:l.name||l.id,qty:l.qty|0,...(l.choices?{choices:l.choices}:{}),
       ...(Array.isArray(l.detail)&&l.detail.length?{detail:l.detail.slice(0,12).map(x=>text(x).slice(0,160))}:{})})),puestos?.bar||new Set()),
-    contact:q.contact||b.contact||{},...(q.address?{address:q.address}:mesa?{address:{mesa}}:{}),kitchenNote:text(b.kitchenNote).slice(0,200)};
+    contact:q.contact||b.contact||{},...(q.address?{address:q.address}:mesa?{address:{mesa}}:{}),kitchenNote:notaLimpia(b.kitchenNote)};
 }
 
 export function kitchenService({rpc,restaurantId,tzOf=()=>'Europe/Madrid',sites=[],puestos=null,now=()=>Date.now()}){

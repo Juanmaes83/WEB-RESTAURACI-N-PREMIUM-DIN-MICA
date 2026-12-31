@@ -15,6 +15,7 @@ Está en español y en inglés. Lo escrito no se guarda en el teléfono.
 ## Reglas
 
 - **El importe lo calcula el servidor.** Cada cambio pide un presupuesto nuevo. Se cobra el que se ha visto; si algo cambia, se enseña y no se cobra solo.
+- **La nota para cocina llega** (31/12). Antes se perdía al pagar online: el cliente escribía «sin cebolla» y cocina no lo veía. Ahora se juntan las notas de cada plato y la del pedido, el cliente las lee antes de pagar y salen en la bandeja como «Nota». Vale para las dos ventanas de pago. Se borra con los datos del cliente. El nombre escrito en la bolsa ya no se pide dos veces.
 - **Horas:** solo salen las libres, según el horario, la preparación, el cupo y los días que admite cada local.
 - **Entrega:** la tarifa y los códigos postales son los del local. El código se comprueba en el primer paso, sin enseñar la lista.
 - **Puntos:** 100 puntos son 5 €. Solo descuentan platos, no la entrega. Siempre quedan al menos 0,50 € por cobrar. Se pueden juntar con un cupón. En la mesa no se gastan.
