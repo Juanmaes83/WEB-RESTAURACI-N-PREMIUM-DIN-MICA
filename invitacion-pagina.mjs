@@ -40,14 +40,18 @@ const gate=(k,again)=>{const g=$('gate');g.replaceChildren(t(k),...(again?[' ',h
   const mine=()=>{if(personal)return personal;if(/^[A-Za-z0-9_-]{32}$/.test(key))return key;key=mem||=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24)))).replace(/\+/g,'-').replace(/\//g,'_');try{localStorage.setItem(K,key)}catch{}return key},call=(a,b={})=>post(a,{...b,invitation:id});
   let d;try{d=await call('invitacionVer',key?{key}:{})}catch{return gate('No hay conexión. Prueba otra vez.',true)}
   if(!d.ok||(personal&&!d.unit))return gate('Esta invitación no existe o ya ha pasado.');
-  pagina({d,id,demo,call,K:personal?'':K,mine,olvida:()=>{if(!personal)key=mem=''},suya:()=>key});
+  /* C49, fase 1 · la web viva del evento. Solo en el ensayo: ningún servidor contesta «web» todavía */
+  const web=demo&&d.web?await import('./web-evento-vista.mjs'):null;if(web)await hoja('./web-evento.css');
+  pagina({web,d,id,demo,call,K:personal?'':K,mine,olvida:()=>{if(!personal)key=mem=''},suya:()=>key});
 })();
-function pagina({d,id='',demo=null,call,K='',mine,olvida,suya,vista=null}){
+function pagina({d,id='',demo=null,call,K='',mine,olvida,suya,vista=null,web=null}){
+  /* el ensayo de la web viva mueve este reloj; en la invitación de verdad es la hora de siempre */
+  const ahora=()=>d.web?Date.now()+salto:Date.now();let salto=d.web?Date.parse(d.web.serverNow)-Date.now():0,W=null;
   let base,v,C;
   /* en inglés, lo que el dueño haya traducido; lo demás, como lo escribió. En el taller se escribe encima: ahí nunca se traduce */
   const lee=x=>{if(x)base=soloFecha(contentFrom(x));v=!vista&&I.lang()==='en'?enIngles(base):base;C=v.choose};lee(d.invitation);const main=$('cb'),vacio=()=>({guests:[],needs:'',ride:'',song:'',name:d.unit||'',coming:vista?true:null,extra:0,diet:'',consent:false,picks:[]}),copia=s=>({...vacio(),...s,guests:(s.guests||[]).map(g=>({...g})),consent:!!s.diet||!!s.needs||!!s.guests?.some(g=>g.diet),picks:(s.picks||[]).map(p=>({...p}))});let saved=d.mine,F=saved?copia(saved):vacio(),edit=!saved,msg='',busy=false;
   $('gate').hidden=true;main.hidden=false;
-  const WHY={coming:'Di si vienes o no.',name:'Escribe tu nombre.',extra:'Revisa cuántos sois.',consent:v.ask.includes('cuidados')?'Marca la casilla para enviarlo, o deja en blanco las alergias y lo que necesitáis.':'Marca la casilla para enviar las alergias, o deja ese hueco en blanco.'};
+  const WHY={coming:'Di si vienes o no.',name:'Escribe tu nombre.',extra:'Revisa cuántos sois.',get consent(){return v.ask.includes('cuidados')?'Marca la casilla para enviarlo, o deja en blanco las alergias y lo que necesitáis.':'Marca la casilla para enviar las alergias, o deja ese hueco en blanco.'}};
   const pide=k=>v.ask.includes(k),tope=()=>Math.min(MAX_EXTRA,(d.seats||MAX_EXTRA+1)-1),BUS=[['','No, gracias'],['ida','Solo a la ida'],['vuelta','Solo a la vuelta'],['todo','Ida y vuelta']];
   /* lo empezado y sin enviar se queda en este móvil catorce días. Nunca las alergias, lo que alguien necesita ni quién es menor */
   const BK=vista?'':'fs-inv-borrador:'+(id||'ensayo')+(d.unit?':'+d.unit:'');let vuelve='';
@@ -100,7 +104,7 @@ function pagina({d,id='',demo=null,call,K='',mine,olvida,suya,vista=null}){
       h('p',{class:'cb-say',role:'status'},msg?t(msg):''),h('button',{type:'submit',class:'cb-main','data-enviar':''},t(saved?'Guardar el cambio':'Enviar mi respuesta')),h('p',{class:'cb-nota'},t('El restaurante ve tu respuesta. Quien organiza ve tu nombre, si vienes, con quién y los platos, pero no las alergias. Se borra 30 días después de la celebración.')+(v.ask.some(k=>k!=='cuidados')?' '+t('Quien organiza también ve los niños, el autobús y la canción.'):'')+(isDay(d.closes)?' '+t('Puedes contestar hasta el {d}.',{d:dayText(d.closes,I.lang())}):'')))};
   /* la mesa, cuando el restaurante ya la enseña */
   const tuMesa=()=>{const l=(saved.tables||[]).slice(0,1+saved.extra),u=[...new Set(l.filter(Boolean))];if(!saved.coming||!u.length)return null;return h('div',{class:'inv-tumesa'},h('span',{},t(u.length>1?'Vuestras mesas':saved.extra?'Vuestra mesa':'Tu mesa')),u.length>1?l.map((m,i)=>m?h('p',{},(i?saved.guests?.[i-1]?.name||t('Acompañante {n}',{n:i}):saved.name)+': ',h('b',{},m)):null):h('strong',{},u[0]),u.map(m=>{const c=caminoDe(v,m);return c?h('p',{class:'inv-camino'},u.length>1?h('b',{},m+': '):null,c):null}),d.movida?h('p',{class:'inv-movida',role:'status'},t('Ha cambiado. Esta es la buena.')):null,esHoy()?h('p',{class:'cb-nota'},t('Si no la encuentras, pregunta en la entrada.')):null,esHoy()&&v.guia?.tel?h('a',{class:'cb-sec','data-ayuda':'',href:'tel:'+v.guia.tel.replace(/ /g,'')},t('Llamar al {n}',{n:v.guia.tel})):null)};
-  const esHoy=()=>d.event===new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
+  const esHoy=()=>d.event===new Date(ahora()).toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
   /* el día de la fiesta la mesa puede cambiar: se mira cada minuto y al volver a la página. Si no hay red, se queda la última */
   const miraMesa=async()=>{if(vista||edit||busy||!saved?.coming||document.hidden||!esHoy())return;const k=suya?.();if(!k)return;let x;try{x=await call('invitacionVer',{key:k})}catch{return}if(!x?.ok||!x.mine||edit||busy)return;const a=JSON.stringify([saved.tables||[],base.camino]),lo=contentFrom(x.invitation);if(a===JSON.stringify([x.mine.tables||[],lo.camino]))return;const antes=(saved.tables||[]).some(Boolean);d.movida=antes&&JSON.stringify(saved.tables)!==JSON.stringify(x.mine.tables);saved={...saved,tables:x.mine.tables};d.invitation=x.invitation;lee(d.invitation);const y=scrollY;draw();scrollTo(0,y)};
   if(!vista){setInterval(miraMesa,60000);document.addEventListener('visibilitychange',miraMesa)}
@@ -118,7 +122,7 @@ function pagina({d,id='',demo=null,call,K='',mine,olvida,suya,vista=null}){
   /* la cita del calendario se escribe aquí mismo: hora local, sin huso, para que diga la hora del restaurante */
   const agenda=()=>{const limpia=x=>String(x||'').replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n'),dia=d.event.replace(/-/g,''),sig=new Date(Date.parse(d.event+'T12:00:00Z')+864e5).toISOString().slice(0,10).replace(/-/g,'');
     const fin=v.time?String((+v.time.slice(0,2)+3)%24).padStart(2,'0')+v.time.slice(3)+'00':'';return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Food Studio//Invitacion//ES','BEGIN:VEVENT','UID:'+(id||'vista')+'@invitacion','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),...(v.time?[`DTSTART:${dia}T${v.time.replace(':','')}00`,`DTEND:${+v.time.slice(0,2)>=21?sig:dia}T${fin}`]:['DTSTART;VALUE=DATE:'+dia,'DTEND;VALUE=DATE:'+sig]),'SUMMARY:'+limpia(v.title),...(v.avance?(v.ciudad?['LOCATION:'+limpia(v.ciudad)]:[]):['LOCATION:'+limpia(v.place||v.house)]),'END:VEVENT','END:VCALENDAR'].join('\r\n'))};
-  const faltan=()=>{const n=Math.round((Date.parse(d.event+'T12:00:00Z')-Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'})+'T12:00:00Z'))/864e5);return n<0?'':n?t(n===1?'Falta 1 día':'Faltan {n} días',{n}):t('Es hoy')};
+  const faltan=()=>{const n=Math.round((Date.parse(d.event+'T12:00:00Z')-Date.parse(new Date(ahora()).toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'})+'T12:00:00Z'))/864e5);return n<0?'':n?t(n===1?'Falta 1 día':'Faltan {n} días',{n}):t('Es hoy')};
   /* la portada: el mismo contenido, vestido de cinco maneras. En el taller, cada texto se escribe encima */
   const toca=(campo,tag,txt,x={})=>txt||vista?h(tag,{...x,'data-campo':campo,...(vista?{contenteditable:'plaintext-only',spellcheck:'false','data-vacio':vista.vacios[campo]||'',role:'textbox','aria-label':vista.vacios[campo]||campo,oninput:e=>vista.escribe(campo,e.target.textContent),onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}}}:{})},txt||''):null;
   /* escrito a mano: cada palabra se descubre de izquierda a derecha, una detrás de otra, al llegar a ella */
@@ -129,34 +133,44 @@ function pagina({d,id='',demo=null,call,K='',mine,olvida,suya,vista=null}){
   const firma=()=>{if(!v.firma)return null;const N='http://www.w3.org/2000/svg',g=document.createElementNS(N,'svg'),l=v.firma.split('|').map(k=>k.split(' ').map(p=>p.split(',').map(Number))),x=l.flat().map(p=>p[0]),y=l.flat().map(p=>p[1]),a=Math.min(...x)-12,b=Math.min(...y)-12;let s=0;
     g.setAttribute('viewBox',`${a} ${b} ${Math.max(...x)+12-a} ${Math.max(...y)+12-b}`);g.setAttribute('class','inv-firma');g.setAttribute('role','img');g.setAttribute('aria-label',t('Firmado a mano'));for(const k of l){const p=document.createElementNS(N,'path'),d=Math.min(1.1,.16+k.length*.03);p.setAttribute('d','M'+k.map(q=>q.join(' ')).join('L')+(k.length<2?'h.1':''));p.setAttribute('pathLength','1');p.setAttribute('style',`--s:${s.toFixed(2)}s;--d:${d.toFixed(2)}s`);s+=d;g.append(p)}mira(g);return g};
   const abre=k=>vista?{'data-abre':k,onclick:()=>vista.abre(k)}:{};
+  const responder=()=>{
+    const form=main.querySelector('.inv-f');
+    (form.querySelector('[name=coming]:checked')||form.querySelector('[name=coming]')).focus({preventScroll:true});
+    form.scrollIntoView({block:'start'});
+  };
   function portada(){
     const fecha=isDay(d.event)?new Date(d.event+'T12:00:00Z'):null,f=o=>fecha.toLocaleDateString(I.lang()==='en'?'en-GB':'es-ES',{...o,timeZone:'UTC'});
-    return h('header',{class:'inv-portada'},h('div',{class:'inv-foto',...abre('foto')},h('img',{src:'./'+(v.photo||PHOTOS[v.look]||PHOTOS.comedor),alt:''}),h('small',{},t('Imagen orientativa'))),v.style==='jardin'?h('img',{class:'inv-rama',src:'./assets/biblioteca/momentos-horas-grupos/cenital-centro.webp',alt:''}):null,
+    return h('header',{class:'inv-portada'},h('div',{class:'inv-foto',...abre('foto')},W?.foto()||h('img',{src:'./'+(v.photo||PHOTOS[v.look]||PHOTOS.comedor),alt:''}),h('small',{},t('Imagen orientativa'))),v.style==='jardin'?h('img',{class:'inv-rama',src:'./assets/biblioteca/momentos-horas-grupos/cenital-centro.webp',alt:''}):null,
       v.style==='mantel'?[h('img',{class:'inv-cub',src:'./assets/biblioteca/momentos-horas-grupos/cenital-cubiertos.webp',alt:''}),h('img',{class:'inv-vela',src:'./assets/biblioteca/momentos-horas-grupos/cenital-vela-encendida.webp',alt:''})]:null,
-      h('div',{class:'inv-tarjeta'},v.avance?h('p',{class:'inv-de'},t('Reserva la fecha')):null,toca('hosts','p',v.hosts&&!vista?t('De parte de {h}',{h:v.hosts}):v.hosts,{class:'inv-de'}),toca('title','h1',v.title),fecha?h('p',{class:'inv-dia',...abre('datos')},h('span',{},f({weekday:'long'})),h('b',{},f({day:'numeric'})),h('span',{},f({month:'long'})+(v.time?' · '+v.time:''))):vista?h('p',{class:'inv-dia',...abre('datos')},h('span',{},vista.vacios.event)):null,v.avance?v.ciudad||vista?h('p',{class:'inv-donde',...abre('datos')},v.ciudad||t('Escribe la ciudad')):null:toca('place','p',v.place||(vista?'':v.house),{class:'inv-donde'}),
-        (v.actos.length||v.programa||v.faq||v.ropa||v.guia)&&!v.avance&&d.open&&edit&&!ajeno()?h('button',{class:'inv-confirmar',type:'button',onclick:()=>{
-          const form=main.querySelector('.inv-f');
-          (form.querySelector('[name=coming]:checked')||form.querySelector('[name=coming]')).focus({preventScroll:true});
-          form.scrollIntoView({block:'start'});
-        }},t('Confirmar asistencia')):null));
+      h('div',{class:'inv-tarjeta'},W?.sello(),v.avance?h('p',{class:'inv-de'},t('Reserva la fecha')):null,toca('hosts','p',v.hosts&&!vista?t('De parte de {h}',{h:v.hosts}):v.hosts,{class:'inv-de'}),toca('title','h1',v.title),fecha?h('p',{class:'inv-dia',...abre('datos')},h('span',{},f({weekday:'long'})),h('b',{},f({day:'numeric'})),h('span',{},f({month:'long'})+(v.time?' · '+v.time:''))):vista?h('p',{class:'inv-dia',...abre('datos')},h('span',{},vista.vacios.event)):null,v.avance?v.ciudad||vista?h('p',{class:'inv-donde',...abre('datos')},v.ciudad||t('Escribe la ciudad')):null:toca('place','p',v.place||(vista?'':v.house),{class:'inv-donde'}),
+        W?W.accion():(v.actos.length||v.programa||v.faq||v.ropa||v.guia)&&!v.avance&&d.open&&edit&&!ajeno()?h('button',{class:'inv-confirmar',type:'button',onclick:responder},t('Confirmar asistencia')):null));
   }
   const ajeno=()=>d.personal&&!saved;
   let reloj;
   function draw(){
     clearInterval(reloj);
-    const programa=programaInvitado(v,d,t);
+    const programa=programaInvitado(v,d,t,ahora);
     if(programa.pintar)reloj=setInterval(programa.pintar,1000);
     document.title=v.title||t('Tu invitación');const when=dayText(d.event,I.lang()),dt=(a,b)=>b?h('div',{},h('dt',{},t(a)),h('dd',{},b)):null,c=v.color||v.brand||'#5b2230';
     main.className='inv e-'+v.style;main.style.setProperty('--marca',c);main.style.setProperty('--sobre-marca',inkOn(c));main.style.setProperty('--letra',`"${FONTS[v.font]}"`);
+    /* cada trozo, en su función: la invitación los pone en su orden de siempre y la web viva, en el de cada momento */
+    const P={nota:()=>v.avance?null:amano('note',v.note,'inv-nota'),firma,cita:()=>h('dl',{class:'inv-cita'},dt('Cuándo',when&&v.time?t('{d}, a las {h}',{d:when,h:v.time}):when),dt('Dónde',v.avance?v.ciudad:v.place||v.house),v.menu||vista&&!v.avance?h('div',{},h('dt',{},t('Qué se come')),toca('menu','dd',v.menu)):null),faltan:()=>isDay(d.event)&&faltan()?h('p',{class:'inv-faltan'},faltan()):null,
+      programa:()=>programa.nodos,ropa:()=>nodoRopa(v,t,{cuando:when}),guia:()=>nodoGuia(v,t),avance:()=>nodoFecha(t,agenda),
+      responde:()=>v.avance?nodoFecha(t,agenda):saved&&!edit?hecho():ajeno()?h('div',{class:'inv-ajeno',tabIndex:-1},h('img',{src:'./assets/biblioteca/momentos-horas-grupos/cenital-servicio.webp',alt:''}),h('h2',{},t('Cada familia contesta con su enlace')),h('p',{},t('Busca el que te han mandado. Si no lo encuentras, pídeselo a quien te ha invitado.'))):d.open?form():h('p',{class:'cb-say',role:'status'},t('Ya no se puede contestar desde aquí. Habla con quien te ha invitado.'))};
+    if(W)main.dataset.fase=d.web.phase;
     main.replaceChildren(h('div',{class:'cb-bar'},h('span',{},demo?t('Ensayo · datos ficticios'):v.house),I.picker()),h('div',{class:'inv-dos'},portada(),
-      h('section',{class:'inv-papel'},v.avance?null:amano('note',v.note,'inv-nota'),firma(),h('dl',{class:'inv-cita'},dt('Cuándo',when&&v.time?t('{d}, a las {h}',{d:when,h:v.time}):when),dt('Dónde',v.avance?v.ciudad:v.place||v.house),v.menu||vista&&!v.avance?h('div',{},h('dt',{},t('Qué se come')),toca('menu','dd',v.menu)):null),isDay(d.event)&&faltan()?h('p',{class:'inv-faltan'},faltan()):null,
-        programa.nodos,nodoRopa(v,t,{cuando:when}),nodoGuia(v,t),
-        v.avance?nodoFecha(t,agenda):saved&&!edit?hecho():ajeno()?h('div',{class:'inv-ajeno',tabIndex:-1},h('img',{src:'./assets/biblioteca/momentos-horas-grupos/cenital-servicio.webp',alt:''}),h('h2',{},t('Cada familia contesta con su enlace')),h('p',{},t('Busca el que te han mandado. Si no lo encuentras, pídeselo a quien te ha invitado.'))):d.open?form():h('p',{class:'cb-say',role:'status'},t('Ya no se puede contestar desde aquí. Habla con quien te ha invitado.')),demo?h('p',{class:'cb-nota'},t('Aviso: es un ensayo. Nadie recibe esta respuesta.')):null)));
+      h('section',{class:'inv-papel'},W?W.papel(P):[P.nota(),P.firma(),P.cita(),P.faltan(),P.programa(),P.ropa(),P.guia(),P.responde()],demo?h('p',{class:'cb-nota'},t('Aviso: es un ensayo. Nadie recibe esta respuesta.')):null)));
   }
   if(vista){vista.pon=x=>{const y=scrollY;lee(x.content);d={...d,event:x.event,closes:x.closes};draw();scrollTo(0,y)};vista.sobre=()=>abrir(v,d.event,()=>{})}
-  else if(!saved)abrir(v,d.event,()=>{reanuda();const y=main.querySelector('h1');if(y){y.tabIndex=-1;y.focus({preventScroll:true})}});
+  if(web){W=web.monta({q,main,d:()=>d,v:()=>v,saved:()=>saved,ahora,tuMesa,elegido,responder,agenda});
+    /* otro momento, la misma página: lo escrito y sin enviar se guarda en «empezado» y vuelve a salir al volver a «Antes» */
+    let empezado=null,turno=0;
+    main.before(web.mando(q,async()=>{const n=++turno;let x,antes;/* solo vale la última petición; si ha contestado mientras tanto, se vuelve a preguntar */
+      try{do{antes=saved;x=await call('invitacionVer',{})}while(n===turno&&antes!==saved)}catch{return}if(!x.ok||n!==turno)return;d={...d,...x};salto=Date.parse(d.web.serverNow)-Date.now();lee(d.invitation);if(x.mine){if(!saved)empezado=F;if(!saved||!edit){saved=x.mine;F=copia(saved);edit=false}else saved=x.mine}else if(saved){saved=null;F=empezado||vacio();edit=true}draw();scrollTo(0,0)}))}
+  if(!vista&&!saved&&(!d.web||d.web.phase==='before'))abrir(v,d.event,()=>{reanuda();const y=main.querySelector('h1');if(y){y.tabIndex=-1;y.focus({preventScroll:true})}});
   I.onChange(()=>{lee();draw()});draw();document.documentElement.dataset.celebraciones='awake';
 }
+const hoja=href=>new Promise(ok=>{const l=h('link',{rel:'stylesheet',href});l.onload=l.onerror=ok;document.head.append(l)});
 /* un motor de la casa, solo cuando hace falta */
 const guion=(src,key)=>new Promise((ok,no)=>{if(window[key])return ok();const s=document.createElement('script');s.src='./'+src;s.onload=ok;s.onerror=no;document.head.append(s)});
 /* la apertura. «caja» es el envase de «La caja que se abre» (caja.mjs), impreso con el nombre de la fiesta; las otras tres se dibujan aquí.

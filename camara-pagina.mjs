@@ -1,6 +1,7 @@
 /* E5 · La cámara de la fiesta. El invitado hace fotos con un carrete que se acaba y no ve ninguna hasta la hora del revelado.
    La hora y el carrete los dice el servidor. Sin cobertura, las fotos esperan en el móvil y salen solas. Ver docs/CAMARA-DE-LA-FIESTA.md */
 import {h} from './celebraciones-api.mjs';
+import {vuelta} from './web-evento-vuelta.mjs';
 import {FONTS,PHOTOS,inkOn} from './commerce/invitacion.mjs';
 import {falta,nombre,porHoras} from './commerce/camara-fiesta.mjs';
 import {deArchivo,revela} from './camara-foto.mjs';
@@ -41,7 +42,7 @@ const quedan=n=>n===1?t('Queda 1 foto'):t('Quedan {n} fotos',{n}),fotos=n=>n===1
   if(!demo)ctx.voz=post({restaurantId:r,action:'voz-status'}).then(x=>x.json()).then(x=>x.ok===true&&x.enabled===true?location.href.replace('camara.html','voz.html'):'').catch(()=>'');
   (mesa?revisa:invitado)(ctx);
 })();
-const barra=ctx=>{const b=ctx.barra??=h('header',{class:'cm-bar'},h('span',{}),I.picker());b.firstChild.textContent=ctx.demo?t('Ensayo · fotos de la casa'):ctx.c.house||'';return b};
+const barra=ctx=>{const b=ctx.barra??=h('header',{class:'cm-bar'},h('span',{}),I.picker());b.firstChild.textContent=ctx.demo?t('Ensayo · fotos de la casa'):ctx.c.house||'';if(ctx.demo&&!b.querySelector('[data-vuelta]')){const a=vuelta(q);if(a)b.firstChild.after(a)}return b};
 /* cambiar de idioma repinta sin perder el botón */
 const alIdioma=pinta=>I.onChange(()=>{const a=document.activeElement;pinta();if(a?.dataset?.idioma)a.focus()});
 

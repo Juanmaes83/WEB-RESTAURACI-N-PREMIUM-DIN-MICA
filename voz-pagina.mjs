@@ -1,6 +1,7 @@
 /* B54 y B55 · Un mensaje de voz para quien celebra. El invitado graba, se escucha y decide si lo manda; solo lo oye quien tiene la otra llave.
    Las llaves y la clave del móvil son las de la cámara de la fiesta. Ver docs/VOZ-DE-LA-FIESTA.md */
 import {h} from './celebraciones-api.mjs';
+import {vuelta} from './web-evento-vuelta.mjs';
 import {FONTS,PHOTOS,inkOn} from './commerce/invitacion.mjs';
 import {nombre} from './commerce/camara-fiesta.mjs';
 import {RAYAS,SEGUNDOS,limpiarWav,reloj} from './commerce/voz-fiesta.mjs';
@@ -39,7 +40,7 @@ const baja=(blob,name)=>{const u=URL.createObjectURL(blob),a=h('a',{href:u,downl
   const main=$('cm'),c=d.content,k=c.color||c.brand||'#5b2230';main.style.setProperty('--marca',k);main.style.setProperty('--sobre-marca',inkOn(k));main.style.setProperty('--foto',`url("./${c.photo||PHOTOS[c.look]||PHOTOS.comedor}")`);main.style.setProperty('--letra',`"${FONTS[c.font]}"`);
   $('gate').hidden=true;main.hidden=false;document.documentElement.dataset.voz='awake';document.title=c.title;(mesa?escucha:invitado)({d,c,call,put,fuera,id,yo,demo:!!demo,main});
 })();
-const barra=ctx=>{const b=ctx.barra??=h('header',{class:'cm-bar'},h('span',{}),I.picker());b.firstChild.textContent=ctx.demo?t('Ensayo · voces inventadas'):ctx.c.house||'';return b};
+const barra=ctx=>{const b=ctx.barra??=h('header',{class:'cm-bar'},h('span',{}),I.picker());b.firstChild.textContent=ctx.demo?t('Ensayo · voces inventadas'):ctx.c.house||'';if(ctx.demo&&!b.querySelector('[data-vuelta]')){const a=vuelta(q);if(a)b.firstChild.after(a)}return b};
 const alIdioma=pinta=>I.onChange(()=>{const a=document.activeElement;pinta();if(a?.dataset?.idioma)a.focus()});
 
 /* ══════════ quien deja el mensaje ══════════ */

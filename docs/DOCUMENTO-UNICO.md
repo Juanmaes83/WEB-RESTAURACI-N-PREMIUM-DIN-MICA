@@ -158,14 +158,14 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 | Fase | Qué | Depende de | Terminada cuando |
 |---|---|---|---|
-| 1 | El recorrido entero en la demo, con selector de momento | Guía de la invitación (#502) y aviso de mesa (#505), ya en `main` | La misma familia ve los tres momentos en la misma dirección, sin perder el formulario. La invitación real no cambia |
+| 1 | **Hecha en rama (31/12, `studio/web-evento`), falta que Juan la vea.** El recorrido entero en la demo, con selector de momento: `invitacion.html?web` | Guía de la invitación (#502) y aviso de mesa (#505), ya en `main` | La misma familia ve los tres momentos en la misma dirección, sin perder el formulario. La invitación real no cambia |
 | 2 | Web configurable desde Studio → Fiestas: bloques, «probar como», publicar y retirar | Fase 1. Tabla nueva `restaurant_event_web` y llave `WEB_EVENTO_TEST` | Publicar una boda no toca otra. Apagarla no enseña nada privado |
 | 3 | Llegada y sala | Fase 2, llegada (#505, en `main`) y `studio/fotos-sala` | Dos eventos el mismo día en el mismo local, sin mezclarse |
 | 4 | Cámara y voz a un toque, con pase de un solo uso por familia | Fase 2, `studio/camara-fiesta`, `studio/voz-fiesta`, `studio/fiesta-premium` y las tablas de voz, sin aplicar | Un pase no sirve dos veces ni en otra boda. La voz sigue privada |
 | 5 | Recuerdo y venta: álbum, libro y boda de ejemplo | Fase 4, `studio/fotos-descarga` y los plazos de borrado (abogado) | Probados los días 29, 30, 31, 90 y 91 |
 | 6 | Opcionales: pareja que edita, juegos, retos, pedir a mesa y volver | Fases 1 a 5, Acciones (C30) y E4 | Una ficha y un permiso por cada una. Nada se cobra, envía o apunta solo |
 
-**Contraste con el código (31/12).** Las 86 ideas están repartidas en su mapa, sin faltar ni repetirse. Nada de C49 está construido. Lo que la guía marca «P» (rama paralela) es la cadena que se está fusionando: volver a mirar `main` antes de cada fase. Una corrección: el lector de hojas de invitados se llama `studio-traer-hoja.mjs`; `studio-hoja.mjs` es la hoja del local (V11).
+**Contraste con el código (31/12).** Las 86 ideas están repartidas en su mapa, sin faltar ni repetirse. De C49 solo está construida la fase 1, y solo en el ensayo. Lo que la guía marca «P» (rama paralela) es la cadena que se está fusionando: volver a mirar `main` antes de cada fase. Una corrección: el lector de hojas de invitados se llama `studio-traer-hoja.mjs`; `studio-hoja.mjs` es la hoja del local (V11).
 
 **Se mantiene:** la dirección y los QR de siempre, un solo editor (el taller de la invitación), nada de llaves de gestión en la web de invitados, y ninguna promesa de «un toque» a la cámara antes de la fase 4. Cada fase, con REA + SCULPT, dormida, probada en Chromium, Safari y Firefox, y vista por Juan antes de fusionarse.
 
