@@ -1,6 +1,6 @@
 # Pagar completo: hora, entrega y puntos (C10)
 
-**Estado (30/12/2026):** construido y probado, **dormido** con `PAGO_COMPLETO_TEST`. No funciona en Producción. Falta aplicar su tabla y probarlo con una cuenta de prueba real de Stripe.
+**Estado (30/12/2026):** construido y probado, **dormido** con `PAGO_COMPLETO_TEST`. Su tabla está en Producción desde el 31/12. Falta probarlo con una cuenta de prueba real de Stripe.
 
 ## Qué ve el cliente
 
@@ -30,7 +30,7 @@ Está en español y en inglés. Lo escrito no se guarda en el teléfono.
 | Quién decide qué ventana se abre | `class32-order-engine.js` (dormido o sin respuesta: la de siempre) |
 | Opciones: locales, horas, tarifa y puntos | `server/pago-completo.mjs`, acción `pago-opciones` de `/api/quotes` |
 | Cuentas | `commerce/locations.mjs`, `commerce/promotions.mjs`, `commerce/quote.mjs` |
-| Gastar y devolver puntos | `supabase/candidates/checkout_points.sql`, **sin aplicar** |
+| Gastar y devolver puntos | `supabase/candidates/checkout_points.sql`, aplicada en Producción el 31/12 |
 
 Sin esa tabla, la hora y la entrega funcionan y los puntos no se ofrecen.
 
@@ -41,5 +41,5 @@ Sin esa tabla, la hora y la entrega funcionan y los puntos no se ofrecen.
 ## Qué falta
 
 - **Pantalla «Recogida y entrega» en el Studio.** Hoy el dueño no puede poner desde el Studio sus locales, horas, zonas ni tarifa. Sin eso no se puede encender para un local real.
-- Aplicar `checkout_points.sql`, con el sí de Juan.
+- ~~Aplicar `checkout_points.sql`.~~ Hecho el 31/12.
 - Probar con Stripe de prueba real y con un móvil de verdad.
