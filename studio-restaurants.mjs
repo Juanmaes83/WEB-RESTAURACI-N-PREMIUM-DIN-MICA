@@ -25,6 +25,8 @@ export async function loadRestaurants(request,table){
     request(table('restaurant_projects','select=id,name,created_at,updated_at&order=updated_at.desc')),
     request(table('billing_restaurants','select=restaurant_id,plan,status,access')).catch(()=>[])  /* sin facturación: sin etiqueta */
   ]);
+  /* C45 · quien no tiene ningún local propio puede trabajar en uno */
+  if(!projects.length)projects.push(...await (await import('./studio-papel.mjs')).locales(request));
   const byId=new Map(billing.map(b=>[b.restaurant_id,b]));
   const seen=new Map();for(const p of projects)seen.set(p.name,(seen.get(p.name)||0)+1);
   return projects.map(p=>({...p,billing:byId.get(p.id)||null,duplicateName:seen.get(p.name)>1}));
