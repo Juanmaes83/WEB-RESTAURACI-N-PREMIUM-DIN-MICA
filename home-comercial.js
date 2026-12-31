@@ -10,6 +10,7 @@ const D={
       ['Platos, precios y fotos','Los editas y ves el resultado al lado.','demo'],
       ['Temas, idiomas y secciones','Eliges el aspecto y qué se enseña.','demo'],
       ['Biblioteca','Imágenes y sonidos ordenados, con su procedencia.','demo'],
+      ['Tu marca','Tu logo, tus colores y tu letra, en todas partes a la vez.','ensayo'],
       ['Buscadores','Título, descripción y datos de tu local para Google y asistentes.','demo'],
       ['Publicar y volver atrás','Nada sale hasta que publicas y puedes recuperar la versión anterior.','ensayo'],
       ['Equipo y permisos','Cada persona ve solo lo suyo.','ensayo'],
@@ -20,12 +21,16 @@ const D={
       ['Productores','Quién está detrás, solo con lo que tú cuentas.','demo'],
       ['Mapa y contacto','Cómo llegar y un botón para escribirte por WhatsApp.','demo'],
       ['Carta Viva','Tocas el nombre y aparece el plato.','ensayo'],
-      ['Portadas','19 escenas con tus platos para abrir la web.','ensayo'],
+      ['Portadas','Escenas con tus platos para abrir la web.','ensayo'],
       ['Momentos','Escenas que cuentan la hora, el oficio o la mesa.','ensayo'],
+      ['Vídeos de tus platos','Un vídeo corto donde ahora hay una foto.','ensayo'],
+      ['Tu bodega y el sumiller','Tus vinos con su etiqueta, y una sugerencia para cada plato.','ensayo'],
+      ['La carta en una pantalla','La de hoy, en la televisión del local.','ensayo'],
       ['Carta en papel, inglés y voz','La misma carta en una hoja A4, traducida o leída.','ensayo']]],
     ['Mesa y sala','Menos paseos para lo mismo',[
       ['QR por mesa','Cambias la carta y el QR impreso sigue valiendo.','ensayo'],
       ['Llamar o pedir la cuenta','Desde la mesa, sin levantar la mano.','ensayo'],
+      ['Pedir desde la mesa','Con el mismo QR de la carta.','ensayo'],
       ['Lista de espera','Se apuntan con el QR y les ofreces mesa con un plazo.','ensayo'],
       ['Pizarra del día','Escribes el menú y sale en la web.','ensayo'],
       ['Seguimiento del pedido','El cliente ve cómo va, también si se retrasa.','ensayo'],
@@ -33,18 +38,23 @@ const D={
     ['Reservas','Ninguna en un papel suelto',[
       ['Reservar desde tu web','A cualquier hora, sin llamar.','ensayo'],
       ['Libro de reservas','Avisa si una mesa ya está cogida.','ensayo'],
+      ['Fiestas y grupos','Piden su fiesta desde la web y tú respondes con un precio.','ensayo'],
+      ['Próximas noches','Música, catas y cenas con su cartel.','ensayo'],
       ['Señal opcional','Con tus reglas. Hoy es simulada: no cobra.','ensayo'],
       ['Recordatorios','Un aviso antes de la cita, si el cliente lo acepta.','desarrollo'],
       ['Reservas desde Google o Instagram','Aún no están conectadas.','desarrollo']]],
     ['Pedidos, cocina y cobros','Sala y cocina miran lo mismo',[
       ['Pedidos y presupuestos','Con bolsa y resumen claro.','ensayo'],
       ['Monta tu plato','El precio y los alérgenos se recalculan con cada cambio.','ensayo'],
-      ['Pantalla de cocina','Lo que entra, por orden.','ensayo'],
+      ['Recoger o recibir en casa','Con tus zonas, tus horas y lo que cuesta.','ensayo'],
+      ['Tienda','Cajas, vinos y regalos de tu casa.','ensayo'],
+      ['Cocina y barra','Cada una ve su parte y marca cuándo está lista.','ensayo'],
       ['Agotado en un toque','Desaparece de la carta al momento.','ensayo'],
       ['Repetir pedido','Con los precios y alérgenos de hoy.','ensayo'],
       ['Cobro por internet','Probado sin dinero real. Hoy no cobra.','ensayo']]],
     ['Clientes que vuelven','Sabes quién viene y quién falta',[
       ['Club sin aplicación','Un canje por persona, sin tarjetas.','ensayo'],
+      ['Juegos y cupones','Juegan mientras esperan y ganan algo tuyo.','ensayo'],
       ['Ficha del cliente','Solo crece con su permiso.','ensayo'],
       ['Opinión privada','Te llega a ti, igual para todos, sin esconder ninguna.','ensayo'],
       ['Respuestas a reseñas','Plantillas que revisas antes de usar.','ensayo'],
@@ -85,6 +95,7 @@ const D={
 const num=s=>{const v=String(s??'').trim().replace(/\s/g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(v)?Number(v):null};
 const eur=c=>(c/100).toLocaleString('es-ES',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2,useGrouping:'always'})+' €';
 function comision(com,cu){const n=num(com),e=num(cu);if(n===null||e===null||!Number.isInteger(n)||n<1||n>999999||e<=0||e>999)return null;return Math.round(n*Math.round(e*100))}
+const eurEN=c=>'€'+(c/100).toLocaleString('en-GB',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
 const mejoras=r=>D.repaso.filter((_,i)=>r[i]===false).slice(0,3).map(q=>q[1]);
 const minutos=h=>{const [a,b]=h.split(':').map(Number);return a*60+b};
 const api={D,num,eur,comision,mejoras,minutos};
@@ -92,6 +103,22 @@ if(typeof module==='object'&&module.exports){module.exports=api;return}
 root.HomeComercial=api;
 
 const doc=document,$=(s,c=doc)=>c.querySelector(s),$$=(s,c=doc)=>[...c.querySelectorAll(s)],el=(t,c,x)=>{const n=doc.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
+/* español e inglés: la clave es la frase en español. El diccionario solo se baja si alguien pide inglés */
+let idioma='es',EN=null;const crudo=new WeakMap(),alCambiar=[],faltan=new Set(),limpia=x=>x.replace(/\s+/g,' ').trim();
+function t(es,v){let x=es;if(idioma==='en'&&EN){if(Object.hasOwn(EN,es))x=EN[es];else faltan.add(es)}return v?x.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m):x}
+/* lo escrito en la página: texto a texto, guardando el original. Lo que lleva una cuenta o la marca se pinta aparte */
+function traduce(base){
+  const w=doc.createTreeWalker(base,NodeFilter.SHOW_TEXT);
+  for(let n=w.nextNode();n;n=w.nextNode()){const p=n.parentElement;if(!p||p.closest('script,[data-brand],[data-precio],[data-vivo],.hc-idioma'))continue;const o=crudo.get(n)??n.data,k=limpia(o);if(!/\p{L}/u.test(k))continue;crudo.set(n,o);n.data=o.match(/^\s*/)[0]+t(k)+o.match(/\s*$/)[0]}
+  for(const n of [base,...$$('[alt],[aria-label]',base)])for(const a of ['alt','aria-label']){const v=n.getAttribute?.(a);if(!v||n.closest('.hc-idioma'))continue;const g=crudo.get(n)||{};g[a]??=v;crudo.set(n,g);n.setAttribute(a,t(g[a]))}
+}
+async function ponIdioma(l){
+  if(l==='en'&&!EN)EN=await import('./home-comercial-en.mjs').then(m=>m.default).catch(()=>null);if(l==='en'&&!EN)return;
+  idioma=l;doc.documentElement.lang=l;$$('[data-idioma]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.idioma===l)));
+  doc.title=`${doc.body.dataset.marca||''}: ${t('tus mesas llenas, sin comisiones por cubierto')}`;$('meta[name=description]').content=t(descripcion);
+  traduce($('#home'));for(const f of alCambiar)f();
+}
+const descripcion=$('meta[name=description]').content;api.faltan=faltan;
 const calma=matchMedia('(prefers-reduced-motion:reduce)'),BIB='./assets/biblioteca/';
 (async()=>{
   const gate=$('#gate'),home=$('#home');
@@ -100,12 +127,14 @@ const calma=matchMedia('(prefers-reduced-motion:reduce)'),BIB='./assets/bibliote
   const pr=d?.prices;
   /* sin permiso del servidor, o sin sus tres precios, la página no se enseña */
   if(!pr||!['carta','pedidos','sala'].every(k=>Number.isInteger(pr[k])&&pr[k]>0)){home.remove();gate.textContent='Ensayo interno: no disponible en este entorno.';doc.documentElement.dataset.home='asleep';return}
-  const marca=doc.body.dataset.marca||'';$$('[data-brand]').forEach(n=>{n.textContent=marca});doc.title=`${marca}: tus mesas llenas, sin comisiones por cubierto`;
+  const marca=doc.body.dataset.marca||'';$$('[data-brand]').forEach(n=>{n.textContent=marca});
   $$('[data-precio]').forEach(n=>{n.textContent=`${pr[n.dataset.precio]} €`});
   servicios();$$('[data-e]').forEach(n=>{n.textContent=D.estados[n.dataset.e]});
   if(d.legal===true)$$('[data-legal]').forEach(n=>{const a=el('a','',n.textContent);a.href='legal.html#'+n.dataset.legal;n.replaceChildren(a)});
   gate.remove();home.hidden=false;doc.documentElement.dataset.home='awake';
-  movil();escaparate();cuenta();repaso();dia();preguntas();
+  movil();escaparate();cuenta();repaso();dia();alCambiar.push(preguntas);
+  $$('[data-idioma]').forEach(b=>b.addEventListener('click',async()=>{await ponIdioma(b.dataset.idioma);const u=new URL(location);idioma==='en'?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(null,'',u)}));
+  await ponIdioma(new URLSearchParams(location.search).get('lang')==='en'?'en':'es');
   if(location.hash)$(location.hash.replace(/[^#\w-]/g,''))?.scrollIntoView();
 })();
 
@@ -116,37 +145,38 @@ function servicios(){
 }
 /* la carta del móvil: se toca de verdad. Una sola demostración al llegar, y se calla en cuanto alguien toca */
 function movil(){
-  const m=$('#movil'),plato=$('.hc-plato',m),carta=$('.hc-carta',m),foto=$('#plato-foto');let ult=null,tocado=false,t=0;
-  const abre=(k,foco)=>{const p=D.platos[k];if(!p)return;foto.src=`${BIB}${p[4]}`;$('#plato-nombre').textContent=p[0];$('#plato-texto').textContent=p[1];$('#plato-al').textContent=p[2];$('#plato-precio').textContent=p[3];
+  const m=$('#movil'),plato=$('.hc-plato',m),carta=$('.hc-carta',m),foto=$('#plato-foto');let ult=null,tocado=false,reloj=0;
+  const abre=(k,foco)=>{const p=D.platos[k];if(!p)return;foto.src=`${BIB}${p[4]}`;['nombre','texto','al'].forEach((x,i)=>{$('#plato-'+x).textContent=t(p[i])});$('#plato-precio').textContent=p[3];
     m.dataset.abierto=k;plato.inert=false;carta.inert=true;if(foco)$('#plato-volver').focus({preventScroll:true})};
   const cierra=foco=>{delete m.dataset.abierto;plato.inert=true;carta.inert=false;if(foco)ult?.focus({preventScroll:true})};
-  const mio=()=>{tocado=true;clearTimeout(t)};
+  const mio=()=>{tocado=true;clearTimeout(reloj)};
   $$('[data-plato]',m).forEach(b=>b.addEventListener('click',()=>{mio();ult=b;abre(b.dataset.plato,true)}));
   $('#plato-volver').addEventListener('click',()=>{mio();cierra(true)});
   m.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.dataset.abierto){mio();cierra(true)}});m.addEventListener('focusin',mio);
+  alCambiar.push(()=>{if(m.dataset.abierto)abre(m.dataset.abierto)});
   if(calma.matches)return;
   new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();if(tocado)return;
-    t=setTimeout(()=>{abre('lubina');t=setTimeout(()=>cierra(),3600)},1300)},{threshold:.6}).observe(m);
+    reloj=setTimeout(()=>{abre('lubina');reloj=setTimeout(()=>cierra(),3600)},1300)},{threshold:.6}).observe(m);
 }
 function escaparate(){
-  const box=$('.hc-tipos'),img=$('#esc-foto'),txt=$('#esc-texto');
-  const pon=i=>{const [,f,d,alt]=D.locales[i];img.src=`${BIB}home-comercial/escena-${f}.webp`;img.alt=alt;txt.textContent=d;[...box.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))};
-  box.append(...D.locales.map(([n],i)=>{const b=el('button','',n);b.type='button';b.addEventListener('click',()=>pon(i));return b}));pon(0);
+  const box=$('.hc-tipos'),img=$('#esc-foto'),txt=$('#esc-texto');let ahora=0;crudo.set(img,{});
+  const pon=i=>{const [,f,d,alt]=D.locales[i];img.src=`${BIB}home-comercial/escena-${f}.webp`;img.alt=t(alt);txt.textContent=t(d);ahora=i;[...box.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))};
+  box.append(...D.locales.map(([n],i)=>{const b=el('button','',n);b.type='button';b.addEventListener('click',()=>pon(i));return b}));pon(0);alCambiar.push(()=>pon(ahora));
 }
 function cuenta(){
   const a=$('#c-com'),b=$('#c-eur'),r=$('#c-res');$('#cuenta').addEventListener('submit',e=>e.preventDefault());
   const ver=()=>{const c=comision(a.value,b.value);
-    r.textContent=c!==null?`Hoy pagas ${eur(c)} al mes en comisiones. Aquí la comisión es 0 € y solo pagas la cuota.`:a.value.trim()&&b.value.trim()?'Revisa los números: comensales enteros y euros por comensal, por ejemplo 2,50.':'Rellena los dos datos y verás la cuenta.'};
-  a.addEventListener('input',ver);b.addEventListener('input',ver);
+    r.textContent=c!==null?t('Hoy pagas {x} al mes en comisiones. Aquí la comisión es 0 € y solo pagas la cuota.',{x:idioma==='en'?eurEN(c):eur(c)}):a.value.trim()&&b.value.trim()?t('Revisa los números: comensales enteros y euros por comensal, por ejemplo 2,50.'):t('Rellena los dos datos y verás la cuenta.')};
+  a.addEventListener('input',ver);b.addEventListener('input',ver);alCambiar.push(ver);
 }
 function repaso(){
   const f=$('#repaso'),r=$('#repaso-r'),ans=D.repaso.map(()=>null);f.addEventListener('submit',e=>e.preventDefault());
   $('#repaso-q').append(...D.repaso.map(([q],i)=>{const s=el('fieldset'),w=el('div','hc-sn');s.append(el('legend','',q),w);
     for(const [t,v] of [['Sí',true],['No',false]]){const l=el('label'),n=el('input');n.type='radio';n.name=`q${i}`;n.addEventListener('change',()=>{ans[i]=v;ver()});l.append(n,el('span','',t));w.append(l)}return s}));
-  const ver=()=>{const faltan=ans.filter(x=>x===null).length,m=mejoras(ans);r.replaceChildren();
-    if(faltan)return r.append(el('p','',faltan===1?'Te queda una pregunta.':`Te quedan ${faltan} preguntas.`));
-    if(!m.length)return r.append(el('p','','Tu carta pasa el repaso. Buen trabajo.'));
-    const o=el('ol');o.append(...m.map(x=>el('li','',x)));r.append(el('p','',m.length===1?'Empieza por aquí:':'Empieza por aquí, en este orden:'),o)};
+  const ver=()=>{const quedan=ans.filter(x=>x===null).length,m=mejoras(ans);r.replaceChildren();
+    if(quedan)return r.append(el('p','',quedan===1?t('Te queda una pregunta.'):t('Te quedan {n} preguntas.',{n:quedan})));
+    if(!m.length)return r.append(el('p','',t('Tu carta pasa el repaso. Buen trabajo.')));
+    const o=el('ol');o.append(...m.map(x=>el('li','',t(x))));r.append(el('p','',t(m.length===1?'Empieza por aquí:':'Empieza por aquí, en este orden:')),o)};alCambiar.push(()=>{if(ans.some(x=>x!==null))ver()});
 }
 /* un día en el local: el reloj de la pared marca la hora de la comanda que se está leyendo */
 function dia(){
@@ -168,6 +198,6 @@ function dia(){
 }
 /* datos para buscadores: salen de las mismas preguntas que se leen. Con noindex no hacen nada; quedan listos para el día de publicar */
 function preguntas(){
-  const n=el('script');n.type='application/ld+json';n.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',inLanguage:'es',mainEntity:$$('#preguntas details').map(x=>({'@type':'Question',name:$('summary',x).textContent.trim(),acceptedAnswer:{'@type':'Answer',text:$('p',x).textContent.trim()}}))});doc.head.append(n);
+  $('script[type="application/ld+json"]')?.remove();const n=el('script');n.type='application/ld+json';n.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',inLanguage:idioma,mainEntity:$$('#preguntas details').map(x=>({'@type':'Question',name:$('summary',x).textContent.trim(),acceptedAnswer:{'@type':'Answer',text:$('p',x).textContent.trim()}}))});doc.head.append(n);
 }
 })(typeof window==='object'?window:globalThis);
