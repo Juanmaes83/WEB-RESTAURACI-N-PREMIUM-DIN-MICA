@@ -26,8 +26,13 @@ const CONTACT=['name','phone','email'];
 const ADDRESS=['street','postcode','floor','notes'];
 /* M13: elecciones de un plato montado; solo ids, acotadas (nunca precios) */
 const picksOf=v=>(Array.isArray(v)?v:[]).slice(0,40).map(p=>({stepId:text(p?.stepId).slice(0,60),optionId:text(p?.optionId).slice(0,60)})).filter(p=>p.stepId&&p.optionId);
+/* C46: tamaño y extras de un plato; solo ids, acotados y sin repetir. Sin elección la línea es la de siempre */
+function eleccion(l){
+  if(l?.kind==='combo')return {};const v=text(l?.variant).slice(0,60),x=[...new Set((Array.isArray(l?.extras)?l.extras:[]).slice(0,20).map(e=>text(e).slice(0,60)).filter(Boolean))].sort();
+  return {...(v?{variant:v}:{}),...(x.length?{extras:x}:{})};
+}
 const lineOf=l=>l?.kind==='config'?{kind:'config',id:text(l?.id),qty:l?.qty,picks:picksOf(l?.picks),suggestion:l?.suggestion===true}
-  :{kind:l?.kind==='combo'?'combo':'item',id:text(l?.id),qty:l?.qty};
+  :{kind:l?.kind==='combo'?'combo':'item',id:text(l?.id),qty:l?.qty,...eleccion(l)};
 
 /* solicitud mínima: recorta todo lo que el servidor no necesita */
 export function requestBody(raw={}){
@@ -54,7 +59,7 @@ export const quoteDigest=q=>hash(digestOf(q));
 /* diferencias que ve el cliente cuando el presupuesto cambió al confirmar */
 export function quoteDiff(before,after){
   const prev=new Map(before.lines.map(l=>[l.kind+':'+lineId(l),l.unitMinor]));
-  return {lines:after.lines.filter(l=>prev.get(l.kind+':'+lineId(l))!==l.unitMinor).map(l=>({id:l.id,fromMinor:prev.get(l.kind+':'+l.id),toMinor:l.unitMinor})),
+  return {lines:after.lines.filter(l=>prev.get(l.kind+':'+lineId(l))!==l.unitMinor).map(l=>({id:l.id,fromMinor:prev.get(l.kind+':'+lineId(l)),toMinor:l.unitMinor})),
     slot:after.slot!==before.slot?{from:before.slot,to:after.slot}:null,revision:after.revision!==before.revision?{from:before.revision,to:after.revision}:null,
     totalMinor:{from:before.breakdown.totalMinor,to:after.breakdown.totalMinor}};
 }
@@ -86,8 +91,17 @@ export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=ne
       }
       const src=(l.kind==='combo'?cat.offers:cat.items)?.get(l.id);
       if(!src)return fail(422,'unknown-item',{id:l.id});
-      if(body.mesa?.label&&src.elegir)return fail(422,'not-orderable',{id:l.id});   /* C9: con tamaños o extras se elige con el camarero */
       if(!src.orderable||!Number.isInteger(src.priceMinor))return fail(422,'not-orderable',{id:l.id});
+      /* C46: el tamaño y los extras se cobran a su precio publicado. Uno que ya no existe o está agotado, o un plato con tamaños sin elegir ninguno, no se cobra a otro precio: se dice */
+      const v=l.variant?src.variants?.find(x=>x.id===l.variant):null,ex=(l.extras||[]).map(id=>src.extras?.find(x=>x.id===id));
+      if((l.variant&&!v)||ex.some(x=>!x)||(src.variants&&!v))return fail(422,'not-orderable',{id:l.id,detail:'eleccion'});
+      if(v||ex.length){
+        const unit=(v?v.priceMinor:src.priceMinor)+ex.reduce((s,x)=>s+x.priceMinor,0),dish=src.name||l.id;
+        /* el nombre lleva la elección: es lo único que leen cocina, el seguimiento y el historial. `dish` es el plato a secas, para contar ventas */
+        lines.push({kind:'item',id:l.id,key:[l.id,l.variant||'',...(l.extras||[])].join('|'),name:`${dish} (${[...(v?[v.label]:[]),...ex.map(x=>x.label)].join(', ')})`,dish,qty:l.qty,unitMinor:unit,totalMinor:unit*l.qty,
+          ...(v?{variant:v.id}:{}),...(ex.length?{extras:ex.map(x=>x.id)}:{})});
+        continue;
+      }
       lines.push({kind:l.kind,id:l.id,name:src.name||l.id,qty:l.qty,unitMinor:src.priceMinor,totalMinor:src.priceMinor*l.qty});
     }
     const mesa=body.mode==='pickup'&&body.mesa?.label?body.mesa:null;   /* la pone el servidor tras comprobar el código; requestBody no la deja pasar */
