@@ -20,7 +20,7 @@ on:
       - 'labs/dedicatorias/engine.mjs'
       - 'studio-familias.mjs'
       - 'studio-mesas.mjs'
-      - 'studio-hoja.mjs'
+      - 'studio-traer-hoja.mjs'
       - 'commerce/evento-hoja.mjs'
       - 'tests/evento-hoja-e2e.mjs'
       - 'commerce/invitacion.mjs'

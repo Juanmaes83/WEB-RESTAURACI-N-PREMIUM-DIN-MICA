@@ -2,7 +2,7 @@
    Un enlace por familia, con sus plazas. Mientras haya alguno, el enlace general se mira pero no se contesta: así nadie contesta dos veces.
    La llave nace en este navegador y a la base solo va su huella: al cerrar esta página, un enlace perdido se cambia por otro y la respuesta se queda. Ver docs/BODAS-RSVP.md */
 import {h} from './celebraciones-api.mjs';
-import {hoja} from './studio-hoja.mjs';
+import {hoja} from './studio-traer-hoja.mjs';
 import {MAX_EXTRA,contentFrom,extras,repetidos} from './commerce/invitacion.mjs';
 export const EN={'Un enlace para cada familia':'A link for each family','Cada una contesta con el suyo y con sus plazas. Tú ves quién falta.':'Each one answers with its own, with its own places. You see who is missing.',
   'Han contestado {n} de {m}':'{n} of {m} have answered','Nombre o familia':'Name or family','Plazas':'Places','Sin límite':'No limit','Crear y copiar':'Create and copy','Varias a la vez':'Several at once','Una por línea. Si quieres, con sus plazas detrás de una coma.':'One per line. If you like, with its places after a comma.','Familia Prado, 4':'The Prado family, 4','Crear y copiar la lista':'Create and copy the list',
