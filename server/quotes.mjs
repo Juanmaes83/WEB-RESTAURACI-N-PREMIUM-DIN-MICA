@@ -43,7 +43,7 @@ export function pricingFromSnapshot(snapshot,{version=0,now=Date.now(),configura
 }
 
 /* rpc(nombre,args) → jsonb (server/orders.mjs: rpcSupabase en Vercel, PGlite en pruebas) */
-export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,configurator=false,mesaDe=null,newId=()=>'q_'+randomBytes(12).toString('base64url')}){
+export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,configurator=false,mesaDe=null,club=null,newId=()=>'q_'+randomBytes(12).toString('base64url')}){
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   const clock=()=>now?now():Date.now();
   async function context(){
@@ -69,6 +69,9 @@ export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,configur
       const body=requestBody(raw);
       /* C9: pedido desde la mesa. El navegador manda el código del QR; el nombre de la mesa sale de la base */
       if(raw?.mesa!=null){const mesa=mesaDe&&await mesaDe(raw.mesa);if(!mesa)return fail(404,'mesa');body.mode='pickup';delete body.address;body.mesa=mesa}
+      /* C10: el navegador dice cuántas veces quiere usar sus puntos; el valor, el saldo y de quién son los pone el servidor */
+      if(raw?.points){const b=raw.points;if(!club||body.mesa)return fail(422,'points-off');if(!Number.isInteger(b)||b<1||b>99)return fail(422,'points-limit',{max:0});
+        const c=await club();if(!c)return fail(401,'session');if(c.balance<b*c.redeem.points)return fail(422,'points-balance',{balance:c.balance});body.points={blocks:b,...c.redeem}}
       const ctx=await context();if(!ctx)return fail(422,'not-published');
       /* M01 · R5: la web publicada no elige local (el selector solo está en ?tienda=ensayo). Con UN solo local,
          es ese; con varios no se adivina (422 location). Un local indicado nunca se cambia. */
@@ -98,9 +101,12 @@ export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,configur
       const site=ctx.sites.find(s=>s.id===nq.locationId);
       const code=nq.breakdown.applied[0]?.code||'';
       const promo=code&&ctx.promos.find(p=>p.code===code);
-      return rpc('quotes_confirm',{p_restaurant:restaurantId,p_id:id,p_location:nq.locationId,p_slot:nq.slot,
+      const mine=e.body.points?club&&await club():null;
+      if(e.body.points&&!mine)return fail(401,'session');
+      return rpc(mine?'quotes_confirm_points':'quotes_confirm',{p_restaurant:restaurantId,p_id:id,p_location:nq.locationId,p_slot:nq.slot,
         p_capacity:e.body.mesa?1e6:site.capacityPerSlot,p_coupon:code,p_max_uses:promo?.maxUses||0,p_total:nq.breakdown.totalMinor,
-        p_currency:nq.currency,p_mode:nq.mode});
+        p_currency:nq.currency,p_mode:nq.mode,
+        ...(mine?{p_user:mine.userId,p_program:mine.program,p_points:nq.breakdown.points}:{})});
     }
   };
 }

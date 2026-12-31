@@ -404,6 +404,10 @@
     renderCheckout(t);
     if(FS04)window.dispatchEvent(new CustomEvent('restaurant:order-paint',{detail:{count:t.count}}));
   }
+  let completo=null;
+  const preguntaCompleto=()=>{const id=document.documentElement.dataset.restaurantId;if(!id||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return Promise.resolve(false);
+    const r=fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:id,action:'pago-opciones',solo:true})}).then(r=>r.json()).then(d=>d?.enabled===true).catch(()=>false);
+    return Promise.race([r,new Promise(f=>setTimeout(f,2500,false))])};
   function renderCheckout(t=M.totals(bag,cat,c)){
     const d=nodes.drawer;if(!d)return;
     const info=checkoutInfo(t),slot=$('[data-order-checkout-slot]',d);
@@ -414,7 +418,9 @@
     }else{
       b=el('button','ord-checkout',info.label);b.type='button';b.disabled=info.disabled;
       if(info.mode==='simulated')b.addEventListener('click',confirmSimulated);
-      if(info.mode==='online')b.addEventListener('click',()=>import('./online-checkout.mjs').then(m=>m.openCheckout({restaurantId:document.documentElement.dataset.restaurantId,
+      /* C10 (30/12): con PAGO_COMPLETO_TEST, el pago lleva entrega, hora y puntos. Se pregunta una vez; dormido o sin respuesta, el de siempre */
+      if(info.mode==='online')completo??=preguntaCompleto();
+      if(info.mode==='online')b.addEventListener('click',()=>completo.then(si=>si?import('./pago-completo.mjs'):import('./online-checkout.mjs')).then(m=>m.openCheckout({restaurantId:document.documentElement.dataset.restaurantId,
         lines:t.lines,locationId:window.RestaurantLocator?.state?.().selected?.id,
         locations:window.RestaurantStudioConfig?.get?.('modules.storefront.locations'),
         couponsEnabled:!!window.RestaurantStudioConfig?.get?.('modules.storefront.checkout.promos')?.length,

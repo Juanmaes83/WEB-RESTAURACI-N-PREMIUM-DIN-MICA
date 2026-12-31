@@ -27,8 +27,8 @@ export function buildSale(r,mapping={}){
     if(!int(l.qty)||l.qty<1||!int(l.unitMinor)||!int(l.totalMinor)||l.unitMinor*l.qty!==l.totalMinor)return {ok:false,reason:'total'};
     add(lineKey(l),text(l.name)||text(l.id),l.qty,l.unitMinor,l.totalMinor,Array.isArray(l.detail)&&l.detail.length?{notes:l.detail.slice(0,12).map(x=>text(x).slice(0,160))}:{});
   }
-  const fee=b.deliveryMinor||0,discountMinor=b.discountMinor||0;
-  if(!int(fee)||!int(discountMinor)||fee<0||discountMinor<0)return {ok:false,reason:'total'};
+  const fee=b.deliveryMinor||0,puntos=b.pointsMinor||0,discountMinor=(b.discountMinor||0)+puntos;   /* C10: los puntos son un descuento más */
+  if(!int(puntos)||puntos<0||!int(fee)||!int(discountMinor)||fee<0||discountMinor<0)return {ok:false,reason:'total'};
   if(q.lines.reduce((s,l)=>s+l.totalMinor,0)+fee-discountMinor!==r.totalMinor)return {ok:false,reason:'total'};
   if(fee)add(ENVIO,'Reparto',1,fee,fee);
   if(missing.length)return {ok:false,reason:'codes',missing};
