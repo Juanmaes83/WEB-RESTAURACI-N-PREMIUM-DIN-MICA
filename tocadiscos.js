@@ -116,5 +116,5 @@
     for(const [k,v] of Object.entries({ax:Z.x+Z.w*Z.ejex/100,ay:Z.y+Z.h*Z.ejey/100}))deck.style.setProperty('--'+k,v+'%');setArm(0);node.dataset.quieto='1';node.dataset.id=items[0]?.id??'';if(items.length){dress();text()}box.hidden=items.length<2;
     return {node,pick,play:()=>start(),stop,place:()=>place(),away:()=>away(),state:()=>({disco:where,vuelos:flights.size,mano:!!hold?.lleva,at,id:items[at]?.id,state,arm:ang,to,speed,live,starts,frees,count:items.length}),destroy(){stop();dead=true;corta();root.cancelAnimationFrame(raf);turn?.cancel();off();io.disconnect();doc.removeEventListener('visibilitychange',hide);root.removeEventListener('pagehide',hide);node.remove()}};
   }
-  root.RestaurantTocadiscos=Object.freeze({render,TRACKS});
+  root.RestaurantTocadiscos=Object.freeze({render,TRACKS,piezas:{G,D,ring}});
 })(window);

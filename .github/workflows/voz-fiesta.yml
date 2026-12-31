@@ -10,6 +10,9 @@ on:
       - 'voz.css'
       - 'voz-*'
       - 'camara-pagina.mjs'
+      - 'camara.css'
+      - 'tocadiscos.js'
+      - 'tocadiscos.css'
       - 'camara-cola.mjs'
       - 'commerce/voz-fiesta.mjs'
       - 'commerce/camara-fiesta.mjs'
@@ -83,7 +86,10 @@ jobs:
         env:
           MOTOR: ${{ matrix.motor }}
           FOTOS: tests/screenshots/voz-fiesta
-        run: node --import ./tests/support/local-resources.mjs tests/${{ matrix.archivo }}.mjs
+        # grabar, escuchar y el recorrido de verdad, en tres procesos: en el Mac virtual el sonido de Safari se quedó parado dos veces tras las diez pruebas de grabar (31/12/2026)
+        run: |
+          if [ "${{ matrix.archivo }}" = voz-fiesta ]; then node --import ./tests/support/local-resources.mjs tests/voz-fiesta.mjs; exit; fi
+          for parte in deja oye verdad; do node --import ./tests/support/local-resources.mjs tests/voz-fiesta-e2e.mjs $parte; done
       - name: Capturas
         if: always()
         uses: actions/upload-artifact@v4

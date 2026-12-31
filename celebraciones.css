@@ -12,7 +12,11 @@
 .cb-vh{position:absolute;opacity:0;width:1px;height:1px}
 /* el libro */
 .cb-libro #cb{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}.cb-libro-caja{min-height:0}.cb-libro-caja .lc3{min-height:0}
-.cb-puerta{align-self:center;justify-self:center;width:min(100% - 40px,520px);padding:0 0 12vh}.cb-puerta h1{font-size:clamp(34px,6vw,54px);margin-bottom:16px}.cb-puerta label{display:block;margin:26px 0 8px;font-weight:600}
+/* la puerta es la tapa del libro: tela, lomo y hilo de oro, sobre la barra de la casa */
+.cb-libro #cb:has(.cb-puerta){min-height:100vh;min-height:100dvh;height:auto;background:linear-gradient(180deg,rgba(28,18,11,.5),rgba(28,18,11,.72)),url("./assets/biblioteca/celebraciones/tarta-en-barra.webp") center/cover}
+.cb-puerta{background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,240,220,.1) 4%,rgba(0,0,0,.3) 6.5%,transparent 10%),url("./assets/biblioteca/celebraciones/tela.webp") 0 0/360px,#5b2230;background-blend-mode:normal,multiply,normal;outline:1px solid #d9b36c;outline-offset:-14px;box-shadow:0 2px 0 #efe3cb,0 5px 0 #cdbb98,0 34px 70px rgba(0,0,0,.6);align-self:center;justify-self:center;width:min(100% - 32px,560px);margin:20px 0 48px;padding:clamp(40px,8vw,64px) clamp(32px,8vw,56px) clamp(34px,7vw,52px) clamp(44px,11vw,76px)}.cb-puerta h1{color:#f3d9a0}
+@media(max-width:899px){.cb-libro #cb:has(.cb-puerta){background:linear-gradient(180deg,rgba(28,18,11,.35),rgba(28,18,11,.2) 220px,#1c120b 470px),url("./assets/biblioteca/celebraciones/tarta-en-barra.webp") 50% 0/auto 470px no-repeat,#1c120b}.cb-puerta{align-self:start;margin-top:232px}}
+@media(min-width:900px){.cb-libro #cb:has(.cb-puerta){background-size:auto,auto 128vh;background-position:0 0,100% 62%}.cb-puerta{justify-self:end;margin-right:clamp(40px,8vw,140px)}}.cb-puerta h1{font-size:clamp(34px,6vw,54px);margin-bottom:16px}.cb-puerta label{display:block;margin:26px 0 8px;font-weight:600}
 .cb-puerta input{flex:1 1 200px;min-width:0;min-height:52px;padding:0 14px;border:1px solid #a28a6a;border-radius:0;background:#fbf7ed;color:#1c120b;font:600 20px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}.cb-puerta .cb-main{min-height:52px}
 @font-face{font-family:Caveat;src:url("./assets/fuentes/caveat-400.woff2") format("woff2");font-weight:400 600;font-display:swap}
 /* la hoja donde un invitado deja su dedicatoria: el mismo papel y la misma letra que el libro */

@@ -50,3 +50,10 @@ Quien viene deja un mensaje de un minuto. Quien no puede venir, también. Solo l
 1. Un móvil de verdad con su micrófono, sobre todo un iPhone.
    En Firefox 162 de verdad ya se ha probado aquí, con micrófono simulado (31/12).
 2. El resto de B55: vídeo y quiosco en la sala.
+
+## Nivel de Studio (31/12, a petición de Juan)
+
+- Quien celebra oye los mensajes en **el tocadiscos de la casa**: el nombre va impreso en el disco, el brazo baja y avanza con la voz. `voz-disco.mjs` reutiliza las piezas de `tocadiscos.js` y su render. Si no carga, las voces se oyen igual.
+- En el móvil, la cámara y las voces llevan arriba la foto del sitio de la fiesta. Antes solo se veía en pantalla grande.
+- La puerta del libro (`libro.html`) es ahora su tapa: tela, lomo e hilo de oro, sobre la foto de la tarta de la biblioteca.
+- No se ha generado ninguna imagen nueva.
