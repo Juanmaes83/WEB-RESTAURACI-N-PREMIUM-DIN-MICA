@@ -1,4 +1,4 @@
-/* Studio · La cámara de la fiesta (E5, 31/12/2026, candidata restaurant_party_camera.sql, en rama). Se dibuja dentro de cada invitación.
+/* Studio · La cámara de la fiesta (E5, 31/12/2026, base restaurant_party_camera.sql, aplicada el 31/12). Se dibuja dentro de cada invitación.
    Las dos llaves nacen en este navegador; a la base solo van sus huellas. Dormida salvo CAMARA_FIESTA_TEST. Ver docs/CAMARA-DE-LA-FIESTA.md */
 import {h} from './celebraciones-api.mjs';
 import {CARRETES,configFrom,enMadrid,revelarPorDefecto} from './commerce/camara-fiesta.mjs';
