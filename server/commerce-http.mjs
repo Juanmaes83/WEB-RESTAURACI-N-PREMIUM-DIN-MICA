@@ -229,6 +229,8 @@ export async function quotes(req,res){
     /* C05 · lista de espera por QR (en rama): apuntarse, ver la posición y responder a la oferta de mesa */
     if(p.body.action==='espera-status')return send(res,{status:200,ok:true,enabled:waitlistEnabled(process.env,p.body.restaurantId)});
     /* Panel «Equipo y permisos» (#257): dormido salvo EQUIPO_TEST, nunca en Producción */
+    /* C45 · el equipo entra en el Studio del ordenador, cada uno con lo suyo (EQUIPO_STUDIO_TEST) */
+    if(p.body.action==='equipo-studio-status')return send(res,{status:200,ok:true,enabled:moduleOn('EQUIPO_STUDIO_TEST',p.body.restaurantId)});
     if(p.body.action==='equipo-status')return send(res,{status:200,ok:true,enabled:teamEnabled(process.env,p.body.restaurantId)});
     /* Heroes WOW (24/12): Portal QR, Levitating Banquet y Pizza Cyclone en heroes-wow.html; dormidos salvo HEROES_WOW_TEST, nunca en Producción */
     /* Home comercial (28/12): home-comercial.html; dormida salvo HOME_COMERCIAL_TEST, nunca en Producción. Solo encendida entrega los precios */

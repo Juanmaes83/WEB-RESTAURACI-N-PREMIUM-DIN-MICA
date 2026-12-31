@@ -20,11 +20,13 @@ export function planLabel(b){
   return [name,'ok'];
 }
 
-export async function loadRestaurants(request,table){
+export async function loadRestaurants(request,table,equipo){
   const [projects,billing]=await Promise.all([
     request(table('restaurant_projects','select=id,name,created_at,updated_at&order=updated_at.desc')),
     request(table('billing_restaurants','select=restaurant_id,plan,status,access')).catch(()=>[])  /* sin facturación: sin etiqueta */
   ]);
+  /* C45 · quien no tiene ningún local propio puede trabajar en uno */
+  if(equipo&&!projects.length)projects.push(...await (await import('./studio-papel.mjs')).locales(request));
   const byId=new Map(billing.map(b=>[b.restaurant_id,b]));
   const seen=new Map();for(const p of projects)seen.set(p.name,(seen.get(p.name)||0)+1);
   return projects.map(p=>({...p,billing:byId.get(p.id)||null,duplicateName:seen.get(p.name)>1}));
@@ -47,7 +49,7 @@ export function restaurantRow(r,{href,current}){
 }
 
 /* selector en la cabecera del Studio: <details> nativo (teclado y lector de pantalla sin JS extra) */
-export function mountSwitcher(titleline,{request,table,nav,currentId,onAll,beforeLeave=async()=>true}){
+export function mountSwitcher(titleline,{request,table,nav,currentId,onAll,equipo,beforeLeave=async()=>true}){
   if(!titleline||titleline.querySelector('.rs-switch'))return;
   const box=el('details','rs-switch');
   const summary=el('summary','rs-switch__btn','Cambiar de restaurante');
@@ -58,7 +60,7 @@ export function mountSwitcher(titleline,{request,table,nav,currentId,onAll,befor
     if(!box.open||loaded)return;loaded=true;
     list.replaceChildren(el('p','rs-switch__msg','Cargando…'));
     try{
-      const rows=await loadRestaurants(request,table);
+      const rows=await loadRestaurants(request,table,equipo);
       list.replaceChildren(...rows.map(r=>restaurantRow(r,{href:nav({restaurant:r.id}),current:r.id===currentId})));
       const all=el('button','rs-switch__all','Crear o gestionar restaurantes');all.type='button';all.onclick=onAll;list.append(all);
     }catch{loaded=false;list.replaceChildren(el('p','rs-switch__msg','No se pudo cargar la lista.'))}

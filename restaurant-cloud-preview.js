@@ -21,6 +21,8 @@
   const mimePattern = /^(image\/(jpeg|png|webp|avif|gif)|video\/(mp4|webm))$/;
   let endpoint, session, draft, refresh;
   let changeRevision = 0, savedRevision = 0;
+  let papel = '';   /* C45: vacío para el dueño */
+  const soloMira = () => papel === 'kitchen' || papel === 'attention';
   let mediaWrites = 0;
 
   const fail = message => { throw new Error(message); };
@@ -69,6 +71,7 @@
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
       if (error.code === '40001' && method === 'PATCH') versionConflict();
+      if (error.code === '42501' && method === 'PATCH' && papel === 'editor') fail('Quitar platos es cosa del dueño o del encargado. Deshaz ese cambio para poder guardar los demás.');
       fail('No se pudo completar la operación (' + response.status + ').');
     }
     if (binary) return response.blob();
@@ -199,7 +202,7 @@
 
   async function openProjects() {
     const {loadRestaurants, restaurantRow} = await import('./studio-restaurants.mjs');
-    const projects = await loadRestaurants(request, table);
+    const projects = await loadRestaurants(request, table, endpoint.equipo);
     const controls = dialog.querySelector('#restaurant-cloud-projects');
     controls.replaceChildren();
     if (projects.length) controls.append(Object.assign(document.createElement('p'), {className:'rs-proj-title', textContent:'Tus restaurantes'}));
@@ -317,9 +320,14 @@
 
       const id = publication || projectId;
       if (!idPattern.test(id)) fail('El identificador del restaurante no es válido.');
-      const [row] = await request(publication
+      let [row] = await request(publication
         ? table('restaurant_preview_publications', 'id=eq.' + id)
         : table('restaurant_projects', 'id=eq.' + id));
+      /* C45 · alguien del equipo: entra con su papel si el local lo tiene encendido. Ver studio-papel.mjs */
+      if (!publication && (!row || row.owner_id && row.owner_id !== session?.user?.id)) {
+        row = await (await import('./studio-papel.mjs')).abrir({request, id, fila:row});
+        papel = row?.papel || '';
+      }
       if (!row) fail('Esta cuenta no tiene acceso al restaurante.');
       draft = publication ? null : row;
       /* FS09: la carta publicada conoce su restaurante para pedir la ocupación real de las franjas */
@@ -367,7 +375,7 @@
   }
 
   async function save(config, revision) {
-    if (publication || site || revision <= savedRevision) return;
+    if (publication || site || soloMira() || revision <= savedRevision) return;
     const snapshot = model.normalize({config});
     const [row] = await request(table('restaurant_projects', 'id=eq.' + draft.id + '&version=eq.' + draft.version), {
       method:'PATCH', prefer:'return=representation', body:{
@@ -399,7 +407,10 @@
     const info = panel.querySelector('[role=status]');
     const link = panel.querySelector('a');
     panel.hidden = false;
+    if (papel) import('./studio-papel.mjs').then(m => m.viste(papel));
     if (draft.owner_id && draft.owner_id === session?.user?.id) {
+      import('./studio-papel.mjs').then(async m => { if (await m.enabled(draft.id)) m.cuadro(panel); })
+        .catch(() => { /* sin el cuadro, el equipo se gestiona igual */ });
       /* «Equipo y permisos»: dormido salvo EQUIPO_TEST (nunca en Producción); sin él no se monta nada */
       import('./studio-permissions.mjs').then(async m => {
         if (await m.enabled({projectId:draft.id})) m.mount(panel, {request, table, projectId:draft.id, owner:draft.owner_id});
@@ -412,10 +423,16 @@
     }).catch(() => {});
     /* Selector de restaurante en la cabecera del Studio, visible desde cualquier panel */
     import('./studio-restaurants.mjs').then(m => m.mountSwitcher(document.querySelector('#studio .studio-titleline'), {
-      request, table, nav, currentId:draft.id,
+      request, table, nav, currentId:draft.id, equipo:endpoint.equipo,
       beforeLeave: async () => !mediaWrites && await window.RestaurantStudioConfig.flush(),
       onAll: async () => { if (!mediaWrites && await window.RestaurantStudioConfig.flush()) location.assign(nav()); }
     })).catch(() => { /* sin selector, «Mis restaurantes» sigue en Proyecto */ });
+    /* cocina y atención: solo sus piezas; lo demás ni se pide */
+    if (soloMira()) {
+      const piezas = papel === 'kitchen' ? ['studio-kitchen'] : ['studio-kitchen', 'studio-inbox', 'studio-customers'];
+      for (const x of piezas) import('./' + x + '.mjs').then(m => m.mount(panel, {token, projectId:draft.id})).catch(() => {});
+      return;
+    }
     /* Plan del restaurante (Stripe, modo de prueba): módulo aparte, solo en esta vista con sesión */
     import('./studio-connect.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin cobros, el Studio funciona igual */ });
