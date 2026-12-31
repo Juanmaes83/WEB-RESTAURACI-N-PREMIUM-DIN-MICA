@@ -13,6 +13,9 @@ on:
       - 'supabase/candidates/restaurant_mobile_studio.sql'
       - 'supabase/migrations/**'
       - 'momentos-datos.js'
+      - 'marca-datos.mjs'
+      - 'manual-marca.mjs'
+      - 'studio-traducciones.js'
       - 'studio-kitchen.mjs'
       - 'studio-qr.mjs'
       - 'studio-inbox.mjs'
@@ -43,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [servidor, 'dormida entrar roles', 'carta conexion conflicto', 'fotos publicar sesion', 'web ajustes servicio', medidas]
+        parte: [servidor, 'dormida entrar roles', 'carta conexion conflicto', 'fotos publicar sesion', 'web ajustes servicio', 'marca ingles', medidas]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
