@@ -46,3 +46,7 @@ Están arreglados en #395, **en la web pública** desde el 29/12 (`eff90292`), c
   - Sin tocar: la demo del prepago (`prepago.html`), que es una simulación antigua con letra pequeña, y el cajón del pedido de la web, con botones de 32 px: es web pública y pide el sí de Juan.
   - En la lista de espera y en la mesa, el inglés solo aparece con «Sala» encendida.
 - Teléfonos, tabletas y televisores de verdad, Firefox y lectores de pantalla.
+
+## Firefox (R9, 31/12)
+
+Un flujo nuevo, `firefox.yml`, repite 17 pruebas que ya existían con el motor de Firefox: lo del cliente en la mesa, los eventos y el Studio. Solo corre en GitHub: aquí no se puede instalar ese navegador. No entran las pruebas que imitan un móvil, porque Firefox no tiene esa opción.

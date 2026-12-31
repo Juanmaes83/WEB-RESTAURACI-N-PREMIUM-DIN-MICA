@@ -1,0 +1,83 @@
+name: Firefox
+
+# R9 (31/12/2026): las mismas pruebas de siempre, con el motor de Firefox. No escribe pruebas nuevas.
+# Safari (webkit) y Chromium van en el flujo de cada pieza. Aquí no están las que imitan un móvil con `isMobile`: Firefox no lo admite.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'mesa-pedir*'
+      - 'mesa*.html'
+      - 'espera.html'
+      - 'reservar.html'
+      - 'cuenta.html'
+      - 'marca-local.mjs'
+      - 'dos-idiomas.js'
+      - 'accesos-*'
+      - 'invitacion*'
+      - 'evento*'
+      - 'qr-plato*'
+      - 'hoja-local.*'
+      - 'legal*'
+      - 'studio-orden.js'
+      - 'studio-agotado.mjs'
+      - '.github/workflows/firefox.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  firefox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: cliente, pruebas: mesa-pedir-e2e qr-plato-e2e sellos-e2e sala-e2e sumiller-e2e legal-e2e}
+          - {parte: eventos, pruebas: evento-e2e invitaciones-e2e invitaciones-familias-e2e programa-evento-e2e evento-mesas-e2e}
+          - {parte: studio, pruebas: studio-orden-e2e agotar-al-momento-e2e barra-cocina-e2e hoja-local-e2e marca-e2e studio-legible-e2e}
+    name: firefox (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché del navegador
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-firefox
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar Firefox
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install firefox
+          timeout 150 npx playwright install-deps firefox || echo "::warning::sin las tipografías extra del sistema"
+      - name: Las pruebas, con Firefox
+        env:
+          MOTOR: firefox
+          LISTA: ${{ matrix.pruebas }}
+        run: |
+          mal=''
+          for p in $LISTA; do echo "::group::$p"; node --import ./tests/support/local-resources.mjs "tests/$p.mjs" || mal="$mal $p"; echo "::endgroup::"; done
+          if [ -n "$mal" ]; then echo "::error::Fallan en Firefox:$mal"; exit 1; fi
