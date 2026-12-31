@@ -19,6 +19,7 @@ import {createRequire} from 'node:module';
 import {createHash,randomBytes} from 'node:crypto';
 import {partyFrom,partyQuote,standing} from '../commerce/fiesta.mjs';
 import {contentFrom,firmaFrom,replyFrom} from '../commerce/invitacion.mjs';
+import {soloFecha} from '../commerce/invitacion-guia.mjs';
 import {tablesFrom} from '../commerce/evento-mesas.mjs';
 import {QUOTE,boardFrom,marksFrom} from '../commerce/evento.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
@@ -56,8 +57,10 @@ export function invitacionService({rpc}){
   const gone=()=>fail(404,'invitation'),bad=b=>!UUID.test(String(b.invitation||'')),key=b=>typeof b.key==="string"&&/^[A-Za-z0-9_-]{43}$/.test(b.key)?"p"+hash(b.key):PASS.test(String(b.key||''))?hash(b.key):null;
   return {
     async get(id,b){if(bad(b))return gone();const r=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:key(b)});if(!r)return gone();
-      return {status:200,ok:true,...(r.unit?{unit:r.unit,...(r.seats?{seats:r.seats}:{})}:{}),...(r.personal?{personal:true}:{}),invitation:contentFrom(r.content),event:r.event,closes:r.closes,open:r.open===true,mine:mio(r.mine)}},
+      return {status:200,ok:true,...(r.unit?{unit:r.unit,...(r.seats?{seats:r.seats}:{})}:{}),...(r.personal?{personal:true}:{}),invitation:soloFecha(contentFrom(r.content)),event:r.event,closes:r.closes,open:r.open===true,mine:mio(r.mine)}},
     async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent,picks,guests=[],needs='',ride='',song=''}=r.reply;
+      /* con «Reserva la fecha» todavía no se contesta: lo que se ve no dice dónde ni a qué hora */
+      const antes=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:k});if(!antes)return gone();if(antes.content?.avance===true)return fail(409,'soon');
       const s=await rpc('restaurant_invitation_reply',{p_restaurant:id,p_id:b.invitation,p_key_hash:k,p_name:name,p_coming:coming,p_extra:extra,p_diet:diet,p_consent:consent,p_picks:picks,p_guests:guests,p_more:{needs,ride,song}});if(!s)return gone();
       return s.error?fail({closed:410,full:409,seats:409,personal:409,many:429}[s.error]||422,s.error,s.seats?{seats:s.seats}:{}):{status:200,ok:true,mine:{name,coming,extra,diet,picks,guests,needs,ride,song}}},
     async forget(id,b){const k=key(b);if(bad(b)||!k)return gone();await rpc('restaurant_invitation_forget',{p_restaurant:id,p_id:b.invitation,p_key_hash:k});return {status:200,ok:true}}
