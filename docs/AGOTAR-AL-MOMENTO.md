@@ -1,6 +1,6 @@
 # Agotar un plato al momento (C46)
 
-**Construido y dormido** (31/12/2026). Llave: `AGOTADO_YA_TEST`. Necesita `supabase/candidates/agotado_ya.sql`, que **no está aplicado en ninguna base**.
+**Construido y dormido** (31/12/2026). Llave: `AGOTADO_YA_TEST`. Su base, `supabase/candidates/agotado_ya.sql`, está aplicada en Producción desde el 31/12. Nace encendido solo en el local de prueba; en los demás, apagado.
 
 Se acaba el arroz a mitad del servicio. Cocina abre «¿Se ha acabado algo?», en la bandeja de pedidos o en «Hoy» del móvil, y lo marca. No hay que publicar.
 
@@ -16,4 +16,4 @@ Se acaba el arroz a mitad del servicio. Cocina abre «¿Se ha acabado algo?», e
 
 ## Falta
 
-Aplicar la tabla (Juan), encenderlo en el local de prueba y probarlo con un pedido de prueba.
+Probarlo en Producción con un pedido de prueba, desde un móvil de verdad.
