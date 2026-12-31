@@ -83,7 +83,9 @@ for(const type of ['chromium','firefox','webkit']){
   const launch=bt.launch.bind(bt);
   bt.launch=async(...a)=>{
     const b=await launch(...a);
-    const nc=b.newContext.bind(b);b.newContext=async(...x)=>{const c=await nc(...x);await wire(c);return c};
+    /* El Firefox de Playwright no recarga con reload(): navega de nuevo, y se pierde history.state. Se recarga desde la página, como hace una persona (31/12) */
+    const recarga=c=>{if(type==='firefox')c.on('page',p=>{p.reload=async()=>{await p.evaluate(()=>{window.__antes=1;setTimeout(()=>location.reload(),0)});await p.waitForFunction(()=>!window.__antes&&document.readyState==='complete')}});return c};
+    const nc=b.newContext.bind(b);b.newContext=async(...x)=>{const c=recarga(await nc(...x));await wire(c);return c};
     const np=b.newPage.bind(b);b.newPage=async(...x)=>{const p=await np(...x);await wire(p.context());return p};
     return b;
   };
