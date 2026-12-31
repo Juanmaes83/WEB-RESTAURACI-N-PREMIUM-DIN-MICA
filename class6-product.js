@@ -163,6 +163,8 @@
     if(open){requestAnimationFrame(()=>{applyDetail();const copy=$('#dish-detail .detail-copy');if(copy)copy.scrollTop=0})}
   }
 
+  /* P8 · mientras la foto vuela no ocupa sitio: se guarda su hueco para que el texto no se mueva bajo el dedo */
+  const guardaHueco=v=>{if(!v)return()=>{};v.style.minHeight=v.offsetHeight+'px';return()=>{v.style.minHeight=''}};
   function openOwnedDetail(dish){
     if(!dish||ownedDetailSource||!dish.closest('#orbit-stage')){document.documentElement.dataset.class6OpenTrace+=':no-abre';return}
     const detail=$('#dish-detail'),visual=$('#detail-visual');if(!detail||!visual){document.documentElement.dataset.class6OpenTrace+=':sin-ficha';return}
@@ -171,7 +173,7 @@
     const state=window.Flip?Flip.getState(dish):null;
     visual.appendChild(dish);detail.classList.add('is-open');detail.setAttribute('aria-hidden','false');document.body.classList.add('detail-open');
     applyDetail();publishDetailState(detail);
-    if(state&&window.Flip)Flip.from(state,{duration:.82,ease:'power4.inOut',absolute:true,scale:true});
+    if(state&&window.Flip){const suelta=guardaHueco(visual);Flip.from(state,{duration:.82,ease:'power4.inOut',absolute:true,scale:true,onComplete:suelta,onInterrupt:suelta})}
     requestAnimationFrame(()=>$('#detail-close')?.focus());
   }
   function closeOwnedDetail(){
@@ -180,8 +182,9 @@
     /* Flip.getState completa al instante un Flip que siga en curso sobre el plato: si era un cierre
        anterior (doble Escape o clic + Escape en menos de 0,62 s), su `done` ya cerró la ficha. */
     if(ownedDetailSource!==record)return true;
+    const suelta=guardaHueco($('#detail-visual'));
     if(record.next&&record.next.parentNode===record.parent)record.parent.insertBefore(source,record.next);else record.parent.appendChild(source);
-    const done=()=>{detail.classList.remove('is-open');detail.setAttribute('aria-hidden','true');document.body.classList.remove('detail-open');ownedDetailSource=null;ownedDetailClosing=false;publishDetailState(detail);scheduleApply(40);bindDishButtons()};
+    const done=()=>{suelta();detail.classList.remove('is-open');detail.setAttribute('aria-hidden','true');document.body.classList.remove('detail-open');ownedDetailSource=null;ownedDetailClosing=false;publishDetailState(detail);scheduleApply(40);bindDishButtons()};
     if(state&&window.Flip){ownedDetailClosing=true;Flip.from(state,{duration:.62,ease:'power3.inOut',absolute:true,scale:true,onComplete:done})}else done();
     return true;
   }
