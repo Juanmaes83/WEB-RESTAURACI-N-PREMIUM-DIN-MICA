@@ -7,7 +7,7 @@ import {startServer} from './static-server.mjs';
 import {readQr,modules} from './support/lee-qr.mjs';
 import {DISHES,BOARD} from '../sala-demo.mjs';
 const motor=process.env.MOTOR||'chromium',only=process.argv.slice(2),part=k=>!only.length||only.includes(k),shots=process.env.FOTOS;let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
-const {url}=await startServer(0),B=url.replace(/\/$/,''),b=motor==='webkit'?await pw.webkit.launch():await pw.chromium.launch({channel:motor==='chrome'?'chrome':undefined});if(shots)await mkdir(shots,{recursive:true});
+const {url}=await startServer(0),B=url.replace(/\/$/,''),b=motor==='chrome'?await pw.chromium.launch({channel:'chrome'}):await pw[motor].launch();if(shots)await mkdir(shots,{recursive:true});
 const R='11111111-2222-4333-8444-555555555555',P0={enabled:true,dishes:[],seconds:6,sign:'La cocina no cierra',signEn:'The kitchen stays open',lang:'es'},CARD=(x={})=>({ok:true,at:Date.now(),name:'Casa Prueba',accent:'#5b2230',dishes:DISHES,pantalla:P0,juegos:{enabled:true},board:{menu:BOARD,until:Date.now()+36e5},...x});
 async function page(path,{w=1280,h=720,api=()=>({ok:true,enabled:true}),calm=false,ready}={}){const c=await b.newContext({viewport:{width:w,height:h},locale:'es-ES',reducedMotion:calm?'reduce':'no-preference'}),p=await c.newPage();p.errs=[];p.posts=[];p.on('pageerror',e=>p.errs.push(e.message));
   await p.route('**/api/quotes',async r=>{const q=r.request().postDataJSON();p.posts.push(q);if(p.sinRed)return r.abort();return r.fulfill({json:await(p.api||api)(q)})});p.on('dialog',d=>d.accept());await p.goto(B+path);if(ready)await p.waitForSelector(ready,{timeout:20000});return p}
