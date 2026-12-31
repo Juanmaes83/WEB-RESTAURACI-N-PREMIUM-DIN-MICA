@@ -439,6 +439,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #500 (`d9d4deab`), la nota del cliente llega a cocina al pagar online. 85 comprobaciones en verde. Sin probar con un pago real de Stripe | 08:59 UTC, versión `d9d4deab`: lista, responde y sin errores en la última hora |
 | 31/12 | #498 (`21e88748`), la bolsa con pago online cobra el tamaño y los extras elegidos; también al pedir en mesa (C46). 44 comprobaciones en verde | 08:23 UTC, versión `21e88748`: lista, responde y sin errores en la última hora |
 | 31/12 | #497 (`9897db2b`), V9 y V11: portada comercial y hoja del local. 247 comprobaciones en verde. La hoja, solo en el local de prueba; la portada, cerrada | Lista; un minuto después la sustituye la de la #498 |
 | 31/12 | #496 (`be7163df`), C45: quién ve qué en el Studio del ordenador. 241 comprobaciones en verde. Entró dormida; su base se aplicó ese mismo día | 07:52 UTC, versión `be7163df`: lista, responde y sin errores en la última hora |
