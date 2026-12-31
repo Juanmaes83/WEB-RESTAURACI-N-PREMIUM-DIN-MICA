@@ -3,6 +3,7 @@
    publicada; si difiere de la bolsa, se enseña antes) → confirmar → pedido → pago en Stripe (cuenta del restaurante).
    El enlace de seguimiento se guarda en este navegador para seguir el pedido al volver. */
 import {codeOf,REASONS} from './commerce/promotions.mjs';
+import {notaLimpia} from './commerce/quote.mjs';
 import {normalizeSites} from './commerce/locations.mjs';
 const reasonsEn={unknown:'Code not found.',expired:'Code expired.',early:'Code not active yet.',location:'Code unavailable at this location.',
   min:'Minimum subtotal not reached.',used:'Code already used.',empty:'No eligible items.',stack:'Codes cannot be combined.'};
@@ -28,6 +29,10 @@ export function serverLines(lines){
     :(!l.type||l.type==='dish')?{kind:'item',id:String(l.dishId),qty:l.qty,...(l.variant?{variant:String(l.variant)}:{}),...(l.extras?.length?{extras:l.extras.map(String)}:{})}:null)
     .filter(l=>l&&l.id&&l.qty>0);
 }
+/* la nota de cada plato y la del pedido, juntas: cocina las lee en «Nota». Van fuera de las líneas para que se borren con los datos del cliente */
+export function notaCocina(lines,nota=''){
+  return notaLimpia([...(lines||[]).filter(l=>l.note).map(l=>`${l.name||l.dishId}${l.variantLabel?` (${l.variantLabel})`:''}: ${l.note}`),nota].filter(x=>String(x||'').trim()).join(' · '));
+}
 /* presupuesto visto → confirmar → pedido → dirección del pago. Lo usan la bolsa y la mesa (C9). Lanza con .d si el servidor dice que no */
 export async function pagar({post,quote,contact}){
   const no=(d,paso)=>{throw Object.assign(new Error('pago'),{d,paso})};
@@ -38,7 +43,7 @@ export async function pagar({post,quote,contact}){
   if(o.trackingToken&&o.order?.ref)store.set('rs-track:'+o.order.ref,o.trackingToken);
   return {url:o.url,ref:o.order?.ref||''};
 }
-export function openCheckout({restaurantId,lines,locationId,locations,codes=[],couponsEnabled=true,fetchImpl=fetch,assign=u=>location.assign(u),onClose=()=>{}}={}){
+export function openCheckout({restaurantId,lines,locationId,locations,codes=[],nota='',nombre='',couponsEnabled=true,fetchImpl=fetch,assign=u=>location.assign(u),onClose=()=>{}}={}){
   const post=async(path,body,headers={})=>{const r=await fetchImpl(path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({restaurantId,...body})});
     return {...await r.json().catch(()=>({})),status:r.status}};
   const dlg=h('dialog',{class:'oc-dialog','aria-labelledby':'oc-title'});
@@ -59,7 +64,8 @@ export function openCheckout({restaurantId,lines,locationId,locations,codes=[],c
     d.reason==='coupon-used'?(en?reasonsEn.used:REASONS.used):d.status===410?(en?'Quote expired. Review again.':'El presupuesto ha caducado. Vuelve a consultar el total.'):MSG[d.reason]||(d.status===0?'Sin conexión. Inténtalo de nuevo.':'No se pudo continuar. Inténtalo de nuevo.');
 
   /* paso 1: datos, modo y permisos */
-  const name=h('input',{type:'text',id:'oc-name',autocomplete:'name',maxlength:'80',required:''});
+  const cocina=notaCocina(lines,nota);
+  const name=h('input',{type:'text',value:nombre||null,id:'oc-name',autocomplete:'name',maxlength:'80',required:''});
   const email=h('input',{type:'email',id:'oc-email',autocomplete:'email',maxlength:'120'});
   const phone=h('input',{type:'tel',id:'oc-phone',autocomplete:'tel',maxlength:'30'});
   const review=h('input',{type:'checkbox',id:'oc-review'});
@@ -94,7 +100,7 @@ export function openCheckout({restaurantId,lines,locationId,locations,codes=[],c
     const code=codeOf(coupon.value);
     go.disabled=true;go.textContent='Calculando…';
     const contact={name:name.value.trim(),...(email.value.trim()?{email:email.value.trim()}:{}),...(phone.value.trim()?{phone:phone.value.trim()}:{}),...(review.checked?{reviewConsent:true}:{})};
-    let q;try{q=await post('/api/quotes',{action:'create',...(selected?{locationId:selected}:{}),...(code?{coupon:code}:{}),mode:'pickup',lines:serverLines(lines),contact})}catch{q={status:0}}
+    let q;try{q=await post('/api/quotes',{action:'create',...(selected?{locationId:selected}:{}),...(code?{coupon:code}:{}),mode:'pickup',lines:serverLines(lines),...(cocina?{kitchenNote:cocina}:{}),contact})}catch{q={status:0}}
     go.disabled=false;go.textContent='Ver el total';
     if(q.status!==201||!q.quote){err.textContent=why(q);return}
     review_(q.quote,contact);
@@ -121,6 +127,7 @@ export function openCheckout({restaurantId,lines,locationId,locations,codes=[],c
       b.discountMinor?h('div',{class:'oc-total',style:'font-weight:400;border:0'},h('span',{},'Descuentos'),h('span',{},'−'+money(b.discountMinor,quote.currency))):null,
       h('div',{class:'oc-total'},h('span',{},'Total'),h('span',{'data-oc-total':''},money(b.totalMinor,quote.currency))),
       quote.slot?h('p',{},'Recogida a las ',h('strong',{},hour(quote.slot))):null,
+      cocina?h('p',{'data-oc-nota':'',style:'margin:0;overflow-wrap:anywhere'},(en?'Note for the kitchen: ':'Nota para cocina: ')+cocina):null,
       h('p',{class:'oc-note'},'Precio de la carta publicada. Si cambia algo, te lo enseñamos antes de pagar.'),
       err2,pay);
   }

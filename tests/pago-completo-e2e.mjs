@@ -48,6 +48,11 @@ if(parte('flujo')){
     const c=p.pide.find(b=>b.action==='create');assert.equal('slot' in c||'address' in c||'points' in c,false);await fin(p)});
 }
 if(parte('casos')){
+  for(const [w,lang] of [[390,'es'],[320,'en']])await ok(`la nota del cliente se ve antes de pagar y llega a cocina (${w} px, ${lang})`,async()=>{
+    const p=await abre({w,lang,deviceScaleFactor:2,op:{nombre:'Ana Ficticia',nota:'Llegamos con un carrito de bebé'},lines:[{dishId:'arroz',qty:2,name:'Arroz del señoret',note:'sin cebolla y poco hecho, por favor'},{dishId:'croquetas',qty:1}]});await listo(p);await seguir(p);
+    assert.equal(await p.inputValue('#pc-name'),'Ana Ficticia');await datos(p);await p.waitForSelector('[data-oc-total]');const nota='Arroz del señoret: sin cebolla y poco hecho, por favor · Llegamos con un carrito de bebé';
+    assert.equal(await p.locator('[data-pc=nota]').innerText(),nota);assert.match(await txt(p),lang==='en'?/Note for the kitchen/:/Nota para cocina/);assert.equal(await p.evaluate(()=>document.querySelector('.pc-rollo').scrollWidth<=document.querySelector('.pc-rollo').clientWidth),true);await foto(p,'nota-'+w);
+    await p.click('[data-pc=pagar]');await p.waitForURL('**/pago-ficticio*');await B.cobra();assert.ok((await cocina()).some(k=>k.kitchenNote===nota));await fin(p)});
   await ok('la hora se llena mientras tanto: se propone otra, se dice, y se puede cambiar',async()=>{await pon(sede({capacityPerSlot:1}));const p=await abre();await listo(p);const h=p.locator('.pc-horas [name=pc-hora]').nth(2),iso=await h.getAttribute('value');await h.check();await seguir(p);
     const r=await B.q('create',{mode:'pickup',slot:iso,lines:[{kind:'item',id:'tarta',qty:1}],contact:{name:'Otro',email:'o@example.invalid'}});await B.q('confirm',{quoteId:r.quote.id,accept:r.quote.digest});
     await datos(p);await p.getByText('se acaba de llenar').waitFor();await p.click('[data-pc=cambia-1]');await listo(p);await fin(p);await pon()});
@@ -92,9 +97,9 @@ if(parte('bolsa')){
     await p.route('**/api/quotes',async r=>{const b=r.request().postDataJSON()||{};if(b.action==='create'){pide.push(b);return r.fulfill({status:422,json:{ok:false,reason:'not-orderable'}})}return r.fulfill({json:{ok:true,enabled:false}})});
     await p.goto(`http://casa.test:${port}/`);await p.waitForFunction(()=>window.RestaurantStudioConfig?.get&&document.documentElement.dataset.class6Open==='ready',null,{timeout:45000});
     const id=await p.evaluate(R=>{const id=RestaurantStudioConfig.get('dishes')[0].id;document.documentElement.dataset.restaurantId=R;RestaurantStudioConfig.patch({'modules.order.enabled':true,'modules.order.output.mode':'online','modules.order.variants':{[id]:[{id:'m',label:'Media',price:'11 €'},{id:'e',label:'Entera',price:'19 €'}]},'modules.order.commonExtras':[{id:'pan',label:'Con pan',price:'1,50 €'}]},{immediate:true});return id},R);await p.waitForFunction(()=>window.RestaurantOrder?.state().mounted);
-    await p.evaluate(id=>{RestaurantOrder.add(id,{variant:'e',extras:['pan']});RestaurantOrder.open?.()},id);assert.equal(await p.evaluate(()=>RestaurantOrder.state().subtotal),20.5);
-    await p.waitForSelector('[data-order-checkout=online]:enabled');await p.click('[data-order-checkout=online]');await p.fill('#oc-name','Ana Ficticia');await p.fill('#oc-phone','600000000');await p.check('#oc-terms');await p.click('.oc-pay');
-    await p.getByText('ya no se puede pedir').waitFor();assert.deepEqual(pide[0].lines,[{kind:'item',id,qty:1,variant:'e',extras:['pan']}]);await p.close()});
+    await p.evaluate(id=>{RestaurantOrder.add(id,{variant:'e',extras:['pan']});RestaurantOrder.open?.()},id);assert.equal(await p.evaluate(()=>RestaurantOrder.state().subtotal),20.5);await p.fill('[data-order-name]','Ana Ficticia');await p.fill('[data-order-note]','Sin cebolla, por favor');
+    await p.waitForSelector('[data-order-checkout=online]:enabled');await p.click('[data-order-checkout=online]');await p.waitForSelector('#oc-name');assert.equal(await p.inputValue('#oc-name'),'Ana Ficticia','el nombre no se escribe dos veces');await p.fill('#oc-phone','600000000');await p.check('#oc-terms');await p.click('.oc-pay');
+    await p.getByText('ya no se puede pedir').waitFor();assert.deepEqual(pide[0].lines,[{kind:'item',id,qty:1,variant:'e',extras:['pan']}]);assert.equal(pide[0].kitchenNote,'Sin cebolla, por favor');await p.close()});
   await b2?.close();server.close();
 }
 await br.close();console.log(`PASS pago-completo-e2e (${MOTOR}) · ${n}`);process.exit(0);
