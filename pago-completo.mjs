@@ -3,7 +3,7 @@
    · No calcula ningún precio: cada cambio pide un presupuesto nuevo, y se cobra el que se ha visto.
    · Lo escrito no se guarda en el teléfono. La sesión del cliente es la de «Mi cuenta» en esta misma pestaña.
    · Colores y letra: la marca del local, medida (marca-datos.mjs). En español y en inglés. Ver docs/PAGAR-COMPLETO.md */
-import {serverLines,pagar} from './online-checkout.mjs';
+import {serverLines,pagar,notaCocina} from './online-checkout.mjs';
 import {codeOf,maxPointBlocks} from './commerce/promotions.mjs';
 import {normalize,palette,font,face,contrast} from './marca-datos.mjs';
 
@@ -15,7 +15,7 @@ const EN={'Cómo y cuándo':'How and when','Tus datos':'Your details','Pagar':'P
   '¿Eres del club? Entra antes y usa tus puntos.':'In the club? Sign in first and use your points.','Entrar en mi cuenta':'Sign in','Lo que tienes en la bolsa te espera.':'Your bag will be waiting for you.',
   '¿A nombre de quién?':'Who is it for?','Nombre':'Name','Correo':'Email','Ahí te mandamos el recibo y cómo va tu pedido.':'We send your receipt and order updates there.','Teléfono (opcional)':'Phone (optional)','Teléfono':'Phone','Por si no te encuentran.':'In case we cannot find you.',
   'Acepto que el restaurante use estos datos para preparar y entregar mi pedido.':'I agree that the restaurant uses these details to prepare and deliver my order.','Opcional: pedidme opinión por correo cuando reciba el pedido.':'Optional: ask me for my opinion by email when I get my order.','Ver el total':'See the total','Calculando…':'Working it out…',
-  'Tu pedido':'Your order','Recogida':'Pick-up','Entrega':'Delivery','Cambiar':'Change','Cambiar la hora o la entrega':'Change time or delivery','Cambiar tus datos':'Change your details','Descuento {c}':'Discount {c}','Puntos del club':'Club points','Total':'Total',
+  'Tu pedido':'Your order','Nota para cocina':'Note for the kitchen','Recogida':'Pick-up','Entrega':'Delivery','Cambiar':'Change','Cambiar la hora o la entrega':'Change time or delivery','Cambiar tus datos':'Change your details','Descuento {c}':'Discount {c}','Puntos del club':'Club points','Total':'Total',
   'Tienes {n} puntos':'You have {n} points','Cada {p} puntos son {v} menos.':'Every {p} points take {v} off.','Usar menos puntos':'Use fewer points','Usar más puntos':'Use more points','Sin usar puntos':'Not using points','{v} menos':'{v} off','Gastas {n} puntos':'Using {n} points','Te faltan {n} para tener {v} de descuento.':'{n} more and you get {v} off.','En este pedido no caben más.':'You cannot use more on this order.','Este pedido es pequeño para usar puntos.':'This order is too small to use points.','Si al final no pagas, vuelven a tu cuenta en poco más de una hora.':'If you do not pay in the end, they return to your account in a little over an hour.',
   '¿Tienes un cupón?':'Do you have a coupon?','Aplicar':'Apply','Quitar':'Remove','Escribe el código.':'Enter the code.',
   'Pagar {v}':'Pay {v}','Abriendo el pago…':'Opening the payment…','El pago se hace en la página segura de Stripe, en la cuenta del restaurante.':'You pay on Stripe’s secure page, to the restaurant’s account.','1 plato':'1 item','{n} platos':'{n} items',
@@ -40,14 +40,15 @@ async function idioma(){
 function hoja(){const href=new URL('./pago-completo.css',document.baseURI).href;if([...document.styleSheets].some(s=>s.href===href))return Promise.resolve();
   return new Promise(ok=>{const l=h('link',{rel:'stylesheet',href});l.onload=l.onerror=ok;document.head.append(l)})}
 
-export async function openCheckout({restaurantId,lines,locationId,codes=[],couponsEnabled=true,fetchImpl=fetch,assign=u=>location.assign(u),onClose=()=>{},brand=window.RestaurantStudioConfig?.get?.('brand')}={}){
+export async function openCheckout({restaurantId,lines,locationId,codes=[],nota='',nombre='',couponsEnabled=true,fetchImpl=fetch,assign=u=>location.assign(u),onClose=()=>{},brand=window.RestaurantStudioConfig?.get?.('brand')}={}){
   document.querySelector('dialog.pc')?.remove();
   const [I]=await Promise.all([idioma(),hoja()]),T=I.t,vuelve=document.activeElement;
   const token=()=>{try{return sessionStorage.getItem('rs-customer-session')}catch{return null}};
   const post=async(path,body,headers={})=>{try{const k=token(),r=await fetchImpl(path,{method:'POST',headers:{'Content-Type':'application/json',...(k?{Authorization:'Bearer '+k}:{}),...headers},body:JSON.stringify({restaurantId,...body})});
     return {...await r.json().catch(()=>({})),status:r.status}}catch{return {status:0}}};
   const leng=()=>I.lang()==='en'?'en-GB':'es-ES',money=(m,c='EUR')=>new Intl.NumberFormat(leng(),{style:'currency',currency:c,minimumFractionDigits:m%100?2:0}).format(m/100);
-  const S={paso:1,modo:'pickup',sede:null,hora:null,dia:'',mas:false,dir:{street:'',floor:'',postcode:'',notes:''},yo:{name:'',email:'',phone:''},ok:false,opinion:false,cupon:'',puntos:0,ops:null,q:null,aviso:''};
+  const S={paso:1,modo:'pickup',sede:null,hora:null,dia:'',mas:false,dir:{street:'',floor:'',postcode:'',notes:''},yo:{name:nombre,email:'',phone:''},ok:false,opinion:false,cupon:'',puntos:0,ops:null,q:null,aviso:''};
+  const cocina=notaCocina(lines,nota);
   {const c=[...new Set(codes.map(codeOf).filter(Boolean))];if(c.length===1)S.cupon=c[0]}
 
   /* la marca del local, con sus colores medidos. Un papel oscuro se respeta: de noche, letra clara */
@@ -159,7 +160,7 @@ export async function openCheckout({restaurantId,lines,locationId,codes=[],coupo
   /* cada cambio, un presupuesto nuevo del servidor. Solo cuenta la última respuesta */
   let vez=0;
   async function presupuesto(){
-    const n=++vez,r=await post('/api/quotes',{action:'create',locationId:S.sede,mode:S.modo,...(S.hora?{slot:S.hora}:{}),...(S.cupon?{coupon:S.cupon}:{}),...(S.puntos?{points:S.puntos}:{}),lines:serverLines(lines),contact:contacto(),
+    const n=++vez,r=await post('/api/quotes',{action:'create',locationId:S.sede,mode:S.modo,...(S.hora?{slot:S.hora}:{}),...(S.cupon?{coupon:S.cupon}:{}),...(S.puntos?{points:S.puntos}:{}),lines:serverLines(lines),...(cocina?{kitchenNote:cocina}:{}),contact:contacto(),
       ...(S.modo==='delivery'?{address:Object.fromEntries(Object.entries(S.dir).map(([k,v])=>[k,v.trim()]).filter(([,v])=>v))}:{})});
     if(n!==vez)return {ok:false,vieja:true};
     if(r.ok&&r.quote){S.q=r.quote;return r}return {...r,ok:false};
@@ -196,7 +197,8 @@ export async function openCheckout({restaurantId,lines,locationId,codes=[],coupo
     put(rollo,form(paga,titulo('Tu pedido'),S.aviso?h('p',{class:'pc-aviso',role:'alert'},S.aviso):null,
       h('div',{class:'pc-datos'},
         h('div',{},h('div',{},h('span',{class:'pc-nota'},T(dl?'Entrega':'Recogida')),h('b',{'data-pc':'hora'},cuando(q.slot)),h('span',{},dl?[q.address?.street,q.address?.floor,q.address?.postcode].filter(Boolean).join(', '):s?.address||s?.name||'')),h('button',{type:'button','data-pc':'cambia-1','aria-label':T('Cambiar la hora o la entrega'),onclick:()=>va(1)},T('Cambiar'))),
-        h('div',{},h('div',{},h('b',{},q.contact?.name),h('span',{},[q.contact?.email,q.contact?.phone].filter(Boolean).join(' · '))),h('button',{type:'button','aria-label':T('Cambiar tus datos'),onclick:()=>va(2)},T('Cambiar')))),
+        h('div',{},h('div',{},h('b',{},q.contact?.name),h('span',{},[q.contact?.email,q.contact?.phone].filter(Boolean).join(' · '))),h('button',{type:'button','aria-label':T('Cambiar tus datos'),onclick:()=>va(2)},T('Cambiar'))),
+        cocina?h('div',{},h('div',{},h('div',{class:'pc-nota'},T('Nota para cocina')),h('div',{'data-pc':'nota'},cocina))):null),
       club(b),ab,
       h('div',{},h('ul',{class:'pc-l'},(q.lines||[]).map(l=>fila(l.qty+' × '+l.name,eur(l.totalMinor??l.unitMinor*l.qty))),
         b.deliveryMinor?fila(T('Entrega'),eur(b.deliveryMinor)):null,b.discountMinor?fila(T('Descuento {c}',{c:b.applied?.[0]?.code||''}),menos(b.discountMinor),'menos'):null,b.pointsMinor?fila(T('Puntos del club'),menos(b.pointsMinor),'menos'):null),
