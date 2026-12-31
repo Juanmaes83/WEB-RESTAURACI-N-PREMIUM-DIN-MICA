@@ -1,5 +1,5 @@
 /* C9 · Pedir desde la mesa, de principio a fin: las páginas de verdad, las rutas de verdad y la base en memoria. Solo el banco es de mentira.
-   node --import ./tests/support/local-resources.mjs tests/mesa-pedir-e2e.mjs [flujo] [estados] [aspecto] [studio] · MOTOR=webkit · FOTOS=<carpeta> */
+   node --import ./tests/support/local-resources.mjs tests/mesa-pedir-e2e.mjs [flujo] [elegir] [estados] [aspecto] [studio] · MOTOR=webkit · FOTOS=<carpeta> */
 import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {mkdir,readFile} from 'node:fs/promises';import {extname} from 'node:path';
 const pw=createRequire(import.meta.url)('playwright'),MOTOR=process.env.MOTOR||'chromium',FOTOS=process.env.FOTOS||'',want=process.argv.slice(2),parte=k=>!want.length||want.includes(k);if(FOTOS)await mkdir(FOTOS,{recursive:true});
 import {abreBase,R,MESA,QUITADA,HOST} from './support/mesa-base.mjs';
@@ -16,7 +16,7 @@ async function abre(ruta,{w=390,h=844,antes,...o}={}){
   await antes?.(p);await p.goto(HOST+ruta);return p;
 }
 const fin=async p=>{assert.deepEqual(p.mal,[]);await p.context().close()},txt=async p=>{const s=await p.locator('#app').innerText();assert.doesNotMatch(s,/\b(null|undefined|NaN)\b|\[object/,'texto roto en pantalla');return s},PEDIR=`/mesa-pedir.html?r=${R}&c=${MESA}`,lista=p=>p.waitForSelector('html[data-pedir=listo]'),ver=async p=>{await p.click('.mp-barra a');await p.waitForSelector('main.pedido')},mas=(p,id)=>p.click(`[data-mas=${id}]`);
-const foto=async(p,k,full=true)=>{if(!FOTOS)return;if(full)await p.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{})}});await p.screenshot({path:`${FOTOS}/${k}.png`,fullPage:full})};
+const foto=async(p,k,full=true)=>{if(!FOTOS)return;await p.waitForTimeout(350);if(full)await p.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{})}});await p.screenshot({path:`${FOTOS}/${k}.png`,fullPage:full})};
 const cocina=async()=>(await B.cocina({action:'list',locationId:'centro'},'dueno')).rows;
 
 if(parte('flujo')){
@@ -41,6 +41,27 @@ if(parte('flujo')){
     const p=await abre(PEDIR);await lista(p);await mas(p,'tarta');await ver(p);await p.fill('#mp-nombre','Luis');await p.click('.mp-pagar');await p.waitForURL('**/pago-ficticio*');await p.goto(HOST+PEDIR);await lista(p);
     assert.match(await txt(p),/aún no está pagado/);assert.match(await p.locator('.mp-barra').innerText(),/\(1\)/);await fin(p)});
 }
+const TAM={tamanos:[{id:'m',label:'Media ración',price:'11 €'},{id:'e',label:'Ración entera',price:'19 €'}]};
+if(parte('elegir')){
+  const EX=[{id:'pan',label:'Pan de cristal con tomate y aceite de oliva',price:'2,50 €'},{id:'ali',label:'Alioli',price:'0 €'}];
+  await ok('C46 · tamaño y extras de principio a fin: nada marcado, se elige, se paga lo elegido y cocina lo lee',async()=>{await B.publica({order:{variants:TAM,commonExtras:EX}});
+    const p=await abre(PEDIR,{deviceScaleFactor:2});await lista(p);await p.click('[data-elige=tamanos]');const d=p.locator('dialog.mp-hoja');await d.waitFor();await foto(p,'c46-hoja',false);
+    assert.equal(await d.locator('input:checked').count(),0);await d.locator('.mp-pagar').click();assert.match(await d.innerText(),/Elige un tamaño\./);assert.equal(await p.evaluate(()=>document.activeElement.name),'v');
+    await d.getByText('Ración entera').click();await d.getByText('Pan de cristal').click();assert.match(await d.locator('.mp-pagar').innerText(),/21,50/);await foto(p,'c46-hoja-elegida',false);await d.locator('.mp-pagar').click();await d.waitFor({state:'detached'});
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.elige),'tamanos','el foco vuelve a su botón');assert.match(await p.locator('.mp-barra').innerText(),/\(1\)\s*21,50/);
+    await p.click('[data-elige=tamanos]');await d.getByText('Media ración').click();await d.locator('.mp-pagar').click();await d.waitFor({state:'detached'});assert.equal(await p.locator('.mp-suyo').count(),2);await mas(p,'arroz');await foto(p,'c46-carta');
+    await ver(p);assert.match(await p.locator('[data-total]').innerText(),/50,50/);assert.match(await txt(p),/Ración entera · Pan de cristal/);await foto(p,'c46-pedido');await p.fill('#mp-nombre','Ana');await p.click('.mp-pagar');await p.waitForURL('**/pago-ficticio*');
+    assert.equal(B.sesiones.at(-1).p.line_items[0].price_data.unit_amount,5050);await B.cobra();await p.goto(B.sesiones.at(-1).p.success_url);await p.getByText(/Pulpo \(Ración entera, Pan de cristal/).waitFor();await foto(p,'c46-seguimiento');
+    assert.match(JSON.stringify((await cocina()).at(-1).prep),/Media ración/);await fin(p)});
+  await ok('C46 · teclado, 320 px, inglés y Escape: no se pide nada sin querer',async()=>{
+    const p=await abre(PEDIR+'&l=en',{w:320,h:568});await lista(p);await p.focus('[data-elige=tamanos]');await p.keyboard.press('Enter');const d=p.locator('dialog.mp-hoja');await d.waitFor();assert.match(await d.innerText(),/Size[\s\S]*Extras, if you like/);
+    const m=await d.evaluate(e=>({ancho:e.scrollWidth-e.clientWidth,chico:[...e.querySelectorAll('button,label')].filter(b=>b.getBoundingClientRect().height<44).length,letra:Math.min(...[...e.querySelectorAll('*')].filter(x=>x.textContent.trim()).map(x=>parseFloat(getComputedStyle(x).fontSize)))}));assert.deepEqual([m.ancho,m.chico,m.letra>=14],[0,0,true]);await foto(p,'c46-hoja-320',false);
+    await p.focus('dialog [name=v]');await p.keyboard.press('Space');await p.keyboard.press('Escape');await d.waitFor({state:'detached'});assert.equal(await p.locator('.mp-barra').count(),0);
+    await p.click('[data-elige=arroz]');await d.locator('.mp-pagar').click();await d.waitFor({state:'detached'});assert.match(await p.locator('.mp-barra').innerText(),/18\.00/);await fin(p)});
+  await ok('C46 · el tamaño elegido desaparece de la carta antes de pagar: se quita y se dice',async()=>{
+    const p=await abre(PEDIR);await lista(p);await p.click('[data-elige=tamanos]');await p.getByText('Ración entera').click();await p.click('dialog .mp-pagar');await mas(p,'tarta');await ver(p);await p.fill('#mp-nombre','Ana');const antes=B.sesiones.length;
+    await B.publica({order:{variants:{tamanos:[TAM.tamanos[0]]}}});await p.click('.mp-pagar');await p.getByText('ya no se puede pedir').waitFor();assert.match(await p.locator('[data-total]').innerText(),/6,00/);assert.equal(B.sesiones.length,antes);await B.publica();await fin(p)});
+}
 if(parte('estados')){
   await ok('un precio que cambia mientras elige: se enseña el nuevo total y no se cobra hasta que vuelve a pulsar',async()=>{
     const p=await abre(PEDIR);await lista(p);await mas(p,'croquetas');await ver(p);await p.fill('#mp-nombre','Ana');const antes=B.sesiones.length;await B.publica({dishes:{croquetas:{price:'11 €'}}});
@@ -49,9 +70,8 @@ if(parte('estados')){
   await ok('un plato que se acaba mientras elige: se quita, se dice y no se cobra',async()=>{
     const p=await abre(PEDIR);await lista(p);await mas(p,'croquetas');await mas(p,'tarta');await ver(p);await p.fill('#mp-nombre','Ana');const antes=B.sesiones.length;await B.publica({order:{unavailable:['fuera','tarta']}});
     await p.click('.mp-pagar');await p.getByText('ya no se puede pedir').waitFor();assert.match(await p.locator('[data-total]').innerText(),/9,50/);assert.equal(B.sesiones.length,antes);await B.publica();await fin(p)});
-  await ok('agotado y «se elige con el camarero» no tienen botón',async()=>{
-    await B.publica({order:{variants:{tamanos:[{id:'m',label:'Media',price:'11 €'},{id:'e',label:'Entera',price:'19 €'}]}}});const p=await abre(PEDIR);await lista(p);
-    assert.equal(await p.locator('[data-mas=fuera],[data-mas=tamanos]').count(),0);assert.match(await txt(p),/Agotado/);assert.match(await txt(p),/Desde 11,00[\s\S]*Pídelo al camarero/);await B.publica();await fin(p)});
+  await ok('agotado no tiene botón, y lo que se elige tiene el suyo',async()=>{
+    await B.publica({order:{variants:TAM}});const p=await abre(PEDIR);await lista(p);assert.equal(await p.locator('[data-mas=fuera],[data-mas=tamanos]').count(),0);assert.match(await txt(p),/Agotado/);assert.match(await txt(p),/Desde 11,00/);assert.equal(await p.locator('[data-elige=tamanos]').count(),1);await B.publica();await fin(p)});
   await ok('local cerrado: se mira la carta, sin botones',async()=>{const h=x=>new Date(Date.now()+x*3600e3).toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'});
     await B.publica({hours:Object.fromEntries(['mon','tue','wed','thu','fri','sat','sun'].map(d=>[d,[[h(5),h(6)]]]))});const p=await abre(PEDIR);await lista(p);assert.match(await txt(p),/cerrado ahora/);assert.equal(await p.locator('[data-mas]').count(),0);await B.publica();await fin(p)});
   await ok('el local no puede cobrar así: en la mesa no sale el botón, y la página lo explica',async()=>{await B.cuenta(false);

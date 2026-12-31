@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {abreBase,R,R2,MESA,QUITADA,AJENA} from './support/mesa-base.mjs';
 import {requestBody,horaDeMesa,esDeMesa} from '../commerce/quote.mjs';
-import {limpia,suma} from '../mesa-pedir.mjs';
+import {limpia,suma,clave,linea} from '../mesa-pedir.mjs';
 import {moduleOn} from '../server/encendido.mjs';
 let n=0;const ok=async(x,f)=>{await f();n++;console.log('PASS',x)};
 const B=await abreBase(),{q,llama,db}=B;
@@ -29,8 +29,24 @@ await ok('la carta de la mesa: precios en céntimos, agotado, el que se elige co
   const d=await q('mesa-carta',{code:MESA});assert.equal(d.status,200);assert.equal(d.listo,true);assert.equal(d.label,'Mesa 4');assert.equal(d.abierto,true);
   const de=id=>d.items.find(i=>i.id===id);assert.equal(de('arroz').priceMinor,1800);assert.equal(de('croquetas').priceMinor,950);assert.equal(de('fuera').estado,'agotado');assert.equal(de('arroz').en.name,'Seafood rice');assert.equal(de('arroz').foto,'assets/process-story/marea/arroz-a-banda.webp');
   assert.deepEqual(d.secciones.map(s=>s.label),['Arroces','Para compartir','Beber','Postres']);
-  const p=de('tamanos');assert.equal(p.estado,'elegir');assert.equal(p.priceMinor,1100);assert.equal((await pide([{kind:'item',id:'tamanos',qty:1}])).status,422,'el servidor tampoco lo acepta');
+  const p=de('tamanos');assert.equal(p.estado,'elegir');assert.equal(p.priceMinor,1100);assert.equal((await pide([{kind:'item',id:'tamanos',qty:1}])).status,422,'sin decir el tamaño, el servidor no lo acepta: no se cobra el más barato');assert.deepEqual(p.variants,[{id:'m',label:'Media',priceMinor:1100},{id:'e',label:'Entera',priceMinor:1900}]);assert.equal('variants' in de('arroz'),false);
   const solo=await q('mesa-carta',{code:MESA,solo:true});assert.deepEqual(Object.keys(solo).sort(),['label','listo','ok','status']);
+});
+await ok('C46 · tamaño y extras: se cobra lo elegido, a precio publicado, y cocina y el cliente lo leen',async()=>{
+  const order={variants:{tamanos:[{id:'m',label:'Media',price:'11 €'},{id:'e',label:'Entera',price:'19 €'}]},commonExtras:[{id:'pan',label:'Con pan',price:'1,50 €'},{id:'salsa',label:'Más salsa',price:'0,50 €'}],unavailable:['fuera','salsa']};await B.publica({order});
+  const it=x=>({kind:'item',id:'tamanos',qty:1,...x}),d=await q('mesa-carta',{code:MESA}),a=d.items.find(i=>i.id==='arroz');assert.equal(a.estado,'si');assert.deepEqual(a.extras.map(x=>x.id),['pan'],'el extra agotado no se ofrece');
+  for(const x of [{},{variant:'x'},{variant:'e',extras:['salsa']},{variant:'e',extras:['nada']},{extras:['pan']}])assert.equal((await pide([it(x)])).reason,'not-orderable',JSON.stringify(x));
+  const c=await pide([it({variant:'e',extras:['pan','pan'],qty:2,unitMinor:1}),it({variant:'m'}),{kind:'item',id:'arroz',qty:1}]);assert.equal(c.status,201,JSON.stringify(c));
+  assert.deepEqual(c.quote.lines.map(l=>[l.name,l.qty,l.unitMinor]),[['Pulpo (Entera, Con pan)',2,2050],['Pulpo (Media)',1,1100],['Arroz del señoret',1,1800]]);assert.equal(c.quote.breakdown.totalMinor,7000);assert.equal(c.quote.lines[0].dish,'Pulpo');
+  await paga([it({variant:'e',extras:['pan']})]);await B.cobra();const f=(await B.cocina({action:'list',locationId:'centro'})).rows.at(-1);assert.match(JSON.stringify(f.prep),/Pulpo \(Entera, Con pan\)/);
+  const [r]=(await db.query(`select ref from public.orders order by created_at desc limit 1`)).rows,v=await B.rpc('tracking_view',{p_ref:r.ref});assert.equal(v.lines[0].name,'Pulpo (Entera, Con pan)');
+  /* mientras paga cambia el precio del tamaño: se avisa, no se cobra el viejo */
+  const z=await pide([it({variant:'e'})]);await B.publica({order:{...order,variants:{tamanos:[{id:'e',label:'Entera',price:'21 €'}]}}});const k=await q('confirm',{quoteId:z.quote.id,accept:z.quote.digest});assert.equal(k.reason,'changed');assert.deepEqual(k.diff.lines,[{id:'tamanos',fromMinor:1900,toMinor:2100}]);
+  await db.query(`delete from public.kitchen_orders`);await B.publica();
+});
+await ok('C46 · la bolsa: cada elección es su línea, y la que ya no existe sale',async()=>{
+  const I=[{id:'p|x',estado:'elegir',priceMinor:1100,variants:[{id:'m',label:'Media',priceMinor:1100},{id:'e',label:'Entera',priceMinor:1900}],extras:[{id:'pan',label:'Pan',priceMinor:150}]}],k=clave('p|x','e',['pan']);
+  assert.equal(linea(k,I).elegido,'Entera · Pan');assert.deepEqual(suma({[k]:2,[clave('p|x','m')]:1},I),{n:3,total:5200});assert.deepEqual(limpia({[k]:1,'p|x':1,[clave('p|x','z')]:1,'%|':1},I),{[k]:1});assert.equal(clave('a'),'a');
 });
 await ok('una mesa retirada, de otro local o inventada no puede pedir',async()=>{
   for(const c of [QUITADA,AJENA,'ffffffffffffffff','x',''])assert.equal((await q('mesa-carta',{code:c})).status,404);

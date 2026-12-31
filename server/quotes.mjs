@@ -18,6 +18,13 @@ const projectModel=require('../project-model.js');
 const orderModel=require('../class32-order-model.js');
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
 
+/* C46 · los tamaños y extras que se pueden elegir de cada plato, con su precio en céntimos y sin los agotados. Es la única lista: la usan el cobro y la carta de la mesa */
+export function opcionesDe(config){
+  const o=orderModel.normalize(config?.modules?.order),fuera=new Set(o.unavailable),n=l=>(l||[]).map(x=>({id:x.id,label:x.label,priceMinor:Math.round(x.price*100)})),out=new Map();
+  for(const [id,d] of orderModel.catalog(config?.dishes||[],o)){const v=d.variants?.length?n(d.variants):null,vistos=new Set(),x=n(d.extras).filter(e=>!fuera.has(e.id)&&!vistos.has(e.id)&&vistos.add(e.id));if(v||x.length)out.set(id,{...(v?{variants:v}:{}),...(x.length?{extras:x}:{})})}
+  return out;
+}
+
 /* configuración publicada → lo que el cálculo necesita. Todas las sedes venden la misma carta publicada.
    configurator (M13): solo si el interruptor CONFIGURADOR_TEST lo enciende; si no, un plato montado no tiene precio. */
 export function pricingFromSnapshot(snapshot,{version=0,now=Date.now(),configurator=false}={}){
@@ -29,7 +36,7 @@ export function pricingFromSnapshot(snapshot,{version=0,now=Date.now(),configura
   const taxPercent=Math.max(0,Number(checkout.taxPercent)||0);
   const combo=mods.composer?.combo||{};
   const configs=new Map(configurator?templatesFrom(config).map(t=>[t.id,t]):[]);
-  const catalogs=new Map();
+  const catalogs=new Map(),opciones=opcionesDe(config);
   for(const site of sites){
     const cat=buildCatalog({locationId:site.id,revision:version,currency:site.currency,dishes:config.dishes||[],pizzas:[],
       drinks:orderModel.drinks(mods.cellar),order:mods.order,admin:sf.catalog||null,lang:'es'},orderModel);
@@ -37,7 +44,7 @@ export function pricingFromSnapshot(snapshot,{version=0,now=Date.now(),configura
     const offers=new Map((combo.enabled===false?[]:(combo.offers||[])).map(normalizeOffer).filter(Boolean)
       .map(o=>[o.id,{priceMinor:o.baseMinor,orderable:offerActive(o,day),name:o.name}]));
     catalogs.set(site.id,{revision:version,currency:site.currency,offers,configs,
-      items:new Map(cat.items.map(i=>[i.id,{priceMinor:i.priceMinor,orderable:i.orderable&&i.status==='available',name:i.name,...(i.hasOptions?{elegir:true}:{})}]))});
+      items:new Map(cat.items.map(i=>[i.id,{priceMinor:i.priceMinor,orderable:i.orderable&&i.status==='available',name:i.name,...opciones.get(i.id)}]))});
   }
   return {catalogs,sites,promos,taxPercent};
 }
