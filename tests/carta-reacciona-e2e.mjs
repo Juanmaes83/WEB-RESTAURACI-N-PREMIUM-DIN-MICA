@@ -49,11 +49,12 @@ if(part('web')){
     await ficha(p,a);assert.equal(await p.locator('.rea').count(),0);await p.evaluate(()=>{window.__orbita=document.querySelector('#orbit-stage .orbit-dish')});await llega(p,[a]);
     const r=p.locator('[data-order-block] .rea');await r.waitFor();assert.equal(await r.getAttribute('data-por'),d);const x=await r.innerText();assert.match(x,/Se ha acabado por hoy/);assert.match(x,/27,00\s€/);assert.equal(await p.locator('[data-order-block] .ord-reason').isVisible(),false,'no se dice dos veces');const al=await p.evaluate(d=>{const x=RestaurantStudioConfig.get('dishes').find(q=>q.id===d);return RestaurantStudioConfig.get('i18n')?.es?.dishes?.[d]?.allergens||x.allergens},d);assert.ok(al&&x.includes('Alérgenos: '+al),x);
     assert.equal(await p.locator('[data-order-block] [data-order-add]').count(),0);assert.equal(await p.evaluate(()=>window.__orbita.isConnected),true,'la portada no se vuelve a pintar');await p.locator('.rea').scrollIntoViewIfNeeded();await foto(p,'ficha')});
-  await ok('web · «Añadir» mete el de recambio en el pedido, y nada más',async()=>{await p.locator('.rea [data-rea=anadir]').click();await p.locator('.rea-di',{hasText:'Añadido a tu pedido.'}).waitFor();assert.deepEqual(await p.evaluate(()=>RestaurantOrder.state().lines.map(l=>[l.dishId,l.qty])),[[d,1]])});
-  await ok('web · si el pedido se repinta mientras se pulsa «Añadir», el toque no se pierde ni se borra el aviso',async()=>{
-    await p.evaluate(()=>RestaurantOrder.clear());const b=p.locator('.rea [data-rea=anadir]');
+  await ok('web · «Añadir» mete el de recambio en el pedido, y nada más',async()=>{
     /* la foto del plato vuela 0,8 s al abrir la ficha y al aterrizar empuja el texto (fallo aparte, apuntado en el documento único): aquí se mide el repintado, con la foto ya quieta */
     await p.waitForFunction(()=>{const f=document.querySelector('#detail-visual .orbit-dish');return f&&getComputedStyle(f).position!=='absolute'&&!window.gsap?.isTweening(f)},null,{timeout:15000});
+    await p.locator('.rea [data-rea=anadir]').click();await p.locator('.rea-di',{hasText:'Añadido a tu pedido.'}).waitFor();assert.deepEqual(await p.evaluate(()=>RestaurantOrder.state().lines.map(l=>[l.dishId,l.qty])),[[d,1]])});
+  await ok('web · si el pedido se repinta mientras se pulsa «Añadir», el toque no se pierde ni se borra el aviso',async()=>{
+    await p.evaluate(()=>RestaurantOrder.clear());const b=p.locator('.rea [data-rea=anadir]');
     await b.hover();await p.mouse.down();
     await p.evaluate(()=>{RestaurantOrder.refresh();return new Promise(r=>setTimeout(r,120))});await p.mouse.up();
     await p.waitForFunction(()=>RestaurantOrder.state().lines.length===1,null,{timeout:5000});await p.evaluate(()=>{RestaurantOrder.refresh();return new Promise(r=>setTimeout(r,120))});assert.equal(await p.locator('.rea-di').innerText(),'Añadido a tu pedido.');
