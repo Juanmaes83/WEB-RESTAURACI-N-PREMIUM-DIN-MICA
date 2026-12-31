@@ -288,7 +288,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | **P5** | Cualquier cambio en la web pública | Lo ve un cliente |
 | **P6** | Programar la ronda del TPV en Vercel | Manda correos y puede tener coste |
 | **P7** | Bajar el gasto de comprobaciones y borrar las 315 ramas ya fusionadas (`DEUDA-26-12.md`) | Cambia las comprobaciones de todas las PR, y borra ramas |
-| **P8** | **La ficha del plato da un salto en el móvil.** Al abrir un plato, la foto vuela 0,8 s sin reservar su hueco. Al aterrizar empuja el texto unos 270 px, y un toque hecho en ese momento cae en otro sitio. Es de antes, no de Acciones. Arreglo: reservar el hueco desde el principio (`class6-product.js` y `app-v4.js`) | Cambia la web pública |
+| ~~**P8**~~ | **Hecho** (31/12), con el sí de Juan. La ficha del plato ya no da un salto: mientras la foto vuela se guarda su hueco, al abrir y al cerrar (`class6-product.js` y `app-v4.js`). En un móvil de 390 px el texto se movía 266 px; ahora, 0. Prueba: `tests/ficha-sin-salto-e2e.mjs` | Cambia la web pública |
 | **C14** | Quitar los textos de muestra que quedan en el código | Cambia la web pública |
 | **C20** | `opinion.html` y `espera.html` se salen 26 px a 320 | Páginas ya publicadas |
 | **C21** | Un enlace a un local que no existe enseña LÚMINA | Cambia la web pública |
