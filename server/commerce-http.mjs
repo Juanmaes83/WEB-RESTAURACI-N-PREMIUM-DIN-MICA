@@ -387,7 +387,7 @@ export async function orders(req,res){
   /* FS13: {restaurantId, action:'track', ref, token} — seguimiento del cliente; no necesita Stripe */
   if(p.body.action==='track'){
     const secret=env('TRACKING_SECRET');if(!secret)return send(res,{status:503,ok:false,reason:'seguimiento no configurado'});
-    try{const r=await trackingService({rpc:p.rpc,secret}).view(String(p.body.ref||''),String(p.body.token||''),{restaurantId:p.body.restaurantId});
+    try{const r=await trackingService({rpc:p.rpc,secret,puestos:moduleOn('BARRA_COCINA_TEST',p.body.restaurantId)}).view(String(p.body.ref||''),String(p.body.token||''),{restaurantId:p.body.restaurantId});
       if(!r.ok)return send(res,r);
       /* Web Push: con el mismo enlace válido, el cliente puede activar avisos en su móvil */
       if(p.body.subscribe){
@@ -454,6 +454,7 @@ export async function connectRoute(req,res){
 
 /* POST /api/kitchen  {restaurantId, action:'list'|'transition'|'since', ...} · personal con sesión de Supabase (FS08+FS12) */
 import {kitchenService} from './kitchen.mjs';
+import {reparto} from '../commerce/puestos.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
 import {signAttention} from './atencion-link.mjs';
 import {pizarraService} from './pizarra.mjs';
@@ -537,13 +538,15 @@ export async function kitchen(req,res){
     }
     const ctx=await p.rpc('quotes_context',{p_restaurant:p.body.restaurantId});
     const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
-    const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});
+    const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites,
+      puestos:ctx?.publication&&moduleOn('BARRA_COCINA_TEST',p.body.restaurantId)?reparto(ctx.publication.snapshot):null});   /* C39 */
     const b=p.body;
-    if(b.action==='transition'){
-      const r=await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')});
+    if(b.action==='transition'||b.action==='part'){
+      const r=b.action==='part'?await k.part(user,String(b.orderId||''),{station:String(b.station||''),from:String(b.from||''),to:String(b.to||'')})
+        :await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')});
       /* recogido o entregado → petición de opinión, solo si el cliente la aceptó */
       if(r.ok&&['picked_up','delivered'].includes(r.order?.status))await notify(p.rpc).review(r.order.ref).catch(()=>null);
-      if(r.ok)await pushStatus({rpc:p.rpc,push:push(),ref:r.order.ref,status:r.order.status,mesa:!!r.order.mesa,
+      if(r.ok&&(b.action!=='part'||r.order.status==='ready'))await pushStatus({rpc:p.rpc,push:push(),ref:r.order.ref,status:r.order.status,mesa:!!r.order.mesa,
         url:`/seguimiento.html?r=${encodeURIComponent(b.restaurantId)}&pedido=${encodeURIComponent(r.order.ref)}`}).catch(()=>null);
       return send(res,r);
     }

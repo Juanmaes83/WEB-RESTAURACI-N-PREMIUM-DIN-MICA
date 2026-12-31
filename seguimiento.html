@@ -24,6 +24,8 @@
     ol.steps li.done{color:var(--fg)}
     ol.steps li.done::before{background:var(--ok);border-color:var(--ok)}
     ol.steps li.now{font-weight:700}
+    .partes{display:grid;gap:.6rem;margin:0 0 1.2rem}.parte{padding:.8rem 1rem;border:1px solid var(--line);border-left:4px solid var(--mute);border-radius:12px}.parte[data-p=preparing]{border-left-color:var(--warn)}.parte[data-p=ready]{border-left-color:var(--ok)}
+    .parte-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem}.parte[data-p=preparing] .parte-t span{color:var(--warn)}.parte[data-p=ready] .parte-t span{color:var(--ok);font-weight:600}.parte p{margin:.2rem 0 0;color:var(--mute);overflow-wrap:anywhere}
     .card{border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0}
     .card ul{list-style:none;margin:0;padding:0}
     .card li{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}
