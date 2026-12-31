@@ -46,7 +46,7 @@ export function viste(papel){
   const p=PAPELES[papel];if(!p)return;
   document.documentElement.dataset.papel=papel;
   const lista=p.ve||p.no,uno=k=>`[data-panel="${CSS.escape(k)}"]`,filtro=p.ve?`:not(${lista.map(uno).join(',')})`:`:is(${lista.map(uno).join(',')})`;
-  estilo(`#studio :is(.studio-nav button[data-panel],.studio-panel:not([data-negocio]))${filtro},#studio [data-cloud-publish],#studio [data-cloud-publish]~a[href*=restaurantPublication][hidden]{display:none!important}
+  estilo(`#studio :is(.studio-nav button[data-panel],.studio-panel:not([data-negocio]))${filtro},#studio :is([data-cloud-publish],.sto-publica),#studio [data-cloud-publish]~a[href*=restaurantPublication][hidden]{display:none!important}
   #studio :is(${['rs-connect-title','rs-pos-title','rs-bill-title','te-t','tp-t'].map(x=>`[aria-labelledby="${x}"]`).join(',')}){display:none!important}
   #studio .sp-papel{display:block;margin:8px 0 0;max-width:46ch;font:15px/1.4 system-ui;letter-spacing:0;text-transform:none;color:inherit}#studio .sp-papel b{display:inline;font:600 15px/1.4 system-ui;letter-spacing:0;text-transform:none}`);
   const pon=()=>{const c=document.querySelector('#studio .studio-titleline');if(!c)return;let n=c.querySelector('.sp-papel');if(!n){n=el('span','sp-papel');c.append(n)}n.replaceChildren(el('b','',t(p.nombre)),document.createTextNode(' · '+t(p.frase)))};
@@ -57,7 +57,11 @@ export function viste(papel){
     if(++n>120)return clearInterval(llega);
     if(!listo&&n<40)return;
     const b=[...document.querySelectorAll('#studio .studio-nav button[data-panel]')].find(x=>getComputedStyle(x).display!=='none');if(!b)return;
-    clearInterval(llega);if(listo&&O?.va)O.va(p.entra);else b.click();
+    clearInterval(llega);
+    /* las zonas del menú en las que no le queda nada */
+    const D=window.RestaurantStudioOrdenDatos,vacias=(D?.ZONAS||[]).map(z=>z[0]).filter(z=>!D.SECCIONES.some(x=>x.zona===z&&!x.en&&deja(papel,x.panel)));
+    if(vacias.length)estilo(vacias.map(z=>`#studio .sto-zonas [data-zona=${z}]`).join(',')+(['efectos','ajustes'].every(z=>vacias.includes(z))?',#studio .sto-zonas [data-zona=mas]':'')+'{display:none!important}');
+    if(listo&&O?.va)O.va(p.entra);else b.click();
   },250);
 }
 
@@ -67,7 +71,7 @@ export function cuadro(panel){
   estilo(`#studio .sp-cuadro{padding:1rem;font:16px/1.45 system-ui;color:#17140f}#studio .sp-cuadro h4{font:600 19px/1.2 system-ui;margin:0 0 6px}#studio .sp-cuadro h5{font:600 16px/1.2 system-ui;margin:20px 0 8px;letter-spacing:0;text-transform:none}#studio .sp-cuadro p{margin:0;max-width:62ch;font:16px/1.45 system-ui;color:#4c463b}
   #studio .sp-puestos{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:14px 0 0}#studio .sp-cuadro .sp-puestos button{min-height:48px;margin:0;padding:8px 10px;border:1px solid #17140f;border-radius:0;background:transparent;color:#17140f;font:600 15px/1.2 system-ui;letter-spacing:0;text-transform:none;height:auto;white-space:normal}
   #studio .sp-cuadro .sp-puestos button[aria-pressed=true]{background:#17140f;color:#fff}#studio .sp-cuadro .sp-puestos button:focus-visible{outline:3px solid #1d4f91;outline-offset:2px}
-  #studio .sp-fotos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px 12px}#studio .sp-fotos li{min-width:0;font:600 15px/1.25 system-ui;overflow-wrap:break-word}#studio .sp-fotos img,#studio .sp-fotos i{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin:0 0 6px;background:#ece5d8}`);
+  #studio .sp-fotos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px 12px}#studio .sp-fotos li{min-width:0;font:600 15px/1.25 system-ui;overflow-wrap:break-word}#studio .sp-fotos img,#studio .sp-fotos i{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0 0 6px;background:#ece5d8}`);
   const s=el('section','rs-bill sp-cuadro');s.setAttribute('aria-labelledby','qv-t');panel.append(s);let ahora='kitchen';
   const D=()=>window.RestaurantStudioOrdenDatos;
   function pinta(){

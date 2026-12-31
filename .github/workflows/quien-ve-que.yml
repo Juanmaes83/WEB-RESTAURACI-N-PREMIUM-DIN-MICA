@@ -1,0 +1,91 @@
+name: Quién ve qué
+
+# C45 (31/12/2026): el equipo en el Studio del ordenador, cada uno con lo suyo. Dormido salvo EQUIPO_STUDIO_TEST. Ver docs/QUIEN-VE-QUE.md.
+# Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'studio-papel.mjs'
+      - 'studio-restaurants.mjs'
+      - 'studio-kitchen.mjs'
+      - 'studio-orden.js'
+      - 'studio-orden-datos.js'
+      - 'accesos-studio.js'
+      - 'restaurant-cloud-preview.js'
+      - 'styles-restaurant-cloud-preview.css'
+      - 'server/encendido.mjs'
+      - 'server/kitchen.mjs'
+      - 'supabase/candidates/equipo_studio.sql'
+      - 'tests/quien-ve-que.mjs'
+      - 'tests/quien-ve-que-e2e.mjs'
+      - 'tests/support/mesa-base.mjs'
+      - '.github/workflows/quien-ve-que.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  quien-ve-que:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: base, maquina: ubuntu-24.04, motor: chromium, archivo: quien-ve-que, pruebas: ''}
+          - {parte: puestos, maquina: ubuntu-24.04, motor: chromium, archivo: quien-ve-que-e2e, pruebas: papeles edita}
+          - {parte: cuadro, maquina: ubuntu-24.04, motor: chromium, archivo: quien-ve-que-e2e, pruebas: cuadro apagado}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: quien-ve-que-e2e, pruebas: papeles edita cuadro}
+    name: quien-ve-que (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar el navegador
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Quién ve qué · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/quien-ve-que
+        run: node --import ./tests/support/local-resources.mjs tests/${{ matrix.archivo }}.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quien-ve-que-${{ matrix.parte }}
+          path: tests/screenshots/quien-ve-que/
+          retention-days: 7
+          if-no-files-found: ignore
