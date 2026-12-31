@@ -1,0 +1,93 @@
+name: Los mensajes de voz de la fiesta
+
+# B54 y B55 (31/12/2026): voz.html, dormida salvo VOZ_FIESTA_TEST. Micrófono simulado y nombres inventados.
+# Ver docs/VOZ-DE-LA-FIESTA.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'voz.html'
+      - 'voz.css'
+      - 'voz-*'
+      - 'camara-pagina.mjs'
+      - 'camara-cola.mjs'
+      - 'commerce/voz-fiesta.mjs'
+      - 'commerce/camara-fiesta.mjs'
+      - 'commerce/zip.mjs'
+      - 'server/voz-fiesta.mjs'
+      - 'server/acciones-medios.mjs'
+      - 'supabase/candidates/restaurant_party_camera.sql'
+      - 'supabase/candidates/restaurant_party_voices.sql'
+      - 'tests/voz-fiesta*.mjs'
+      - 'tests/support/**'
+      - '.github/workflows/voz-fiesta.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  voz:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: base-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: voz-fiesta, playwright: 1.55.0}
+          # Playwright 1.55 deja en pausa el hilo de audio (AudioWorklet) de su Chromium 140 y la grabadora no arranca; ese mismo Chromium, sin él, la carga (31/12/2026)
+          - {parte: paginas, maquina: ubuntu-24.04, motor: chromium, archivo: voz-fiesta-e2e, playwright: 1.63.0}
+          - {parte: paginas-motor-de-safari, maquina: macos-15, motor: webkit, archivo: voz-fiesta-e2e, playwright: 1.55.0}
+    name: voz-fiesta (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        if: matrix.archivo != 'voz-fiesta'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-${{ matrix.playwright }}-${{ matrix.motor }}
+      - name: Instalar Playwright, GSAP y Postgres en memoria (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@${{ matrix.playwright }} gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar el navegador
+        if: matrix.archivo != 'voz-fiesta'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Los mensajes de voz · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/voz-fiesta
+        run: node --import ./tests/support/local-resources.mjs tests/${{ matrix.archivo }}.mjs
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voz-fiesta-${{ matrix.parte }}
+          path: tests/screenshots/voz-fiesta/
+          retention-days: 7

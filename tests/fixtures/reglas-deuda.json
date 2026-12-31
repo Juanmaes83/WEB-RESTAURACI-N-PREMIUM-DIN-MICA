@@ -67,7 +67,8 @@
    "tu-semana.html",
    "versiones-ensayo.html",
    "video-platos.html",
-   "visita.html"
+   "visita.html",
+   "voz.html"
   ],
   "secciones": [
    "accesos",
@@ -217,6 +218,7 @@
    "TPV_PAREJAS_TEST",
    "TRADUCCIONES_TEST",
    "VIDEO_PLATOS_TEST",
+   "VOZ_FIESTA_TEST",
    "VUELTA_ATRAS_TEST",
    "WAITLIST_TEST",
    "WEEK_SUMMARY_TEST"

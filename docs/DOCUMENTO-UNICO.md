@@ -161,7 +161,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | 1 | El recorrido entero en la demo, con selector de momento | Guía de la invitación (#502) y aviso de mesa (#505), ya en `main` | La misma familia ve los tres momentos en la misma dirección, sin perder el formulario. La invitación real no cambia |
 | 2 | Web configurable desde Studio → Fiestas: bloques, «probar como», publicar y retirar | Fase 1. Tabla nueva `restaurant_event_web` y llave `WEB_EVENTO_TEST` | Publicar una boda no toca otra. Apagarla no enseña nada privado |
 | 3 | Llegada y sala | Fase 2, llegada (#505, en `main`) y `studio/fotos-sala` | Dos eventos el mismo día en el mismo local, sin mezclarse |
-| 4 | Cámara y voz a un toque, con pase de un solo uso por familia | Fase 2, `studio/camara-fiesta`, `studio/voz-fiesta`, `studio/fiesta-premium` y las tablas de voz, sin aplicar | Un pase no sirve dos veces ni en otra boda. La voz sigue privada |
+| 4 | Cámara y voz a un toque, con pase de un solo uso por familia | Fase 2, `studio/camara-fiesta`, `studio/voz-fiesta`, `studio/fiesta-premium` y las tablas de voz, ya aplicadas en Producción (31/12) | Un pase no sirve dos veces ni en otra boda. La voz sigue privada |
 | 5 | Recuerdo y venta: álbum, libro y boda de ejemplo | Fase 4, `studio/fotos-descarga` y los plazos de borrado (abogado) | Probados los días 29, 30, 31, 90 y 91 |
 | 6 | Opcionales: pareja que edita, juegos, retos, pedir a mesa y volver | Fases 1 a 5, Acciones (C30) y E4 | Una ficha y un permiso por cada una. Nada se cobra, envía o apunta solo |
 
@@ -186,7 +186,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas y en `main` (#502, 31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
 3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en `main` (#503, 31/12), ~~B44, B52 y B63~~ en `main` (#505, 31/12). De B51 falta leer la llegada con la cámara.
-4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). ~~B40~~ en `studio/fotos-sala` (31/12). Faltan los capítulos de B20, B22 a B24 y B54 a B58.
+4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). ~~B40~~ en `studio/fotos-sala` (31/12). ~~B54 y la voz de B55~~ en `studio/voz-fiesta` (31/12). Faltan los capítulos de B20, B22 a B24, el resto de B55 y B56 a B58.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
 
@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #509 (`e0525a6f`), las fotos de la fiesta en la tele de la sala (B40). 50 comprobaciones en verde. Antes de entrar se corrigió un texto que se salía del cartel del QR en móviles estrechos, y ahora se prueba con letras más anchas | 15:44 UTC, versión `e0525a6f`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
 | 31/12 | #508 (`9f2fa18c`), llevarse las fotos de la fiesta en un `.zip`, solo las aprobadas y dejando fuera las que se quieran (B21 y B59). Pantalla aprobada por Juan. 23 comprobaciones en verde | 13:30 UTC, versión `9f2fa18c`: lista, responde y sin errores en la última hora. Sin probar la descarga con el almacén real |
 | 31/12 | #507 (`ab0832db`), la ficha del plato ya no da un salto al abrirse ni al cerrarse (P8). 60 comprobaciones en verde. Firefox encontró que, con movimiento reducido, el hueco de la foto tardaba un fotograma en guardarse; corregido antes de entrar | 11:59 UTC, versión `ab0832db`: lista, responde y sin errores en la última hora |
 | 31/12 | #506 (`bd3adf99`), la cámara de la fiesta: un carrete por móvil, revelado a la vez y revisión de la casa (E5; B17, B18, B19, B39, B42 y B66). 276 comprobaciones en verde. Se enciende sola en el local de prueba | 11:57 UTC, versión `bd3adf99`: lista, responde y sin errores en la última hora. Sin probar con navegador en Producción |
@@ -591,8 +592,8 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
 | **B40** · Galería en vivo | **Hecha** (31/12, `studio/fotos-sala`): `camara.html` con `vista=sala`, para la tele. Lo aprobado entra solo y lo retirado se quita | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
 | **B42** · Desechable con revelado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin previsualización | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
-| **B54** · Teléfono vintage | Sin construir | Empezar con grabación web y límite de duración | Micrófono denegado y escucha privada |
-| **B55** · Libro multimedia | Tiene base | Aceptar texto, audio o vídeo en quiosco aislado | Limpiar sesión entre autores |
+| **B54** · Teléfono vintage | **Hecha la grabación web** (31/12, `studio/voz-fiesta`): un minuto, se escucha antes de mandar y solo lo oye quien celebra. Falta el aparato | Empezar con grabación web y límite de duración | Micrófono denegado y escucha privada |
+| **B55** · Libro multimedia | **Hecha la voz** (31/12, `studio/voz-fiesta`). Faltan el vídeo y el quiosco | Aceptar texto, audio o vídeo en quiosco aislado | Limpiar sesión entre autores |
 | **B56** · Cabina | Sin construir | Gestionar ocupación, turno y salida QR accesible | Equipo caído ofrece móvil |
 | **B57** · Cápsula | Sin construir | Sellar selección y abrir en aniversario | Reloj adelantado en cliente no abre |
 | **B58** · Tarjeta de galería | Sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
