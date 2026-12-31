@@ -36,7 +36,7 @@ node scripts/encendido-revisar.mjs "<la lista>"
 
 Vercel no aplica una variable nueva a lo que ya está publicado: hay que volver a desplegar. Para apagar, igual: se quita de la lista y se vuelve a desplegar.
 
-## Los 71 que se pueden entregar y los 8 que no
+## Los 72 que se pueden entregar y los 8 que no
 
 Los 72 están en `server/encendido.mjs`, en `FLAGS`. Un interruptor nuevo se añade ahí, o la prueba falla: así ninguno se queda fuera sin querer. Estos ocho siguen cerrados en Producción aunque alguien los escriba en la lista:
 
