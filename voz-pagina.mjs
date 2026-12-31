@@ -1,6 +1,6 @@
 /* B54 y B55 · Un mensaje de voz para quien celebra. El invitado graba, se escucha y decide si lo manda; solo lo oye quien tiene la otra llave.
    Las llaves y la clave del móvil son las de la cámara de la fiesta. Ver docs/VOZ-DE-LA-FIESTA.md */
-import {h} from './celebraciones-api.mjs';
+import {ejemplo,h} from './celebraciones-api.mjs';
 import {vuelta} from './web-evento-vuelta.mjs';
 import {pase as elPase,vuelta as alaFiesta} from './web-evento-pase.mjs';
 import {FONTS,PHOTOS,inkOn} from './commerce/invitacion.mjs';
@@ -33,7 +33,7 @@ const baja=(blob,name)=>{const u=URL.createObjectURL(blob),a=h('a',{href:u,downl
   /* C49 · quien llega desde la web de su fiesta trae un pase en la pestaña; un enlace con llave manda siempre sobre él */
   const P=r&&!m&&UUID.test(id)?elPase(id):null,sin=()=>{if(!P)return gate('Este enlace ya no vale. Pide otro en la fiesta.');gate('Vuelve a entrar desde la web de la fiesta.');$('gate').append(' ',alaFiesta(r,id))};
   const post=b=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-  try{const x=await post({restaurantId:r||'00000000-0000-4000-8000-000000000000',action:'voz-status'}),d=await x.json();if(!x.ok||d.enabled!==true)return gate('No disponible.')}catch{return gate('No hay conexión. Prueba otra vez.',true)}
+  try{const x=await post({restaurantId:r||ejemplo(q)||'00000000-0000-4000-8000-000000000000',action:'voz-status'}),d=await x.json();if(!x.ok||d.enabled!==true)return gate('No disponible.')}catch{return gate('No hay conexión. Prueba otra vez.',true)}
   if(r&&(!m&&!P||!UUID.test(id)))return sin();
   const yo=lee(id);yo.roll??=clave();if(!mesa)pon(id,yo);
   const demo=r?null:(await import('./voz-demo.mjs')).demoApi(q),call=async(action,b={})=>{const c={...b,invitation:id,...(P?{pass:P.pass}:{key:m?.[2]||'demo'}),...(mesa?{}:{roll:yo.roll})};if(demo)return demo(action,c);const x=await post({...c,restaurantId:r,action}),d=await x.json().catch(()=>null);if(!d||x.status>=500)throw new Error('servidor');return {...d,status:x.status}};

@@ -1,5 +1,5 @@
 /* La puerta del libro: código, pase y corte. El código no se guarda ni viaja en la dirección. Las fotos solo viven en la memoria de esta página */
-import {awake,pickApi,h} from './celebraciones-api.mjs';
+import {awake,ejemplo,pickApi,h} from './celebraciones-api.mjs';
 import {vuelta} from './web-evento-vuelta.mjs';
 import {EN as DEDICAR,dedicar} from './libro-dedicatoria.mjs';
 const I=window.RestaurantIdiomas,t=I.t,$=id=>document.getElementById(id),q=new URLSearchParams(location.search);
@@ -9,7 +9,7 @@ I.add({'Ensayo · datos ficticios':'Rehearsal · made-up data','No disponible.':
 I.add(DEDICAR);
 const gate=k=>{$('gate').textContent=t(k);$('gate').hidden=false;$('cb').hidden=true};
 (async()=>{
-  if(!await awake(q.get('r'))){gate('No disponible.');document.documentElement.dataset.celebraciones='asleep';return}
+  if(!await awake(q.get('r')||ejemplo(q))){gate('No disponible.');document.documentElement.dataset.celebraciones='asleep';return}
   const api=await pickApi(q);if(!api){gate('No disponible.');document.documentElement.dataset.celebraciones='asleep';return}
   const demo=api.demo,bookId=demo?demo.DEMO_BOOK:q.get('l')||'',main=$('cb');$('gate').hidden=true;main.hidden=false;let book=null,urls=new Map(),pass='',beat=0,msg='',busy=false,vars=null;
   const wipe=()=>{clearInterval(beat);document.querySelector('dialog.ld')?.close();book?.destroy();book=null;for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();pass='';delete document.documentElement.dataset.libro};

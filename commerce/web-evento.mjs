@@ -29,8 +29,9 @@ const HORA=/^([01]\d|2[0-3]):[0-5]\d$/;
 export function tiempos({start,end},event){
   if(!HORA.test(start||'')||!HORA.test(end||'')||start===end)return null;
   const uno=(inicio,dia)=>horario({zona:'Europe/Madrid',actos:[{id:'w',dia,inicio,fin:'',titulo:'w'}]},event).filas?.[0]?.desde,a=uno(start,0),b=uno(end,end<start?1:0);
+  /* la base cuenta días enteros: el día 30 el enlace vale hasta medianoche. Aquí se deja un día más, para que la web no acabe esa tarde y salga en su lugar la invitación antigua */
   /* una hora que ese día no existe o se repite no se adivina */
-  return Number.isFinite(a)&&Number.isFinite(b)&&a<b?{startsAt:new Date(a).toISOString(),endsAt:new Date(b).toISOString(),expiresAt:new Date(a+30*864e5).toISOString()}:null;
+  return Number.isFinite(a)&&Number.isFinite(b)&&a<b?{startsAt:new Date(a).toISOString(),endsAt:new Date(b).toISOString(),expiresAt:new Date(a+31*864e5).toISOString()}:null;
 }
 export function configDe(x,event){
   const c={schema:1,audience:x?.audience,start:x?.start,end:x?.end,blocks:ELEGIR.filter(k=>Array.isArray(x?.blocks)&&x.blocks.includes(k))};

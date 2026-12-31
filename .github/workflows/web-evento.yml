@@ -27,6 +27,9 @@ on:
       - 'server/voz-fiesta.mjs'
       - 'studio-camara.mjs'
       - 'tests/pase-evento*.mjs'
+      - 'tests/ejemplo-evento-e2e.mjs'
+      - 'tu-fiesta.*'
+      - 'celebraciones-api.mjs'
       - 'supabase/candidates/restaurant_invitation*.sql'
       - 'invitacion.html'
       - 'invitacion.css'
@@ -117,6 +120,11 @@ jobs:
           MOTOR: ${{ matrix.motor }}
           FOTOS: tests/screenshots/web-evento
         run: node --import ./tests/support/local-resources.mjs tests/pase-evento-e2e.mjs
+      - name: La fiesta de ejemplo · desde «Tu fiesta» y vuelta
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/web-evento
+        run: node --import ./tests/support/local-resources.mjs tests/ejemplo-evento-e2e.mjs
       - name: Capturas
         if: always()
         uses: actions/upload-artifact@v4
