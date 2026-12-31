@@ -136,7 +136,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | **C45** | «Quién ve qué»: que el equipo entre en el Studio del ordenador, cada uno con lo suyo | Roles que ya usa el móvil | Probado en memoria. Aplicarlo pide P2 |
 | **V9 + V11** | Portada comercial terminada en Preview, y manual de una página para el local | Portada dormida | Juan las ve antes de publicar nada |
 | **C29** | Bajar lo viejo que no cumple las reglas | `node tests/reglas.mjs` | La lista baja. Lo que cambie la web pública, con el sí de Juan |
-| **C46** | Afinar lo ya hecho: nombres en inglés de las 875 fotos, pedir en mesa con varios locales, tamaños y extras, y agotar un plato sin volver a publicar | C9, C24 y C31 | Cada punto, probado |
+| **C46** | Afinar lo ya hecho. ~~Agotar un plato sin volver a publicar~~ y ~~tamaños y extras al pedir en mesa~~: hechos el 31/12, dormidos. Queda: nombres en inglés de las 875 fotos y pedir en mesa con varios locales. **Con el sí de Juan:** que la bolsa de la web con pago online cobre el tamaño y los extras elegidos; hoy cobra el tamaño más barato | C9, C24 y C31 | Cada punto, probado |
 | **R9** (~~R10~~) | Firefox. Las páginas que sin datos solo enseñan un aviso ya se han mirado y corregido (31/12) | `REVISION-VISUAL-29-12.md` | Firefox, recorrido |
 
 ### 4.3 Tanda 2 · Eventos: «La casa llena» (C34)
