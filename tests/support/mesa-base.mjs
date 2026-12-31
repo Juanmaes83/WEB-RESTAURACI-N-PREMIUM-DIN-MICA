@@ -20,6 +20,7 @@ export const config=(o={})=>({brand:{name:'Casa Ficticia'},dishes:[
     {id:'tamanos',name:'Pulpo',price:'19 €',category:'Para compartir'}],
   i18n:{en:{dishes:{arroz:{name:'Seafood rice',short:'Prawn and squid, already peeled',category:'Rice'}}}},
   modules:{order:{enabled:true,output:{mode:'online'},unavailable:['fuera'],...o.order},
+    ...(o.barra?{barra:{categories:o.barra}}:{}),
     storefront:{locations:o.locations||[{id:'centro',name:'Centro',timezone:'Europe/Madrid',currency:'EUR',prepMinutes:20,slotMinutes:15,capacityPerSlot:1,hours:o.hours||SIEMPRE}],checkout:{}}}});
 
 export async function abreBase(){

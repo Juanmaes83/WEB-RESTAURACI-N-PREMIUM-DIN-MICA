@@ -36,9 +36,9 @@ export function businessDate(instant,tz,cutoffMinutes=300){
 export function prepLines(lines){
   const out=[];
   for(const l of lines||[]){
-    if(l.kind==='combo'){for(const c of l.choices||[])out.push({id:c.itemId,name:c.name||c.itemId,qty:(l.qty|0)*((c.qty|0)||1),from:l.name||l.id})}
-    else if(l.kind==='config')out.push({id:l.id,name:l.name||l.id,qty:l.qty|0,...(Array.isArray(l.detail)&&l.detail.length?{note:l.detail.join(' · ')}:{})});   /* M13: pasos y alérgenos */
-    else out.push({id:l.id,name:l.name||l.id,qty:l.qty|0,...(l.note?{note:l.note}:{})});
+    if(l.kind==='combo'){for(const c of l.choices||[])out.push({id:c.itemId,name:c.name||c.itemId,qty:(l.qty|0)*((c.qty|0)||1),from:l.name||l.id,...(c.st?{st:c.st}:{})})}
+    else if(l.kind==='config')out.push({id:l.id,name:l.name||l.id,qty:l.qty|0,...(Array.isArray(l.detail)&&l.detail.length?{note:l.detail.join(' · ')}:{}),...(l.st?{st:l.st}:{})});   /* M13: pasos y alérgenos */
+    else out.push({id:l.id,name:l.name||l.id,qty:l.qty|0,...(l.note?{note:l.note}:{}),...(l.st?{st:l.st}:{})});   /* st: C39, la prepara la barra */
   }
   return out;
 }

@@ -59,6 +59,8 @@ export function start({root=document.getElementById('app'),fetchImpl=fetch,every
       h('p',{class:'meta'},(o.mesa?mesa?.label?T('Te lo llevamos: {m}',{m:mesa.label}):T('Te lo llevamos a la mesa'):T(o.mode==='delivery'?'Entrega a domicilio':'Recogida en el local'))+(o.slot?' · '+hour(o.slot):'')),
       caja&&!o.mesa?caja.node:null,
       o.progress?h('ol',{class:'steps','aria-label':T('Progreso')},o.progress.steps.map(s=>h('li',{class:(s.done?'done':'')+(s.id===cur?' now':''),...(s.id===cur?{'aria-current':'step'}:{})},paso(s)))):null,
+      /* C39: con cosas de la barra y de la cocina, cada una por su lado */
+      o.parts?.length?h('section',{class:'partes','aria-label':T('Cada parte de tu pedido')},o.parts.map(p=>h('div',{class:'parte','data-p':p.status},h('div',{class:'parte-t'},h('strong',{},T(p.id==='bar'?'De la barra':'De la cocina')),h('span',{},T({pending:'En cola',preparing:'Preparando',ready:'Listo'}[p.status]))),h('p',{},p.lines.map(l=>l.qty+' × '+l.name).join(', '))))):null,
       o.status==='payment_failed'||sinPagar(o)?h('p',{},T('El pago no se completó. No se ha cobrado nada; puedes volver a pedir.')):null,
       o.status==='awaiting_payment'&&!sinPagar(o)?h('p',{},T('Estamos confirmando el pago con tu banco.')):null,
       honest?h('p',{class:'honest','data-m09-note':honest.kind,role:honest.kind==='late'?'status':null},I?noteText(honest,o):honest.text):null,

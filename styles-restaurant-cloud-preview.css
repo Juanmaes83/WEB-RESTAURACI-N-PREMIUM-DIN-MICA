@@ -159,3 +159,22 @@
 
 /* Atención 24/7: el botón es un enlace */
 a.rs-bill__cta{display:inline-block;text-decoration:none;min-height:44px;box-sizing:border-box}
+/* C39 · la barra y la cocina, cada una con su parte */
+.rs-kitchen.rs-kitchen .rs-puestos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin:.6rem 0 0}
+.rs-kitchen.rs-kitchen .rs-puesto{min-width:0;padding:.7rem .8rem;border:1px solid rgba(127,127,127,.35);border-top:4px solid rgba(127,127,127,.6);border-radius:10px}
+.rs-kitchen.rs-kitchen .rs-puesto[data-parte=preparing]{border-top-color:#d97706}.rs-kitchen.rs-kitchen .rs-puesto[data-parte=ready]{border-top-color:#16a34a}
+.rs-kitchen.rs-kitchen .rs-puesto.es-otra{align-self:start}
+.rs-kitchen.rs-kitchen .rs-puesto__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .8rem}.rs-kitchen.rs-kitchen .rs-puesto__state{font-size:.95rem}
+.rs-kitchen.rs-kitchen .rs-puestos__tabs .rs-kitchen__tab{min-height:44px;font-size:1rem}
+.rs-kitchen.rs-kitchen .rs-puestos__n{display:inline-block;min-width:1.5em;margin-left:.45em;padding:0 .4em;border:1px solid currentColor;border-radius:99px;font-size:.875rem;line-height:1.5;text-align:center}
+.rs-kitchen.rs-kitchen .rs-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rs-kitchen.rs-kitchen .rs-puestos__reparto{margin:1rem 0 .4rem}.rs-kitchen.rs-kitchen .rs-puestos__reparto summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.rs-kitchen.rs-kitchen .rs-puestos__reparto .rs-bill__note{font-size:.95rem}
+.rs-kitchen.rs-kitchen .rs-puestos__cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:.5rem}
+.rs-kitchen.rs-kitchen .rs-puestos__cats label{font-size:1rem;letter-spacing:0;text-transform:none;color:inherit;margin:0;display:grid;grid-template-columns:22px minmax(0,1fr);justify-items:start;gap:.7rem;align-items:center;min-height:52px;padding:.5rem .8rem;border:1px solid rgba(127,127,127,.4);border-radius:10px;cursor:pointer}
+.rs-kitchen.rs-kitchen .rs-puestos__cats input{flex:none;width:22px;height:22px;min-height:0;margin:0}.rs-kitchen.rs-kitchen .rs-puestos__cats span{min-width:0;overflow-wrap:anywhere}.rs-kitchen.rs-kitchen .rs-puestos__cats small{display:block;font-size:.875rem;opacity:.8}
+.rs-kitchen.rs-kitchen .rs-puesto .rs-kitchen__acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr))}.rs-kitchen.rs-kitchen .rs-puesto .rs-kitchen__acts button{width:100%;margin:0}
+#studio .rs-kitchen.rs-kitchen .rs-puestos__cats label{display:grid;grid-template-columns:22px minmax(0,1fr);justify-items:start;text-align:left;color:inherit;margin:0}
+#studio .rs-kitchen.rs-kitchen .rs-puesto .rs-kitchen__acts :is(.rs-bill__cta,.rs-bill__ghost){width:100%;margin:0}
+/* 31/12: la regla general de las secciones del Studio dejaba estas tarjetas sin margen a los lados y el texto tocaba el borde */
+#studio .rs-bill{padding:1rem}
