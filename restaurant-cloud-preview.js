@@ -411,6 +411,9 @@
     if (draft.owner_id && draft.owner_id === session?.user?.id) {
       import('./studio-papel.mjs').then(async m => { if (await m.enabled(draft.id)) m.cuadro(panel); })
         .catch(() => { /* sin el cuadro, el equipo se gestiona igual */ });
+      /* V11 · la hoja de una página para el equipo del local */
+      import('./studio-hoja.mjs').then(async m => { if (await m.enabled(draft.id)) m.monta(panel, draft.id); })
+        .catch(() => { /* sin la hoja, todo sigue igual */ });
       /* «Equipo y permisos»: dormido salvo EQUIPO_TEST (nunca en Producción); sin él no se monta nada */
       import('./studio-permissions.mjs').then(async m => {
         if (await m.enabled({projectId:draft.id})) m.mount(panel, {request, table, projectId:draft.id, owner:draft.owner_id});

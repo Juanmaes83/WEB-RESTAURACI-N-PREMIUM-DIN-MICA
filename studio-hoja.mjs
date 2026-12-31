@@ -1,0 +1,16 @@
+/* V11 · en «Equipo y plan», la hoja de una página para el equipo del local. Dormida salvo HOJA_LOCAL_TEST. Ver docs/HOJA-LOCAL.md */
+const EN={'La hoja de tu local':'Your one-page guide','Una página para la cocina o la barra: qué tocar, qué hacer si algo falla y a quién llamar. Cabe en un A4.':'One page for the kitchen or the bar: what to tap, what to do if something goes wrong and who to call. It fits on one A4 sheet.','Ver e imprimir la hoja':'See and print the page'};
+const ingles=()=>/^en/i.test(document.documentElement.dataset.locale||document.documentElement.lang||''),t=x=>ingles()?EN[x]||x:x;
+const el=(k,c,x)=>{const n=document.createElement(k);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+export const enabled=async id=>{const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:id,action:'hoja-local-status'})}).then(x=>x.json()).catch(()=>null);return r?.ok===true&&r.enabled===true};
+export function monta(panel,id){
+  if(panel.querySelector('.sh-hoja'))return;
+  const css=el('style');css.textContent=`#studio .sh-hoja{padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;align-items:center;font:16px/1.45 system-ui;color:#17140f}#studio .sh-hoja h4{font:600 19px/1.2 system-ui;margin:0 0 6px}#studio .sh-hoja p{margin:0 0 14px;font:16px/1.45 system-ui;color:#4c463b;max-width:50ch}
+  #studio .sh-hoja a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;background:#17140f;color:#fff;font:600 15px/1.2 system-ui;letter-spacing:0;text-transform:none;text-decoration:none;border:0}#studio .sh-hoja a:focus-visible{outline:3px solid #1d4f91;outline-offset:2px}
+  #studio .sh-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;max-width:260px;padding:16px 16px 22px;background:#fff;border:1px solid #d6cfc1;box-shadow:0 8px 20px #17140f1f}#studio .sh-mini b{grid-column:1/-1;font:700 17px/1.1 system-ui;border-bottom:2px solid #17140f;padding-bottom:8px;margin-bottom:4px;overflow-wrap:break-word}#studio .sh-mini img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}`;document.head.append(css);
+  const s=el('section','rs-bill sh-hoja');s.setAttribute('aria-labelledby','hj-t');panel.append(s);
+  const pinta=()=>{const n=String(window.RestaurantStudioConfig?.get?.('brand.name')||'').trim(),m=el('div','sh-mini'),d=el('div'),h=el('h4','',t('La hoja de tu local')),a=el('a','',t('Ver e imprimir la hoja')),u=new URL('/hoja-local.html',location.origin);h.id='hj-t';m.setAttribute('aria-hidden','true');m.append(el('b','',n||t('La hoja de tu local')));
+    for(const f of ['platos','extras','reservas','pedidos']){const i=el('img');i.src=`/assets/platform/studio-orden/${f}.webp`;i.alt='';i.loading='lazy';i.width=110;i.height=82;m.append(i)}
+    u.searchParams.set('r',id);if(n)u.searchParams.set('n',n);if(ingles())u.searchParams.set('lang','en');a.href=u.pathname+u.search;a.target='_blank';a.rel='noopener';d.append(h,el('p','',t('Una página para la cocina o la barra: qué tocar, qué hacer si algo falla y a quién llamar. Cabe en un A4.')),a);s.replaceChildren(m,d)};
+  pinta();new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['data-locale','lang']});
+}
