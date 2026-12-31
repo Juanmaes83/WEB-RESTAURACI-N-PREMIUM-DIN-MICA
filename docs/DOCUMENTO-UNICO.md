@@ -133,7 +133,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | **C40** | **Lo primero, hecho** (31/12, dormido): freno a altas y mensajes, y borrado por plazo. Ver [`ACCIONES-FRENO.md`](ACCIONES-FRENO.md). Quedan el reloj de la cola y las redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
 | ~~**C37**~~ | **Hecho.** Las dos pruebas ya corren en `main`, ampliadas: permisos con sesión anónima y restaurar un local sin tocar a otro | `supabase/checks/restaurant_project_roles.sql` y `tests/restaurant-recovery.mjs` | Nada |
 | ~~**C44**~~ | **Hecho** (31/12): la marca del local y el aviso de traducción, también en el Studio del móvil, con las llaves que ya existen (`MARCA_TEST` y `TRADUCCIONES_TEST`) | [`TU-MARCA.md`](TU-MARCA.md) y [`TRADUCCION-PENDIENTE.md`](TRADUCCION-PENDIENTE.md) | Falta verlo en un teléfono de verdad |
-| **C45** | «Quién ve qué»: que el equipo entre en el Studio del ordenador, cada uno con lo suyo | Roles que ya usa el móvil | Probado en memoria. Aplicarlo pide P2 |
+| **C45** | «Quién ve qué»: que el equipo entre en el Studio del ordenador, cada uno con lo suyo **Construido y dormido** (31/12, `studio/quien-ve-que`). Ver [`QUIEN-VE-QUE.md`](QUIEN-VE-QUE.md) | Roles que ya usa el móvil | Probado en memoria. Falta aplicar su SQL. Reservas, sala y fiestas siguen siendo solo del dueño |
 | **V9 + V11** | Portada comercial terminada en Preview, y manual de una página para el local | Portada dormida | Juan las ve antes de publicar nada |
 | **C29** | Bajar lo viejo que no cumple las reglas | `node tests/reglas.mjs` | La lista baja. Lo que cambie la web pública, con el sí de Juan |
 | **C46** | Afinar lo ya hecho. ~~Agotar un plato sin volver a publicar~~ y ~~tamaños y extras al pedir en mesa~~: hechos el 31/12, dormidos. Queda: nombres en inglés de las 875 fotos y pedir en mesa con varios locales. **Con el sí de Juan:** que la bolsa de la web con pago online cobre el tamaño y los extras elegidos; hoy cobra el tamaño más barato | C9, C24 y C31 | Cada punto, probado |
@@ -166,7 +166,7 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas en la rama `studio/bodas-invitacion`, sin fusionar (31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
-3. Mesas y llegada, encima de E2: B27, B28, B29, B43 a B48, B51, B52 y B63.
+3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en la rama `studio/bodas-hoja` (31/12), ~~B44, B52 y B63~~ en `studio/bodas-llegada` (31/12). De B51 falta leer la llegada con la cámara.
 4. Fotos y recuerdos, con el motor de E5: B17 a B24, B39, B40, B42 y B54 a B59.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
@@ -439,6 +439,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #495 (`370c95e9`), C40: freno a los abusos y borrado por plazo de Acciones. 225 comprobaciones en verde. Dormida del todo: sus tablas no están aplicadas | 06:58 UTC, versión `370c95e9`: lista y sin errores en la última hora. De 156 variables se vieron 100: en Producción, la única llave es la del local de prueba |
 | 31/12 | #494 (`9f1ad9f5`), C39: la barra y la cocina marcan cada una su parte. 243 comprobaciones en verde. Dormida del todo: ni siquiera en el local de prueba, porque su tabla no está aplicada | 06:32 UTC, versión `9f1ad9f5`: lista, responde y sin errores en las últimas seis horas |
 | 31/12 | #493 (`7a7734a7`), C44: tu marca y los textos en inglés desde el Studio del móvil. 222 comprobaciones en verde. Encendido solo en el local de prueba, con las llaves que ya tenía | 01:16 UTC, versión `7a7734a7`: lista, responde y sin errores en la última hora |
 | 31/12 | #492 (`7c9afd5d`), C48: «Recogida y entrega» en el Studio. 239 comprobaciones en verde. Con este despliegue empiezan a contar los 58 módulos del local de prueba | 00:50 UTC, versión `7c9afd5d`: lista, responde y sin errores en la última hora. Los módulos encendidos no se han comprobado aún con navegador en Producción: desde el entorno de Claude no se llega a esa dirección |
@@ -532,17 +533,17 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B29** · Plano imprimible | **En `main`, dormida** (#489): cartel, hoja de montaje y cocina por mesas. Falta marcar una versión como revisada | Separar montaje, cocina y cartel con revisión | Reabrir invalida revisión y cartel excluye salud |
 | **B32** · Salón 3D | Sin construir | Escalar sala, obstáculos, giros y salida 2D | Bloquear salidas y marcar plano sin escala |
 | **B43** · Bandeja de pendientes | **En `main`, dormida** (#489) | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
-| **B44** · Buscar mesa | **A medias, en `main` y dormida** (#489): el invitado ve su mesa en su enlace y la puerta la busca por nombre. Sin buscador público | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
-| **B45** · Excel de invitados | Sin construir | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
+| **B44** · Buscar mesa | **Hecho y dormido** (31/12, `studio/bodas-llegada`): en la puerta, «Que cada uno busque su mesa». Pide tres letras, enseña cuatro como mucho y se borra solo. Busca por quien contestó: los acompañantes no llegan a la puerta | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
+| **B45** · Excel de invitados | Hecho en rama, sin fusionar | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
 | **B46** · Asignar silla | **En `main`, dormida** (#489) | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
-| **B47** · Plano desde hoja | Sin construir | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
-| **B48** · Plano desde texto | Sin construir | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
+| **B47** · Plano desde hoja | Hecho en rama, sin fusionar. Trae nombre, sillas y forma; el plano no guarda coordenadas ni zonas | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
+| **B48** · Plano desde texto | Hecho en rama, sin fusionar | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
 | **B49** · Papel y QR | Tiene base | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
 | **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
-| **B51** · Check-in | En construcción con E2 | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
-| **B52** · Cartel de entrada | **A medias, en `main` y dormida** (#489): A4, en el idioma del Studio. Faltan A3 y las dos lenguas juntas | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
+| **B51** · Check-in | **En `main` y dormida** con E2: la puerta marca llegadas con cola sin conexión y apunta a quien no estaba. Falta leer un código con la cámara | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
+| **B52** · Cartel de entrada | **Hecho y dormido** (31/12, `studio/bodas-llegada`): A4 o A3, en español, en inglés o en las dos, y qué hacer si no te encuentras | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
 | **B53** · Plano en pantalla | Tiene base | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
-| **B63** · Ruta a la mesa | Sin construir | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
+| **B63** · Ruta a la mesa | **Hecho y dormido** (31/12, `studio/bodas-llegada`): una frase por mesa, y a cada invitado le llega solo la suya. El día de la fiesta se entera si le cambian de sitio | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
 
 ### Fotos, voz y recuerdos
 

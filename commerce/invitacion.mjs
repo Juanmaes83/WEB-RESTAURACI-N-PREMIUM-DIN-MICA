@@ -1,7 +1,7 @@
 /* La invitación en un enlace (C33): las reglas que comparten el servidor, la página del invitado, el Studio y el ensayo. Sin red y sin página.
    Quién viene y sus alergias solo lo ve el dueño del local. Ver docs/INVITACIONES.md */
 import {guiaPublica} from './programa-evento.mjs';
-import {enFrom,guiaFrom,ropaFrom} from './invitacion-guia.mjs';
+import {caminoFrom,enFrom,guiaFrom,ropaFrom} from './invitacion-guia.mjs';
 import {VENUES} from './fiesta.mjs';
 import {ALLERGEN_KEYS} from './allergens.mjs';
 const B='assets/biblioteca/celebraciones/';
@@ -35,9 +35,9 @@ export function picksFrom(raw,people){const l=Array.isArray(raw)?raw:[];if(!l.so
 export function tally(replies,choose){const y=(Array.isArray(replies)?replies:[]).filter(r=>r.coming);return (choose||[]).map(s=>{const n=new Map(s.options.map(o=>[o.id,0]));let none=0;
   for(const r of y)for(let i=0;i<=(r.extra||0);i++){const v=r.picks?.[i]?.[s.id];if(n.has(v))n.set(v,n.get(v)+1);else if(!i||r.guests?.[i-1]?.age!=='bebe')none++}return {id:s.id,label:s.label,options:s.options.map(o=>({...o,n:n.get(o.id)})),none}})}
 /* lo que se enseña con el enlace: solo estos campos, recortados */
-export function contentFrom(raw){const c=raw&&typeof raw==='object'?raw:{},ropa=ropaFrom(c.ropa),guia=guiaFrom(c.guia),en=enFrom(c.en),ciudad=text(c.ciudad,60);return {...guiaPublica(c),title:text(c.title,80),hosts:text(c.hosts,80),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(c.time||'')?c.time:'',place:text(c.place,120),note:text(c.note,400),menu:text(c.menu,400),
+export function contentFrom(raw){const c=raw&&typeof raw==='object'?raw:{},ropa=ropaFrom(c.ropa),guia=guiaFrom(c.guia),en=enFrom(c.en),camino=caminoFrom(c.camino),ciudad=text(c.ciudad,60);return {...guiaPublica(c),title:text(c.title,80),hosts:text(c.hosts,80),time:/^([01]\d|2[0-3]):[0-5]\d$/.test(c.time||'')?c.time:'',place:text(c.place,120),note:text(c.note,400),menu:text(c.menu,400),
   look:LOOKS.includes(c.look)?c.look:'comedor',kind:KINDS.includes(c.kind)?c.kind:'',choose:chooseFrom(c.choose),house:text(c.house,80),brand:HEX.test(c.brand||'')?c.brand:null,
-  style:STYLES.includes(c.style)?c.style:'papel',open:OPENINGS.includes(c.open)?c.open:c.lacre?'sobre':'no',font:Object.hasOwn(FONTS,c.font||'')?c.font:'playfair',color:HEX.test(c.color||'')?c.color:'',photo:photoFrom(c.photo),seal:text(c.seal||c.iniciales,3),carta:SKINS.includes(c.carta)?c.carta:'no',mano:c.mano===true,firma:firmaFrom(c.firma),ask:ASK.filter(k=>Array.isArray(c.ask)&&c.ask.includes(k)),...(c.avance===true?{avance:true}:{}),...(ciudad?{ciudad}:{}),...(ropa?{ropa}:{}),...(guia?{guia}:{}),...(en?{en}:{})}}
+  style:STYLES.includes(c.style)?c.style:'papel',open:OPENINGS.includes(c.open)?c.open:c.lacre?'sobre':'no',font:Object.hasOwn(FONTS,c.font||'')?c.font:'playfair',color:HEX.test(c.color||'')?c.color:'',photo:photoFrom(c.photo),seal:text(c.seal||c.iniciales,3),carta:SKINS.includes(c.carta)?c.carta:'no',mano:c.mano===true,firma:firmaFrom(c.firma),ask:ASK.filter(k=>Array.isArray(c.ask)&&c.ask.includes(k)),...(c.avance===true?{avance:true}:{}),...(ciudad?{ciudad}:{}),...(ropa?{ropa}:{}),...(guia?{guia}:{}),...(camino?{camino}:{}),...(en?{en}:{})}}
 /* la respuesta de un invitado → {ok, reply} o {ok:false, field}. Quien no viene no lleva acompañantes ni alergias */
 export function replyFrom(b){
   const name=text(b?.name,60),coming=b?.coming,extra=coming?Number(b?.extra??0):0,diet=coming?text(b?.diet,300):'';

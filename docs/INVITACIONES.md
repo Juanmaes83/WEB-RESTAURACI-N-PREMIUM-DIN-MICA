@@ -99,9 +99,18 @@ Sin tablas ni llave nuevas: todo viaja dentro del contenido de la invitación, c
 - **A medias.** Lo que se está haciendo se guarda en ese navegador hasta 14 días. Se borra al guardar, al salir sin guardar o al empezar de nuevo. No lleva datos de invitados.
 - Tope: 15.000 bytes por invitación. Si se pasa, lo dice antes de guardar.
 
+## Traer de una hoja (Bodas B45, B47 y B48)
+
+- **Invitados.** En «Un enlace para cada familia», botón «Traer de una hoja». Se pega desde Excel o Google Sheets, se abre un CSV o un `.xlsx`, o se escribe. Las filas con la misma familia se juntan y cuentan sus plazas.
+- **Mesas.** En «Quién se sienta dónde», el mismo botón. Una línea por mesa: `Olivo (10): Ana Prado, Luis Gil`. O una hoja con mesa, sillas, forma y nombre.
+- Siempre se repasa antes. Lo repetido, lo que ya tiene enlace y lo que no cabe sale marcado y sin elegir. Dos personas con el mismo nombre no se juntan ni se adivinan: se elige.
+- Las mesas entran en un solo paso, que se deshace. No se guardan hasta pulsar «Guardar las mesas».
+- El archivo se lee en el navegador y no se sube. Tope: 400 filas y 4 MB. Del Excel se lee la primera hoja.
+- No trae correos ni teléfonos, y no escribe a nadie. Los nombres de cada familia los pone ella al contestar.
+
 ## Archivos
 
-`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `invitacion-tarjeta.mjs`, `studio-invitaciones.mjs`, `studio-invitacion-taller.mjs`, `studio-invitacion-guia.mjs`, `invitacion-guia.mjs`, `commerce/invitacion.mjs`, `commerce/invitacion-guia.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
+`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `invitacion-tarjeta.mjs`, `studio-invitaciones.mjs`, `studio-invitacion-taller.mjs`, `studio-invitacion-guia.mjs`, `studio-hoja.mjs`, `commerce/evento-hoja.mjs`, `invitacion-guia.mjs`, `commerce/invitacion.mjs`, `commerce/invitacion-guia.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
 
 ## Pruebas
 
@@ -110,6 +119,7 @@ Sin tablas ni llave nuevas: todo viaja dentro del contenido de la invitación, c
 - `invitacion.html` sin parámetros es un ensayo con datos ficticios. `?estado=cerrada|llena|sin-red|no-existe`, `?avance` (reserva la fecha) y `?guia`.
 
 - `tests/invitaciones-familias-e2e.mjs`: del Studio a la familia, la pareja y la cocina, con servicio y Postgres de verdad.
+- `tests/evento-hoja-e2e.mjs`: traer invitados y mesas de una hoja.
 - `tests/support/textos.mjs`: cada pantalla que se fotografía se mide. Falla si un texto se sale, se recorta, pisa otro o queda montado en un borde. Nace de un fallo que vio Juan el 30/12.
 
 ## Falta
@@ -117,3 +127,11 @@ Sin tablas ni llave nuevas: todo viaja dentro del contenido de la invitación, c
 1. Verlo en un móvil de verdad. El de la C33 lo dio el 30/12.
 2. Permiso y acceso para aplicar la tabla en la base de ensayo.
 3. Antes de usarla con gente real: revisar el texto de privacidad de las alergias con el abogado.
+
+## Encontrar la mesa (B44, B52 y B63, 31/12)
+
+- **El camino.** En el taller, pestaña de la guía, una frase por mesa («Pasa la fuente. Es la segunda a la derecha»). Viaja dentro del contenido de la invitación, en `camino`: no hace falta ninguna tabla. El servidor manda a cada invitado solo el de sus mesas, y nada si el dueño no las enseña. Si una mesa cambia de nombre, su frase no se pierde: el taller la deja a la vista para pasarla.
+- **El día de la fiesta.** La página del invitado mira cada minuto, y al volver a ella, si su mesa ha cambiado. Avisa con «Ha cambiado. Esta es la buena». Si está escribiendo no se toca nada, y sin red se queda la última.
+- **El buscador.** En la página de la puerta, «Que cada uno busque su mesa» llena la pantalla. Pide tres letras, enseña cuatro nombres como mucho y se borra a los treinta segundos. Solo nombre y mesa. Al salir pregunta, porque detrás está la lista; no es un candado: quien tenga el aparato puede decir que sí. Los acompañantes no se encuentran por su nombre, porque la puerta no los recibe a propósito.
+- **El cartel.** A4 o A3, en español, en inglés o en las dos lenguas. Los nombres no se traducen.
+- **Prueba:** `tests/evento-llegada-e2e.mjs`, y el cartel y el filtro del servidor en `tests/evento-mesas-e2e.mjs`.

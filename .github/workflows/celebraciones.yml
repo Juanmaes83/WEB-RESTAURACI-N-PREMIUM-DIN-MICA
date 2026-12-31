@@ -20,6 +20,10 @@ on:
       - 'labs/dedicatorias/engine.mjs'
       - 'studio-familias.mjs'
       - 'studio-mesas.mjs'
+      - 'studio-hoja.mjs'
+      - 'commerce/evento-hoja.mjs'
+      - 'tests/evento-hoja-e2e.mjs'
+      - 'tests/evento-llegada-e2e.mjs'
       - 'commerce/invitacion.mjs'
       - 'commerce/invitacion-guia.mjs'
       # Bodas · el programa del día
@@ -69,6 +73,10 @@ jobs:
           - {parte: invitacion-base, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-pg, pruebas: ''}
           - {parte: invitacion, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-e2e, pruebas: invitado guia panel}
           - {parte: invitacion-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-e2e, pruebas: invitado guia panel}
+          - {parte: hoja, maquina: ubuntu-24.04, motor: chromium, archivo: evento-hoja-e2e, pruebas: ''}
+          - {parte: hoja-motor-de-safari, maquina: macos-15, motor: webkit, archivo: evento-hoja-e2e, pruebas: ''}
+          - {parte: llegada, maquina: ubuntu-24.04, motor: chromium, archivo: evento-llegada-e2e, pruebas: ''}
+          - {parte: llegada-motor-de-safari, maquina: macos-15, motor: webkit, archivo: evento-llegada-e2e, pruebas: ''}
           - {parte: familias, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-familias-e2e, pruebas: ''}
           - {parte: familias-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-familias-e2e, pruebas: ''}
           - {parte: mesas-reglas, maquina: ubuntu-24.04, motor: chromium, archivo: evento-mesas, pruebas: ''}
