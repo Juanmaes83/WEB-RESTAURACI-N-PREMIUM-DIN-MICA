@@ -47,7 +47,7 @@ jobs:
       matrix:
         include:
           - {parte: cliente, pruebas: mesa-pedir-e2e qr-plato-e2e sellos-e2e sala-e2e sumiller-e2e legal-e2e}
-          - {parte: eventos, pruebas: evento-e2e invitaciones-e2e invitaciones-familias-e2e programa-evento-e2e evento-mesas-e2e}
+          - {parte: eventos, pruebas: evento-e2e invitaciones-e2e invitaciones-familias-e2e programa-evento-e2e evento-mesas-e2e evento-hoja-e2e}
           - {parte: studio-menu, pruebas: studio-orden-e2e agotar-al-momento-e2e barra-cocina-e2e}
           - {parte: studio-letra, pruebas: studio-legible-e2e hoja-local-e2e marca-e2e}
     name: firefox (${{ matrix.parte }})
