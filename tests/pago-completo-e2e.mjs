@@ -88,6 +88,13 @@ if(parte('bolsa')){
     await p.evaluate(R=>{document.documentElement.dataset.restaurantId=R;RestaurantStudioConfig.patch({'modules.order.enabled':true,'modules.order.output.mode':'online'},{immediate:true})},R);await p.waitForFunction(()=>window.RestaurantOrder?.state().mounted);
     await p.evaluate(()=>{const o=RestaurantOrder;o.add(RestaurantStudioConfig.get('dishes')[0].id);o.open?.()});await p.waitForSelector('[data-order-checkout=online]:enabled');await p.click('[data-order-checkout=online]');
     await p.waitForSelector(on?'dialog.pc [name=pc-hora]':'dialog:not(.pc) #oc-name',{state:'attached'});assert.equal(pedidas.some(u=>/pago-completo\.(mjs|css)/.test(u)),on);if(on)await foto(p,'9-en-la-web');await p.close()});
+  if(b2)await ok('la bolsa de verdad manda el tamaño y los extras elegidos, y nunca un precio',async()=>{const p=await b2.newPage({viewport:{width:390,height:844}}),pide=[];
+    await p.route('**/api/quotes',async r=>{const b=r.request().postDataJSON()||{};if(b.action==='create'){pide.push(b);return r.fulfill({status:422,json:{ok:false,reason:'not-orderable'}})}return r.fulfill({json:{ok:true,enabled:false}})});
+    await p.goto(`http://casa.test:${port}/`);await p.waitForFunction(()=>window.RestaurantStudioConfig?.get&&document.documentElement.dataset.class6Open==='ready',null,{timeout:45000});
+    const id=await p.evaluate(R=>{const id=RestaurantStudioConfig.get('dishes')[0].id;document.documentElement.dataset.restaurantId=R;RestaurantStudioConfig.patch({'modules.order.enabled':true,'modules.order.output.mode':'online','modules.order.variants':{[id]:[{id:'m',label:'Media',price:'11 €'},{id:'e',label:'Entera',price:'19 €'}]},'modules.order.commonExtras':[{id:'pan',label:'Con pan',price:'1,50 €'}]},{immediate:true});return id},R);await p.waitForFunction(()=>window.RestaurantOrder?.state().mounted);
+    await p.evaluate(id=>{RestaurantOrder.add(id,{variant:'e',extras:['pan']});RestaurantOrder.open?.()},id);assert.equal(await p.evaluate(()=>RestaurantOrder.state().subtotal),20.5);
+    await p.waitForSelector('[data-order-checkout=online]:enabled');await p.click('[data-order-checkout=online]');await p.fill('#oc-name','Ana Ficticia');await p.fill('#oc-phone','600000000');await p.check('#oc-terms');await p.click('.oc-pay');
+    await p.getByText('ya no se puede pedir').waitFor();assert.deepEqual(pide[0].lines,[{kind:'item',id,qty:1,variant:'e',extras:['pan']}]);await p.close()});
   await b2?.close();server.close();
 }
 await br.close();console.log(`PASS pago-completo-e2e (${MOTOR}) · ${n}`);process.exit(0);

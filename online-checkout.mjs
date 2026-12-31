@@ -18,14 +18,14 @@ const hour=iso=>{try{return new Date(iso).toLocaleTimeString('es-ES',{hour:'2-di
 const store={set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 const MSG={contact:'Escribe tu nombre y un correo o teléfono.','not-published':'La carta no está publicada todavía.',empty:'La bolsa está vacía.',
   'restaurant-not-ready':'El restaurante aún no puede cobrar online. Usa otro modo de pedido.','compra desactivada':'Los pedidos online no están activos ahora.',
-  'clave de Stripe no configurada':'Los pagos online no están activos ahora.','slot-full':'Esa hora se ha llenado. Elige otra.'};
+  'clave de Stripe no configurada':'Los pagos online no están activos ahora.','slot-full':'Esa hora se ha llenado. Elige otra.','unknown-item':'Hay algo en la bolsa que ya no se puede pedir. Ciérralo y revísala.','not-orderable':'Hay algo en la bolsa que ya no se puede pedir. Ciérralo y revísala.'};
 
-/* bolsa (Class 32) → líneas del servidor: platos por id, menús (combo) por oferta y platos montados (M13) por
+/* bolsa (Class 32) → líneas del servidor: platos por id con su tamaño y sus extras, menús (combo) por oferta y platos montados (M13) por
    plantilla con sus elecciones. Nunca viaja un precio: el servidor lo calcula. */
 export function serverLines(lines){
   return (lines||[]).map(l=>l.type==='combo'?{kind:'combo',id:String(l.offerId||''),qty:l.qty}
     :l.type==='config'?{kind:'config',id:String(l.templateId||''),qty:l.qty,picks:(l.picks||[]).map(p=>({stepId:p.stepId,optionId:p.optionId})),suggestion:l.suggestion===true}
-    :(!l.type||l.type==='dish')?{kind:'item',id:String(l.dishId),qty:l.qty}:null)
+    :(!l.type||l.type==='dish')?{kind:'item',id:String(l.dishId),qty:l.qty,...(l.variant?{variant:String(l.variant)}:{}),...(l.extras?.length?{extras:l.extras.map(String)}:{})}:null)
     .filter(l=>l&&l.id&&l.qty>0);
 }
 /* presupuesto visto → confirmar → pedido → dirección del pago. Lo usan la bolsa y la mesa (C9). Lanza con .d si el servidor dice que no */
@@ -121,7 +121,7 @@ export function openCheckout({restaurantId,lines,locationId,locations,codes=[],c
       b.discountMinor?h('div',{class:'oc-total',style:'font-weight:400;border:0'},h('span',{},'Descuentos'),h('span',{},'−'+money(b.discountMinor,quote.currency))):null,
       h('div',{class:'oc-total'},h('span',{},'Total'),h('span',{'data-oc-total':''},money(b.totalMinor,quote.currency))),
       quote.slot?h('p',{},'Recogida a las ',h('strong',{},hour(quote.slot))):null,
-      h('p',{class:'oc-note'},'Precio de la carta publicada (los extras de la bolsa que no estén en la carta online no se cobran). Si cambia algo, te lo enseñamos antes de pagar.'),
+      h('p',{class:'oc-note'},'Precio de la carta publicada. Si cambia algo, te lo enseñamos antes de pagar.'),
       err2,pay);
   }
   put(body,form);dlg.showModal();name.focus();

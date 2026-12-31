@@ -37,6 +37,15 @@ await ok('la hora elegida se respeta hasta el pedido; una de otro día no permit
   const c=await q('confirm',{quoteId:r.quote.id,accept:r.quote.digest});assert.equal(c.ok,true);assert.ok(!(await q('pago-opciones')).sites[0].slots.some(x=>x.start===hs[5].start),'ya no se ofrece');
   assert.notEqual((await crea({slot:hs[5].start})).quote.slot,hs[5].start);
   const lejos=new Date(Date.parse(hs[0].start)+5*864e5).toISOString();assert.notEqual((await crea({slot:lejos})).quote.slot,lejos)});
+await ok('la bolsa de la web cobra el tamaño y los extras elegidos: lo que se ve, lo que cobra el banco y lo que lee cocina',async()=>{
+  const order={variants:{tamanos:[{id:'m',label:'Media',price:'11 €'},{id:'e',label:'Entera',price:'19 €'}]},commonExtras:[{id:'pan',label:'Con pan',price:'1,50 €'}]};await B.publica({order,locations:[local({capacityPerSlot:9})]});
+  const {serverLines}=await import('../online-checkout.mjs'),r=await crea({lines:serverLines([{dishId:'tamanos',qty:2,variant:'e',extras:['pan'],unit:0.01,total:0.02}])});assert.equal(r.status,201,JSON.stringify(r));
+  assert.equal(r.quote.breakdown.totalMinor,4100);assert.equal(r.quote.lines[0].name,'Pulpo (Entera, Con pan)');
+  await q('confirm',{quoteId:r.quote.id,accept:r.quote.digest});const o=await pide(r.quote.id);assert.ok(o.url,JSON.stringify(o));
+  assert.equal(sesiones.at(-1).p.line_items.reduce((t,l)=>t+l.price_data.unit_amount*l.quantity,0),4100);
+  /* una página vieja que no dice el tamaño no cobra el más barato: se para */
+  assert.equal((await crea({lines:L('tamanos')})).reason,'not-orderable');
+  await db.query('delete from public.kitchen_orders');await B.publica({locations:[local()]})});
 await ok('entrega: la tarifa la pone el servidor; pide dirección y dice que no fuera de su zona',async()=>{
   const dir={street:'Calle Falsa, 2',postcode:'03001',floor:'3.º B'},r=await crea({mode:'delivery',address:dir,feeMinor:0});
   assert.equal(r.quote.breakdown.deliveryMinor,250);assert.equal(r.quote.breakdown.totalMinor,2050);assert.equal(r.quote.address.street,dir.street);
