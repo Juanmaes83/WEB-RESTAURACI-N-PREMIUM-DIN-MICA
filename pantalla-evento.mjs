@@ -13,7 +13,7 @@ export async function abre({q,id,gate,root,sleep}){
   const cual=q.get('i')||'',demo=id?null:await import('./sala-demo.mjs'),pide=demo?demo.demoFiesta(q):()=>evento(id,cual),CADA=demo?4e3:3e4,clock=serverClock(),html=document.documentElement;
   let d=null,visto=0,luz=null,vista='',clave='',cols=0,flap=null,giro=0;const ya=()=>clock.now();
   if(['es','en'].includes(q.get('idioma')))html.lang=html.dataset.locale=q.get('idioma');
-  const tele=h('div',{class:'pe'}),lee=h('p',{class:'pl-lee',role:'status'}),red=h('span',{class:'pl-red'}),plena=h('button',{type:'button',onclick:()=>document.fullscreenElement?document.exitFullscreen():html.requestFullscreen?.()}),mandos=h('div',{class:'pl-mandos'},demo?h('span',{class:'pl-ensayo'}):null,red,I.picker(),html.requestFullscreen?plena:null);
+  const tele=h('div',{class:'pe'}),lee=h('p',{class:'pl-lee',role:'status'}),red=h('span',{class:'pl-red'}),plena=h('button',{type:'button',class:'pe-plena',onclick:()=>document.fullscreenElement?document.exitFullscreen():html.requestFullscreen?.()}),mandos=h('div',{class:'pl-mandos'},demo?h('span',{class:'pl-ensayo'}):null,red,I.picker(),html.requestFullscreen?plena:null);
   root.replaceChildren(tele,lee,mandos);root.classList.add('pe-tele');
   const calla=txt=>{d=null;vista='';clave='';flap?.stop();flap=null;tele.replaceChildren();lee.textContent='';root.hidden=true;gate.hidden=false;sleep(t(txt))};
   let otra=0;async function mira(){

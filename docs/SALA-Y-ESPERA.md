@@ -21,6 +21,18 @@ Para la tele, en horizontal o de pie. Van pasando el plato con su precio, la piz
 
 **La pizarra es la de «Pizarra en vivo»** (tabla candidata `restaurant_board.sql`, sin aplicar en Producción). Sin esa tabla, la pantalla funciona solo con la carta. No se traduce: la escribe el dueño.
 
+## La pantalla de una celebración (C49, fase 3, 31/12)
+`pantalla.html?r=<local>&i=<invitación>`. Es para la tele de **esa** fiesta. La pantalla del local de arriba rota todas las del día y las quita a medianoche; esta no: enseña una sola, la del enlace, y aguanta hasta que acaba, aunque sea de madrugada.
+
+- **Tres momentos, solos:** la bienvenida con lo primero del programa; lo que pasa ahora y a qué hora va lo siguiente; y las gracias, durante tres horas. Después se apaga.
+- **Solo si el dueño quiere:** la web viva publicada y la casilla «Enseñarlo ese día». Al retirarla o quitarla, se apaga y borra lo que había. Su dirección está en el Studio, dentro de «La web viva».
+- **Lo que no sale nunca:** invitados, mesas, alergias, teléfonos, notas ni enlaces de familia. La mesa la ve cada uno en su móvil, con el QR.
+- **Si la web es solo para las familias:** ni programa ni QR, porque el enlace general no les sirve. Se enciende tres horas antes. Sin red, a los diez minutos se apaga.
+- **Llaves:** `SALA_TEST`, `CELEBRACIONES_TEST` y `WEB_EVENTO_TEST`, las tres. Base: la función `restaurant_event_web_screen`, dentro de `restaurant_event_web.sql`.
+- **Archivos:** `commerce/pantalla-evento.mjs` (reglas), `pantalla-evento.mjs` (página), acción `salaEvento` en `server/sala.mjs`.
+- **Ensayo:** `pantalla.html?ver=fiesta&momento=antes|llegada|fiesta|madrugada|gracias`, con `&familias`, `&sin-programa` o `&idioma=en`.
+- **Pruebas:** `tests/pantalla-evento.mjs` (8) y `tests/pantalla-evento-e2e.mjs` (11), en Chromium, Firefox y el motor de Safari. **Sin probar en una tele de verdad.**
+
 ## Mientras esperas
 Cuatro juegos cortos con las fotos de la carta. Hacen falta al menos 4 platos con foto.
 
