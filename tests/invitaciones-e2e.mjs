@@ -6,7 +6,7 @@ import * as pw from 'playwright';
 import {startServer} from './static-server.mjs';
 import {textos} from './support/textos.mjs';
 const motor=process.env.MOTOR||'chromium',only=process.argv.slice(2),part=k=>!only.length||only.includes(k),shots=process.env.FOTOS;let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
-const {server,url}=await startServer(0),B=url.replace(/\/$/,''),b=await (motor==='webkit'?pw.webkit:pw.chromium).launch();if(shots)await mkdir(shots,{recursive:true});
+const {server,url}=await startServer(0),B=url.replace(/\/$/,''),b=await pw[motor].launch();if(shots)await mkdir(shots,{recursive:true});
 async function page(path,{on=true,w=1280,h=860,api,...o}={}){const c=await b.newContext({viewport:{width:w,height:h},...o}),p=await c.newPage();p.errs=[];p.posts=[];p.on('pageerror',e=>p.errs.push(e.message));
   await p.route('**/api/quotes',r=>{const j=r.request().postDataJSON();p.posts.push(j);return r.fulfill({json:(j.action!=='celebraciones-status'&&api?.(j))||{status:200,ok:true,enabled:on}})});await p.goto(B+path);await p.waitForSelector('html[data-celebraciones]',{timeout:20000});return p}
 const shot=async(p,k)=>{assert.deepEqual(await textos(p),[],'textos: '+k);return shots&&p.screenshot({path:`${shots}/${motor}-${k}.png`,fullPage:true})},end=async p=>{assert.deepEqual(p.errs,[]);await p.context().close()},say=(p,re,s='.cb-say')=>p.waitForFunction(([r,s])=>new RegExp(r).test(document.querySelector(s)?.textContent||''),[re.source,s],{timeout:8000});
