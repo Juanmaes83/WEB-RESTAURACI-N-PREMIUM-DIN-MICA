@@ -43,9 +43,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {parte: base-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: voz-fiesta}
-          - {parte: paginas, maquina: ubuntu-24.04, motor: chromium, archivo: voz-fiesta-e2e}
-          - {parte: paginas-motor-de-safari, maquina: macos-15, motor: webkit, archivo: voz-fiesta-e2e}
+          - {parte: base-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: voz-fiesta, playwright: 1.55.0}
+          # Playwright 1.55 deja en pausa el hilo de audio (AudioWorklet) de su Chromium 140 y la grabadora no arranca; ese mismo Chromium, sin él, la carga (31/12/2026)
+          - {parte: paginas, maquina: ubuntu-24.04, motor: chromium, archivo: voz-fiesta-e2e, playwright: 1.63.0}
+          - {parte: paginas-motor-de-safari, maquina: macos-15, motor: webkit, archivo: voz-fiesta-e2e, playwright: 1.55.0}
     name: voz-fiesta (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
@@ -66,11 +67,11 @@ jobs:
           path: |
             ~/.cache/ms-playwright
             ~/Library/Caches/ms-playwright
-          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+          key: playwright-${{ runner.os }}-${{ matrix.playwright }}-${{ matrix.motor }}
       - name: Instalar Playwright, GSAP y Postgres en memoria (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
-          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+          npm install --no-save playwright@${{ matrix.playwright }} gsap@3.13.0 @electric-sql/pglite@0.6.3
       - name: Instalar el navegador
         if: matrix.archivo != 'voz-fiesta'
         run: |
