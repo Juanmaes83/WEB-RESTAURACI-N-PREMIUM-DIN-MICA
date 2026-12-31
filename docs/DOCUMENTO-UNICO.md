@@ -161,7 +161,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | 1 | El recorrido entero en la demo, con selector de momento | Guía de la invitación (#502) y aviso de mesa (#505), ya en `main` | La misma familia ve los tres momentos en la misma dirección, sin perder el formulario. La invitación real no cambia |
 | 2 | Web configurable desde Studio → Fiestas: bloques, «probar como», publicar y retirar | Fase 1. Tabla nueva `restaurant_event_web` y llave `WEB_EVENTO_TEST` | Publicar una boda no toca otra. Apagarla no enseña nada privado |
 | 3 | Llegada y sala | Fase 2, llegada (#505, en `main`) y `studio/fotos-sala` | Dos eventos el mismo día en el mismo local, sin mezclarse |
-| 4 | Cámara y voz a un toque, con pase de un solo uso por familia | Fase 2, `studio/camara-fiesta`, `studio/voz-fiesta`, `studio/fiesta-premium` y las tablas de voz, sin aplicar | Un pase no sirve dos veces ni en otra boda. La voz sigue privada |
+| 4 | Cámara y voz a un toque, con pase de un solo uso por familia | Fase 2, `studio/camara-fiesta`, `studio/voz-fiesta`, `studio/fiesta-premium` y las tablas de voz, ya aplicadas en Producción (31/12) | Un pase no sirve dos veces ni en otra boda. La voz sigue privada |
 | 5 | Recuerdo y venta: álbum, libro y boda de ejemplo | Fase 4, `studio/fotos-descarga` y los plazos de borrado (abogado) | Probados los días 29, 30, 31, 90 y 91 |
 | 6 | Opcionales: pareja que edita, juegos, retos, pedir a mesa y volver | Fases 1 a 5, Acciones (C30) y E4 | Una ficha y un permiso por cada una. Nada se cobra, envía o apunta solo |
 
@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #509 (`e0525a6f`), las fotos de la fiesta en la tele de la sala (B40). 50 comprobaciones en verde. Antes de entrar se corrigió un texto que se salía del cartel del QR en móviles estrechos, y ahora se prueba con letras más anchas | 15:44 UTC, versión `e0525a6f`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
 | 31/12 | #508 (`9f2fa18c`), llevarse las fotos de la fiesta en un `.zip`, solo las aprobadas y dejando fuera las que se quieran (B21 y B59). Pantalla aprobada por Juan. 23 comprobaciones en verde | 13:30 UTC, versión `9f2fa18c`: lista, responde y sin errores en la última hora. Sin probar la descarga con el almacén real |
 | 31/12 | #507 (`ab0832db`), la ficha del plato ya no da un salto al abrirse ni al cerrarse (P8). 60 comprobaciones en verde. Firefox encontró que, con movimiento reducido, el hueco de la foto tardaba un fotograma en guardarse; corregido antes de entrar | 11:59 UTC, versión `ab0832db`: lista, responde y sin errores en la última hora |
 | 31/12 | #506 (`bd3adf99`), la cámara de la fiesta: un carrete por móvil, revelado a la vez y revisión de la casa (E5; B17, B18, B19, B39, B42 y B66). 276 comprobaciones en verde. Se enciende sola en el local de prueba | 11:57 UTC, versión `bd3adf99`: lista, responde y sin errores en la última hora. Sin probar con navegador en Producción |

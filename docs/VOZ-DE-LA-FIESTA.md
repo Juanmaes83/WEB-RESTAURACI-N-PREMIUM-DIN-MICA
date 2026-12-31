@@ -38,7 +38,7 @@ Quien viene deja un mensaje de un minuto. Quien no puede venir, también. Solo l
 | Ensayo | `voz-demo.mjs`: `?ver=mesa`, `?estado=vacio`, `pausa`… Lo que suena es un murmullo hecho a máquina |
 | Reglas | `commerce/voz-fiesta.mjs` |
 | Servidor | `server/voz-fiesta.mjs`, por `/api/quotes` |
-| Base | `supabase/candidates/restaurant_party_voices.sql`, candidata, sin aplicar |
+| Base | `supabase/candidates/restaurant_party_voices.sql`, aplicada en Producción el 31/12 |
 
 ## Pruebas
 
