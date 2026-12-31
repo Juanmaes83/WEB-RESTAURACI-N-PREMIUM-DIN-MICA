@@ -49,4 +49,11 @@ Están arreglados en #395, **en la web pública** desde el 29/12 (`eff90292`), c
 
 ## Firefox (R9, 31/12)
 
-Un flujo nuevo, `firefox.yml`, repite 17 pruebas que ya existían con el motor de Firefox: lo del cliente en la mesa, los eventos y el Studio. Solo corre en GitHub: aquí no se puede instalar ese navegador. No entran las pruebas que imitan un móvil, porque Firefox no tiene esa opción.
+Un flujo nuevo, `firefox.yml`, repite 17 pruebas que ya existían con el motor de Firefox: lo del cliente en la mesa, los eventos y el Studio. No entran las pruebas que imitan un móvil, porque Firefox no tiene esa opción. También se han pasado con el Firefox 162 de verdad.
+
+Defectos reales encontrados y corregidos:
+
+- **Fiestas del Studio a 320 px:** el enlace del libro no partía la línea y el panel medía 630 px.
+- **Campos de números del Studio** (plano de mesas y paseo por el local): Firefox enseña siempre las flechitas y tapaban la cifra. Se quitan solo en Firefox; con el teclado siguen subiendo y bajando.
+
+No es defecto de la web: con `reload()`, el Firefox de Playwright olvida el paso en que estabas del sumiller. El de verdad lo recuerda (25 de 25).
