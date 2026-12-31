@@ -4,7 +4,7 @@
 import {h} from './celebraciones-api.mjs';
 import {contentFrom,dayText} from './commerce/invitacion.mjs';
 import {SHAPES,addTable,auto,dropTable,editTable,lift,people,plan,poster,seated,sit,waiting,warnings} from './commerce/evento-mesas.mjs';
-import {EN as ENH,css as CSSH,hoja} from './studio-hoja.mjs';
+import {EN as ENH,css as CSSH,hoja} from './studio-traer-hoja.mjs';
 import {aplica} from './commerce/evento-hoja.mjs';
 const G='./assets/biblioteca/momentos-horas-grupos/';
 export const EN={...ENH,'Las mesas':'The tables','Sienta a cada uno en su silla. Con un botón, las familias se colocan solas.':'Give everyone a chair. One button seats the families for you.','Sentar a la gente':'Seat the guests','Seguir con las mesas':'Carry on with the tables','Cuando alguien diga que viene, podrás darle mesa.':'When someone says they are coming, you can give them a table.',

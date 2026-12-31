@@ -110,7 +110,7 @@ Sin tablas ni llave nuevas: todo viaja dentro del contenido de la invitación, c
 
 ## Archivos
 
-`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `invitacion-tarjeta.mjs`, `studio-invitaciones.mjs`, `studio-invitacion-taller.mjs`, `studio-invitacion-guia.mjs`, `studio-hoja.mjs`, `commerce/evento-hoja.mjs`, `invitacion-guia.mjs`, `commerce/invitacion.mjs`, `commerce/invitacion-guia.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
+`invitacion.html`, `invitacion.css`, `invitacion-pagina.mjs`, `invitacion-demo.mjs`, `invitacion-tarjeta.mjs`, `studio-invitaciones.mjs`, `studio-invitacion-taller.mjs`, `studio-invitacion-guia.mjs`, `studio-traer-hoja.mjs`, `commerce/evento-hoja.mjs`, `invitacion-guia.mjs`, `commerce/invitacion.mjs`, `commerce/invitacion-guia.mjs`, tres acciones en `server/celebraciones.mjs` y la candidata `supabase/candidates/restaurant_invitations.sql`, **sin aplicar en ninguna base**.
 
 ## Pruebas
 
