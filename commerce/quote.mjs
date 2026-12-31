@@ -92,9 +92,9 @@ export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=ne
       const src=(l.kind==='combo'?cat.offers:cat.items)?.get(l.id);
       if(!src)return fail(422,'unknown-item',{id:l.id});
       if(!src.orderable||!Number.isInteger(src.priceMinor))return fail(422,'not-orderable',{id:l.id});
-      /* C46: el tamaño y los extras se cobran a su precio publicado. Uno que ya no existe o está agotado no se cambia por otro: se dice */
+      /* C46: el tamaño y los extras se cobran a su precio publicado. Uno que ya no existe o está agotado, o un plato con tamaños sin elegir ninguno, no se cobra a otro precio: se dice */
       const v=l.variant?src.variants?.find(x=>x.id===l.variant):null,ex=(l.extras||[]).map(id=>src.extras?.find(x=>x.id===id));
-      if((l.variant&&!v)||ex.some(x=>!x)||(body.mesa?.label&&src.variants&&!v))return fail(422,'not-orderable',{id:l.id,detail:'eleccion'});
+      if((l.variant&&!v)||ex.some(x=>!x)||(src.variants&&!v))return fail(422,'not-orderable',{id:l.id,detail:'eleccion'});
       if(v||ex.length){
         const unit=(v?v.priceMinor:src.priceMinor)+ex.reduce((s,x)=>s+x.priceMinor,0),dish=src.name||l.id;
         /* el nombre lleva la elección: es lo único que leen cocina, el seguimiento y el historial. `dish` es el plato a secas, para contar ventas */
