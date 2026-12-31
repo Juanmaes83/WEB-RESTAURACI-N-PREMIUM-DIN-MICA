@@ -127,3 +127,11 @@ Sin tablas ni llave nuevas: todo viaja dentro del contenido de la invitación, c
 1. Verlo en un móvil de verdad. El de la C33 lo dio el 30/12.
 2. Permiso y acceso para aplicar la tabla en la base de ensayo.
 3. Antes de usarla con gente real: revisar el texto de privacidad de las alergias con el abogado.
+
+## Encontrar la mesa (B44, B52 y B63, 31/12)
+
+- **El camino.** En el taller, pestaña de la guía, una frase por mesa («Pasa la fuente. Es la segunda a la derecha»). Viaja dentro del contenido de la invitación, en `camino`: no hace falta ninguna tabla. El servidor manda a cada invitado solo el de sus mesas, y nada si el dueño no las enseña. Si una mesa cambia de nombre, su frase no se pierde: el taller la deja a la vista para pasarla.
+- **El día de la fiesta.** La página del invitado mira cada minuto, y al volver a ella, si su mesa ha cambiado. Avisa con «Ha cambiado. Esta es la buena». Si está escribiendo no se toca nada, y sin red se queda la última.
+- **El buscador.** En la página de la puerta, «Que cada uno busque su mesa» llena la pantalla. Pide tres letras, enseña cuatro nombres como mucho y se borra a los treinta segundos. Solo nombre y mesa. Al salir pregunta, porque detrás está la lista; no es un candado: quien tenga el aparato puede decir que sí. Los acompañantes no se encuentran por su nombre, porque la puerta no los recibe a propósito.
+- **El cartel.** A4 o A3, en español, en inglés o en las dos lenguas. Los nombres no se traducen.
+- **Prueba:** `tests/evento-llegada-e2e.mjs`, y el cartel y el filtro del servidor en `tests/evento-mesas-e2e.mjs`.

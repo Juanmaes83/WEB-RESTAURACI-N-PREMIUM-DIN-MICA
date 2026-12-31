@@ -184,8 +184,8 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 **Orden:**
 
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
-2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas en la rama `studio/bodas-invitacion`, sin fusionar (31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
-3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en la rama `studio/bodas-hoja` (31/12). Faltan el resto de B44, B51, B52 y B63.
+2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas y en `main` (#502, 31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
+3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en la rama `studio/bodas-hoja` (31/12), ~~B44, B52 y B63~~ en `studio/bodas-llegada` (31/12). De B51 falta leer la llegada con la cámara.
 4. Fotos y recuerdos, con el motor de E5: B17 a B24, B39, B40, B42 y B54 a B59.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #502 (`7632c747`), la invitación ayuda al invitado: reserva la fecha, qué ponerse, cómo llegar, textos en inglés y repaso antes de compartir (B04, B08, B36, B37 y B38). 95 comprobaciones en verde; una prueba de Safari falló una vez y pasó al repetirla, sin causa encontrada | 10:25 UTC, versión `7632c747`: lista, responde y sin errores en la última hora |
 | 31/12 | #501 (`43f4173a`), las páginas del cliente repasadas con datos y con Firefox (R9 y R10). 113 comprobaciones en verde. Firefox destapó dos fallos del Studio, corregidos: el panel de fiestas se ensanchaba y las flechitas tapaban los números | 09:55 UTC, versión `43f4173a`: lista, responde y sin errores en la última hora |
 | 31/12 | #499 (`20598e9e`), agotar un plato al momento, sin volver a publicar (C46). 254 comprobaciones en verde, también en un Mac. Encendido solo en el local de prueba | 09:25 UTC, versión `20598e9e`: lista, responde y sin errores en la última hora |
 | 31/12 | #500 (`d9d4deab`), la nota del cliente llega a cocina al pagar online. 85 comprobaciones en verde. Sin probar con un pago real de Stripe | 08:59 UTC, versión `d9d4deab`: lista, responde y sin errores en la última hora |
@@ -521,19 +522,19 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B01** · Invitación web | Tiene base | Unir hora, programa, FAQ y salto a confirmar en el enlace existente | Cambiar hora y volver sin perder RSVP |
 | **B02** · Sobre y lacre | Hecha en la E1 | Abrir, recordar visita y repetir sin alterar permisos | Teclado, segunda visita y movimiento reducido |
 | **B03** · Llave temática | Sin construir | Elegir puerta y abrir por arco o botón | Gesto cortado permite continuar |
-| **B04** · Reserva la fecha | Hecho en rama, sin fusionar | Emitir ICS con ciudad y convertir el mismo vínculo en invitación | Importar fecha sin revelar calle |
+| **B04** · Reserva la fecha | Hecho, en `main` (#502) | Emitir ICS con ciudad y convertir el mismo vínculo en invitación | Importar fecha sin revelar calle |
 | **B05** · Cuenta atrás | Tiene base | Calcular fases con hora y zona del lugar | Medianoche local desde otra zona |
 | **B06** · Programa vivo | En rama (#477) | Ya ordena por entrada y destaca el actual. Falta aprobación de cambios | Rechazar solapes y avanzar reloj |
 | **B07** · Cómo llegar | Tiene base | Mostrar uno o dos trayectos y acceso alternativo | Sin coordenadas hay texto, sin permiso no hay dirección en JSON |
-| **B08** · Vestimenta | Hecho en rama, sin fusionar | Aplicar paleta, terreno y tarjeta descargable | Sin fotos conservar texto, impedir uso sin licencia |
+| **B08** · Vestimenta | Hecho, en `main` (#502) | Aplicar paleta, terreno y tarjeta descargable | Sin fotos conservar texto, impedir uso sin licencia |
 | **B13** · Quiz de acceso | Sin construir | Preguntas opcionales con entrada directa | Fallar o saltar abre RSVP |
 | **B14** · Plantilla Canva | Sin construir | Entregar plantilla duplicable y guía de imprenta | Probar copia manual y lectura del PDF |
 | **B15** · Estilos | Tiene base | Previsualizar y aplicar tipografía, portada y apertura | Cambiar dos veces conserva fecha y respuestas |
 | **B34** · Telón | Sin construir | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
 | **B35** · RSVP con sellos | Tiene base | Marcar pasos completos sin alterar confirmación | Rechazo digno y cero preguntas opcionales |
-| **B36** · Invitación bilingüe | Hecho en rama, sin fusionar | Editar traducciones por bloque y conservar idioma base | Cambiar idioma conserva datos |
-| **B37** · Guía del invitado | Hecho en rama, sin fusionar | Agrupar acceso, transporte, horarios y ayuda | Mapa caído conserva dirección autorizada |
-| **B38** · Asistente | Hecho en rama, sin fusionar | Guardar borrador por pasos y revisar antes de compartir | Fecha pasada bloquea publicación sin perder texto |
+| **B36** · Invitación bilingüe | Hecho, en `main` (#502) | Editar traducciones por bloque y conservar idioma base | Cambiar idioma conserva datos |
+| **B37** · Guía del invitado | Hecho, en `main` (#502) | Agrupar acceso, transporte, horarios y ayuda | Mapa caído conserva dirección autorizada |
+| **B38** · Asistente | Hecho, en `main` (#502) | Guardar borrador por pasos y revisar antes de compartir | Fecha pasada bloquea publicación sin perder texto |
 | **B60** · Invitación caja | Tiene base | Reutilizar gesto y enlazar respuesta con pase | Confirmar y declinar sin exponer alergias |
 | **B61** · Entrada coleccionable | Tiene base | Emitir serie, activar y reemitir pase distinto del recuerdo | Captura anterior no permite segunda llegada |
 
@@ -558,17 +559,17 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B29** · Plano imprimible | **En `main`, dormida** (#489): cartel, hoja de montaje y cocina por mesas. Falta marcar una versión como revisada | Separar montaje, cocina y cartel con revisión | Reabrir invalida revisión y cartel excluye salud |
 | **B32** · Salón 3D | Sin construir | Escalar sala, obstáculos, giros y salida 2D | Bloquear salidas y marcar plano sin escala |
 | **B43** · Bandeja de pendientes | **En `main`, dormida** (#489) | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
-| **B44** · Buscar mesa | **A medias, en `main` y dormida** (#489): el invitado ve su mesa en su enlace y la puerta la busca por nombre. Sin buscador público | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
+| **B44** · Buscar mesa | **Hecho y dormido** (31/12, `studio/bodas-llegada`): en la puerta, «Que cada uno busque su mesa». Pide tres letras, enseña cuatro como mucho y se borra solo. Busca por quien contestó: los acompañantes no llegan a la puerta | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
 | **B45** · Excel de invitados | Hecho en rama, sin fusionar | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
 | **B46** · Asignar silla | **En `main`, dormida** (#489) | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
 | **B47** · Plano desde hoja | Hecho en rama, sin fusionar. Trae nombre, sillas y forma; el plano no guarda coordenadas ni zonas | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
 | **B48** · Plano desde texto | Hecho en rama, sin fusionar | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
 | **B49** · Papel y QR | Tiene base | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
 | **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
-| **B51** · Check-in | En construcción con E2 | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
-| **B52** · Cartel de entrada | **A medias, en `main` y dormida** (#489): A4, en el idioma del Studio. Faltan A3 y las dos lenguas juntas | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
+| **B51** · Check-in | **En `main` y dormida** con E2: la puerta marca llegadas con cola sin conexión y apunta a quien no estaba. Falta leer un código con la cámara | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
+| **B52** · Cartel de entrada | **Hecho y dormido** (31/12, `studio/bodas-llegada`): A4 o A3, en español, en inglés o en las dos, y qué hacer si no te encuentras | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
 | **B53** · Plano en pantalla | Tiene base | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
-| **B63** · Ruta a la mesa | Sin construir | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
+| **B63** · Ruta a la mesa | **Hecho y dormido** (31/12, `studio/bodas-llegada`): una frase por mesa, y a cada invitado le llega solo la suya. El día de la fiesta se entera si le cambian de sitio | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
 
 ### Fotos, voz y recuerdos
 

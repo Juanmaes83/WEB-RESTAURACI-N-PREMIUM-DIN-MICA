@@ -43,7 +43,8 @@ Código: `studio-familias.mjs`, `invitacion-pagina.mjs`, `evento-pagina.mjs` (vi
 - **Dos personas a la vez:** si otra guardó antes, no se pisa; se enseña lo suyo.
 - **Quién ve qué:** el invitado, solo su mesa y solo si el dueño lo marca. Quien organiza y la puerta, la mesa sin alergias. Cocina, los platos y las alergias por mesa.
 - **Para imprimir:** cartel de la entrada por orden alfabético y hoja de montaje. Ninguna alergia.
-- **Falta:** cartel A3 y en dos idiomas juntos, marcar una versión como revisada, buscador público de mesa (B44) y la ruta hasta la mesa (B63).
+- **Desde el 31/12:** cartel en A3 y en dos lenguas, buscador de mesa en la entrada y el camino a cada mesa. Está en [`INVITACIONES.md`](INVITACIONES.md).
+- **Falta:** marcar una versión como revisada.
 
 Código: `commerce/evento-mesas.mjs` (reglas), `studio-mesas.mjs`, columna `seating` y `restaurant_invitation_seat` en `restaurant_invitations.sql`. Pruebas: `tests/evento-mesas.mjs` y `tests/evento-mesas-e2e.mjs`.
 
