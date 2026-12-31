@@ -10,7 +10,7 @@ const CUBO='accion-obras',LECTURA=300;
 const huella=x=>createHash('sha256').update(x).digest('hex');
 
 // Cubo privado propio. No comparte objetos ni políticas con la biblioteca del restaurante.
-export function almacenSupabase({url,secretKey,fetchImpl=globalThis.fetch,cubo=CUBO}){
+export function almacenSupabase({url,secretKey,fetchImpl=globalThis.fetch,cubo=CUBO,tipo='image/jpeg',tope=FOTO.bytes}){
   const base=`${url}/storage/v1/object/${cubo}`;
   const headers={apikey:secretKey,...(String(secretKey).startsWith('sb_secret_')?{}:{Authorization:`Bearer ${secretKey}`})};
   const signal=()=>AbortSignal.timeout(15000);
@@ -20,11 +20,11 @@ export function almacenSupabase({url,secretKey,fetchImpl=globalThis.fetch,cubo=C
     async leer(ruta){
       const r=await fetchImpl(`${base}/${ruta}`,{headers,signal:signal()});
       if([400,404].includes(r.status))return null;
-      if(!r.ok||Number(r.headers.get('content-length'))>FOTO.bytes)throw Error('almacen');
+      if(!r.ok||Number(r.headers.get('content-length'))>tope)throw Error('almacen');
       return new Uint8Array(await r.arrayBuffer());
     },
     async guardar(ruta,bytes){
-      const r=await fetchImpl(`${base}/${ruta}`,{method:'POST',headers:{...headers,'Content-Type':'image/jpeg','x-upsert':'true'},body:bytes,signal:signal()});
+      const r=await fetchImpl(`${base}/${ruta}`,{method:'POST',headers:{...headers,'Content-Type':tipo,'x-upsert':'true'},body:bytes,signal:signal()});
       if(!r.ok)throw Error('almacen');
     },
     async borrar(rutas){
