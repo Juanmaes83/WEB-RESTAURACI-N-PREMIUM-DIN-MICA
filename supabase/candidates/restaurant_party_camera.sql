@@ -30,9 +30,10 @@ create table public.restaurant_party_shots (
   status text not null default 'open' check (status in ('open', 'wait', 'yes', 'no', 'gone')),
   file boolean not null default false,
   width integer, height integer,
+  taken_at timestamptz not null default now(),
   created_at timestamptz not null default now()
 );
-create index restaurant_party_shots_party on public.restaurant_party_shots (invitation_id, status, created_at);
+create index restaurant_party_shots_party on public.restaurant_party_shots (invitation_id, status, taken_at);
 create index restaurant_party_shots_project on public.restaurant_party_shots (project_id, status);
 alter table public.restaurant_party_cameras enable row level security;
 alter table public.restaurant_party_shots enable row level security;
@@ -99,12 +100,12 @@ begin
     'shots', c.shots, 'look', c.look, 'used', public.restaurant_party_camera_used(p_id, p_roll),
     /* se hacen fotos desde el día de la fiesta hasta que se revelan, y como mucho el día siguiente */
     'can', c.status = 'open' and c.reveal_at > now() and hoy between i.event_on and i.event_on + 1, 'why', case when c.status = 'paused' then 'paused' when hoy < i.event_on then 'before' else 'after' end,
-    'mine', (select coalesce(jsonb_agg(jsonb_build_object('id', s.id, 'status', case when c.reveal_at <= now() then s.status else 'hidden' end) order by s.created_at), '[]'::jsonb) from public.restaurant_party_shots s where s.invitation_id = p_id and s.roll_hash = p_roll and s.status in ('wait', 'yes', 'no')));
+    'mine', (select coalesce(jsonb_agg(jsonb_build_object('id', s.id, 'at', (extract(epoch from s.taken_at) * 1000)::bigint, 'status', case when c.reveal_at <= now() then s.status else 'hidden' end) order by s.taken_at, s.id), '[]'::jsonb) from public.restaurant_party_shots s where s.invitation_id = p_id and s.roll_hash = p_roll and s.status in ('wait', 'yes', 'no')));
 end $$;
 
-create function public.restaurant_party_shot_begin(p_restaurant uuid, p_id uuid, p_key_hash text, p_roll text, p_shot uuid, p_author text default '')
+create function public.restaurant_party_shot_begin(p_restaurant uuid, p_id uuid, p_key_hash text, p_roll text, p_shot uuid, p_author text default '', p_taken bigint default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
-declare c public.restaurant_party_cameras; s public.restaurant_party_shots; f date; hoy date := public.restaurant_invitation_today();
+declare c public.restaurant_party_cameras; s public.restaurant_party_shots; hecha timestamptz := now(); f date; hoy date := public.restaurant_invitation_today();
 begin
   select * into c from public.restaurant_party_cameras where invitation_id = p_id and project_id = p_restaurant and key_hash = p_key_hash for update;
   if not found then return null; end if;
@@ -123,8 +124,10 @@ begin
     if public.restaurant_party_camera_used(p_id, p_roll) >= c.shots then return '{"error":"full"}'::jsonb; end if;
     /* un enlace en manos de cualquiera no puede llenar el almacén */
     if s.id is null and (select count(*) from public.restaurant_party_shots where invitation_id = p_id) >= 5000 then return '{"error":"many"}'::jsonb; end if;
-    insert into public.restaurant_party_shots (id, invitation_id, project_id, roll_hash, author) values (p_shot, p_id, p_restaurant, p_roll, btrim(coalesce(p_author, '')))
-      on conflict (id) do update set created_at = now();
+    /* la hora la dice el móvil solo si cabe entre el día de la fiesta y ahora: la que esperó sin cobertura sale en su sitio */
+    if p_taken between (extract(epoch from (f::timestamp at time zone 'Europe/Madrid')) * 1000)::bigint and (extract(epoch from now()) * 1000)::bigint then hecha := to_timestamp(p_taken / 1000.0); end if;
+    insert into public.restaurant_party_shots (id, invitation_id, project_id, roll_hash, author, taken_at) values (p_shot, p_id, p_restaurant, p_roll, btrim(coalesce(p_author, '')), hecha)
+      on conflict (id) do update set created_at = now(), author = coalesce(nullif(excluded.author, ''), public.restaurant_party_shots.author);
   end if;
   return jsonb_build_object('go', true);
 end $$;
@@ -161,8 +164,8 @@ begin
   if f < public.restaurant_invitation_today() - 90 then return '{"error":"expired"}'::jsonb; end if;
   if c.reveal_at > now() then return '{"error":"hidden"}'::jsonb; end if;
   return jsonb_build_object('total', (select count(*) from public.restaurant_party_shots s where s.invitation_id = p_id and s.file and (s.status = 'yes' or (s.roll_hash = p_roll and s.status in ('wait', 'no')))),
-    'photos', coalesce((select jsonb_agg(x.o) from (select jsonb_build_object('id', s.id, 'author', s.author, 'w', s.width, 'h', s.height, 'at', (extract(epoch from s.created_at) * 1000)::bigint, 'mine', s.roll_hash = p_roll, 'status', case when s.roll_hash = p_roll then s.status else 'yes' end) o
-      from public.restaurant_party_shots s where s.invitation_id = p_id and s.file and (s.status = 'yes' or (s.roll_hash = p_roll and s.status in ('wait', 'no'))) order by s.created_at, s.id offset greatest(0, coalesce(p_offset, 0)) limit 48) x), '[]'::jsonb));
+    'photos', coalesce((select jsonb_agg(x.o) from (select jsonb_build_object('id', s.id, 'author', s.author, 'w', s.width, 'h', s.height, 'at', (extract(epoch from s.taken_at) * 1000)::bigint, 'mine', s.roll_hash = p_roll, 'status', case when s.roll_hash = p_roll then s.status else 'yes' end) o
+      from public.restaurant_party_shots s where s.invitation_id = p_id and s.file and (s.status = 'yes' or (s.roll_hash = p_roll and s.status in ('wait', 'no'))) order by s.taken_at, s.id offset greatest(0, coalesce(p_offset, 0)) limit 48) x), '[]'::jsonb));
 end $$;
 
 /* ---- quien revisa ---- */
@@ -176,28 +179,28 @@ begin
   if i.event_on < public.restaurant_invitation_today() - 90 then return '{"error":"expired"}'::jsonb; end if;
   return jsonb_build_object('content', i.content, 'event', i.event_on, 'now', (extract(epoch from now()) * 1000)::bigint, 'reveal', (extract(epoch from c.reveal_at) * 1000)::bigint, 'revealed', c.reveal_at <= now(),
     'counts', (select jsonb_build_object('wait', count(*) filter (where s.status = 'wait'), 'yes', count(*) filter (where s.status = 'yes'), 'no', count(*) filter (where s.status = 'no'), 'people', count(distinct s.roll_hash) filter (where s.status in ('wait', 'yes', 'no'))) from public.restaurant_party_shots s where s.invitation_id = p_id),
-    'photos', coalesce((select jsonb_agg(x.o) from (select jsonb_build_object('id', s.id, 'author', s.author, 'w', s.width, 'h', s.height, 'at', (extract(epoch from s.created_at) * 1000)::bigint, 'status', s.status) o
-      from public.restaurant_party_shots s where s.invitation_id = p_id and s.file and s.status = p_status order by s.created_at, s.id offset greatest(0, coalesce(p_offset, 0)) limit 48) x), '[]'::jsonb));
+    'photos', coalesce((select jsonb_agg(x.o) from (select jsonb_build_object('id', s.id, 'author', s.author, 'w', s.width, 'h', s.height, 'at', (extract(epoch from s.taken_at) * 1000)::bigint, 'status', s.status) o
+      from public.restaurant_party_shots s where s.invitation_id = p_id and s.file and s.status = p_status order by s.taken_at, s.id offset greatest(0, coalesce(p_offset, 0)) limit 48) x), '[]'::jsonb));
 end $$;
 
-create function public.restaurant_party_desk_mark(p_restaurant uuid, p_id uuid, p_desk_hash text, p_shots uuid[], p_status text)
+create function public.restaurant_party_desk_mark(p_restaurant uuid, p_id uuid, p_desk_hash text, p_shots jsonb, p_status text)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare k integer;
 begin
-  if p_status is null or p_status not in ('wait', 'yes', 'no') or coalesce(cardinality(p_shots), 0) not between 1 and 48 then return '{"error":"form"}'::jsonb; end if;
+  if p_status is null or p_status not in ('wait', 'yes', 'no') or coalesce(jsonb_array_length(p_shots), 0) not between 1 and 48 then return '{"error":"form"}'::jsonb; end if;
   if not exists (select 1 from public.restaurant_party_cameras where invitation_id = p_id and project_id = p_restaurant and desk_hash = p_desk_hash) then return null; end if;
-  update public.restaurant_party_shots set status = p_status where id = any(p_shots) and invitation_id = p_id and status in ('wait', 'yes', 'no');
+  update public.restaurant_party_shots set status = p_status where id in (select x::uuid from jsonb_array_elements_text(p_shots) x) and invitation_id = p_id and status in ('wait', 'yes', 'no');
   get diagnostics k = row_count;
   return jsonb_build_object('marked', k);
 end $$;
 
 /* lo que hay que borrar del almacén: retiradas, fiestas borradas, huecos que no llegaron y lo caducado */
-create function public.restaurant_party_sweep(p_restaurant uuid, p_done uuid[] default null) returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+create function public.restaurant_party_sweep(p_restaurant uuid, p_done jsonb default null) returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 begin
   if p_done is not null then
     /* la retirada conserva la fila sin nombre ni foto: así el hueco sigue gastado */
-    update public.restaurant_party_shots set file = false, width = null, height = null where project_id = p_restaurant and id = any(p_done) and status = 'gone';
-    delete from public.restaurant_party_shots s where s.project_id = p_restaurant and s.id = any(p_done) and ((s.status = 'open' and s.created_at < now() - interval '1 day')
+    update public.restaurant_party_shots set file = false, width = null, height = null where project_id = p_restaurant and id in (select x::uuid from jsonb_array_elements_text(p_done) x) and status = 'gone';
+    delete from public.restaurant_party_shots s where s.project_id = p_restaurant and s.id in (select x::uuid from jsonb_array_elements_text(p_done) x) and ((s.status = 'open' and s.created_at < now() - interval '1 day')
       or not exists (select 1 from public.restaurant_invitations i where i.id = s.invitation_id and i.event_on >= public.restaurant_invitation_today() - 90));
   end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id', x.id, 'invitation', x.invitation_id)) from (select s.id, s.invitation_id from public.restaurant_party_shots s where s.project_id = p_restaurant
@@ -206,9 +209,9 @@ begin
 end $$;
 
 revoke all on function public.restaurant_party_camera_used(uuid, text), public.restaurant_party_camera_set(uuid, uuid, jsonb, text, text), public.restaurant_party_camera_list(uuid), public.restaurant_party_camera_get(uuid, uuid, text, text),
-  public.restaurant_party_shot_begin(uuid, uuid, text, text, uuid, text), public.restaurant_party_shot_done(uuid, uuid, text, text, uuid, integer, integer), public.restaurant_party_shot_drop(uuid, uuid, text, text, uuid),
-  public.restaurant_party_album(uuid, uuid, text, text, integer), public.restaurant_party_desk(uuid, uuid, text, text, integer), public.restaurant_party_desk_mark(uuid, uuid, text, uuid[], text), public.restaurant_party_sweep(uuid, uuid[]) from public, anon, authenticated;
+  public.restaurant_party_shot_begin(uuid, uuid, text, text, uuid, text, bigint), public.restaurant_party_shot_done(uuid, uuid, text, text, uuid, integer, integer), public.restaurant_party_shot_drop(uuid, uuid, text, text, uuid),
+  public.restaurant_party_album(uuid, uuid, text, text, integer), public.restaurant_party_desk(uuid, uuid, text, text, integer), public.restaurant_party_desk_mark(uuid, uuid, text, jsonb, text), public.restaurant_party_sweep(uuid, jsonb) from public, anon, authenticated;
 grant execute on function public.restaurant_party_camera_set(uuid, uuid, jsonb, text, text), public.restaurant_party_camera_list(uuid) to authenticated;
-grant execute on function public.restaurant_party_camera_get(uuid, uuid, text, text), public.restaurant_party_shot_begin(uuid, uuid, text, text, uuid, text), public.restaurant_party_shot_done(uuid, uuid, text, text, uuid, integer, integer),
-  public.restaurant_party_shot_drop(uuid, uuid, text, text, uuid), public.restaurant_party_album(uuid, uuid, text, text, integer), public.restaurant_party_desk(uuid, uuid, text, text, integer), public.restaurant_party_desk_mark(uuid, uuid, text, uuid[], text),
-  public.restaurant_party_sweep(uuid, uuid[]) to service_role;
+grant execute on function public.restaurant_party_camera_get(uuid, uuid, text, text), public.restaurant_party_shot_begin(uuid, uuid, text, text, uuid, text, bigint), public.restaurant_party_shot_done(uuid, uuid, text, text, uuid, integer, integer),
+  public.restaurant_party_shot_drop(uuid, uuid, text, text, uuid), public.restaurant_party_album(uuid, uuid, text, text, integer), public.restaurant_party_desk(uuid, uuid, text, text, integer), public.restaurant_party_desk_mark(uuid, uuid, text, jsonb, text),
+  public.restaurant_party_sweep(uuid, jsonb) to service_role;
