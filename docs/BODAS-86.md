@@ -7,13 +7,19 @@ Una pareja prepara un enlace. Cada invitado confirma desde el móvil, encuentra 
 
 ## Cómo continuar en desarrollo
 
-### Relevo actual · ideas 9, 10 y 11
+### Relevo para Claude · web del evento
 
-Continuar en [PR #479](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/479) sobre #477. Leer primero [BODAS-RSVP.md](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/06e70736b0813873e46daecb59e9fd6276325954/docs/BODAS-RSVP.md). La rama `clientes/bodas-rsvp` incluye el programa anterior. Ensayo parcial sin despliegue. El dueño puede emitir y revocar enlaces personales, contar familias pendientes, consultar acompañantes y alergias y activar una actualización de 30 segundos.
+**Leer primero** [la propuesta antes, durante y después](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5a475c1238266536fc7b42c945ce629e775749ca/docs/WEB-VIVA-EVENTO.md) y [el mapa técnico con pruebas y tareas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5a475c1238266536fc7b42c945ce629e775749ca/docs/WEB-VIVA-EVENTO-IMPLEMENTACION.md) de la [PR documental #504](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/504). Rama `docs/web-viva-evento`.
+
+El corte de main `43f4173a` ya incluye organización (#483), programa y familias (#487) y mesas (#489). Para la web de la boda, comprobar el main más reciente y la rama `studio/fiesta-premium`. No partir otra vez de #479. El primer trabajo propuesto es la demo de tres momentos en la misma invitación. La web completa aún no está integrada.
+
+### Relevo histórico · ideas 9, 10 y 11
+
+El trabajo anterior quedó en [PR #479](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/479) sobre #477. Leer primero [BODAS-RSVP.md](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/06e70736b0813873e46daecb59e9fd6276325954/docs/BODAS-RSVP.md). La rama `clientes/bodas-rsvp` incluye el programa anterior. Ensayo parcial sin despliegue. El dueño puede emitir y revocar enlaces personales, contar familias pendientes, consultar acompañantes y alergias y activar una actualización de 30 segundos.
 
 [Invitado móvil](bodas/rsvp/chromium-familia.png) · [Panel](bodas/rsvp/chromium-unidades.png) · [17 pruebas PGlite y dos recorridos Chromium](bodas/rsvp/pruebas.txt). API simulada en navegador. La prueba móvil y la del panel se verificaron por separado.
 
-**Continuación**. Resolver reemisión y evitar doble conteo entre enlace general y personal. Después separar permisos de pareja y cocina, completar el formulario y probar aislamiento. El resto de la matriz conserva la línea de partida.
+**Pendientes de aquel corte**. Resolver reemisión y evitar doble conteo entre enlace general y personal. Después separar permisos de pareja y cocina, completar el formulario y probar aislamiento. El resto de la matriz conserva la línea de partida.
 
 ### Programa del día · corte de revisión
 
@@ -59,6 +65,8 @@ FOTOS=../evidencia node --import ./tests/support/local-resources.mjs tests/bodas
 [El ensayo nuevo](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/tests/bodas-e2e.mjs) usa servidor estático local, intercepta la consulta de disponibilidad y llama a [invitacion-demo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/invitacion-demo.mjs) con datos ficticios. Dentro de esa prueba `/invitacion.html?guia&sobre` muestra ambos cambios. Quitar `sobre` prueba la variante directa. Añadir `&estado=cerrada` cierra la respuesta. Esos parámetros sin la puerta de ensayo no habilitan nada. [El panel](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/tests/invitaciones-e2e.mjs) usa una RPC simulada. [La candidata SQL](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/tests/invitaciones-pg.mjs) se prueba aparte con PGlite. Ningún ensayo equivale a una boda real.
 
 ### Próximo lote recomendado
+
+Para el trabajo actual consultar la [guía de ejecución de la web del evento](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5a475c1238266536fc7b42c945ce629e775749ca/docs/WEB-VIVA-EVENTO-IMPLEMENTACION.md). El listado siguiente corresponde al plan histórico de #477 y #479.
 
 1. Revisar #477 contra la última E1 y reproducir los ensayos de la ficha. Para cerrar la idea 6 faltan la propuesta del local, la aprobación de la pareja, notas internas separadas y salida a Pantalla.
 2. Leer `docs/INVITACIONES.md` y `docs/PROMPT-CONTINUAR-30-12.md` de la base. La ficha de RSVP ya está en #479. Retomar su apartado «Siguiente corte».
