@@ -20,7 +20,7 @@ let cola=Promise.resolve();const turno=fn=>{const r=cola.then(fn);cola=r.catch((
 const como=(papel,name,args)=>turno(async()=>{await db.exec(papel==='dueno'?`reset role; set role authenticated; select set_config('request.jwt.claim.sub','${OWNER}',false); select set_config('request.jwt.claims','{"is_anonymous":false}',false)`:'reset role; set role service_role');try{return await rpc(name,args)}finally{await db.exec('reset role')}});
 const dueno=(name,args={})=>como('dueno','restaurant_invitation_'+name,{p_project:R,...args}),lista=async()=>(await dueno('list'))[0];
 const day=k=>new Date(Date.now()+k*864e5).toISOString().slice(0,10);
-const {url}=await startServer(0),B=url.replace(/\/$/,''),b=await (motor==='webkit'?pw.webkit:pw.chromium).launch();for(const d of [shots,video])if(d)await mkdir(d,{recursive:true});
+const {url}=await startServer(0),B=url.replace(/\/$/,''),b=await pw[motor].launch();for(const d of [shots,video])if(d)await mkdir(d,{recursive:true});
 async function page(path,{w=390,h=844,ctx,...o}={}){const c=ctx||await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',...(video?{recordVideo:{dir:video,size:{width:w,height:h}}}:{}),...o}),p=await c.newPage();p.errs=[];p.posts=[];p.on('pageerror',e=>p.errs.push(e.message));
   await p.route('**/api/quotes',async r=>{const j=r.request().postDataJSON();p.posts.push({...j,url:r.request().url()});if(p.corte)return r.abort();if(/-status$/.test(j.action))return r.fulfill({json:{ok:true,enabled:true}});const x=await celebraciones({rpc:(n,a)=>como('servicio',n,a)},j.restaurantId,j);return r.fulfill({status:x.status||200,json:x})});
   if(path)await p.goto(B+path);return p}
