@@ -144,7 +144,7 @@ Publicar, copias, equipo y plan.
 | Nombre nuevo | Hoy | Clave | Lleva dentro (módulo) |
 |---|---|---|---|
 | Publicar y copias | Proyecto | `project` | Mis restaurantes, publicar y ver la publicada; Deshacer, rehacer e historial; Descargar, traer y restaurar una copia; Letra legible en todo el Studio (`STUDIO_LEGIBLE_TEST`); Textos claros en español e inglés (`STUDIO_PALABRAS_TEST`) |
-| Equipo y plan | Equipo y plan | `negocio-equipo` | Equipo y permisos (`EQUIPO_TEST`); «Quién ve qué» (`EQUIPO_STUDIO_TEST`); La hoja de tu local, `hoja-local.html` (`HOJA_LOCAL_TEST`); Plan del restaurante |
+| Equipo y plan | Equipo y plan | `negocio-equipo` | Equipo y permisos (`EQUIPO_TEST`); «Quién ve qué» (`EQUIPO_STUDIO_TEST`); La hoja de tu local, `hoja-local.html` (`HOJA_LOCAL_TEST`); «¿Se ha acabado algo?» en la bandeja y en «Hoy» del móvil (`AGOTADO_YA_TEST`); Plan del restaurante |
 | Empezar desde un ejemplo | Galería | `gallery` | — |
 | Lo próximo | Servicios | `services` | — |
 | Herramientas comerciales | Herramientas comerciales | `sales-tools` | — |

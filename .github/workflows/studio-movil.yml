@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'studio-movil*'
+      - 'studio-agotado.mjs'
       - 'server/movil.mjs'
       - 'server/kitchen.mjs'
       - 'server/commerce-http.mjs'
@@ -46,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [servidor, 'dormida entrar roles', 'carta conexion conflicto', 'fotos publicar sesion', 'web ajustes servicio', 'marca ingles', medidas]
+        parte: [servidor, 'dormida entrar roles', 'carta conexion conflicto', 'fotos publicar sesion', 'web ajustes servicio', 'marca ingles', agotar, medidas]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

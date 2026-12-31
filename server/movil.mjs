@@ -73,7 +73,7 @@ export function sella(antes,ahora){
   if(toca)ahora.extensions={...ahora.extensions,traducciones:{...ahora.extensions?.traducciones,en:puestos}};return ahora;
 }
 
-export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=async()=>null,publish=async()=>({error:'off'}),team=null,cellar=false,marca=false,idiomas=false,awake=()=>true,lookup=offLookup(),now=()=>Date.now()}){
+export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=async()=>null,publish=async()=>({error:'off'}),team=null,cellar=false,agotar=false,marca=false,idiomas=false,awake=()=>true,lookup=offLookup(),now=()=>Date.now()}){
   const id=String(restaurantId||'').toLowerCase(),no=(status,reason,x={})=>({status,ok:false,reason,...x});
   const view=s=>D.view(s,{idiomas});
   const mediaOf=async s=>sign(mediaRefs({media:s.media,dishes:s.menu?.dishes},id)).catch(()=>({}));
@@ -90,7 +90,7 @@ export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=asy
       switch(b.action){
         case 'movil-abrir':{
           const p=await open();if(!p)return no(404,'restaurant');
-          const base={status:200,ok:true,id,name:p.name,role,expires:at+D.SESSION,...(cellar?{cellar:true}:{}),...(marca?{marca:true}:{}),...(idiomas?{idiomas:true}:{})};
+          const base={status:200,ok:true,id,name:p.name,role,expires:at+D.SESSION,...(cellar?{cellar:true}:{}),...(agotar?{agotar:true}:{}),...(marca?{marca:true}:{}),...(idiomas?{idiomas:true}:{})};
           /* cocina y atención no reciben el borrador: no lo editan */
           if(!edits)return base;
           return {...base,version:p.version,updatedAt:p.updatedAt,published:p.published||null,project:view(p.snapshot),media:await mediaOf(p.snapshot)};
