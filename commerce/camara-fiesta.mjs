@@ -23,3 +23,7 @@ export function falta(ms){const m=Math.max(0,Math.ceil(ms/6e4)),d=Math.floor(m/1
 /* el rollo de todos, por horas de Madrid */
 export function porHoras(fotos){const out=[];for(const f of [...fotos].sort((a,b)=>a.at-b.at)){const k=enMadrid(f.at).slice(0,13);if(out.at(-1)?.k!==k)out.push({k,hora:k.slice(11,13)+':00',fotos:[]});out.at(-1).fotos.push(f)}return out}
 export const nombre=x=>String(x??'').normalize('NFC').replace(/[\p{Cc}\p{Cf}<>]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60);
+/* cómo se llama cada foto al llevársela: «21 h/2106-ines-ab12.jpg». Ni barras ni puntos sueltos del nombre que escribió el invitado */
+const llano=(x,n)=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,n).replace(/-+$/,'');
+export function archivoDe(f,tipo='image/jpeg'){const [d,h]=enMadrid(f.at).split('T'),q=llano(f.author,30);return `${d.slice(8)}-${d.slice(5,7)} ${h.slice(0,2)}h/${h.replace(':','')}${q?'-'+q:''}-${String(f.id).slice(-4)}.${/webp/.test(tipo)?'webp':/png/.test(tipo)?'png':'jpg'}`}
+archivoDe.titulo=x=>llano(x,50)||'fiesta';

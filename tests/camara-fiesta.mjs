@@ -5,10 +5,20 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {pgSandbox} from './support/pg-sandbox.mjs';
 import {camara} from '../server/camara-fiesta.mjs';
-import {configFrom,enMadrid,falta,instante,porHoras,revelarPorDefecto} from '../commerce/camara-fiesta.mjs';
+import {archivoDe,configFrom,enMadrid,falta,instante,porHoras,revelarPorDefecto} from '../commerce/camara-fiesta.mjs';
+import {crc32,zip} from '../commerce/zip.mjs';
 import {contentFrom} from '../commerce/invitacion.mjs';
 import {FLAGS} from '../server/encendido.mjs';
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
+await ok('llevarse las fotos: nombres de archivo limpios y un .zip que se abre con las fechas de la fiesta',async()=>{
+  const at=Date.parse('2027-06-12T19:06:00Z'),f={id:'00000000-0000-4000-8000-00000000ab12',author:'../Inés & Cía/..',at};
+  assert.equal(archivoDe(f),'12-06 21h/2106-ines-cia-ab12.jpg');assert.equal(archivoDe({...f,author:''},'image/webp'),'12-06 21h/2106-ab12.webp');assert.equal(archivoDe.titulo('Nuria & Tomás'),'nuria-tomas');assert.equal(archivoDe.titulo('¡!'),'fiesta');
+  assert.equal(crc32(new TextEncoder().encode('123456789')),0xcbf43926);
+  const {mkdtemp,writeFile,rm}=await import('node:fs/promises'),{tmpdir}=await import('node:os'),{join}=await import('node:path'),{execFileSync}=await import('node:child_process'),dir=await mkdtemp(join(tmpdir(),'rollo-'));
+  try{await writeFile(join(dir,'a.zip'),Buffer.concat(zip([{name:archivoDe(f),data:new Uint8Array([255,216,1,2]),at},{name:'año/ñ.jpg',data:new Uint8Array(70000).fill(7),at}])));
+    const x=JSON.parse(execFileSync('python3',['-I','-c','import zipfile,json,sys;z=zipfile.ZipFile(sys.argv[1]);print(json.dumps([z.testzip(),[[i.filename,i.file_size,list(i.date_time)] for i in z.infolist()]]))',join(dir,'a.zip')],{encoding:'utf8'}));
+    assert.deepEqual(x,[null,[['12-06 21h/2106-ines-cia-ab12.jpg',4,[2027,6,12,21,6,0]],['año/ñ.jpg',70000,[2027,6,12,21,6,0]]]])}finally{await rm(dir,{recursive:true})}
+});
 const OWNER='aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',OTHER='bbbbbbbb-cccc-4ddd-8eee-ffffffffffff',R1='11111111-2222-4333-8444-555555555555',R2='22222222-3333-4444-8555-666666666666';
 const {db,rpc}=await pgSandbox(),sql=f=>readFile(new URL('../supabase/candidates/'+f,import.meta.url),'utf8');
 for(const f of ['restaurant_invitations','restaurant_invitation_day','restaurant_party_camera'])await db.exec(await sql(f+'.sql'));
