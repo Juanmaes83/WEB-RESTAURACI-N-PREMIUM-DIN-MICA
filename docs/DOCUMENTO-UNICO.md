@@ -128,9 +128,9 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: en `main`, en borrador y dormido** (#488, `LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
 | ~~**C10**~~ | **Hecho y dormido** (#491, 31/12): franja horaria, entrega y canje de puntos al pagar, ver [`PAGAR-COMPLETO.md`](PAGAR-COMPLETO.md). Su tabla está en Producción desde el 31/12 | — | Falta el ensayo con Stripe de prueba de verdad (de momento, solo simulado) |
 | ~~**C38**~~ | Que quien entra al club por el QR sume puntos y visitas. **Fusionado dormido** (30/12, #490), ver [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md): las visitas suben sin cuenta; los puntos, al entrar en «Mi cuenta» | `reward_moves`, sellos y pedidos | Sus tablas están en Producción desde el 31/12 |
-| **C39** | **Lo primero, hecho** (31/12, dormido, `BARRA_COCINA_TEST`): la barra y la cocina marcan cada una su parte y el cliente la ve. Ver [`BARRA-Y-COCINA.md`](BARRA-Y-COCINA.md). Queda el permiso para guardar el historial | Aplicar `supabase/candidates/kitchen_parts.sql` | El texto del permiso, con abogado |
+| **C39** | **Lo primero, en `main`** (#494, 31/12, dormido, `BARRA_COCINA_TEST`): la barra y la cocina marcan cada una su parte y el cliente la ve. Ver [`BARRA-Y-COCINA.md`](BARRA-Y-COCINA.md). Queda el permiso para guardar el historial | Aplicar `supabase/candidates/kitchen_parts.sql` | El texto del permiso, con abogado |
 | ~~**C43**~~ | QR propio de cada plato (ficha 08). **Fusionado dormido** (30/12, #485): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
-| **C40** | Acciones: freno a altas y mensajes abusivos, y borrado por plazo. Después, reloj de la cola y redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
+| **C40** | **Lo primero, hecho** (31/12, dormido): freno a altas y mensajes, y borrado por plazo. Ver [`ACCIONES-FRENO.md`](ACCIONES-FRENO.md). Quedan el reloj de la cola y las redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
 | ~~**C37**~~ | **Hecho.** Las dos pruebas ya corren en `main`, ampliadas: permisos con sesión anónima y restaurar un local sin tocar a otro | `supabase/checks/restaurant_project_roles.sql` y `tests/restaurant-recovery.mjs` | Nada |
 | ~~**C44**~~ | **Hecho** (31/12): la marca del local y el aviso de traducción, también en el Studio del móvil, con las llaves que ya existen (`MARCA_TEST` y `TRADUCCIONES_TEST`) | [`TU-MARCA.md`](TU-MARCA.md) y [`TRADUCCION-PENDIENTE.md`](TRADUCCION-PENDIENTE.md) | Falta verlo en un teléfono de verdad |
 | **C45** | «Quién ve qué»: que el equipo entre en el Studio del ordenador, cada uno con lo suyo | Roles que ya usa el móvil | Probado en memoria. Aplicarlo pide P2 |
@@ -165,7 +165,7 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 **Orden:**
 
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
-2. Invitación y respuestas: B04, B08, B12, B13, B36, B37 y B38.
+2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas en la rama `studio/bodas-invitacion`, sin fusionar (31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
 3. Mesas y llegada, encima de E2: B27, B28, B29, B43 a B48, B51, B52 y B63.
 4. Fotos y recuerdos, con el motor de E5: B17 a B24, B39, B40, B42 y B54 a B59.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
@@ -439,6 +439,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #494 (`9f1ad9f5`), C39: la barra y la cocina marcan cada una su parte. 243 comprobaciones en verde. Dormida del todo: ni siquiera en el local de prueba, porque su tabla no está aplicada | 06:32 UTC, versión `9f1ad9f5`: lista, responde y sin errores en las últimas seis horas |
 | 31/12 | #493 (`7a7734a7`), C44: tu marca y los textos en inglés desde el Studio del móvil. 222 comprobaciones en verde. Encendido solo en el local de prueba, con las llaves que ya tenía | 01:16 UTC, versión `7a7734a7`: lista, responde y sin errores en la última hora |
 | 31/12 | #492 (`7c9afd5d`), C48: «Recogida y entrega» en el Studio. 239 comprobaciones en verde. Con este despliegue empiezan a contar los 58 módulos del local de prueba | 00:50 UTC, versión `7c9afd5d`: lista, responde y sin errores en la última hora. Los módulos encendidos no se han comprobado aún con navegador en Producción: desde el entorno de Claude no se llega a esa dirección |
 | 31/12 | Base de Producción: nueve migraciones, y `MODULES_BY_RESTAURANT` con 58 módulos solo para «Casa Prueba M01». Orden de Juan. Ver [`PRODUCCION-31-12.md`](PRODUCCION-31-12.md) | La base coincide con el ensayo en memoria y el asesor de seguridad no da errores. Los módulos actúan en el siguiente despliegue |
@@ -494,19 +495,19 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B01** · Invitación web | Tiene base | Unir hora, programa, FAQ y salto a confirmar en el enlace existente | Cambiar hora y volver sin perder RSVP |
 | **B02** · Sobre y lacre | Hecha en la E1 | Abrir, recordar visita y repetir sin alterar permisos | Teclado, segunda visita y movimiento reducido |
 | **B03** · Llave temática | Sin construir | Elegir puerta y abrir por arco o botón | Gesto cortado permite continuar |
-| **B04** · Reserva la fecha | Sin construir | Emitir ICS con ciudad y convertir el mismo vínculo en invitación | Importar fecha sin revelar calle |
+| **B04** · Reserva la fecha | Hecho en rama, sin fusionar | Emitir ICS con ciudad y convertir el mismo vínculo en invitación | Importar fecha sin revelar calle |
 | **B05** · Cuenta atrás | Tiene base | Calcular fases con hora y zona del lugar | Medianoche local desde otra zona |
 | **B06** · Programa vivo | En rama (#477) | Ya ordena por entrada y destaca el actual. Falta aprobación de cambios | Rechazar solapes y avanzar reloj |
 | **B07** · Cómo llegar | Tiene base | Mostrar uno o dos trayectos y acceso alternativo | Sin coordenadas hay texto, sin permiso no hay dirección en JSON |
-| **B08** · Vestimenta | Sin construir | Aplicar paleta, terreno y tarjeta descargable | Sin fotos conservar texto, impedir uso sin licencia |
+| **B08** · Vestimenta | Hecho en rama, sin fusionar | Aplicar paleta, terreno y tarjeta descargable | Sin fotos conservar texto, impedir uso sin licencia |
 | **B13** · Quiz de acceso | Sin construir | Preguntas opcionales con entrada directa | Fallar o saltar abre RSVP |
 | **B14** · Plantilla Canva | Sin construir | Entregar plantilla duplicable y guía de imprenta | Probar copia manual y lectura del PDF |
 | **B15** · Estilos | Tiene base | Previsualizar y aplicar tipografía, portada y apertura | Cambiar dos veces conserva fecha y respuestas |
 | **B34** · Telón | Sin construir | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
 | **B35** · RSVP con sellos | Tiene base | Marcar pasos completos sin alterar confirmación | Rechazo digno y cero preguntas opcionales |
-| **B36** · Invitación bilingüe | Tiene base | Editar traducciones por bloque y conservar idioma base | Cambiar idioma conserva datos |
-| **B37** · Guía del invitado | Tiene base | Agrupar acceso, transporte, horarios y ayuda | Mapa caído conserva dirección autorizada |
-| **B38** · Asistente | Tiene base | Guardar borrador por pasos y revisar antes de compartir | Fecha pasada bloquea publicación sin perder texto |
+| **B36** · Invitación bilingüe | Hecho en rama, sin fusionar | Editar traducciones por bloque y conservar idioma base | Cambiar idioma conserva datos |
+| **B37** · Guía del invitado | Hecho en rama, sin fusionar | Agrupar acceso, transporte, horarios y ayuda | Mapa caído conserva dirección autorizada |
+| **B38** · Asistente | Hecho en rama, sin fusionar | Guardar borrador por pasos y revisar antes de compartir | Fecha pasada bloquea publicación sin perder texto |
 | **B60** · Invitación caja | Tiene base | Reutilizar gesto y enlazar respuesta con pase | Confirmar y declinar sin exponer alergias |
 | **B61** · Entrada coleccionable | Tiene base | Emitir serie, activar y reemitir pase distinto del recuerdo | Captura anterior no permite segunda llegada |
 
