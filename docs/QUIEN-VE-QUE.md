@@ -32,3 +32,5 @@ Con la llave apagada, el equipo no entra en el Studio del ordenador, como hasta 
 ## Prueba
 
 `tests/quien-ve-que.mjs` (base) y `tests/quien-ve-que-e2e.mjs` (pantallas; `papeles`, `edita`, `cuadro` y `apagado`; `MOTOR=webkit` para Safari).
+
+**«Mis restaurantes» y el módulo apagado (31/12).** La configuración pública del Studio dice `equipo:true` solo si algún local tiene `equipo-studio` encendido. Sin eso, la lista no pregunta a la base por los locales del equipo: dormido, no se pide nada.

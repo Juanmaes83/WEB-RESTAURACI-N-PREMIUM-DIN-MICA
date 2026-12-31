@@ -61,6 +61,11 @@ function call(env){
   assert.equal(call({VERCEL_ENV:'development',STUDIO_ALLOW_PRODUCTION:'1',SUPABASE_URL:PROD,SUPABASE_PUBLISHABLE_KEY:PROD_KEY}).code,404);
   assert.deepEqual(publicConfig({VERCEL_ENV:'preview',RESTAURANT_SANDBOX_URL:SANDBOX,RESTAURANT_SANDBOX_PUBLISHABLE_KEY:SANDBOX_KEY}),{url:SANDBOX,key:SANDBOX_KEY});
   ok('sin VERCEL_ENV o en development → 404');
+  /* C45: solo dice que hay equipo si algún local lo tiene encendido; en Producción su X_TEST no cuenta */
+  const pre={VERCEL_ENV:'preview',RESTAURANT_SANDBOX_URL:SANDBOX,RESTAURANT_SANDBOX_PUBLISHABLE_KEY:SANDBOX_KEY},pro={VERCEL_ENV:'production',STUDIO_ALLOW_PRODUCTION:'1',SUPABASE_URL:PROD,SUPABASE_PUBLISHABLE_KEY:PROD_KEY},L='00000000-0000-4000-8000-000000000001';
+  assert.equal(publicConfig({...pre,EQUIPO_STUDIO_TEST:'1'}).equipo,true);assert.equal(publicConfig({...pro,EQUIPO_STUDIO_TEST:'1'}).equipo,undefined);
+  assert.equal(publicConfig({...pro,MODULES_BY_RESTAURANT:`${L}:caja, equipo-studio;`}).equipo,true);assert.equal(publicConfig({...pro,MODULES_BY_RESTAURANT:`${L}:equipo`}).equipo,undefined);
+  ok('C45 · el equipo del Studio, solo si algún local lo usa');
 }
 
 console.log(`PASS M01 · R0 · configuración de Studio por entorno · ${n}/${n}`);

@@ -202,7 +202,7 @@
 
   async function openProjects() {
     const {loadRestaurants, restaurantRow} = await import('./studio-restaurants.mjs');
-    const projects = await loadRestaurants(request, table);
+    const projects = await loadRestaurants(request, table, endpoint.equipo);
     const controls = dialog.querySelector('#restaurant-cloud-projects');
     controls.replaceChildren();
     if (projects.length) controls.append(Object.assign(document.createElement('p'), {className:'rs-proj-title', textContent:'Tus restaurantes'}));
@@ -426,7 +426,7 @@
     }).catch(() => {});
     /* Selector de restaurante en la cabecera del Studio, visible desde cualquier panel */
     import('./studio-restaurants.mjs').then(m => m.mountSwitcher(document.querySelector('#studio .studio-titleline'), {
-      request, table, nav, currentId:draft.id,
+      request, table, nav, currentId:draft.id, equipo:endpoint.equipo,
       beforeLeave: async () => !mediaWrites && await window.RestaurantStudioConfig.flush(),
       onAll: async () => { if (!mediaWrites && await window.RestaurantStudioConfig.flush()) location.assign(nav()); }
     })).catch(() => { /* sin selector, «Mis restaurantes» sigue en Proyecto */ });
