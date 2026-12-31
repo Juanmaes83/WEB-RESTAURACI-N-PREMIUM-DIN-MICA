@@ -34,6 +34,10 @@ function eleccion(l){
 const lineOf=l=>l?.kind==='config'?{kind:'config',id:text(l?.id),qty:l?.qty,picks:picksOf(l?.picks),suggestion:l?.suggestion===true}
   :{kind:l?.kind==='combo'?'combo':'item',id:text(l?.id),qty:l?.qty,...eleccion(l)};
 
+/* lo que el cliente escribe para cocina, en una sola línea. No cambia el precio */
+export const NOTA_MAX=1000;
+export const notaLimpia=v=>text(String(v??'').replace(/[\u0000-\u001f\u007f]+/g,' ').replace(/\s+/g,' ')).slice(0,NOTA_MAX).trim();
+
 /* solicitud mínima: recorta todo lo que el servidor no necesita */
 export function requestBody(raw={}){
   const mode=raw.mode==='delivery'?'delivery':'pickup';
@@ -43,6 +47,7 @@ export function requestBody(raw={}){
     lines:(Array.isArray(raw.lines)?raw.lines:[]).map(lineOf),
     coupon:codeOf(raw.coupon)||null,contact};
   if(mode==='delivery'){const a={};for(const k of ADDRESS){const v=text(raw.address?.[k]);if(v)a[k]=v.slice(0,k==='notes'?120:160)}body.address=a}
+  const nota=notaLimpia(raw.kitchenNote);if(nota)body.kitchenNote=nota;
   return body;   /* sin precios ni tarifas: si el cliente los manda, aquí desaparecen */
 }
 
