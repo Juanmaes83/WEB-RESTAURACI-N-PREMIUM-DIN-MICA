@@ -421,7 +421,7 @@
       /* C10 (30/12): con PAGO_COMPLETO_TEST, el pago lleva entrega, hora y puntos. Se pregunta una vez; dormido o sin respuesta, el de siempre */
       if(info.mode==='online')completo??=preguntaCompleto();
       if(info.mode==='online')b.addEventListener('click',()=>completo.then(si=>si?import('./pago-completo.mjs'):import('./online-checkout.mjs')).then(m=>m.openCheckout({restaurantId:document.documentElement.dataset.restaurantId,
-        lines:t.lines,locationId:window.RestaurantLocator?.state?.().selected?.id,
+        lines:t.lines,nota:formValues().note,nombre:formValues().name.trim(),locationId:window.RestaurantLocator?.state?.().selected?.id,
         locations:window.RestaurantStudioConfig?.get?.('modules.storefront.locations'),
         couponsEnabled:!!window.RestaurantStudioConfig?.get?.('modules.storefront.checkout.promos')?.length,
         codes:window.RestaurantOrderExtras?.codes?.()||[]})).catch(()=>announce('No se pudo abrir el pago.')));
