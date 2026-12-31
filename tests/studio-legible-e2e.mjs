@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {mkdir} from 'node:fs/promises';import {startServer} from './static-server.mjs';import {medir} from './support/medir-legible.mjs';
 const pw=createRequire(import.meta.url)('playwright'),MOTOR=process.env.MOTOR||'chromium',FOTOS=process.env.FOTOS||'',SOLO=process.env.SOLO,want=process.argv.slice(2),part=k=>!want.length||want.includes(k);if(FOTOS)await mkdir(FOTOS,{recursive:true});
 const {url,server}=await startServer(0),port=new URL(url).port,SAFARI=MOTOR==='webkit'||!!process.env.COMO_SAFARI,HOST=SAFARI?`http://localhost:${port}`:`http://pr.test:${port}`;
-const br=await (MOTOR==='webkit'?pw.webkit.launch():pw.chromium.launch({args:['--host-resolver-rules=MAP pr.test 127.0.0.1']}));let n=0;const ok=async(t,f)=>{const r=await f();n++;console.log('PASS',t,r||'')};
+const br=await (MOTOR==='webkit'?pw.webkit.launch():MOTOR==='firefox'?pw.firefox.launch({firefoxUserPrefs:{'network.dns.localDomains':'pr.test'}}):pw.chromium.launch({args:['--host-resolver-rules=MAP pr.test 127.0.0.1']}));let n=0;const ok=async(t,f)=>{const r=await f();n++;console.log('PASS',t,r||'')};
 
 async function abre({legible=true,orden=true,w=1440,h=900,ingles=false}={}){
   const c=await br.newContext({viewport:{width:w,height:h},locale:ingles?'en-GB':'es-ES'}),p=await c.newPage();p.bad=[];p.got=[];p.on('pageerror',e=>p.bad.push(e.message));p.on('request',r=>p.got.push(r.url()));
@@ -23,7 +23,7 @@ const end=async p=>{assert.deepEqual(p.bad,[]);await p.context().close()};
 const quieto=p=>p.evaluate(async()=>{let antes='',t=Date.now();for(let i=0;i<120;i++){await new Promise(r=>setTimeout(r,50));const k=document.querySelectorAll('#studio *').length+'|'+(window.RestaurantStudioLegible?.state().alDia??true);if(k!==antes||/false$/.test(k)){t=Date.now();antes=k}else if(Date.now()-t>280)return}});
 const FALLOS=['min','low','btn','corta','pisa','campo','fuga'];
 async function mira(p,k){
-  const lee=async()=>{const o=await p.evaluate(medir),mal=[];if(process.env.SOBRE)for(const x of o.sobre)console.log('sobre foto ·',k,'·',x);o.campo=o.campo.filter(x=>!/>select$/.test(x)); /* un desplegable con una opción larga la recorta, como en cualquier página; un número cortado engaña */
+  const lee=async()=>{const o=await p.evaluate(medir),mal=[];if(process.env.SOBRE)for(const x of o.sobre)console.log('sobre foto ·',k,'·',x);o.campo=o.campo.filter(x=>!/>select(\.|$)/.test(x)); /* un desplegable con una opción larga la recorta, como en cualquier página; un número cortado engaña */
     for(const f of FALLOS)for(const x of o[f])mal.push(`${k} · ${f} · ${x}`);const sale=await p.evaluate(()=>{const s=document.querySelector('#studio-scroll');return s.scrollWidth-s.clientWidth});if(sale>1)mal.push(`${k} · se sale ${sale} px`);return [o.n,mal]};
   await quieto(p);await p.evaluate(()=>{for(const d of document.querySelectorAll('#studio-scroll details:not([open])'))if(d.checkVisibility())d.open=true});await quieto(p);
   let r=await lee();if(r[1].length){await p.waitForTimeout(900);r=await lee()} /* a mitad de una transición un color aún no es el suyo */

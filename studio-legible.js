@@ -68,6 +68,8 @@
     :where(${ROOTS}) :where(button,select,summary,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden])){min-height:44px}
     :where(${ROOTS}) :where(button){min-width:44px}
     ${ROOTS} :is(input:not([type=checkbox],[type=radio]),textarea,select){font-size:16px}
+    /* Firefox enseña siempre las flechitas y tapan el número en los campos estrechos (31/12). Con el teclado siguen subiendo y bajando */
+    @supports (-moz-appearance:none){${ROOTS} input[type=number]{appearance:textfield;padding-inline:6px}}
     ${ROOTS} input[type=color]{min-width:56px;height:44px}
     ${ROOTS} input[type=range]{min-height:44px}
     ${ROOTS} :is(input[type=checkbox],input[type=radio]){min-width:24px;min-height:24px}

@@ -136,8 +136,8 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | ~~**C45**~~ | **Fusionado dormido** (#496). «Quién ve qué»: que el equipo entre en el Studio del ordenador, cada uno con lo suyo **Construido y dormido** (31/12, `studio/quien-ve-que`). Ver [`QUIEN-VE-QUE.md`](QUIEN-VE-QUE.md) | Roles que ya usa el móvil | Probado en memoria. Su base, aplicada el 31/12. Reservas, sala y fiestas siguen siendo solo del dueño |
 | **V9 + V11** | **En `main`** (#497, 31/12). La hoja, encendida en el local de prueba; la portada no se abre hasta que Juan lo diga. Portada comercial terminada en Preview, y manual de una página para el local | Portada dormida | Juan las ve antes de publicar nada |
 | **C29** | Bajar lo viejo que no cumple las reglas | `node tests/reglas.mjs` | La lista baja. Lo que cambie la web pública, con el sí de Juan |
-| **C46** | Afinar lo ya hecho. ~~Tamaños y extras al pedir en mesa~~ y ~~que la bolsa de la web con pago online cobre el tamaño y los extras elegidos~~: en `main` (#498). Queda: agotar un plato sin volver a publicar (construido, en cola), nombres en inglés de las 875 fotos y pedir en mesa con varios locales | C9, C24 y C31 | Cada punto, probado |
-| **R9 + R10** | Firefox y las páginas que sin datos solo enseñan un aviso | `REVISION-VISUAL-29-12.md` | Recorridas y corregidas |
+| **C46** | Afinar lo ya hecho. ~~Agotar un plato sin volver a publicar~~, ~~tamaños y extras al pedir en mesa~~ y ~~que la bolsa de la web con pago online los cobre~~: hechos el 31/12. Queda: nombres en inglés de las 875 fotos y pedir en mesa con varios locales | C9, C24 y C31 | Cada punto, probado |
+| **R9** (~~R10~~) | Firefox. Las páginas que sin datos solo enseñan un aviso ya se han mirado y corregido (31/12) | `REVISION-VISUAL-29-12.md` | Firefox, recorrido |
 
 ### 4.3 Tanda 2 · Eventos: «La casa llena» (C34)
 
@@ -439,6 +439,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #499 (`20598e9e`), agotar un plato al momento, sin volver a publicar (C46). 254 comprobaciones en verde, también en un Mac. Encendido solo en el local de prueba | 09:25 UTC, versión `20598e9e`: lista, responde y sin errores en la última hora |
+| 31/12 | #500 (`d9d4deab`), la nota del cliente llega a cocina al pagar online. 85 comprobaciones en verde. Sin probar con un pago real de Stripe | 08:59 UTC, versión `d9d4deab`: lista, responde y sin errores en la última hora |
 | 31/12 | #498 (`21e88748`), la bolsa con pago online cobra el tamaño y los extras elegidos; también al pedir en mesa (C46). 44 comprobaciones en verde | 08:23 UTC, versión `21e88748`: lista, responde y sin errores en la última hora |
 | 31/12 | #497 (`9897db2b`), V9 y V11: portada comercial y hoja del local. 247 comprobaciones en verde. La hoja, solo en el local de prueba; la portada, cerrada | Lista; un minuto después la sustituye la de la #498 |
 | 31/12 | #496 (`be7163df`), C45: quién ve qué en el Studio del ordenador. 241 comprobaciones en verde. Entró dormida; su base se aplicó ese mismo día | 07:52 UTC, versión `be7163df`: lista, responde y sin errores en la última hora |
