@@ -91,6 +91,9 @@ const juegoOn=id=>participarOn(id)&&moduleOn('ACCIONES_JUEGO_TEST',id);
 const referidosOn=id=>participarOn(id)&&moduleOn('ACCIONES_REFERIDOS_TEST',id);
 const consultasOn=id=>process.env.VERCEL_ENV!=='production'&&fichaOn(id)&&moduleOn('ACCIONES_ATENCION_TEST',id);
 const almacenDe=async id=>participarOn(id)&&moduleOn('ACCIONES_FOTOS_TEST',id)?almacenFactory():null;
+const frenoOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FRENO_TEST',id),limpiezaOn=id=>process.env.VERCEL_ENV!=='production'&&accionesOn(id)&&moduleOn('ACCIONES_LIMPIEZA_TEST',id);
+/* C40 · una avalancha de altas o de toques se frena antes de llegar a la base de la acción */
+const frenoAcciones=async(p,user,cosa)=>frenoOn(p.body.restaurantId)?(await import('./acciones-freno.mjs')).frena({rpc:p.rpc,restaurantId:p.body.restaurantId,user,cosa}):null;
 const accionDesconocida={status:422,ok:false,reason:'action'};
 export async function quotes(req,res){
   if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
@@ -308,6 +311,7 @@ export async function orders(req,res){
     try{
       const {participar}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'alta');if(freno)return send(res,freno);
       return send(res,await participar({...p,user,juegoOn:juegoOn(p.body.restaurantId),almacen:await almacenDe(p.body.restaurantId)}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -317,6 +321,7 @@ export async function orders(req,res){
       if(!almacen)return send(res,{status:404,ok:false,reason:'accion'});
       const {obraPropia}=await import('./acciones-medios.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'gesto');if(freno)return send(res,freno);
       return send(res,await obraPropia({...p,user,almacen}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -325,6 +330,7 @@ export async function orders(req,res){
     try{
       const {invitacion}=await import('./acciones-referidos.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'gesto');if(freno)return send(res,freno);
       return send(res,await invitacion({...p,user}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -333,6 +339,7 @@ export async function orders(req,res){
     try{
       const {jugar}=await import('./acciones-juego.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'gesto');if(freno)return send(res,freno);
       return send(res,await jugar({...p,user}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -341,6 +348,7 @@ export async function orders(req,res){
     try{
       const {miPremio}=await import('./acciones-entrega.mjs');
       const user=await userResolver(req.headers.authorization);
+      const freno=await frenoAcciones(p,user,'gesto');if(freno)return send(res,freno);
       return send(res,await miPremio({...p,user}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
@@ -350,7 +358,7 @@ export async function orders(req,res){
     try{
       const {accionesStudio}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await accionesStudio({...p,user,parada,fichaOn:fichaOn(id),referidosOn:referidosOn(id),juegoOn:juegoOn(id),
+      return send(res,await accionesStudio({...p,user,parada,frenoOn:frenoOn(id),limpiezaOn:limpiezaOn(id),fichaOn:fichaOn(id),referidosOn:referidosOn(id),juegoOn:juegoOn(id),
         fuentesOn:parada||moduleOn('ACCIONES_FUENTES_TEST',id),mensajesOn:!parada&&moduleOn('ACCIONES_MENSAJES_TEST',id),atencionOn:parada||moduleOn('ACCIONES_ATENCION_TEST',id),
         copias:ensayo&&!parada&&moduleOn('ACCIONES_PUBLICAR_TEST',id)?await almacenFactory():null,almacen:parada?await almacenFactory():await almacenDe(id),
         base:'https://'+String(req.headers.host||'ensayo.invalid').replace(/[^\w.:-]/g,'')}));

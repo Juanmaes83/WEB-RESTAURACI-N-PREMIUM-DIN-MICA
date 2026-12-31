@@ -7,6 +7,7 @@ import {respuestasStudio} from './studio-acciones-mensajes.mjs';
 import {editorJuego} from './studio-acciones-juego.mjs';
 import {editorReferidos} from './studio-acciones-referidos.mjs';
 import {informeStudio} from './studio-acciones-informe.mjs';
+import {protegeStudio} from './studio-acciones-freno.mjs';
 import {avisoParada,pendientesStudio} from './studio-acciones-parada.mjs';
 import {atencionStudio} from './studio-acciones-atencion.mjs';
 import {premiosStudio,mostrador} from './studio-acciones-premios.mjs';
@@ -211,6 +212,7 @@ function editor(host,I,request,first,projectId){
     if(page.revisionOn&&page.sedes.some(s=>s.entregar))box.append(mostrador(I,seguro,page.sedes));
     if(page.atencionOn&&page.revisionOn&&page.sedes.some(s=>s.entregar))box.append(atencionStudio(I,seguro,page.sedes,page.parada));
     if(page.revisionOn&&page.sedes.some(s=>s.gestionar))box.append(pendientesStudio(I,seguro,page.sedes,id=>run('ver',{accionId:id}),page.parada));
+    if((page.frenoOn||page.limpiezaOn)&&page.revisionOn&&page.sedes.some(s=>s.gestionar))box.append(protegeStudio(I,seguro,page.sedes));
     for(const m of page.mesas||[])box.append(mesaJurado(I,seguro,m));
     box.append(button('Actualizar',()=>run('listar')));
     box.lastChild.className='ar-suave';

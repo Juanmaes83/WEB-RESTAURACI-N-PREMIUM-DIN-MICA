@@ -1,4 +1,5 @@
 import {rutaPropia} from './commerce/acciones-ficha.mjs';
+import {calma} from './accion-freno.mjs';
 
 // Misma sesión de pestaña que Mi cuenta. Nunca montar el perfil ni llamar a customer-enter.
 export const session='rs-customer-session';
@@ -150,6 +151,7 @@ export function participacion(root,ref,t){
             if(r.ok)foto.obra=r.obra;
             else if(r.reason==='duplicada')throw Error('duplicada');
             else if(r.reason==='intentos')throw Error('intentos');
+            else if(calma(r))throw Object.assign(Error('freno'),{calma:calma(r)});
             else throw Error();
           }
           const res=await fetch('/api/orders',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
@@ -167,6 +169,8 @@ export function participacion(root,ref,t){
             olvidar();key=null;message=['No se pudo usar esa foto. Elige otra.','That photo could not be used. Choose another.'];
           }else if(data.reason==='duplicada'){
             message=['Ya hay una participación para esta cuenta.','This account already has an entry.'];
+          }else if(calma(data)){
+            message=calma(data);
           }else if(data.reason==='agotado'){
             message=['No quedan jugadas.','There are no plays left.'];
           }else if([404,409].includes(res.status)){
@@ -176,7 +180,7 @@ export function participacion(root,ref,t){
           }else throw Error();
         }
       }catch(e){
-        message=e.message==='duplicada'?['Ya hay una participación para esta cuenta.','This account already has an entry.']:
+        message=e.calma?e.calma:e.message==='duplicada'?['Ya hay una participación para esta cuenta.','This account already has an entry.']:
           e.message==='intentos'?['Has cambiado la foto demasiadas veces. Escribe al contacto de las bases.','You have changed the photo too many times. Write to the contact in the terms.']:token?['No se pudo confirmar. Reintenta sin cambiar la respuesta.','Could not confirm. Retry without changing your answer.']:
           ['No se pudo iniciar sesión. Revisa tu cuenta y vuelve a intentarlo.','Sign-in failed. Check your account and retry.'];
       }finally{

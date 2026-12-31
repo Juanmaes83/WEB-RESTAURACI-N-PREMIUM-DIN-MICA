@@ -35,7 +35,7 @@ jobs:
           - parte: base-y-dos-conexiones
             motor: chromium
             opciones: ''
-            pruebas: tests/acciones-modelo.mjs tests/acciones-cupon.mjs tests/acciones-redes.mjs tests/acciones-pg.mjs tests/acciones-ficha.mjs tests/acciones-qr.mjs tests/acciones-participar.mjs tests/acciones-entradas.mjs tests/acciones-sorteo.mjs tests/acciones-premios.mjs tests/acciones-jurado.mjs tests/acciones-fotos.mjs tests/acciones-informe.mjs tests/acciones-referidos.mjs tests/acciones-juego.mjs tests/acciones-fuentes.mjs tests/acciones-mensajes.mjs tests/acciones-publicaciones.mjs tests/acciones-atencion.mjs tests/acciones-parada.mjs tests/acciones-concurrencia.mjs
+            pruebas: tests/acciones-freno.mjs tests/acciones-modelo.mjs tests/acciones-cupon.mjs tests/acciones-redes.mjs tests/acciones-pg.mjs tests/acciones-ficha.mjs tests/acciones-qr.mjs tests/acciones-participar.mjs tests/acciones-entradas.mjs tests/acciones-sorteo.mjs tests/acciones-premios.mjs tests/acciones-jurado.mjs tests/acciones-fotos.mjs tests/acciones-informe.mjs tests/acciones-referidos.mjs tests/acciones-juego.mjs tests/acciones-fuentes.mjs tests/acciones-mensajes.mjs tests/acciones-publicaciones.mjs tests/acciones-atencion.mjs tests/acciones-parada.mjs tests/acciones-concurrencia.mjs
           - parte: chrome-1
             motor: chromium
             opciones: ''
@@ -47,7 +47,7 @@ jobs:
           - parte: chrome-3
             motor: chromium
             opciones: ''
-            pruebas: tests/acciones-fuentes-ui.mjs tests/acciones-mensajes-ui.mjs tests/acciones-publicaciones-ui.mjs tests/acciones-atencion-ui.mjs tests/acciones-parada-ui.mjs
+            pruebas: tests/acciones-fuentes-ui.mjs tests/acciones-mensajes-ui.mjs tests/acciones-publicaciones-ui.mjs tests/acciones-atencion-ui.mjs tests/acciones-parada-ui.mjs tests/acciones-freno-ui.mjs
           - parte: motor-de-safari-1
             motor: webkit
             opciones: ''
@@ -59,7 +59,7 @@ jobs:
           - parte: motor-de-safari-3
             motor: webkit
             opciones: ''
-            pruebas: tests/acciones-fuentes-ui.mjs tests/acciones-mensajes-ui.mjs tests/acciones-publicaciones-ui.mjs tests/acciones-atencion-ui.mjs tests/acciones-parada-ui.mjs
+            pruebas: tests/acciones-fuentes-ui.mjs tests/acciones-mensajes-ui.mjs tests/acciones-publicaciones-ui.mjs tests/acciones-atencion-ui.mjs tests/acciones-parada-ui.mjs tests/acciones-freno-ui.mjs
           - parte: studio-y-bolsa
             motor: chromium
             opciones: '--import ./tests/support/local-resources.mjs'
