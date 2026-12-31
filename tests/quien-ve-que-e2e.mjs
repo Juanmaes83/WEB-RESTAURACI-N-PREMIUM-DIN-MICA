@@ -6,18 +6,18 @@ const require=createRequire(import.meta.url);require('../studio-orden-datos.js')
 const {server,url}=await startServer(0),port=new URL(url).port,SAFARI=MOTOR==='webkit',HOST=SAFARI?`http://localhost:${port}`:`http://pr.test:${port}`,br=await pw[MOTOR].launch(SAFARI?{}:{args:['--host-resolver-rules=MAP pr.test 127.0.0.1']});
 let n=0;const ok=async(t,f)=>{await f();n++;console.log('PASS C45 ·',t)},B=await abreBase();await B.publica();
 const snap=await (async()=>{const p=await br.newPage();await p.route('**/api/**',r=>r.fulfill({json:{ok:true,enabled:false}}));await p.goto(HOST+'/');const s=await p.evaluate(()=>RestaurantProjectModel.normalize({config:RestaurantDefaults}));await p.close();return s})();
-async function entra(papel,{w=1360,h=900,on=true,orden=true,rls=true}={}){
+async function entra(papel,{w=1360,h=900,on=true,orden=true,rls=true,lista=false}={}){
   const yo=papel==='owner'?DUENO:COCINA,row={id:R,owner_id:DUENO,name:'Casa Ficticia',version:3,snapshot:structuredClone(snap)},c=await br.newContext({viewport:{width:w,height:h},locale:'es-ES',reducedMotion:'reduce'}),p=await c.newPage();p.setDefaultTimeout(20000);
   Object.assign(p,{fallos:[],parches:[],pedido:[],row});p.on('pageerror',e=>p.fallos.push(e.message));
   await p.addInitScript(([id,t])=>sessionStorage.setItem('restaurant-preview-session',JSON.stringify({user:{id},access_token:t,expires_at:Date.now()/1000+3600})),[yo,papel==='owner'?'dueno':'cocina']);
-  await p.route('**/api/**',async r=>{const k=new URL(r.request().url()).pathname.split('/').pop(),b=r.request().postDataJSON()||{};p.pedido.push(k+':'+(b.action||''));if(k==='restaurant-preview-config')return r.fulfill({json:{url:HOST,key:'x'}});
+  await p.route('**/api/**',async r=>{const k=new URL(r.request().url()).pathname.split('/').pop(),b=r.request().postDataJSON()||{};p.pedido.push(k+':'+(b.action||''));if(k==='restaurant-preview-config')return r.fulfill({json:{url:HOST,key:'x',equipo:on||undefined}});
     if(k==='kitchen'){const a=await B.llama('kitchen',b,{headers:{authorization:r.request().headers().authorization}});return r.fulfill({status:a.status||200,json:a})}
     if(k==='quotes')return r.fulfill({json:b.action==='studio-orden-status'?{ok:true,enabled:orden,menu:orden?'zonas':'pestanas'}:b.action==='accesos-status'?{ok:true,enabled:true,services:[]}:{ok:true,enabled:b.action==='equipo-studio-status'&&on}});
     return r.fulfill({json:{ok:false}})});
   await p.route(/\/(rest|storage|auth)\/v1\//,async r=>{const q=r.request(),t=new URL(q.url()).pathname.split('/').pop();p.pedido.push(t);
     if(t==='restaurant_projects'){if(q.method()==='PATCH'){p.parches.push(q.postDataJSON());if(p.niega)return r.fulfill({status:403,json:{code:'42501'}});Object.assign(row,q.postDataJSON());return r.fulfill({json:[row]})}return r.fulfill({json:papel==='owner'||rls&&PAPELES[papel]?.guarda?[row]:[]})}
     if(t==='restaurant_studio_open')return r.fulfill({json:PAPELES[papel]?{role:papel,...row}:null});if(t==='restaurant_studio_places')return r.fulfill({json:PAPELES[papel]?[{id:R,name:'Casa Ficticia',role:papel}]:[]});return r.fulfill({json:[]})});
-  await p.goto(`${HOST}/index.html?cloud=1&restaurant=${R}`);return p;
+  await p.goto(`${HOST}/index.html?cloud=1${lista?'':'&restaurant='+R}`);return p;
 }
 async function abre(papel,o={}){const p=await entra(papel,o);await p.waitForFunction(()=>window.RestaurantStudioConfig?.get&&!!document.getElementById('undo-btn')?.onclick&&!document.querySelector('#restaurant-cloud-dialog[open]'),null,{timeout:45000});await p.evaluate(()=>document.querySelector('.studio-open').click());
   if(SAFARI)for(const f of ['dos-idiomas.js','accesos-datos.js','accesos-studio.js','studio-orden-datos.js','studio-orden.js'])await p.addScriptTag({url:HOST+'/'+f});
@@ -52,6 +52,7 @@ if(part('cuadro')){
 }
 if(part('apagado')){
   await ok('apagado · el equipo no entra y el dueño no ve el cuadro',async()=>{for(const k of ['editor','kitchen']){const p=await entra(k,{on:false});await p.getByText('Esta cuenta no tiene acceso al restaurante.').waitFor();assert.equal(p.pedido.includes('restaurant_studio_open'),false);await fin(p)}const p=await abre('owner',{on:false});await p.waitForTimeout(800);assert.equal(await p.locator('.sp-cuadro').count(),0);await fin(p)});
+  await ok('Mis restaurantes · el equipo ve el suyo; apagado, ni se pregunta',async()=>{for(const on of [true,false]){const p=await entra('kitchen',{on,lista:true});await p.getByRole('button',{name:/plantilla MAREA/}).waitFor();assert.deepEqual([await p.locator('#restaurant-cloud-projects').getByText('Casa Ficticia').count()>0,p.pedido.includes('restaurant_studio_places')],[on,on]);await fin(p)}});
   await ok('quien no trabaja aquí no entra aunque esté encendido',async()=>{const p=await entra('nadie');await p.getByText('Esta cuenta no tiene acceso al restaurante.').waitFor();await fin(p)});
 }
 console.log(`PASS quién ve qué (${MOTOR}) · ${n}/${n}`);await br.close();server.close();process.exit(0);
