@@ -22,7 +22,7 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 68 módulos en `main` (69 con C10) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 69 módulos en `main` (70 con C48) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
@@ -81,7 +81,7 @@ En este orden. **[J]** lo hace Juan. **[C]** lo hace Claude. **[J→C]** Juan de
 | **V14** | Copia y restauración de Producción, ensayada con el local piloto | J→C | Se recupera un local sin tocar a otro |
 | **V15** | Encender la cabecera propia de cada local. **Construida y dormida** (#415, 29/12): el enlace de un local sale del servidor con su nombre, sin nada de la muestra, y «Reservar» enseña su teléfono en vez de un formulario que no envía nada. Interruptor: `SITE_HEAD_ENABLED` | J→C | Con el sí de Juan, se comparte un enlace real por WhatsApp y salen su nombre y su foto |
 | ~~**V16**~~ | **Hecho y en la web desde el 29/12 (#416), con el sí de Juan.** Lo que el dueño escribe en el Studio del ordenador sale en la web, alérgenos incluidos | J lo mira | Juan cambia un texto y lo ve en la web |
-| **V17** | **Al borrar un cliente su cuenta, sus movimientos de puntos se quedan en la base.** Visto el 29/12 al hacer C5. El arreglo está escrito y probado en `supabase/candidates/club_borrado.sql`, sin aplicar en ningún sitio | J→C | Aplicado en ensayo y en Producción: borrar la cuenta borra también sus puntos y sus sellos |
+| ~~**V17**~~ | **Aplicado en Producción el 31/12**; falta la base de ensayo, sin acceso. **Al borrar un cliente su cuenta, sus movimientos de puntos se quedaban en la base.** Visto el 29/12 al hacer C5. El arreglo está escrito y probado en `supabase/candidates/club_borrado.sql` | J→C | Aplicado en ensayo y en Producción: borrar la cuenta borra también sus puntos y sus sellos |
 
 **Qué se puede adelantar sin esperar:** en una Preview, V4 y V9. V6 y V14, con una base en memoria primero y en la de ensayo cuando se pueda llegar a ella (J3). Lo demás empieza por V1.
 
@@ -117,17 +117,17 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 5 | ~~**Bodas: programa y respuesta por familia** (#477 y #479)~~ | Corregidas y fusionadas dormidas el 30/12 dentro de la #487 | Nada |
 | 6 | ~~**Bodas: las mesas** (#489)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
 | 7 | ~~**C38, los socios del QR** (#490)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
-| 8 | **C10, pagar completo** (`tienda/pagar-completo`) | Construida y probada, dormida (`PAGO_COMPLETO_TEST`). Visto bueno visual de Juan (30/12) | Todo en verde y fusionar. Aplicar `checkout_points.sql` |
-| 9 | **C48, «Recogida y entrega» en el Studio** | Sin construir. Es la siguiente | El dueño pone sus locales, horas, festivos, zonas, tarifa y cupo. Sin ella, C10 no se puede encender en un local real |
+| 8 | ~~**C10, pagar completo** (#491)~~ | Fusionada dormida el 31/12, con el visto bueno visual de Juan | Nada |
+| 9 | **C48, «Recogida y entrega» en el Studio** (`studio/recogida-entrega`) | Construida y probada, dormida (`ENTREGA_TEST`). Ver [`RECOGIDA-Y-ENTREGA.md`](RECOGIDA-Y-ENTREGA.md) | Todo en verde y fusionar. Juan la mira en la Preview, parada N13 |
 
 ### 4.2 Tanda 1 · Lo que está a medias
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
-| ~~**V6 + V14**~~ | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Fusionado dormido** (30/12, #484), con el sí de Juan: tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Falta aplicar la tabla y ensayar con una copia real, con su sí |
+| ~~**V6 + V14**~~ | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Fusionado dormido** (30/12, #484), con el sí de Juan: tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Su función está en Producción desde el 31/12. Falta ensayar con una copia real |
 | **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: en `main`, en borrador y dormido** (#488, `LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
-| **C10** | Franja horaria, entrega y canje de puntos al pagar. **Construido en rama** (30/12), ver [`PAGAR-COMPLETO.md`](PAGAR-COMPLETO.md). Su pantalla del Studio es C48 (4.1) | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba (de momento, solo simulado) |
-| ~~**C38**~~ | Que quien entra al club por el QR sume puntos y visitas. **Fusionado dormido** (30/12, #490), ver [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md): las visitas suben sin cuenta; los puntos, al entrar en «Mi cuenta» | `reward_moves`, sellos y pedidos | Falta aplicar `club_qr_join.sql` y `club_qr_visits.sql`, con su sí |
+| ~~**C10**~~ | **Hecho y dormido** (#491, 31/12): franja horaria, entrega y canje de puntos al pagar, ver [`PAGAR-COMPLETO.md`](PAGAR-COMPLETO.md). Su tabla está en Producción desde el 31/12 | — | Falta el ensayo con Stripe de prueba de verdad (de momento, solo simulado) |
+| ~~**C38**~~ | Que quien entra al club por el QR sume puntos y visitas. **Fusionado dormido** (30/12, #490), ver [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md): las visitas suben sin cuenta; los puntos, al entrar en «Mi cuenta» | `reward_moves`, sellos y pedidos | Sus tablas están en Producción desde el 31/12 |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |
 | ~~**C43**~~ | QR propio de cada plato (ficha 08). **Fusionado dormido** (30/12, #485): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
 | **C40** | Acciones: freno a altas y mensajes abusivos, y borrado por plazo. Después, reloj de la cola y redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
@@ -350,6 +350,8 @@ Ninguna prueba automática sustituye esto.
 
 ## 6. Meta 2: entregar cada módulo dormido
 
+**31/12:** las tablas de estos módulos ya están en Producción, y 58 módulos están nombrados para el local de prueba. Qué se aplicó, qué no y por qué: [`PRODUCCION-31-12.md`](PRODUCCION-31-12.md).
+
 La lista completa de módulos, con su interruptor y su tabla, está en los puntos 3.2 y 3.3 de [`HANDOFF-29-12.md`](HANDOFF-29-12.md). Para entregar uno a un local, siempre los mismos cinco pasos:
 
 1. Probarlo en un aparato de verdad (apartado 5).
@@ -437,6 +439,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | Base de Producción: nueve migraciones, y `MODULES_BY_RESTAURANT` con 58 módulos solo para «Casa Prueba M01». Orden de Juan. Ver [`PRODUCCION-31-12.md`](PRODUCCION-31-12.md) | La base coincide con el ensayo en memoria y el asesor de seguridad no da errores. Los módulos actúan en el siguiente despliegue |
+| 31/12 | #491 (`304a268e`), C10: hora, entrega y puntos al pagar. Dormida y con el sí de Juan. 250 comprobaciones en verde | 00:01 UTC, versión `304a268e`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 154) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #490 (`c1afcd15`), C38: los socios del QR suman visitas y puntos. Dormida y con el sí de Juan. 235 comprobaciones en verde; una de Safari, de «La carta que reacciona», falló a la primera y pasó al repetirla con su permiso | 23:33 UTC, versión `c1afcd15`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #489 (`8cac0dee`), Bodas, lote 2: las mesas. Dormida y con el sí de Juan. 74 comprobaciones en verde. Arregla también «Deshacer trazo» de la firma, que a veces dejaba el trazo a la vista | 22:49 UTC, versión `8cac0dee`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #487 (`62d8f480`), Bodas, lote 1: un enlace por familia, programa y hoja de cocina. Dormida y con el sí de Juan. 85 comprobaciones en verde. Antes de encender: abogado para alergias y menores, y sus tablas | 22:32 UTC, versión `62d8f480`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |

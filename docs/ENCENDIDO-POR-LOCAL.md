@@ -1,6 +1,6 @@
 # Encendido por local
 
-**Hecho el 29/12/2026.** Juan dijo «Sí, empieza» a construirlo con la lista vacía. **No enciende nada:** la lista está vacía en Producción y así sigue hasta que Juan diga qué módulo y en qué local.
+**Hecho el 29/12/2026.** Juan dijo «Sí, empieza» a construirlo con la lista vacía. **Desde el 31/12, con orden de Juan, la lista nombra 58 módulos para un solo local, el de prueba.** Ver [`PRODUCCION-31-12.md`](PRODUCCION-31-12.md).
 
 ## Qué cambia
 
@@ -36,9 +36,9 @@ node scripts/encendido-revisar.mjs "<la lista>"
 
 Vercel no aplica una variable nueva a lo que ya está publicado: hay que volver a desplegar. Para apagar, igual: se quita de la lista y se vuelve a desplegar.
 
-## Los 43 que se pueden entregar y los 6 que no
+## Los 71 que se pueden entregar y los 8 que no
 
-Los 43 están en `server/encendido.mjs`, en `FLAGS`. Un interruptor nuevo se añade ahí, o la prueba falla: así ninguno se queda fuera sin querer. Estos seis siguen cerrados en Producción aunque alguien los escriba en la lista:
+Los 71 están en `server/encendido.mjs`, en `FLAGS`. Un interruptor nuevo se añade ahí, o la prueba falla: así ninguno se queda fuera sin querer. Estos ocho siguen cerrados en Producción aunque alguien los escriba en la lista:
 
 | Interruptor | Por qué |
 |---|---|
@@ -82,7 +82,7 @@ La lista solo abre la puerta. Para un local de verdad hacen falta, por orden:
 
 `tests/encendido-por-local.mjs`, 20 comprobaciones, con dos locales inventados y los servidores de verdad fingiendo ser Producción:
 
-- sin lista, los 43 apagados aunque esté puesto su `X_TEST`;
+- sin lista, todos apagados aunque esté puesto su `X_TEST`;
 - cada módulo se enciende solo en su local y no arrastra a otro;
 - las acciones del otro local dan 404 y no llegan a la base;
 - los cerrados no se abren ni nombrándolos;
