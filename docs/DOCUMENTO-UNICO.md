@@ -95,7 +95,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 |---|---|---|---|
 | 0 | ~~La cola abierta (4.1)~~ | Hecha el 31/12 | Claude |
 | 1 | Lo que está a medias (4.2) | 8, sin contar lo hecho | Claude |
-| 2 | Eventos, E2 a E5 (4.3) | 4 | Claude. **E2 y E3, en `main`, dormidas**; faltan E4 y E5 |
+| 2 | Eventos, E2 a E5, y **C49, la web viva del evento** (4.3) | 5 | Claude. **E2 y E3, en `main`, dormidas**; faltan E4 y E5 |
 | 3 | Bodas (4.4 y 12) | 86 ideas: 1 hecha, 34 con base o en rama y 51 sin construir | Claude, con lo que suba Codex |
 | 4 | EX14 a EX36, Table Connect y laboratorios (4.5) | 29 | Claude, con lo que suba Codex |
 | 5 | Ideas abiertas (4.6) | 7 | Claude |
@@ -149,6 +149,25 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 | ~~**E3**~~ | Unir presupuesto, pantalla, libro y tocadiscos al mismo evento. **Fusionado dormido** (30/12, #483) | Tu fiesta, pantalla del local, libro y recuerdos | Cada pieza toma el nombre y la fecha del evento sola |
 | **E4** | Sorteo entre asistentes | Motor de Acciones (C30), sin hacer otro | Solo entran quienes han llegado y quieren. Premios de verdad, con la gestoría |
 | **E5** | Cámara de un solo uso, con revelado. Es la misma que B17 a B19, B39, B42, B59 y B66 | Libro y muro de fotos | Límite, permiso, revisión y retirada funcionan. Juan decide cuándo se revela y qué pasa con los menores |
+
+#### C49 · La web viva del evento: antes, durante y después
+
+Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/504)). **Una celebración, una web, un enlace vivo y un QR maestro.** La invitación de siempre pasa a ser la portada permanente, y su primera acción cambia sola según el momento, quién la abre y lo que tiene permitido. Guías: [`WEB-VIVA-EVENTO.md`](WEB-VIVA-EVENTO.md) (qué se vive) y [`WEB-VIVA-EVENTO-IMPLEMENTACION.md`](WEB-VIVA-EVENTO-IMPLEMENTACION.md) (cómo se hace).
+
+**Prioridad: alta, la siguiente en construirse.** Empieza cuando acabe de entrar la cadena de Bodas que ya está hecha, y va delante de E4 y de las ideas sueltas de Bodas. Es el sitio donde se juntan las 86 ideas (apartado 12); no las sustituye ni las da por hechas.
+
+| Fase | Qué | Depende de | Terminada cuando |
+|---|---|---|---|
+| 1 | El recorrido entero en la demo, con selector de momento | Guía de la invitación (#502) y aviso de mesa (`studio/bodas-llegada`) en `main` | La misma familia ve los tres momentos en la misma dirección, sin perder el formulario. La invitación real no cambia |
+| 2 | Web configurable desde Studio → Fiestas: bloques, «probar como», publicar y retirar | Fase 1. Tabla nueva `restaurant_event_web` y llave `WEB_EVENTO_TEST` | Publicar una boda no toca otra. Apagarla no enseña nada privado |
+| 3 | Llegada y sala | Fase 2, `studio/bodas-llegada` y `studio/fotos-sala` | Dos eventos el mismo día en el mismo local, sin mezclarse |
+| 4 | Cámara y voz a un toque, con pase de un solo uso por familia | Fase 2, `studio/camara-fiesta`, `studio/voz-fiesta`, `studio/fiesta-premium` y las tablas de voz, sin aplicar | Un pase no sirve dos veces ni en otra boda. La voz sigue privada |
+| 5 | Recuerdo y venta: álbum, libro y boda de ejemplo | Fase 4, `studio/fotos-descarga` y los plazos de borrado (abogado) | Probados los días 29, 30, 31, 90 y 91 |
+| 6 | Opcionales: pareja que edita, juegos, retos, pedir a mesa y volver | Fases 1 a 5, Acciones (C30) y E4 | Una ficha y un permiso por cada una. Nada se cobra, envía o apunta solo |
+
+**Contraste con el código (31/12).** Las 86 ideas están repartidas en su mapa, sin faltar ni repetirse. Nada de C49 está construido. Lo que la guía marca «P» (rama paralela) es la cadena que se está fusionando: volver a mirar `main` antes de cada fase. Una corrección: el lector de hojas de invitados se llama `studio-traer-hoja.mjs`; `studio-hoja.mjs` es la hoja del local (V11).
+
+**Se mantiene:** la dirección y los QR de siempre, un solo editor (el taller de la invitación), nada de llaves de gestión en la web de invitados, y ninguna promesa de «un toque» a la cámara antes de la fase 4. Cada fase, con REA + SCULPT, dormida, probada en Chromium, Safari y Firefox, y vista por Juan antes de fusionarse.
 
 ### 4.4 Tanda 3 · Bodas (C41)
 
@@ -393,7 +412,7 @@ Es una comprobación de código, no una aceptación en un local.
 
 ## 8. El orden, en una línea
 
-**Cola abierta → a medias → E2 a E5 → Bodas → EX14 a EX36 → ideas → sala → gestión → ventas → otros.** Y a la vez, por parte de Juan: nombre, legal, local piloto y cobro real.
+**Cola abierta → a medias → Bodas ya hechas en rama → C49, la web viva del evento → E4 y el resto de Bodas → EX14 a EX36 → ideas → sala → gestión → ventas → otros.** Y a la vez, por parte de Juan: nombre, legal, local piloto y cobro real.
 
 Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.
 
@@ -419,7 +438,7 @@ Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.
 2. Mirar en GitHub las PR abiertas.
 3. Decir a Juan en diez líneas cómo está todo.
 4. Seguir por la cola (4.1) y después las tandas, en orden.
-5. Hay un texto listo para pegar en [`PROMPT-CONTINUAR-30-12.md`](PROMPT-CONTINUAR-30-12.md).
+5. Hay un texto listo para pegar en [`PROMPT-CONTINUAR-31-12.md`](PROMPT-CONTINUAR-31-12.md).
 
 | Si necesitas… | Anexo |
 |---|---|
@@ -493,7 +512,7 @@ Antes del 29/12: punto 3.4 de `HANDOFF-29-12.md` y punto 0 de `PROMPT-MAESTRO-28
 
 ## 12. Las 86 ideas de Bodas
 
-Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los permisos, las imágenes y las referencias de cada una. «Tiene base» quiere decir que hay una pieza relacionada, no que la idea esté hecha.
+Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los permisos, las imágenes y las referencias de cada una. **Todas se juntan en C49, la web viva del evento (4.3)**: su mapa dice en qué parte de la web cae cada idea. «Tiene base» quiere decir que hay una pieza relacionada, no que la idea esté hecha.
 
 ### Invitación
 
