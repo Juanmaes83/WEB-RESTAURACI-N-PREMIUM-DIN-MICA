@@ -220,6 +220,7 @@ export async function quotes(req,res){
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='salaCarta')return send(res,salaEnabled(process.env,p.body.restaurantId)?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
+    if(p.body.action==='salaEvento')return send(res,salaEventoEnabled(process.env,p.body.restaurantId)?await salaEvento({rpc:p.rpc},p.body.restaurantId,p.body.invitation):{status:404,ok:false,reason:'fiesta'});
     /* C43 · el QR de cada plato (30/12): dormido salvo QR_PLATO_TEST; apagado, el papel abre la carta */
     if(p.body.action==='qr-plato-status')return send(res,{status:200,ok:true,enabled:qrPlatoEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='plato')return send(res,await plato({rpc:p.rpc,restaurantId:p.body.restaurantId,id:p.body.plato,sign:signerFactory()}));
@@ -480,7 +481,7 @@ import {reparto} from '../commerce/puestos.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
 import {signAttention} from './atencion-link.mjs';
 import {pizarraService} from './pizarra.mjs';
-import {salaCard,salaEnabled} from './sala.mjs';
+import {salaCard,salaEnabled,salaEvento,salaEventoEnabled} from './sala.mjs';
 import {respuestasService,respuestasEnabled} from './respuestas-publicadas.mjs';
 /* M17 · libro de reservas dormido (Lote D, 22/12/2026): la tabla es candidata; sin RESERVATIONS_BOOK_TEST=1, o en Producción,
    Studio no monta el panel. */

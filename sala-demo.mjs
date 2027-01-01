@@ -1,5 +1,8 @@
 /* Lote E · datos de EJEMPLO para el ensayo (pantalla.html y mientras-esperas.html sin local). Precios y nombres ficticios.
    ?estado=sin-pizarra|sin-carta|nada|sin-red|evento · ?caduca=8 (la pizarra acaba en 8 s) · ?prisa=3 (segundos por plato) · ?idioma=both */
+import {huella} from './commerce/invitacion-guia.mjs';
+import {pantallaDe} from './commerce/pantalla-evento.mjs';
+import {tiempos} from './commerce/web-evento.mjs';
 const B='assets/biblioteca/',d=(id,name,nameEn,price,image)=>({id,name,nameEn,price,image:B+image+'.webp'});
 export const DISHES=[d('gambas','Gambas al ajillo','Garlic prawns','14,50 €','tapas/gambas-ajillo'),d('croquetas','Croquetas de jamón','Ham croquettes','9 €','tapas/croquetas-jamon'),d('rabo','Rabo de toro al vino tinto','Oxtail in red wine','21 €','carnes/rabo-toro'),
   d('tortilla','Tortilla de patatas','Spanish omelette','8 €','tapas/tortilla-patatas'),d('lubina','Lubina a la brasa','Chargrilled sea bass','24 €','pescados/lubina-brasa'),d('padron','Pimientos de Padrón','Padrón peppers','7,50 €','tapas/pimientos-padron'),
@@ -15,4 +18,11 @@ export function demoCard(q,calls={n:0}){
     if(e==='sin-red'&&calls.n++)throw new Error('sin red');const at=Date.now();until||=at+(cad>0?cad*1000:6*36e5);
     return {ok:true,at,name:'Casa Aurora',accent:'#c2452d',dishes:['sin-carta','nada'].includes(e)?[]:DISHES,pantalla:{enabled:true,dishes:['gambas','croquetas','rabo','queso','lubina','tortilla'],seconds,sign:'La cocina no cierra',signEn:'The kitchen stays open',lang},juegos:{enabled:true},board:['sin-pizarra','nada'].includes(e)||at>=until?null:{menu:BOARD,until},events:e==='evento'&&at<until?[{...FIESTA,until}]:[]};
   };
+}
+/* C49, fase 3 · la pantalla de una celebración: ?ver=fiesta&momento=antes|llegada|fiesta|madrugada|gracias · &familias (la web es solo para ellas) · &sin-programa · ?estado=sin-red */
+export function demoFiesta(q){
+  const dia=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'}),n={n:0},content={...FIESTA,place:'En el jardín del olivo',look:'jardin',photo:FIESTA.image,house:'Casa Aurora',zona:'Europe/Madrid',actos:q.has('sin-programa')?[]:[['a','14:00','Aperitivo en el patio','Patio de los naranjos'],['b','15:30','Comida','Salón de la chimenea'],['c','18:30','Los novios parten la tarta','Salón de la chimenea'],['d','20:00','Baile','Jardín del olivo']].map(([id,inicio,titulo,lugar])=>({id,dia:0,inicio,fin:'',titulo,lugar}))};
+  content.en=Object.fromEntries([['title',content.title,'Nuria and Tomás’s silver wedding'],...content.actos.map((a,i)=>[`acto.${a.id}.t`,a.titulo,['Drinks in the courtyard','Lunch','Cutting the cake','Dancing'][i]])].map(([k,es,en])=>[k,[huella(es),en]]));
+  const web={schema:1,audience:q.has('familias')?'family':'link',start:'14:00',end:'01:00',blocks:['program']},de=Date.parse(tiempos(web,dia).startsAt),m={antes:-40,llegada:10,fiesta:380,madrugada:640,gracias:680}[q.get('momento')]??-40,t0=Date.now();
+  return async()=>{if(q.get('estado')==='sin-red'&&n.n++)throw new Error('sin red');const at=de+m*6e4+(Date.now()-t0),fiesta=pantallaDe({content,event:dia,web},at);return fiesta?{ok:true,at,fiesta}:{ok:false}};
 }

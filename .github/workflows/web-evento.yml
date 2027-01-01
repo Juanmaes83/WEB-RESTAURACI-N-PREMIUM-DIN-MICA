@@ -10,6 +10,13 @@ on:
       - 'commerce/web-evento.mjs'
       - 'commerce/programa-evento.mjs'
       - 'studio-web-evento.mjs'
+      - 'commerce/pantalla-evento.mjs'
+      - 'pantalla*'
+      - 'sala-*.mjs'
+      - 'sala.css'
+      - 'tablilla.mjs'
+      - 'server/sala.mjs'
+      - 'tests/pantalla-evento*.mjs'
       - 'studio-invitaciones.mjs'
       - 'server/celebraciones.mjs'
       - 'supabase/candidates/restaurant_event_web.sql'
@@ -39,7 +46,7 @@ env:
 jobs:
   web-evento:
     runs-on: ${{ matrix.maquina }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -79,7 +86,9 @@ jobs:
         run: node tests/web-evento.mjs
       - name: Base y servidor
         if: matrix.parte == 'chrome'
-        run: node tests/web-evento-pg.mjs
+        run: |
+          node tests/web-evento-pg.mjs
+          node tests/pantalla-evento.mjs
       - name: Web viva · con recursos locales
         env:
           MOTOR: ${{ matrix.motor }}
@@ -90,6 +99,11 @@ jobs:
           MOTOR: ${{ matrix.motor }}
           FOTOS: tests/screenshots/web-evento
         run: node --import ./tests/support/local-resources.mjs tests/web-evento-studio-e2e.mjs
+      - name: La llegada y la sala · la pantalla de cada fiesta
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/web-evento
+        run: node --import ./tests/support/local-resources.mjs tests/pantalla-evento-e2e.mjs
       - name: Capturas
         if: always()
         uses: actions/upload-artifact@v4

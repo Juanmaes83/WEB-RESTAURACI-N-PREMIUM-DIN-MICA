@@ -160,3 +160,4 @@ Va dentro de cada invitación y tiene su documento: `docs/CAMARA-DE-LA-FIESTA.md
 - **No lleva todavía** cámara, voz ni álbum: la base los conoce, pero el Studio no los ofrece hasta la fase 4.
 - **Con el módulo encendido, la página pregunta cada minuto** en qué momento está, y no toca nada mientras alguien escribe.
 - **Pruebas:** `tests/web-evento-pg.mjs` y `tests/web-evento-studio-e2e.mjs`.
+- **La tele de su sala (fase 3, 31/12).** En «La web viva», al publicarla, sale la dirección de la pantalla de esa fiesta. Si cambia una mesa, el invitado la ve en su móvil sin recargar; la tele no la dice nunca. Ver [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md).
