@@ -11,7 +11,7 @@ I.add({'Llevarte las fotos':'Take the photos with you','Van las que se ven. Toca
   'Guardada 1 foto.':'1 photo saved.','Guardadas {n} fotos.':'{n} photos saved.','{n} se han retirado mientras tanto y no van.':'{n} were withdrawn in the meantime and are not included.','1 se ha retirado mientras tanto y no va.':'1 was withdrawn in the meantime and is not included.','Faltan {n}, que no han podido bajar. Prueba otra vez.':'{n} are missing because they could not be downloaded. Try again.','Falta 1, que no ha podido bajar. Prueba otra vez.':'1 is missing because it could not be downloaded. Try again.',
   'Ya no están disponibles.':'They are no longer available.','Lo que descargues ya no se borra solo. Compártelo solo con los tuyos.':'What you download is no longer deleted for you. Share it only with your people.','Fuera':'Left out'});
 /* todas las aprobadas, de página en página. Lo que cambie entre dos páginas no se repite */
-async function aprobadas(call){
+export async function aprobadas(call){
   const m=new Map();for(let o=0;o<20000;o+=PAGINA){const x=await call('camaraMesa',{status:'yes',offset:o});if(!x.ok)throw Object.assign(new Error('mesa'),{x});for(const f of x.photos)m.set(f.id,f);if(x.photos.length<PAGINA)break}
   return m;
 }

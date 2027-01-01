@@ -23,6 +23,7 @@ on:
       - 'tests/camara-fiesta*.mjs'
       - 'tests/fotomaton-e2e.mjs'
       - 'tests/aviso-revelado-e2e.mjs'
+      - 'tests/album-impreso-e2e.mjs'
       - 'tests/support/**'
       - '.github/workflows/camara-fiesta.yml'
   workflow_dispatch:
@@ -51,6 +52,8 @@ jobs:
           - {parte: paginas, maquina: ubuntu-24.04, motor: chromium, archivo: camara-fiesta-e2e}
           - {parte: aviso-chromium, maquina: ubuntu-24.04, motor: chromium, archivo: aviso-revelado-e2e}
           - {parte: aviso-webkit, maquina: macos-15, motor: webkit, archivo: aviso-revelado-e2e}
+          - {parte: album-chromium, maquina: ubuntu-24.04, motor: chromium, archivo: album-impreso-e2e}
+          - {parte: album-webkit, maquina: macos-15, motor: webkit, archivo: album-impreso-e2e}
           - {parte: fotomaton-chromium, maquina: ubuntu-24.04, motor: chromium, archivo: fotomaton-e2e}
           - {parte: paginas-motor-de-safari, maquina: macos-15, motor: webkit, archivo: camara-fiesta-e2e}
           - {parte: fotomaton-webkit, maquina: macos-15, motor: webkit, archivo: fotomaton-e2e}
