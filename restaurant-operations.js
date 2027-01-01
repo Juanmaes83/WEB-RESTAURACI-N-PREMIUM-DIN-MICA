@@ -86,7 +86,9 @@
   const fmtDay=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
   /* copia de trabajo: dos cambios seguidos no se pisan aunque la configuración se aplique después */
   let working=null;
-  const conf=()=>working||normalize(get(KEY));
+  /* F24: lo marcado al cerrar el turno (también desde el móvil) cuenta aquí como hecho: {día:{tarea:nota}} */
+  let cierres={},limpia=false;
+  const conf=()=>{const c=working||normalize(get(KEY));for(const [d,m] of Object.entries(cierres))for(const [id,note] of Object.entries(m))if(!c.runs[runKey(d,'cierre')]?.[id])c.runs={...c.runs,[runKey(d,'cierre')]:{...c.runs[runKey(d,'cierre')],[id]:{at:d,note}}};return c};
   const save=c=>{working=prune(c,today());set(KEY,working)};
   let panel=null,navButton=null,shift='apertura',viewDate=null;   /* viewDate: completar el cierre de ayer desde el aviso */
   function render(){
@@ -131,7 +133,7 @@
     const title=fi('Qué falla (p. ej. «Lavavajillas pierde agua»)','title'),area=fi('Zona','area'),owner=fi('Responsable (puesto)','owner'),due=fi('Plazo','due','date');
     const add=el('button','','Registrar incidencia');add.type='submit';
     form.append(title,area,owner,due,add);
-    form.onsubmit=e=>{e.preventDefault();if(!title.value.trim()||!due.value)return;save(addIncident(conf(),{title:title.value,area:area.value,owner:owner.value,due:due.value}))};
+    form.onsubmit=e=>{e.preventDefault();if(!title.value.trim()||!due.value)return;limpia=true;save(addIncident(conf(),{title:title.value,area:area.value,owner:owner.value,due:due.value}))};
     const ul=el('ul','op-inc-list');
     for(const x of c.incidents.filter(x=>x.status==='abierta').sort((a,b)=>a.due.localeCompare(b.due))){
       const li=el('li',x.due<t?'is-overdue':'');li.dataset.opIncident=x.id;
@@ -148,6 +150,9 @@
 .op-panel .op-task input[type=text],.op-panel .op-inc-form input{width:100%;font:inherit;margin-top:6px}
 .op-panel .op-missing{color:#9b2c1a;margin:10px 0}.op-panel .op-inc-form{display:grid;gap:6px;margin:8px 0}
 .op-panel .op-inc-list{padding-left:18px}.op-panel .op-inc-list li{margin:6px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.op-panel .is-overdue span{color:#9b2c1a;font-weight:600}`;
+    /* la nota de una tarea o una avería a medio escribir no se pierde al cambiar de pestaña o al repintar; al registrarla, sí se vacía */
+    for(const i of form.querySelectorAll('[data-op-inc]')){const v=panel.querySelector(`[data-op-inc="${i.name}"]`)?.value;if(v&&!limpia)i.value=v}limpia=false;
+    for(const i of list.querySelectorAll('[data-op-note]')){i.dataset.de=`${d}:${shift}`;i.dataset.era=i.value;const a=panel.querySelector(`[data-op-note="${CSS.escape(i.dataset.opNote)}"]`);if(a&&a.dataset.de===i.dataset.de&&a.value!==a.dataset.era)i.value=a.value}
     panel.replaceChildren(intro,alertBox,tabs,head,list,missing,inc,css);
   }
   function install(){
@@ -169,5 +174,5 @@
     working=null;
     const a=document.activeElement;if(panel&&!panel.hidden&&!(a&&panel.contains(a)&&a.matches('input[type=text],input[type=date]')))render()})});
   const timer=setInterval(()=>{if(install())clearInterval(timer)},150);setTimeout(()=>clearInterval(timer),30000);
-  window.RestaurantOperations=Object.freeze({...api,open(){install();navButton?.click()},render});
+  window.RestaurantOperations=Object.freeze({...api,open(){install();navButton?.click()},render,cierres(x){cierres=x||{};if(panel&&!panel.hidden)render()}});
 })();

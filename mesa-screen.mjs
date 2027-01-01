@@ -63,6 +63,9 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   let games=false;
   const juegos=async()=>{if(games)return;games=true;try{const d=await api({action:'experiencias'});if(!d.ok||!d.enabled||!d.juegos?.length)return;
     const a=h('a',{className:'menu',href:`/experiencias.html?r=${enc}&c=${code}`,dataset:{juegos:'1'}},'Juega con la carta mientras esperas',h('small',{lang:'en',textContent:'Play with the menu while you wait'}));a.lastChild.style.cssText='display:block;color:var(--mute)';root.insertBefore(a,root.querySelector('.opinion'))}catch{games=false}};
+  /* F60 · dividir la cuenta (dormido con CUENTA_CLARA_TEST): debajo de los botones, para que no se muevan */
+  let divide=false;
+  const dividir=()=>{if(divide)return;divide=true;const a=h('a',{className:'menu',href:`/cuenta-mesa.html?r=${enc}&c=${code}${globalThis.RestaurantIdiomas?.lang()==='en'?'&l=en':''}`,dataset:{dividir:'1'}},'Dividir la cuenta',h('small',{lang:'en',textContent:'Split the bill'}));a.lastChild.style.cssText='display:block;color:var(--mute)';root.insertBefore(a,root.querySelector('.live').nextSibling)};
   /* antes de confirmar: un mensaje, nunca los botones */
   const notice=(text,retry)=>{
     const kids=[h('p',{className:'live',textContent:text})];
@@ -83,6 +86,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
       }
       if(!built){if(d.pedir===true)pedir=await Promise.race([api({action:'mesa-carta',solo:true}).then(x=>x.ok&&x.listo===true,()=>false),new Promise(f=>setTimeout(f,3000,false))]);build()}
       if(d.label)title.textContent=label=d.label;
+      if(d.cuenta===true)dividir();
       if(d.sumiller===true)sommelier();
       if(d.experiencias===true)juegos();
       const open=Object.fromEntries((d.calls||[]).map(c=>[c.kind,c]));

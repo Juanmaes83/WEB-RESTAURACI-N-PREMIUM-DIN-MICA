@@ -22,7 +22,9 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
-## 0. Estado vigente · 1/1/2027, 17:02 UTC
+## 0. Estado vigente · 1/1/2027, 20:10 UTC
+
+**Aviso.** #528, #529 y #531 están en `main`, dormidas. Al entrar #529 y #531, la API de Producción dio error 500 unos 2 minutos y medio (20:02 a 20:05 UTC). Producción se devolvió a la versión de #528 y responde. El arreglo está en [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533), en borrador. **Hasta que entre, no se promociona `main` a Producción.** Vercel puede no pasar solo a Producción lo que se fusione después de una vuelta atrás: tras #533 hay que comprobarlo. Las cifras de módulos, base y pruebas son las de las 17:02.
 
 **Si otra parte de este documento dice algo distinto, vale este apartado.** Sale de mirar el código de `main`, GitHub, Vercel y Supabase ese día, no de memoria. Qué se corrigió y qué sigue sin verificar: [`REVISION-DOCUMENTO-1-1.md`](REVISION-DOCUMENTO-1-1.md).
 
@@ -30,10 +32,10 @@
 
 | Qué | Cómo está | De dónde sale |
 |---|---|---|
-| Cabeza de `main` | `167cbc06` | GitHub |
-| Última fusionada | [#527](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/527), lo que deja cada plato (F58), 15:44 UTC | GitHub |
-| Producción | Lista con esa misma versión. Sin errores en las últimas 24 horas | Vercel |
-| PR abiertas | **38, todas en borrador**, con la de esta revisión (#530). Contadas a las 17:31 UTC | GitHub |
+| Cabeza de `main` | `7f0d1682` | GitHub |
+| Última fusionada | [#531](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/531), mesa al llegar (F23), 20:03 UTC | GitHub |
+| Producción | **No va con `main`**: sirve `19bff772` (#528), por la vuelta atrás de las 20:05 UTC. `/api/quotes` y `/api/kitchen` responden | Vercel |
+| PR abiertas | **38, todas en borrador**, con la de esta revisión (#530), F39 (#532) y el arreglo (#533). Contadas a las 20:10 UTC | GitHub |
 | Módulos que se encienden por local | **81** | `FLAGS` en `server/encendido.mjs` |
 | Encendidos en «Casa Prueba M01» | **66** | `MODULES_BY_RESTAURANT` en Vercel, leída con el propio código |
 | Encendidos en otro local | **0** | La misma variable |
@@ -46,7 +48,8 @@
 
 | Cuáles | Qué son | Qué toca |
 |---|---|---|
-| [#528](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/528) y [#529](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/529) | Dividir la cuenta (F60) y cerrar el turno (F24) | **En borrador, no aprobadas para entrar.** Hace falta, en este orden: verde oficial completo, auditoría de Muse sobre la cabeza final y OK expreso de Juan para fusionar, aplicar la tabla de F24 y encender. Hasta entonces, nada de eso se hace |
+| [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533) | Arreglo urgente de la API en Vercel | Verde, auditoría de Muse y OK de Juan |
+| [#532](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/532) | Ritmo de cocina (F39) | En verde. Auditoría de Muse y OK de Juan |
 | [#530](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/530) | Esta revisión del documento | Auditoría de Muse y OK de Juan |
 | #504 | Los documentos de la web viva (C49) | Su contenido ya está en `main`. Juan decide si se cierra |
 | #475, #476, #477 y #479 | Bodas, de Codex | Superadas por la #487. Igual |
@@ -83,7 +86,7 @@
 | `attention_sync.sql` y `food_studio_service_demand.sql` | Sus interruptores están cerrados |
 | `restaurant_kitchen_reviews.sql` | Decide alérgenos: asesoría |
 | `restaurant_public_release.sql` | Lo podría ejecutar cualquiera. Solo ensayo aislado |
-| `restaurant_shift_close.sql` | Solo en la rama de F24 (#529, en borrador). **Sin aplicar**: espera a Muse y al OK expreso de Juan |
+| `restaurant_shift_close.sql` | De F24, en `main`. **Sin aplicar**: espera el OK expreso de Juan |
 
 `restaurant_project_roles.sql` y `restaurant_revision_log.sql` están sustituidos por `restaurant_project_roles_reviewed.up.sql`, aplicado; su `.down.sql` es la vuelta atrás. El resto de los 47 archivos está aplicado.
 
@@ -123,7 +126,7 @@ No es código. Lo lleva Juan (apartado 3): **nombre y dominio (V1), nueve datos 
 | Bodas (12) | 86 | 36 | 12 | 25 | 13 | — |
 | Web viva del evento, por fases (4.3) | 6 | 5: recorrido, editor, tele, cámara y voces, y ejemplo (#512 a #516) | — | — | 1: los extras | — |
 | Acciones AR01 a AR20 | 20 | 20 en `main`, **ninguna encendida** | — | — | — | — |
-| Sala (4.7) | 11 | 0 en `main`; F24 y F60, en PR en borrador, no aprobadas | M08 | F23, F38, F39, F63, F30 y C47 | F36 y F42 | — |
+| Sala (4.7) | 11 | F24, F60 y F23, en `main`, dormidas. Sin su SQL (F24 y F23) ni encender | M08 | F38, F39, F63, F30 y C47 | F36 y F42 | — |
 | Gestión (4.8) | 7 | F58 | — | F57, F66 y F54 | F59, F67 y F68 | — |
 | Ventas (4.9) | 9 | 0 | — | F46, F47, M11, M21 y F31 | F43, F44, F49 y M19 | — |
 | Otros (4.10) | 8 | 0 | — | FS19 y F15 | F19, F20, F65, F55 y F35 | F62 con F61 |
@@ -163,7 +166,7 @@ No es código. Lo lleva Juan (apartado 3): **nombre y dominio (V1), nueve datos 
 | Pedidos y pago de prueba en un local | Acciones: construida, sin base ni gestoría |
 | 66 módulos encendidos en el local de prueba | Legal: escrito, sin datos ni abogado |
 | Web viva del evento, fases 1 a 5 | Aviso al camarero (M08) |
-| 36 ideas de Bodas | F24 y F60: en borrador. Esperan su verde, a Muse y el OK expreso de Juan |
+| 36 ideas de Bodas | F24, F60 y F23: en `main`, dormidas. Falta el OK expreso de Juan para el SQL y encender |
 | Coste por plato (F58) | C29, C39, C40, C46 y Firefox |
 | Volver atrás, copias y permisos del equipo | TPV: la parte nuestra, sin un TPV real |
 | Once experiencias y Memory Maker | Portada comercial: hecha, cerrada |
@@ -171,7 +174,7 @@ No es código. Lo lleva Juan (apartado 3): **nombre y dominio (V1), nueve datos 
 | **Falta** | **Aparcado** |
 |---|---|
 | 25 ideas de Bodas con base y 13 desde cero | Lo que queda de Bodas, la fase 6 de la web viva y E4: después de sala y gestión |
-| Sala: 8 piezas, sin contar M08, F24 ni F60 | EX09 y EX10 (J12) |
+| Sala: 7 piezas, sin contar M08, F23, F24 ni F60 | EX09 y EX10 (J12) |
 | Gestión: 6 | Ambiente sonoro y música en sala (F61 y F62) |
 | Ventas: 9 | El Hilo de Humo (I1) y dos variantes de vídeo (I7) |
 | Otros: 7, e ideas: 5 | Conexiones con buscadores, hasta el dominio |
@@ -420,12 +423,12 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
-| **F23** | Llegada con mesa asignada | Reservas (M17) y lista de espera (C05) | Al llegar una reserva se le da mesa, y se ve ocupada |
-| **F24** | Cierre de turno | Reservas y pedidos | Al cerrar no queda nada abierto sin decidir |
+| **F23** | Llegada con mesa asignada | Reservas (M17) y lista de espera (C05) | Al llegar una reserva se le da mesa, y se ve ocupada. **Construida el 1/1/2027, dormida (`mesa-al-llegar`). Juan aprobó su aspecto el 1/1/2027; para fusionar, aplicar su SQL y encender faltan el verde, la auditoría de Muse y su OK expreso.** Ver [MESA-AL-LLEGAR](MESA-AL-LLEGAR.md) |
+| **F24** | Cierre de turno | Reservas y pedidos | Al cerrar no queda nada abierto sin decidir. **Construida el 1/1/2027, dormida (`cierre-turno`); espera el sí visual de Juan. Su SQL está por aplicar.** Ver [CERRAR-EL-TURNO](CERRAR-EL-TURNO.md) |
 | **F38** | Terraza y tiempo | Plano y reservas | Avisa si una reserva de terraza coincide con lluvia. Pide un servicio del tiempo |
 | **F39** | Ritmo de cocina | Pantalla de cocina y pedidos | Se ve cuándo sobra trabajo y se frena la entrada |
 | **F42** | Extras antes de venir | Reservas y carta | El cliente añade una tarta o un vino a su reserva, sin cobro real |
-| **F60** | Dividir la cuenta y propina. Incluye B76 | C9 | Las partes suman el total al céntimo |
+| **F60** | Dividir la cuenta y propina. Incluye B76. **Construido y dormido el 1/1/2027** (`CUENTA_CLARA_TEST`, `docs/DIVIDIR-LA-CUENTA.md`): a partes iguales o cada uno lo suyo, en el móvil del cliente. Solo hace las cuentas: no cobra. Falta el sí de Juan a las imágenes | C9 | Las partes suman el total al céntimo |
 | **F63** | Vista desde la mesa | «Tu local desde arriba» | El cliente ve lo que verá sentado, con fotos del local |
 | **F36** | Guía de servicio para el equipo | Studio del móvil y carta | Cada plato, con cómo se sirve y qué contar. Privada |
 | **F30** | Recuerdo de la degustación. Incluye B80 | Memory Maker y libro | El cliente se lleva lo que probó, con su permiso |
@@ -596,7 +599,7 @@ Son las de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12, revisadas co
 
 Es una comprobación de código, no una aceptación en un local.
 
-**La tabla es histórica (30/12).** Desde entonces han entrado en `main` la 05 (vuelta atrás), la 08 (QR por plato), la 45 (franja y reparto) y la 58 (costes). La 24 y la 60 están construidas, en borrador y sin aprobar para entrar, en #529 y #528. Recuento al 1/1/2027: el del apartado 0.
+**La tabla es histórica (30/12).** Desde entonces han entrado en `main` la 05 (vuelta atrás), la 08 (QR por plato), la 45 (franja y reparto) y la 58 (costes). La 23, la 24 y la 60 también están en `main`, dormidas (#531, #529 y #528). Recuento al 1/1/2027: el del apartado 0.
 
 | Estado | Fichas |
 |---|---|
@@ -658,6 +661,10 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | **Caída y vuelta atrás.** `server/cierre.mjs` y `server/llegada.mjs` pedían un archivo de una forma que el empaquetador de Vercel no ve, y `/api/quotes` y `/api/kitchen` daban 500 aunque todo estuviera dormido. Arreglo y regla nueva en #533, sin fusionar | 20:05 UTC, devuelta a `19bff772`; las dos rutas responden |
+| 1/1/2027 | #531 (`7f0d1682`), mesa al llegar (F23), dormida. Cabeza `b3460c08` auditada por Muse; OK de Juan. 295 en verde. Sin SQL ni encender | Desplegada con la API caída. Retirada |
+| 1/1/2027 | #529 (`7e607abf`), cerrar el turno (F24), dormido. Cabeza `f2814ea8` auditada por Muse; OK de Juan. 292 en verde. Sin SQL ni encender | 20:02 UTC, **origen de la caída**. Retirada |
+| 1/1/2027 | #528 (`19bff772`), dividir la cuenta (F60), dormida. Cabeza `e00da272` auditada por Muse; OK de Juan. 273 en verde | 20:01 UTC, lista y respondiendo. Es la que sirve Producción |
 | 1/1/2027 | #527 (`167cbc06`), lo que deja cada plato (F58), aprobado por Juan. 274 comprobaciones en verde. Su tabla ya estaba en la base. `costes` encendido solo en el local de prueba | 16:26 UTC, versión `167cbc06` lista, responde y sin errores en la última hora |
 | 1/1/2027 | #526 (`50cb78f9`), el brindis a la vez en la tele y en los móviles (B65), aprobado por Juan. 93 comprobaciones en verde, también en un Mac. Su función ya estaba en la base. Va con la web viva, sin llave nueva | 15:08 UTC, versión `50cb78f9`: lista, responde y sin errores en la última hora. Sin probar en una tele ni en móviles de verdad |
 | 1/1/2027 | #525 (`62117970`), los papeles de la fiesta con QR (B49), aprobados por Juan. 96 comprobaciones en verde, también en un Mac. De paso, los desplegables de las mesas ya miden 44 px en Safari de Mac. Sin llave nueva ni migración | 14:36 UTC, versión `62117970`: lista, responde y sin errores en la última hora. Sin imprimir ni leer el QR en papel |
@@ -854,7 +861,7 @@ Se ha hecho leyendo y buscando en el código, no probando cada idea. «Qué hay 
 | **B65** · Brindis sincronizado | **Hecha**. En `main` (1/1/2027, #526). El dueño lo lanza desde el Studio; la tele y los móviles llegan a cero con milésimas de diferencia aunque tengan mal la hora. Sin llave nueva; con migración | Preparar sala y disparar cuenta atrás común | Medir diferencia entre dos clientes |
 | **B74** · Pantalla viva | **Base por completar**. La tele de la fiesta ya turna y se para (`pantalla-evento.mjs`). Faltan urgencias y parrilla | Ordenar parrilla, urgencias, pausa y retirada | Urgencia interrumpe y retirada deja de verse |
 | **B75** · Rondas | **Base por completar**. C9 permite pedir y pagar varias veces. Falta agruparlo en rondas | Agrupar líneas, portavoz y límites de barra | Dos rondas simultáneas no se mezclan |
-| **B76** · Cuenta clara | **Base por completar**. F60 lo resuelve en la PR #528, en borrador y sin aprobar para entrar | Imputar consumos, redondeo, disputa y recibos | Partes suman total al céntimo |
+| **B76** · Cuenta clara | Construido con F60, dormido | Quién tomó qué, redondeo, diferencia con el tique y reparto para compartir. Sin recibo fiscal: depende del TPV | Partes suman total al céntimo |
 | **B77** · Sumiller | **Base por completar**. Existe el sumiller (`sumiller.html`). Falta por pase de menú | Maridar por pase y ofrecer alternativa sin alcohol | Agotado impide pedir |
 | **B78** · Etiqueta con historia | **Base por completar**. Existe el archivo de etiquetas. Falta unir QR y relato comprobado | Vincular QR, relato comprobado y archivo | Retirar relato corregido |
 | **B79** · Caja de medianoche | **Base por completar**. Hay existencias en Acciones. Falta la sorpresa con hora y caducidad | Disparar sorpresa con inventario y caducidad | Última unidad se reclama una vez |
