@@ -38,7 +38,8 @@ export const REASONS={
   'closed-today':'Hoy está cerrado.',
   'full':'Hoy ya no quedan horas libres.',
   'closed-now':'Ahora está cerrado y hoy ya no abre.',
-  'no-hours':'Este local no tiene horario publicado.'
+  'no-hours':'Este local no tiene horario publicado.',
+  'paused':'La cocina va llena: ahora no entran más pedidos.'
 };
 const MODES=['pickup','delivery'];
 const text=v=>String(v??'').trim();
@@ -77,6 +78,8 @@ export function normalizeSite(raw){
     exceptions.set(date,e.closed?[]:ranges(e.hours));
   }
   const fee=r.delivery?.feeMinor;
+  /* F39 · el freno de la cocina, si lo hay: lo suma el servidor y caduca solo. Ver docs/RITMO-DE-COCINA.md */
+  const fr=r.freno&&Number.isFinite(Date.parse(r.freno.until))?{minutos:[15,30,45].includes(r.freno.minutos)?r.freno.minutos:0,pausa:r.freno.pausa===true,mesas:r.freno.mesas===true,until:new Date(r.freno.until).toISOString()}:null;
   const site={id,name:text(r.name)||id,timezone,currency:text(r.currency).toUpperCase()||'EUR',
     lat:Number.isFinite(+r.lat)&&r.lat!==null&&r.lat!==''?+r.lat:null,lon:Number.isFinite(+r.lon)&&r.lon!==null&&r.lon!==''?+r.lon:null,
     address:text(r.address),
@@ -85,7 +88,7 @@ export function normalizeSite(raw){
     delivery:{enabled:r.delivery?.enabled===true,postcodes:new Set((r.delivery?.postcodes||[]).map(text).filter(validPostcode)),
       feeMinor:Number.isInteger(fee)&&fee>=0?fee:null},
     hours,exceptions,
-    prepMinutes:Math.max(0,Math.round(+r.prepMinutes||0)),
+    prepMinutes:Math.max(0,Math.round(+r.prepMinutes||0))+(fr?.minutos||0),...(fr?{freno:fr}:{}),
     preorderDays:Math.min(7,Math.max(0,Math.round(+r.preorderDays||0))),
     slotMinutes:[5,10,15,20,30,60].includes(+r.slotMinutes)?+r.slotMinutes:15,
     capacityPerSlot:Number.isInteger(r.capacityPerSlot)&&r.capacityPerSlot>=0?r.capacityPerSlot:Infinity};
@@ -107,6 +110,10 @@ export function openService(site,instant){
   return null;
 }
 export const isOpenAt=(site,instant)=>openService(site,instant)!==null;
+/* F39 · ¿la cocina ha parado la entrada? Devuelve a qué hora local vuelve a abrirse, o null. mesa: solo si el freno también es para las mesas */
+export function enPausa(site,instant,mesa=false){const f=site.freno;if(!f?.pausa||(mesa&&!f.mesas)||!(Date.parse(f.until)>new Date(instant).getTime()))return null;const m=localParts(f.until,site.timezone).minutes;return `${Math.floor(m/60)}:${pad(m%60)}`}
+/* los minutos de un pedido de mesa: el freno solo cuenta si también es para las mesas */
+export const prepDeMesa=site=>site.prepMinutes-(site.freno&&!site.freno.mesas?site.freno.minutos:0);
 const addDays=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
 /* día de servicio «de hoy»: el del tramo abierto ahora (la madrugada del sábado sigue siendo sábado) o la fecha local */
 export const serviceDay=(site,instant)=>openService(site,instant)??localParts(instant,site.timezone).date;
@@ -141,6 +148,7 @@ export const lastDay=(site,now)=>addDays(serviceDay(site,now),site.preorderDays)
 export const withinDays=(site,instant,now)=>{const s=openService(site,instant);return s!==null&&s<=lastDay(site,now)};
 /* C10 · las horas libres que se pueden elegir ahora, en orden y con tope */
 export function freeSlots(site,now,{booked=new Map(),max=48}={}){
+  if(enPausa(site,now))return [];
   const out=[],limit=lastDay(site,now);let s=nextSlot(site,now,{booked,lastServiceDay:limit});
   while(s&&out.length<max){out.push(s);s=nextSlot({...site,prepMinutes:0},Date.parse(s.start)+60000,{booked,lastServiceDay:limit})}
   return out;
@@ -158,6 +166,7 @@ export function evaluate(site,{postcode,mode='pickup',now=Date.now(),booked}={})
     base.feeMinor=site.delivery.feeMinor;
   }
   if(!hasHours(site))return {...base,available:false,reason:'no-hours'};
+  const vuelve=enPausa(site,now);if(vuelve)return {...base,available:false,reason:'paused',vuelve};
   const today=serviceDay(site,now),limit=addDays(today,site.preorderDays);
   const slot=nextSlot(site,now,{booked:booked?.get?.(site.id),lastServiceDay:limit});
   if(slot)return {...base,available:true,reason:null,nextSlot:slot,today:slot.serviceDay===today};

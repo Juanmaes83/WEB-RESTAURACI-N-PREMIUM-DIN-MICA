@@ -5,7 +5,7 @@
 import {moduleOn} from './encendido.mjs';
 import {rewardsService,CLUB_V1} from './rewards.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
-import {freeSlots,serviceDay} from '../commerce/locations.mjs';
+import {freeSlots,serviceDay,enPausa} from '../commerce/locations.mjs';
 
 export const pagoCompletoOn=(id,e=process.env)=>moduleOn('PAGO_COMPLETO_TEST',id,e);
 /* la página de Stripe caduca: así los puntos de un pedido sin pagar vuelven el mismo rato. Sale de la caducidad del presupuesto para que repetir pida lo mismo */
@@ -25,7 +25,7 @@ export async function pagoOpciones({rpc,restaurantId,quien=async()=>null,solo=fa
   /* ¿llegáis a este código postal? Se contesta sí o no, sin enseñar la lista */
   if(cp)return {status:200,ok:true,enabled:true,reparten:sites.filter(s=>s.delivery.enabled&&s.delivery.feeMinor!==null&&s.delivery.postcodes.has(String(cp).trim())).map(s=>s.id)};
   const booked=new Map();for(const b of c.bookings||[]){if(!booked.has(b.locationId))booked.set(b.locationId,new Map());booked.get(b.locationId).set(b.slot,b.booked)}
-  const out=sites.map(s=>({id:s.id,name:s.name,address:s.address,timezone:s.timezone,currency:s.currency,today:serviceDay(s,now()),pickup:s.pickup.enabled,
+  const out=sites.map(s=>({id:s.id,name:s.name,address:s.address,timezone:s.timezone,currency:s.currency,today:serviceDay(s,now()),...(enPausa(s,now())?{vuelve:enPausa(s,now())}:{}),pickup:s.pickup.enabled,
     delivery:s.delivery.enabled&&s.delivery.feeMinor!==null&&s.delivery.postcodes.size?{feeMinor:s.delivery.feeMinor}:null,
     slots:freeSlots(s,now(),{booked:booked.get(s.id)}).map(x=>({start:x.start,day:x.serviceDay,time:x.localTime}))}));
   /* los puntos solo se ofrecen si la base sabe gastarlos y devolverlos */

@@ -1,0 +1,87 @@
+name: Ritmo de cocina
+
+# F39 (1/1/2027): cuánto trabajo tiene la cocina y el freno a la entrada de pedidos. Dormido salvo RITMO_COCINA_TEST. Ver docs/RITMO-DE-COCINA.md.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'studio-ritmo.mjs'
+      - 'ritmo-*'
+      - 'commerce/ritmo.mjs'
+      - 'server/ritmo.mjs'
+      - 'server/commerce-http.mjs'
+      - 'commerce/locations.mjs'
+      - 'commerce/quote.mjs'
+      - 'studio-kitchen.mjs'
+      - 'supabase/candidates/restaurant_kitchen_pace.sql'
+      - 'tests/ritmo-*.mjs'
+      - '.github/workflows/ritmo-de-cocina.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  ritmo-de-cocina:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: cuentas-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: ritmo-pg, pruebas: ''}
+          - {parte: pagina, maquina: ubuntu-24.04, motor: chromium, archivo: ritmo-e2e, pruebas: ''}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: ritmo-e2e, pruebas: ''}
+    name: ritmo-de-cocina (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        if: matrix.archivo != 'ritmo-pg'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar el navegador
+        if: matrix.archivo != 'ritmo-pg'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Ritmo de cocina · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/ritmo-de-cocina
+        run: node --import ./tests/support/local-resources.mjs tests/${{ matrix.archivo }}.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ritmo-de-cocina-${{ matrix.parte }}
+          path: tests/screenshots/ritmo-de-cocina/
+          retention-days: 7
+          if-no-files-found: ignore
