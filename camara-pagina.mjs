@@ -1,6 +1,6 @@
 /* E5 · La cámara de la fiesta. El invitado hace fotos con un carrete que se acaba y no ve ninguna hasta la hora del revelado.
    La hora y el carrete los dice el servidor. Sin cobertura, las fotos esperan en el móvil y salen solas. Ver docs/CAMARA-DE-LA-FIESTA.md */
-import {h} from './celebraciones-api.mjs';
+import {ejemplo,h} from './celebraciones-api.mjs';
 import {vuelta} from './web-evento-vuelta.mjs';
 import {pase as elPase,vuelta as alaFiesta} from './web-evento-pase.mjs';
 import {FONTS,PHOTOS,inkOn} from './commerce/invitacion.mjs';
@@ -30,7 +30,7 @@ const quedan=n=>n===1?t('Queda 1 foto'):t('Quedan {n} fotos',{n}),fotos=n=>n===1
   /* C49 · quien llega desde la web de su fiesta trae un pase en la pestaña; un enlace con llave manda siempre sobre él */
   const P=r&&!m&&UUID.test(id)&&!enSala?elPase(id):null,sin=()=>{if(!P)return gate('Este enlace ya no vale. Pide otro en la fiesta.');gate('Vuelve a entrar desde la web de la fiesta.');$('gate').append(' ',alaFiesta(r,id))};
   const post=b=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-  try{const x=await post({restaurantId:r||'00000000-0000-4000-8000-000000000000',action:'camara-status'}),d=await x.json();if(!x.ok||d.enabled!==true)return gate('No disponible.')}catch{return gate('No hay conexión. Prueba otra vez.',true)}
+  try{const x=await post({restaurantId:r||ejemplo(q)||'00000000-0000-4000-8000-000000000000',action:'camara-status'}),d=await x.json();if(!x.ok||d.enabled!==true)return gate('No disponible.')}catch{return gate('No hay conexión. Prueba otra vez.',true)}
   if(r&&(!m&&!P||!UUID.test(id)))return sin();
   /* la pantalla de la sala no tiene carrete: entra con uno de paso y no guarda nada */
   const yo=enSala?{roll:clave()}:lee(id);yo.roll??=clave();if(!enSala)pon(id,yo);

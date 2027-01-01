@@ -98,6 +98,7 @@ const SIEMPRE=['Hasta que lo borres','Until you erase it'],CIERRA=['Hasta cerrar
 const GUARDA=[
   {n:['fs_local'],t:['Qué restaurante estás viendo','Which restaurant you are viewing'],d:DIA,cookie:true},
   {n:['restaurant-locale'],t:['Tu idioma','Your language'],d:SIEMPRE},
+  {n:['fs-idioma'],t:['El idioma que eliges en la web de una fiesta','The language you choose on a party website'],d:CIERRA},
   {n:['restaurant-order:*','restaurant-batch:*'],t:['Tu bolsa','Your bag'],d:SIEMPRE},
   {n:['restaurant.fs01.*'],t:['Tus favoritos y lo que buscas en la tienda','Your favourites and shop searches'],d:SIEMPRE},
   {n:['restaurant.fs06.*','restaurant.fs07.*','restaurant.fs09.*'],t:['Cómo y dónde recoges, y el idioma de la tienda','How and where you pick up, and the shop language'],d:CIERRA},

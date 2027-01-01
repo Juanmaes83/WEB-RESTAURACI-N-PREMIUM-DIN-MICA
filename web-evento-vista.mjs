@@ -1,6 +1,6 @@
 /* La web viva del evento (C49, fases 1 y 2): la misma invitación, que cambia de portada y de primera acción según el momento.
    No repite nada: recibe de la página sus trozos (programa, guía, mesa, respuesta) y los ordena. Las reglas están en commerce/web-evento.mjs */
-import {h} from './celebraciones-api.mjs';
+import {h,masEjemplo} from './celebraciones-api.mjs';
 import {fase as faseActo,horario} from './commerce/programa-evento.mjs';
 import {MOMENTOS,momentoDe} from './commerce/web-evento.mjs';
 const I=window.RestaurantIdiomas,t=I.t,Z={timeZone:'Europe/Madrid'},M='./assets/momentos/',H='./assets/biblioteca/momentos-horas-grupos/',C='./assets/biblioteca/celebraciones/';
@@ -27,7 +27,7 @@ export function mando(q,cambia){
 export function monta(x){
   const web=()=>x.d().web,
     /* de verdad manda el servidor; el momento solo elige la foto */
-    k=()=>x.demo?momentoDe(x.q):web().phase==='before'?'invitacion':web().phase==='after'?'noche':web().primary==='myTable'?'llegada':'fiesta',hay=b=>web().blocks.includes(b),fotos=()=>web().media?.photos??x.d().fotos,listas=()=>fotos()===1?t('1 foto, elegida y lista'):t('{n} fotos, elegidas y listas',{n:fotos()}),quien=()=>x.v().hosts||t('quienes celebran'),no=()=>x.saved()?.coming===false,mod=(pag,mas='')=>!x.demo?`./libro.html?r=${encodeURIComponent(x.q.get('r'))}&l=${encodeURIComponent(web().book||'')}`:`./${pag}?${mas?mas+'&':''}desde=fiesta&momento=${k()}`;
+    k=()=>x.demo?momentoDe(x.q):web().phase==='before'?'invitacion':web().phase==='after'?'noche':web().primary==='myTable'?'llegada':'fiesta',hay=b=>web().blocks.includes(b),fotos=()=>web().media?.photos??x.d().fotos,listas=()=>fotos()===1?t('1 foto, elegida y lista'):t('{n} fotos, elegidas y listas',{n:fotos()}),quien=()=>x.v().hosts||t('quienes celebran'),no=()=>x.saved()?.coming===false,mod=(pag,mas='')=>!x.demo?`./libro.html?r=${encodeURIComponent(x.q.get('r'))}&l=${encodeURIComponent(web().book||'')}`:`./${pag}?${mas?mas+'&':''}desde=fiesta&momento=${k()}${masEjemplo(x.q)}`;
   const ve=s=>()=>{const n=x.main.querySelector(`[data-we="${s}"]`);if(!n)return;n.tabIndex=-1;n.focus({preventScroll:true});n.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   /* lo que pasa ahora y lo siguiente. Sale del mismo programa que se lee abajo */
   const ahora=()=>{const f=horario(x.v(),x.d().event).filas||[],i=f.findIndex(a=>faseActo(a,x.ahora(),x.v().zona)==='actual');return {es:f[i],luego:f.find(a=>a.desde>x.ahora())}};

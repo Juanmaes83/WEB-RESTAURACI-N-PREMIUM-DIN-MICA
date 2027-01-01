@@ -89,11 +89,11 @@ export function eventoService({rpc,quote=null}){
       return r.error?fail({early:409,expired:410,many:429}[r.error]||422,r.error):get(id,{...b,role:'door'})}
   };
 }
-export function fiestaService({rpc,now=()=>Date.now(),newId=()=>'f_'+randomBytes(18).toString('base64url')}){
+export function fiestaService({rpc,ejemplo=()=>false,now=()=>Date.now(),newId=()=>'f_'+randomBytes(18).toString('base64url')}){
   const party=async id=>{const c=await rpc('quotes_context',{p_restaurant:id,p_now:null});if(!c?.publication)return null;const config=projectModel.toRuntime(c.publication.snapshot).config||{};return {config,party:partyFrom(config)}};
   const brand=c=>({name:String(c.brand?.name||'').slice(0,80),color:/^#[0-9a-f]{6}$/i.test(c.brand?.accent||'')?c.brand.accent:null});
   return {
-    async card(id){const p=await party(id);if(!p?.party)return fail(404,'fiesta');return {status:200,ok:true,party:p.party,brand:brand(p.config)}},
+    async card(id){const p=await party(id);if(!p?.party)return fail(404,'fiesta');return {status:200,ok:true,party:p.party,brand:brand(p.config),...(ejemplo(id)?{ejemplo:true}:{})}},
     async price(id,body){const p=await party(id);if(!p?.party)return fail(404,'fiesta');const {ok,...r}=partyQuote(p.party,body);return ok?{status:200,ok:true,...r}:fail(422,r.reason,r)},
     async save(id,body){
       const p=await party(id);if(!p?.party)return fail(404,'fiesta');const r=partyQuote(p.party,body);if(!r.ok)return fail(422,r.reason,r);
@@ -107,6 +107,6 @@ export function fiestaService({rpc,now=()=>Date.now(),newId=()=>'f_'+randomBytes
   };
 }
 export async function celebraciones({rpc,env=process.env,now},id,body){
-  const L=libroService({rpc}),F=fiestaService({rpc}),V=invitacionService({rpc,web:x=>moduleOn('WEB_EVENTO_TEST',x,env),medios:x=>({camera:moduleOn('CAMARA_FIESTA_TEST',x,env),voice:moduleOn('VOZ_FIESTA_TEST',x,env)}),...(now?{now}:{})}),E=eventoService({rpc,quote:(r,b)=>F.get(r,b)});
+  const L=libroService({rpc}),F=fiestaService({rpc,ejemplo:x=>['WEB_EVENTO_TEST','CAMARA_FIESTA_TEST','VOZ_FIESTA_TEST'].every(k=>moduleOn(k,x,env))}),V=invitacionService({rpc,web:x=>moduleOn('WEB_EVENTO_TEST',x,env),medios:x=>({camera:moduleOn('CAMARA_FIESTA_TEST',x,env),voice:moduleOn('VOZ_FIESTA_TEST',x,env)}),...(now?{now}:{})}),E=eventoService({rpc,quote:(r,b)=>F.get(r,b)});
   switch(body.action){case 'eventoAcceso':{const m={camera:'CAMARA_FIESTA_TEST',voice:'VOZ_FIESTA_TEST'}[body.to];return m&&moduleOn('WEB_EVENTO_TEST',id,env)&&moduleOn(m,id,env)?acceso({rpc},id,body):fail(403,'pass')}case 'eventoVer':return E.get(id,body);case 'eventoLlegada':return E.arrive(id,body);case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
 }

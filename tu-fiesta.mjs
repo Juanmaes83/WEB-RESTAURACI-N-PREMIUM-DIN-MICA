@@ -18,7 +18,8 @@ const gate=k=>{$('gate').textContent=t(k);document.documentElement.dataset.celeb
 (async()=>{
   if(!await awake(q.get('r')))return gate('No disponible.');const api=await pickApi(q).catch(()=>null);if(!api)return gate('No disponible.');
   if(api.demo){const m=await import('./celebraciones-en.mjs');I.add(m.DEMO_EN)}
-  let card;try{card=await api.call('fiestaCarta')}catch{return gate('No hay conexión con el servidor. Lo que has elegido sigue aquí.')}if(!card.ok)return gate('No disponible.');
+  let card,ej=null;try{card=await api.call('fiestaCarta')}catch{return gate('No hay conexión con el servidor. Lo que has elegido sigue aquí.')}if(!card.ok)return gate('No disponible.');
+  if(card.ejemplo)ej=await import('./web-evento-ejemplo.mjs').catch(()=>null);
   const party=card.party,top=mostPeople(party),main=$('cb');let scene=null,off=null,seq=0,timer=0;
   const S={people:Math.min(top,Math.max(party.min,24)),room:0,style:'round',menu:0,picks:{},open:false,photo:false,price:null,state:'idle',saved:null,note:null,dirty:false};
   const fits=n=>party.rooms.map((r,i)=>[r,i]).filter(([r])=>r.max>=n).sort((a,b)=>a[0].max-b[0].max)[0]?.[1]??0;S.room=fits(S.people);
@@ -48,7 +49,7 @@ const gate=k=>{$('gate').textContent=t(k);document.documentElement.dataset.celeb
     E.rooms=party.rooms.map((r,i)=>{const input=h('input',{type:'radio',name:'sala',class:'cb-vh',value:String(i),onchange:()=>{S.room=i;S.moved=null;look();touch()}}),box=h('label',{class:'fi-sala'},input,h('img',{loading:'lazy',src:'./'+VENUES[r.look].photo,alt:'',width:'120',height:'70'}),h('span',{},h('b',{},t(r.name)),' ',h('small',{},t('hasta {n}',{n:r.max}))));return {input,box}});
     E.styles=[['round','Redondas'],['long','Largas']].map(([k,n])=>{const input=h('input',{type:'radio',name:'mesas',class:'cb-vh',value:k,onchange:()=>{S.style=k;look();touch()}});return {k,input,box:h('label',{class:'fi-op'},input,h('span',{},t(n)))}});
     E.photo=h('img',{class:'fi-foto',alt:''});E.swap=h('button',{type:'button',class:'cb-sec fi-cambia',onclick:()=>{S.photo=!S.photo;look()}});E.stage=h('div',{class:'fi-plano'});E.said=h('p',{class:'fi-dice',role:'status'});E.view=h('div',{class:'fi-vista'},E.stage,E.photo,E.swap,h('p',{class:'fi-aviso'},t('Imagen orientativa: no es una foto del local.')));
-    return h('section',{class:'fi-ver','aria-labelledby':'fi-h'},h('div',{class:'fi-mando'},h('h1',{id:'fi-h'},t('Tu fiesta, antes de pagarla')),h('p',{class:'fi-lema'},t('Pon a los tuyos en la mesa, elige el menú y mira cuánto sería.')),
+    return h('section',{class:'fi-ver','aria-labelledby':'fi-h'},h('div',{class:'fi-mando'},h('h1',{id:'fi-h'},t('Tu fiesta, antes de pagarla')),h('p',{class:'fi-lema'},t('Pon a los tuyos en la mesa, elige el menú y mira cuánto sería.')),ej?.atajo(),
       h('div',{class:'fi-cuantos'},h('h2',{},t('¿Cuántos sois?')),h('p',{class:'fi-gran'},E.num,h('span',{},t('personas'))),h('div',{class:'fi-fila'},E.less,E.bar,E.more)),
       h('fieldset',{},h('legend',{},t('Sala')),h('div',{class:'fi-salas'},E.rooms.map(x=>x.box))),h('fieldset',{},h('legend',{},t('Mesas')),h('div',{class:'fi-ops'},E.styles.map(x=>x.box))),E.said,h('p',{class:'cb-nota'},t('Es una vista previa. No reserva ninguna mesa.'))),E.view);
   }
@@ -86,7 +87,7 @@ const gate=k=>{$('gate').textContent=t(k);document.documentElement.dataset.celeb
   }
   function all(){
     scene?.destroy();document.title=t('Tu fiesta, antes de pagarla');if(card.brand.color)main.style.setProperty('--marca',card.brand.color);
-    E.money=h('section',{class:'fi-dinero','aria-labelledby':'fi-p'});main.replaceChildren(h('header',{class:'cb-bar'},h('span',{},api.demo?t('Ensayo · datos ficticios'):card.brand.name),I.picker()),seeing(),h('div',{class:'fi-dos'},menus(),E.money));scene=plan(E.stage);look();money();
+    E.money=h('section',{class:'fi-dinero','aria-labelledby':'fi-p'});main.replaceChildren(h('header',{class:'cb-bar'},h('span',{},api.demo?t('Ensayo · datos ficticios'):card.brand.name),I.picker()),seeing(),h('div',{class:'fi-dos'},menus(),E.money),...(ej?[ej.seccion(q)]:[]));scene=plan(E.stage);look();money();
   }
   $('gate').hidden=true;main.hidden=false;all();if(complete())ask(true);I.onChange(all);window.fiesta={state:()=>structuredClone({...S,complete:complete()}),scene:()=>scene.state(),set:setPeople};await scene.ready;document.documentElement.dataset.celebraciones='awake';
 })();

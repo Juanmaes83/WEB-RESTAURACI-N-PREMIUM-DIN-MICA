@@ -24,7 +24,7 @@ export function demoApi(q=new URLSearchParams(location.search)){
     }
     if(action==='libroFoto'){if(how==='corte'&&Date.now()-opened>4000)return fail(403,'pass');if(b.photo==null)return {status:200,ok:true};const src=PH[b.photo];return src?{status:200,ok:true,...await photo64(src)}:fail(404,'photo')}
     if(action==='libroDedicar')return how==='sin-dedicar'?fail(503,'net'):b.consent===true&&b.text&&b.author?{status:201,ok:true}:fail(422,'form');
-    if(action==='fiestaCarta')return {status:200,ok:true,party:today,brand:{name:'Casa Aurora',color:'#5b2230'}};
+    if(action==='fiestaCarta')return {status:200,ok:true,party:today,brand:{name:'Casa Aurora',color:'#5b2230'},ejemplo:true};
     if(action==='fiestaCalcular'){const r=partyQuote(today,b);return r.ok?{status:200,...r}:fail(422,r.reason,r)}
     if(action==='fiestaGuardar'){const r=partyQuote(today,b);if(!r.ok)return fail(422,r.reason,r);const id='f_'+crypto.randomUUID().replace(/-/g,''),expiresAt=new Date(now()+today.days*864e5).toISOString();sessionStorage.setItem('fiesta-ensayo',JSON.stringify({...saved(),[id]:{quote:r.quote,expiresAt}}));return {status:201,ok:true,id,quote:r.quote,expiresAt,state:'current'}}
     if(action==='fiestaVer'){const s=saved()[b.id];return s?{status:200,ok:true,id:b.id,...s,...standing(s,today,now())}:fail(404,'quote')}

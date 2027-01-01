@@ -173,3 +173,12 @@ Va dentro de cada invitación y tiene su documento: `docs/CAMARA-DE-LA-FIESTA.md
 - **Cambio sobre la guía de Codex:** proponía un billete de un solo uso canjeado por una cookie. El billete hacía falta para viajar en la dirección; como el pase no viaja, sobra. El efecto es el mismo con menos piezas.
 - **Límites.** El carrete sigue siendo por móvil. Lo que esté esperando cobertura con el pase caducado sale al volver a entrar desde la web. A los treinta días se borran los enlaces de familia: desde entonces el álbum solo se abre con su enlace de siempre.
 - **Pruebas:** `tests/pase-evento-pg.mjs` y `tests/pase-evento-e2e.mjs`.
+
+### Fase 5 · la fiesta de ejemplo (31/12, dormida)
+
+- **Dónde.** Al final de `tu-fiesta.html`, y con un atajo arriba. Solo sale si el local tiene encendidas la web viva, la cámara y las voces: no se enseña lo que no se puede dar. No hay base ni llave nuevas.
+- **Qué se ve.** La fiesta inventada de Nuria y Tomás, con los momentos de antes, durante y después. Arriba dice «Ejemplo · todo es inventado» y al final lleva a calcular la propia. No envía nada: solo pregunta si está encendido.
+- **`ejemplo=<local>`** en la dirección solo dice qué local la enseña. No abre nada suyo, y con un local apagado no sale.
+- **El idioma se mantiene** al pasar de la fiesta a la cámara, la voz, el libro o el presupuesto, en esa pestaña.
+- **Los días límite.** La web y el pase valen hasta la medianoche del día 30. Antes la web acababa ese día a la hora de la fiesta y salía la invitación antigua. El día 31 se acaban, y al limpiar se borran respuestas y enlaces. El álbum con su enlace de siempre llega al día 90.
+- **Pruebas:** `tests/ejemplo-evento-e2e.mjs`, `tests/pase-evento-pg.mjs` y `tests/celebraciones-pg.mjs`.
