@@ -41,6 +41,7 @@ Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con
 | Página del invitado y de quien revisa | `camara.html`, `camara.css`, `camara-pagina.mjs`, `camara-cola.mjs`, `camara-foto.mjs` |
 | Pantalla de la sala | `camara-sala.mjs` |
 | La tarjeta para avisar | `camara-aviso.mjs`, `tests/aviso-revelado-e2e.mjs` |
+| El álbum para imprimir | `camara-album.mjs`, `tests/album-impreso-e2e.mjs` |
 | El fotomatón | `camara-tira.mjs`, `tests/fotomaton-e2e.mjs` |
 | Descargar | `camara-rollo.mjs`, `commerce/zip.mjs` |
 | Ensayo con fotos de la casa | `camara-demo.mjs`: `?ver=espera`, `album` o `mesa` (`&n=320` para muchas); `?vista=sala` y `?vista=sala&ver=album` |
@@ -66,6 +67,16 @@ Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con
 - Con tres capítulos o más hay un índice que lleva a cada uno.
 - Por autor se traen todas las fotos antes de enseñarlas, para que no falte ninguna de nadie. Si se corta la conexión, vuelve a «Por horas» y lo dice.
 - No cambia lo que se ve: las aprobadas y las propias. Una foto retirada desaparece también de su capítulo.
+
+## El álbum para imprimir (B22)
+
+- Lo hace quien revisa, con «Hacer el álbum». Elige hasta 40 fotos aprobadas, o pide que se elijan 24 repartidas por toda la fiesta.
+- Sale un libro en hojas A4: portada con el nombre y la fecha, las fotos sin recortar y una última hoja con quién las hizo. Dos apaisadas seguidas comparten hoja; las de pie van solas.
+- Cada foto se puede adelantar, atrasar, dejar sola o quitar.
+- Se imprime o se guarda en PDF desde el navegador. No se manda a ninguna imprenta ni queda copia en el servidor.
+- La lista se pide otra vez antes de imprimir: una foto retirada o apartada no sale, y se dice. Si una no baja, no se imprime.
+- La elección se guarda solo en ese aparato: los números de las fotos, no las fotos.
+- **Licencia.** Hoy no hay ninguna que marcar: se avisa de que las fotos son de quien las hizo y de que para venderlas o publicarlas hay que pedir permiso. Bloquear la salida con una licencia firmada, como pide la ficha, espera a que Juan y el abogado decidan cuál.
 
 ## Pruebas
 

@@ -27,6 +27,12 @@ export function porHoras(fotos){const out=[];for(const f of [...fotos].sort((a,b
 const firma=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 export function porAutor(fotos){const m=new Map();for(const f of [...fotos].sort((a,b)=>a.at-b.at)){const k=f.mine?'1':firma(f.author)?'2'+firma(f.author):'3';if(!m.has(k))m.set(k,{k,quien:f.mine?'mias':f.author?'otro':'nadie',autor:f.mine?'':f.author||'',fotos:[]});m.get(k).fotos.push(f)}
   return [...m.values()].sort((a,b)=>a.k[0]===b.k[0]?a.autor.localeCompare(b.autor,'es',{sensitivity:'base'}):a.k[0]<b.k[0]?-1:1)}
+/* B22 · el álbum para imprimir, en hojas A4 de pie: portada, las fotos y una última hoja con quién las hizo. Dos apaisadas seguidas comparten hoja; las de pie van solas, y también la que se pida sola */
+export const ALBUM=40;
+export function pliegos(fotos,solas=new Set()){const out=[{tipo:'portada'}];let abierta=null;for(const f of fotos){const doble=f.w>=f.h&&!solas.has(f.id);if(doble&&abierta){abierta.fotos.push(f);abierta=null;continue}const p={tipo:'fotos',fotos:[f]};out.push(p);abierta=doble?p:null}
+  const a=new Map();for(const f of fotos)if(firma(f.author)&&!a.has(firma(f.author)))a.set(firma(f.author),f.author.trim());if(a.size)out.push({tipo:'fin',autores:[...a.values()].sort((x,y)=>x.localeCompare(y,'es',{sensitivity:'base'})),nadie:fotos.some(f=>!firma(f.author))});return out}
+/* unas cuantas repartidas por toda la fiesta, de la primera a la última */
+export function muestra(fotos,n){const l=[...fotos].sort((a,b)=>a.at-b.at);return l.length<=n?l:Array.from({length:n},(_,i)=>l[Math.round(i*(l.length-1)/(n-1))])}
 export const nombre=x=>String(x??'').normalize('NFC').replace(/[\p{Cc}\p{Cf}<>]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60);
 /* cómo se llama cada foto al llevársela: «21 h/2106-ines-ab12.jpg». Ni barras ni puntos sueltos del nombre que escribió el invitado */
 const llano=(x,n)=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,n).replace(/-+$/,'');

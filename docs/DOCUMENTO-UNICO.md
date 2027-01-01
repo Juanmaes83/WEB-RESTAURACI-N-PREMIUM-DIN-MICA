@@ -186,7 +186,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas y en `main` (#502, 31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
 3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en `main` (#503, 31/12), ~~B44, B52 y B63~~ en `main` (#505, 31/12). De B51 falta leer la llegada con la cámara.
-4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). ~~B40~~ en `studio/fotos-sala` (31/12). ~~B54 y la voz de B55~~ en `studio/voz-fiesta` (31/12). ~~B24~~ en `studio/fotomaton` (1/1/2027). ~~B20~~ por horas y por autor en `studio/album-capitulos` y la tarjeta de B58 en `studio/aviso-revelado` (1/1/2027). Faltan B22, B23, el resto de B55, B56 y B57.
+4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). ~~B40~~ en `studio/fotos-sala` (31/12). ~~B54 y la voz de B55~~ en `studio/voz-fiesta` (31/12). ~~B24~~ en `studio/fotomaton` (1/1/2027). ~~B20~~ por horas y por autor en `studio/album-capitulos` y la tarjeta de B58 en `studio/aviso-revelado` (1/1/2027). El álbum para imprimir de B22 en `studio/album-impreso` (1/1/2027). Faltan B23, el resto de B55, B56 y B57.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
 
@@ -595,7 +595,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B19** · Revelado diferido | **Hecho y dormido** (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
 | **B20** · Álbum de invitados | **Por horas y por autor, en `main`** (#518, 1/1/2027). Por mesa no: las fotos no guardan la mesa, y habría que decidir si se enseña | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
 | **B21** · Descarga segmentada | **Hecha** (31/12, `studio/fotos-descarga`): por horas, por autor o de una en una. El ZIP se hace en el móvil de quien revisa y no caduca porque no queda en el servidor | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
-| **B22** · Selección de álbum | Tiene base | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
+| **B22** · Selección de álbum | **Hecho en rama** (1/1/2027, `studio/album-impreso`), falta que Juan lo vea. Hasta 40 fotos, en hojas A4, para imprimir o guardar en PDF. La licencia, con el abogado | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
 | **B24** · Fotomatón | **Hecho, en `main`** (#517, 1/1/2027). En el móvil de cada uno; el quiosco fijo va con B56 | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
 | **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
