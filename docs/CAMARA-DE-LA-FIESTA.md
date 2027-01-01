@@ -40,6 +40,7 @@ Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con
 |---|---|
 | Página del invitado y de quien revisa | `camara.html`, `camara.css`, `camara-pagina.mjs`, `camara-cola.mjs`, `camara-foto.mjs` |
 | Pantalla de la sala | `camara-sala.mjs` |
+| La tarjeta para avisar | `camara-aviso.mjs`, `tests/aviso-revelado-e2e.mjs` |
 | El fotomatón | `camara-tira.mjs`, `tests/fotomaton-e2e.mjs` |
 | Descargar | `camara-rollo.mjs`, `commerce/zip.mjs` |
 | Ensayo con fotos de la casa | `camara-demo.mjs`: `?ver=espera`, `album` o `mesa` (`&n=320` para muchas); `?vista=sala` y `?vista=sala&ver=album` |
@@ -47,6 +48,15 @@ Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con
 | Reglas | `commerce/camara-fiesta.mjs` |
 | Servidor | `server/camara-fiesta.mjs`, por `/api/quotes` |
 | Base | `supabase/candidates/restaurant_party_camera.sql`, aplicada en Producción el 31/12 |
+
+## La tarjeta para avisar (B58)
+
+- Con las fotos reveladas y al menos una aprobada, el álbum ofrece «Avisar a los demás»: una imagen con el QR de ese mismo álbum, para guardarla, compartirla o copiar el enlace.
+- La manda la persona desde su móvil. La web no envía nada ni avisa a nadie por su cuenta.
+- Lleva la foto de la invitación. Nunca una de las fotos de la fiesta: la tarjeta acaba fuera, donde no hay permiso.
+- El enlace es el de siempre. Si el local hace otro para los invitados, el de la tarjeta deja de abrir el álbum.
+- Quien entró con el pase de su familia no la ve: ese pase es suyo y no se reparte.
+- El límite de descarga por licencia que pide B58 no está: depende de B22 y de decidir qué licencia se da.
 
 ## El álbum, por horas o por quién las hizo (B20)
 

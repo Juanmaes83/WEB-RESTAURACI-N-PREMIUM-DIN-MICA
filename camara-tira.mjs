@@ -17,7 +17,7 @@ function captura(v,espejo){const n=lienzo(A,B),c=n.getContext('2d'),e=Math.max(A
 /* a mano, porque Safari no tiene filtros en el lienzo */
 function gris(c,x,y){const d=c.getImageData(x,y,A,B),p=d.data;for(let i=0;i<p.length;i+=4){const l=.3*p[i]+.59*p[i+1]+.11*p[i+2],v=255/(1+Math.exp(-(l-122)/42));p[i]=v;p[i+1]=v*.985;p[i+2]=v*.95}c.putImageData(d,x,y)}
 /* el nombre de la fiesta, en una o dos líneas, tan grande como quepa */
-function rotulo(c,texto,familia,ancho){
+export function rotulo(c,texto,familia,ancho){
   for(let px=54;px>=26;px-=2){c.font=`400 ${px}px ${familia}`;if(c.measureText(texto).width<=ancho)return {px,l:[texto]};if(px>44)continue;const p=texto.split(' '),ancha=l=>Math.max(...l.map(x=>c.measureText(x).width)),l=p.slice(1).map((_,i)=>[p.slice(0,i+1).join(' '),p.slice(i+1).join(' ')]).sort((x,y)=>ancha(x)-ancha(y))[0];if(l&&ancha(l)<=ancho)return {px,l}}
   c.font=`400 26px ${familia}`;const p=[...texto],l=['',''];let k=0;for(const x of p){if(c.measureText(l[k]+x).width>ancho-(k?24:0)){if(k){l[1]+='…';break}k=1}l[k]+=x}return {px:26,l:l.map(x=>x.trim()).filter(Boolean)};
 }
