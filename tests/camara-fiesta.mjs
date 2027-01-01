@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {pgSandbox} from './support/pg-sandbox.mjs';
 import {camara} from '../server/camara-fiesta.mjs';
-import {archivoDe,configFrom,enMadrid,falta,instante,porHoras,revelarPorDefecto} from '../commerce/camara-fiesta.mjs';
+import {archivoDe,configFrom,enMadrid,falta,instante,porAutor,porHoras,revelarPorDefecto} from '../commerce/camara-fiesta.mjs';
 import {crc32,zip} from '../commerce/zip.mjs';
 import {contentFrom} from '../commerce/invitacion.mjs';
 import {FLAGS} from '../server/encendido.mjs';
@@ -41,6 +41,8 @@ await ok('reglas: la hora de Madrid, el revelado por defecto y cuánto falta',()
   assert.equal(revelarPorDefecto('2027-12-31'),'2028-01-01T12:00');assert.deepEqual([falta(0),falta(59e3),falta(3*36e5+12*6e4),falta(864e5*2+36e5)],[[['m',0]],[['m',1]],[['h',3],['m',12]],[['d',2],['h',1]]]);
   assert.equal(configFrom({shots:24,look:'pelicula',reveal:'2027-06-13T12:00'},'2027-06-12').ok,true);for(const [x,f] of [[{shots:0},'shots'],[{shots:37},'shots'],[{look:'sepia'},'look'],[{reveal:'2027-06-11T12:00'},'reveal'],[{reveal:'2027-08-11T12:00'},'reveal']])assert.equal(configFrom({shots:24,look:'pelicula',reveal:'2027-06-13T12:00',...x},'2027-06-12').field,f);
   assert.deepEqual(porHoras([{at:instante('2027-06-13T00:10')},{at:instante('2027-06-12T22:40')},{at:instante('2027-06-12T22:05')}]).map(x=>[x.hora,x.fotos.length]),[['22:00',2],['00:00',1]]);assert.ok(FLAGS.includes('CAMARA_FIESTA_TEST'))});
+await ok('por autor: lo mío primero, la misma firma junta aunque cambien tildes o mayúsculas, y sin nombre al final',()=>{const f=(at,author,mine)=>({at,author,mine});
+  assert.deepEqual(porAutor([f(5,'leo'),f(1,''),f(2,'Inés'),f(3,'Zoe',true),f(4,'ines '),f(6,'Leo'),f(0,'Ana')]).map(g=>[g.quien,g.autor,g.fotos.map(x=>x.at)]),[['mias','',[3]],['otro','Ana',[0]],['otro','Inés',[2,4]],['otro','leo',[5,6]],['nadie','',[1]]]);assert.deepEqual(porAutor([]),[])});
 await ok('el dueño la prepara; otro no, y nada fuera de sitio',async()=>{assert.equal(await set(await cfg(),{who:OTHER}),null);assert.equal(await set(await cfg(),{p:R2,who:OTHER}),null);assert.equal((await set(await cfg(),{key:null})).error,'key');assert.equal((await set(await cfg(),{desk:H(K('c'))})).error,'key');
   for(const [x,e] of [[{shots:99},'form'],[{look:'x'},'form'],[{reveal:'2020-01-01T00:00:00Z'},'reveal'],[{reveal:'ayer'},'reveal'],[{reveal:new Date(Date.now()+60*864e5).toISOString()},'reveal']])assert.equal((await set(await cfg(x))).error,e);
   assert.deepEqual(await set(await cfg()),{saved:true});const l=(await own(OWNER,'restaurant_party_camera_list',{p_project:R1}))[id];assert.deepEqual([l.shots,l.photos,l.desk,l.revealed],[3,0,true,false]);assert.equal(JSON.stringify(l).includes(H(K('c'))),false);assert.equal(await own(OTHER,'restaurant_party_camera_list',{p_project:R1}),null)});

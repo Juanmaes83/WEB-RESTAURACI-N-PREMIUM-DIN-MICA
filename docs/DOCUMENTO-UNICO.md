@@ -95,7 +95,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 |---|---|---|---|
 | 0 | ~~La cola abierta (4.1)~~ | Hecha el 31/12 | Claude |
 | 1 | Lo que está a medias (4.2) | 8, sin contar lo hecho | Claude |
-| 2 | Eventos, E2 a E5, y **C49, la web viva del evento** (4.3) | 5 | Claude. **E2 y E3, en `main`, dormidas**; faltan E4 y E5 |
+| 2 | Eventos, E2 a E5, y **C49, la web viva del evento** (4.3) | 5 | Claude. **E2, E3, E5 y las fases 1 a 5 de C49, en `main`**; faltan E4 (bloqueada por Acciones) y la fase 6 de C49 |
 | 3 | Bodas (4.4 y 12) | 86 ideas: 1 hecha, 34 con base o en rama y 51 sin construir | Claude, con lo que suba Codex |
 | 4 | EX14 a EX36, Table Connect y laboratorios (4.5) | 29 | Claude, con lo que suba Codex |
 | 5 | Ideas abiertas (4.6) | 7 | Claude |
@@ -165,7 +165,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | 5 | **Hecha en rama (31/12, `studio/web-evento-ejemplo`). Aprobada visualmente por Juan el 31/12.** El álbum y el libro ya venían de la fase 4. Nuevo: «Una fiesta, una web» en «Celebrar algo aquí», una fiesta de ejemplo inventada y la vuelta al presupuesto. Alargar los plazos de borrado sigue sin hacer: lo decide Juan con el abogado | Fase 4, `studio/fotos-descarga` y los plazos de borrado (abogado) | Probados los días 29, 30, 31, 90 y 91 |
 | 6 | Opcionales: pareja que edita, juegos, retos, pedir a mesa y volver | Fases 1 a 5, Acciones (C30) y E4 | Una ficha y un permiso por cada una. Nada se cobra, envía o apunta solo |
 
-**Contraste con el código (31/12).** Las 86 ideas están repartidas en su mapa, sin faltar ni repetirse. De C49 están construidas las fases 1 a 5, en ramas; ninguna en `main` todavía. Lo que la guía marca «P» (rama paralela) es la cadena que se está fusionando: volver a mirar `main` antes de cada fase. Una corrección: el lector de hojas de invitados se llama `studio-traer-hoja.mjs`; `studio-hoja.mjs` es la hoja del local (V11).
+**Contraste con el código (31/12).** Las 86 ideas están repartidas en su mapa, sin faltar ni repetirse. De C49 están las fases 1 a 5 en `main` y en Producción (#512 a #516, 1/1/2027), encendidas solo en Casa Prueba. Falta la 6, los extras: cada uno con su ficha y el permiso de Juan. Una corrección: el lector de hojas de invitados se llama `studio-traer-hoja.mjs`; `studio-hoja.mjs` es la hoja del local (V11).
 
 **Se mantiene:** la dirección y los QR de siempre, un solo editor (el taller de la invitación), nada de llaves de gestión en la web de invitados, y ninguna promesa de «un toque» a la cámara antes de la fase 4. Cada fase, con REA + SCULPT, dormida, probada en Chromium, Safari y Firefox, y vista por Juan antes de fusionarse.
 
@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #517 (`e4145afe`), el fotomatón de la fiesta (B24). 19 comprobaciones en verde. Va con la cámara, sin llave nueva | 04:03 UTC, versión `e4145afe`: lista, responde y sin errores en la última hora. Sin probar en un móvil ni con impresora |
 | 1/1/2027 | #516 (`729216e5`), la web viva del evento, fase 5: la fiesta de ejemplo. 68 comprobaciones en verde. Con esta, las cinco primeras fases de C49 están en `main`; la 6 son los extras, cada uno con su permiso. Sin base ni llave nueva | 03:55 UTC, versión `729216e5`: lista, responde y sin errores en la última hora |
 | 1/1/2027 | #515 (`5039718a`), la web viva del evento, fase 4: de la web a la cámara y a las voces. 272 comprobaciones en verde. Dos rojos antes, arreglados: la página de cookies no declaraba el pase y un recuento de acciones se había quedado corto. Sin llave nueva | 03:40 UTC, versión `5039718a`: lista, responde y sin errores en la última hora. Sin probar en un móvil físico |
 | 1/1/2027 | #514 (`1839cb51`), la web viva del evento, fase 3: la pantalla de la sala. 242 comprobaciones en verde. Sin llave nueva | 03:01 UTC, versión `1839cb51`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
@@ -591,7 +592,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B17** · Cámara QR | **Hecho y dormido** (31/12, `studio/camara-fiesta`): visor, la cámara del móvil o una foto ya hecha, y cola sin cobertura | Permitir captura o galería con pausa y cola local | Negar cámara, reconectar sin duplicar |
 | **B18** · Carrete limitado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): descuenta al subir. El carrete es por móvil, no por persona | Reservar cupo por entrada y descontar al confirmar subida | Doble toque y segundo móvil conservan saldo |
 | **B19** · Revelado diferido | **Hecho y dormido** (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
-| **B20** · Álbum de invitados | Tiene base: el álbum por horas de la cámara. Faltan los capítulos por mesa y por autor | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
+| **B20** · Álbum de invitados | **Por horas y por autor, hecho en rama** (1/1/2027, `studio/album-capitulos`), aprobado por Juan. Por mesa no: las fotos no guardan la mesa, y habría que decidir si se enseña | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
 | **B21** · Descarga segmentada | **Hecha** (31/12, `studio/fotos-descarga`): por horas, por autor o de una en una. El ZIP se hace en el móvil de quien revisa y no caduca porque no queda en el servidor | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
 | **B22** · Selección de álbum | Tiene base | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |

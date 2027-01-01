@@ -22,6 +22,11 @@ export function configFrom(x,event){
 export function falta(ms){const m=Math.max(0,Math.ceil(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?[['d',d],...(h?[['h',h]]:[])]:h?[['h',h],...(m%60?[['m',m%60]]:[])]:[['m',m]]}
 /* el rollo de todos, por horas de Madrid */
 export function porHoras(fotos){const out=[];for(const f of [...fotos].sort((a,b)=>a.at-b.at)){const k=enMadrid(f.at).slice(0,13);if(out.at(-1)?.k!==k)out.push({k,hora:k.slice(11,13)+':00',fotos:[]});out.at(-1).fotos.push(f)}return out}
+/* y por quien firmó: lo primero, lo de uno; lo último, lo que va sin nombre. «inés» e «Inés» son la misma firma, y se escribe como en su primera foto.
+   Agrupa lo que cada uno escribió: dos invitados que firmen igual salen juntos */
+const firma=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+export function porAutor(fotos){const m=new Map();for(const f of [...fotos].sort((a,b)=>a.at-b.at)){const k=f.mine?'1':firma(f.author)?'2'+firma(f.author):'3';if(!m.has(k))m.set(k,{k,quien:f.mine?'mias':f.author?'otro':'nadie',autor:f.mine?'':f.author||'',fotos:[]});m.get(k).fotos.push(f)}
+  return [...m.values()].sort((a,b)=>a.k[0]===b.k[0]?a.autor.localeCompare(b.autor,'es',{sensitivity:'base'}):a.k[0]<b.k[0]?-1:1)}
 export const nombre=x=>String(x??'').normalize('NFC').replace(/[\p{Cc}\p{Cf}<>]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60);
 /* cómo se llama cada foto al llevársela: «21 h/2106-ines-ab12.jpg». Ni barras ni puntos sueltos del nombre que escribió el invitado */
 const llano=(x,n)=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,n).replace(/-+$/,'');
