@@ -47,6 +47,8 @@ export async function mountExtras(host,{call}){
         h('label',{class:'exs-z'},t('¿Hasta cuándo pueden pedirlo o cambiarlo?'),h('select',{'data-k':'plazo',onchange:e=>{plazo=Number(e.target.value);cuenta()}},PLAZOS.map(p=>h('option',{value:p,selected:p===plazo},horas(p))))),
         h('div',{class:'exs-b'},h('button',{type:'button',class:'ok','data-k':'guarda',disabled:!!manda||!tocado(),onclick:guarda},manda==='guarda'?t('Guardando…'):t('Guardar')),h('p',{},cuantas()))]);
   }
+  /* Safari no da el foco a un botón al pulsarlo con el ratón: se lo damos, o al repintar se pierde el sitio */
+  cuerpo.addEventListener('click',e=>e.target.closest?.('button,input,summary')?.focus({preventScroll:true}),true);
   function pinta(){
     const act=box.contains(document.activeElement)?document.activeElement.dataset.k:'';
     const cab=[h('h3',{id:'ext-s'},t('Extras de las reservas')),h('p',{},t('Lo que han pedido tener en la mesa al llegar. Se cobra con la cuenta.'))];

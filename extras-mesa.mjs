@@ -47,6 +47,8 @@ export async function extras({api,key}){
         :h('div',{class:'ext-t'},h('p',{},D.reserva.guest),h('small',{},D.reserva.time)));
     nuevo='';return m;
   }
+  /* Safari no da el foco a un botón al pulsarlo con el ratón: se lo damos, o al repintar se pierde el sitio */
+  box.addEventListener('click',e=>e.target.closest?.('button,input,summary')?.focus({preventScroll:true}),true);
   function pinta(){
     const act=box.contains(document.activeElement)?document.activeElement.dataset.k:'';
     const visible=D&&['pending','confirmed'].includes(D.reserva.status)&&(D.pedido.length||(D.abierto&&D.oferta.length));box.hidden=!visible;if(!visible){box.replaceChildren();return}
