@@ -30,7 +30,7 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mo
   await page.route('**/api/**',async r=>{
     const q=r.request(),p=new URL(q.url()).pathname;if(net.down)return r.abort();if(p.endsWith('restaurant-preview-config'))return json(r,200,{url:SB,key:'publica'});
     const b=q.postDataJSON()||{};net.calls.push(b.action);
-    if(p.endsWith('/quotes'))return json(r,200,{ok:true,enabled:/^(movil|qr)-status$/.test(b.action)?enabled:false});
+    if(p.endsWith('/quotes'))return json(r,200,{ok:true,enabled:/^(movil|qr)-status$/.test(b.action)?enabled:b.action==='cierre-status'&&!!net.cierre});
     if(b.action?.startsWith('movil-')){
       const a=q.headers().authorization||'';if(net.revoked||!a)return json(r,401,{ok:false,reason:'session'});const id=JSON.parse(Buffer.from(a.split('.')[1],'base64url')).sub;
       const s=B.service(b.restaurantId,{sign:async l=>Object.fromEntries(l.map(k=>[k,SB+'/fotos/'+k])),signUpload:async k=>SB+'/subir/'+k,...mods}),x=await s.handle({id},a,b);
@@ -38,6 +38,7 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mo
     if(b.action==='locations')return json(r,200,{ok:true,locations:[{id:'centro',name:'Centro',role:who}]});
     if(b.action==='list')return json(r,200,{ok:true,rows:[{id:'o1',ref:'P-0001',status:'pending',version:1,mode:'pickup',promisedAt:new Date().toISOString(),prep:[{qty:2,name:'Croquetas de jamón'}],kitchenNote:'Sin prisa'}],lastSeq:1});
     if(b.action==='agotados'||b.action==='agotar'){const w=(net.agota??=new Map([['gamb','hay'],['croq','hay'],['viejo','carta']]));if(b.action==='agotar')w.set(b.dishId,b.out?'ya':'hay');return json(r,200,{ok:true,locales:1,platos:[...w].map(([id,estado])=>({id,name:{gamb:'Gambas al ajillo',croq:'Croquetas de jamón',viejo:'Chuletón'}[id],category:'Carta',estado}))})}
+    if(/^cierre/.test(b.action||'')&&net.cierre)return json(r,200,await net.cierre(b));
     if(b.action==='team')return json(r,200,{ok:true,team:[]});if(b.action==='pizarra-leer')return json(r,200,{ok:true,board:null,live:false,published:true});
     if(b.action==='inbox')return json(r,200,{ok:true,messages:[{id:'m',subject:'reserva',message:'¿Tenéis terraza?',name:'Persona ficticia',createdAt:new Date().toISOString()}]});if(b.action==='customers')return json(r,200,{ok:true,rows:[]});
     return json(r,200,{ok:true,enabled:/status$/.test(b.action||'')})});
@@ -127,6 +128,11 @@ const PARTS={
   },
   async servicio(){
     const o=await open(),{page}=o;await ok('servicio · pedidos, reservas, QR, mensajes, clientes y pizarra abren con lo que ya existe',async()=>{for(const [h,t] of [['pedidos','P-0001'],['reservas','Persona ficticia'],['qr','QR de mesa'],['mensajes','¿Tenéis terraza?'],['clientes','Club y clientes'],['resenas','Conseguir más reseñas'],['pizarra','Escribir en la pizarra']]){await o.go(h);await page.getByText(t).first().waitFor();await page.waitForTimeout(150);assert.ok(!/null|undefined|\[object/.test(await page.locator('main').innerText()),h);await o.shot('16-'+h,true)}});
+    await ok('servicio · el encargado cierra el turno desde el móvil; cocina no lo ve, y apagado no sale',async()=>{
+      const {demoCall}=await import('../cierre-demo.mjs');assert.equal(await page.getByText('Cerrar el turno').count(),0);
+      const m=await open({who:'manager'});m.net.cierre=demoCall(new URLSearchParams());await m.go('servicio');await m.page.getByText('Cerrar el turno').first().click();await m.page.locator('.cie-sala').first().waitFor();await m.page.locator('[data-k="aviso:a1:hecho"]').click();assert.equal(await m.page.locator('.cie-casa polygon.ya').count(),1);assert.ok(await m.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await m.page.evaluate(()=>scrollTo(0,0));await m.shot('40-cierre');
+      const pie=await m.page.evaluate(()=>{const b=document.querySelector('.cie-b').getBoundingClientRect(),x=document.elementFromPoint(b.left+b.width-40,b.bottom-20);return !!x?.closest('.cie-b')});assert.ok(pie,'la barra de cerrar no queda tapada');await m.end();
+      const c=await open({who:'kitchen'});c.net.cierre=demoCall(new URLSearchParams());await c.go('servicio');await c.page.waitForTimeout(300);assert.equal(await c.page.getByText('Cerrar el turno').count(),0);await c.end()});
     await ok('servicio · el equipo no se cambia desde pedidos, donde no pide contraseña',async()=>{await o.go('pedidos');await page.getByText('P-0001').waitFor();assert.equal(await page.locator('[data-team]').count(),0);assert.ok(!o.net.calls.includes('team'))});
     await ok('servicio · sin conexión, Clientes lo dice; y salir mientras se abre no deja ningún error',async()=>{
       await o.go('clientes');await page.getByLabel('Buscar cliente').waitFor();o.net.down=true;await page.getByRole('button',{name:'Buscar',exact:true}).click();await page.getByText('No se pudo buscar.').waitFor();await page.getByRole('button',{name:'Exportar CSV'}).click();await page.getByText('No se pudo exportar.').waitFor();o.net.down=false;
