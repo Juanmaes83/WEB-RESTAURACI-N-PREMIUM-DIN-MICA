@@ -548,7 +548,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B14** · Plantilla Canva | Sin construir | Entregar plantilla duplicable y guía de imprenta | Probar copia manual y lectura del PDF |
 | **B15** · Estilos | Tiene base | Previsualizar y aplicar tipografía, portada y apertura | Cambiar dos veces conserva fecha y respuestas |
 | **B34** · Telón | **Hecho en rama** (1/1/2027, `studio/telon`), falta que Juan lo vea. Del color de la fiesta; se abre con un toque y sin movimiento se entra directo | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
-| **B35** · RSVP con sellos | Tiene base | Marcar pasos completos sin alterar confirmación | Rechazo digno y cero preguntas opcionales |
+| **B35** · RSVP con sellos | **Hecho en rama** (1/1/2027, `studio/rsvp-sellos`), falta que Juan lo vea. Encima de «Enviar», un lacre por paso; lleva a lo que falta y no bloquea. Quien no viene, dos y ninguna pregunta más | Marcar pasos completos sin alterar confirmación | Rechazo digno y cero preguntas opcionales |
 | **B36** · Invitación bilingüe | Hecho, en `main` (#502) | Editar traducciones por bloque y conservar idioma base | Cambiar idioma conserva datos |
 | **B37** · Guía del invitado | Hecho, en `main` (#502) | Agrupar acceso, transporte, horarios y ayuda | Mapa caído conserva dirección autorizada |
 | **B38** · Asistente | Hecho, en `main` (#502) | Guardar borrador por pasos y revisar antes de compartir | Fecha pasada bloquea publicación sin perder texto |
