@@ -11,6 +11,10 @@ on:
       - 'commerce/programa-evento.mjs'
       - 'studio-web-evento.mjs'
       - 'commerce/pantalla-evento.mjs'
+      - 'brindis.*'
+      - 'commerce/brindis.mjs'
+      - 'supabase/candidates/restaurant_event_toast.sql'
+      - 'tests/brindis-e2e.mjs'
       - 'pantalla*'
       - 'sala-*.mjs'
       - 'sala.css'
@@ -115,6 +119,11 @@ jobs:
           MOTOR: ${{ matrix.motor }}
           FOTOS: tests/screenshots/web-evento
         run: node --import ./tests/support/local-resources.mjs tests/pantalla-evento-e2e.mjs
+      - name: El brindis a la vez · la tele y los móviles, medidos
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/web-evento
+        run: node --import ./tests/support/local-resources.mjs tests/brindis-e2e.mjs
       - name: De la web a la cámara y las voces · con el pase de la familia
         env:
           MOTOR: ${{ matrix.motor }}

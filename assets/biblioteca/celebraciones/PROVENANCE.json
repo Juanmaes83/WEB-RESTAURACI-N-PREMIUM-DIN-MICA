@@ -89,6 +89,39 @@
     "model": "código propio",
     "job": "tools/materiales-telon.py"
    }
+  },
+  "brindis-ancho": {
+   "archivo": "brindis-ancho.webp",
+   "es": "El salón de noche, desenfocado, tumbado",
+   "en": "The dining room at night, out of focus, landscape",
+   "bytes": 26380,
+   "sha256": "34f72479b5c5796cdae732f8b045af51aa946cf353927d52633e8adf158e8786",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/material-brindis.py"
+   }
+  },
+  "brindis-alto": {
+   "archivo": "brindis-alto.webp",
+   "es": "El salón de noche, desenfocado, de pie",
+   "en": "The dining room at night, out of focus, portrait",
+   "bytes": 26160,
+   "sha256": "0d4ee92c8856d485be91ff485f832fac3f394859cbd3b48adcdde9fc28cd47dc",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/material-brindis.py"
+   }
+  },
+  "flauta-vacia": {
+   "archivo": "flauta-vacia.webp",
+   "es": "Copa de champagne vacía",
+   "en": "Empty champagne flute",
+   "bytes": 28174,
+   "sha256": "8bfc47c1975eaa76eeb87b45c06809d765633e9b3c779a48c22256c7e5afb898",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/material-brindis.py"
+   }
   }
  }
 }

@@ -1,0 +1,35 @@
+/* B65 · el brindis a la vez. En la tele manda --u (sala.css); en el móvil, el ancho */
+.br{--n:56%;position:fixed;inset:0;z-index:60;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:18px;justify-items:center;overflow:hidden;color:#fbf4e6;text-align:center;
+  background:linear-gradient(rgba(19,12,11,.18),rgba(19,12,11,.62) 62%,rgba(19,12,11,.9)),#130c0b url("./assets/biblioteca/celebraciones/brindis-alto.webp") center/cover}
+dialog.br:not([open]){display:none}.br::backdrop{background:#130c0b}
+.br p{margin:0}.br-lee{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.br-copas{position:relative;width:100%;height:100%;min-height:0;display:grid;place-items:center}
+.br-copa{grid-area:1/1;position:relative;display:block;height:min(100%,128vw);aspect-ratio:256/900;filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))}.br-copa img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.br-copa:last-child{visibility:hidden}
+.br-cava{position:absolute;inset:0;clip-path:inset(var(--n) 0 0 0)}
+.br-vaso{position:absolute;inset:0;-webkit-mask:url("./assets/biblioteca/bebidas-champagne/flauta.webp") center/100% 100%;mask:url("./assets/biblioteca/bebidas-champagne/flauta.webp") center/100% 100%}
+/* la espuma de la propia foto: la franja de arriba del cava, que sube con él */
+.br-espuma{position:absolute;left:0;right:0;top:calc(var(--n) - .4%);height:4.6%;background:url("./assets/biblioteca/bebidas-champagne/flauta.webp") 0 13.3%/100% 2174%}
+.br-copas,.br-dice,.br-cierra{position:relative;z-index:1}.br-dice{display:grid;gap:6px;justify-items:center;max-width:100%}.br-lema{font:600 20px/1.3 "Instrument Sans",system-ui,sans-serif;color:#ffc766}.br-lema:empty{display:none}
+.br-num{font:400 clamp(92px,30vw,150px)/.95 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:#fffaf0}.br-de{font:500 18px/1.35 "Instrument Sans",system-ui,sans-serif;text-wrap:balance;overflow-wrap:anywhere}
+.br[data-paso=salud] .br-num{font-size:clamp(64px,23vw,128px)}.br[data-paso=salud] .br-de{font:400 clamp(21px,6vw,30px)/1.2 "Playfair Display",Georgia,serif}
+.br-cierra{min-height:48px;padding:0 22px;border:1px solid #fbf4e6;border-radius:0;background:rgba(19,12,11,.88);color:#fbf4e6;font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;cursor:pointer}.br-cierra:focus-visible{outline:3px solid #ffc766;outline-offset:3px}
+/* el choque: dos copas que llegan de los lados y se tocan por el borde */
+.br[data-paso=salud] .br-copa{transform-origin:50% 92%;transform:translateX(-72%) rotate(7deg)}.br[data-paso=salud] .br-copa:last-child{visibility:visible;transform:translateX(72%) rotate(-7deg)}
+.br-burbujas{position:absolute;inset:0;overflow:hidden;visibility:hidden}.br-burbujas i{position:absolute;left:calc(var(--x)*1%);bottom:-3%;width:calc(7px + var(--r)*4px);aspect-ratio:1;border-radius:50%;border:1.5px solid #ffdf9a;background:radial-gradient(circle at 34% 30%,#fff6dc 0 14%,rgba(255,206,110,.28) 30% 100%)}
+.br[data-paso=salud] .br-burbujas{visibility:visible}
+.br-franja{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:center;padding:13px 18px;background:#1c0f10;color:#fbf4e6;border-bottom:3px solid #ffc766;text-align:center;font:500 16px/1.35 "Instrument Sans",system-ui,sans-serif}.br-franja[hidden]{display:none}.br-franja b{font:400 24px/1.15 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:#ffc766}.br-franja span:empty{display:none}
+/* la tele: la copa a un lado y la cuenta al otro */
+.br-tele{position:absolute;z-index:3;grid-template:minmax(0,1fr)/minmax(0,44fr) minmax(0,56fr);align-items:center;padding:calc(var(--u)*4) calc(var(--u)*5);gap:0;background:linear-gradient(90deg,rgba(19,12,11,.1),rgba(19,12,11,.66) 52%,rgba(19,12,11,.78)),#130c0b url("./assets/biblioteca/celebraciones/brindis-ancho.webp") center/cover}
+.br-tele .br-dice{gap:calc(var(--u)*1.2)}.br-tele .br-lema{font-size:calc(var(--u)*4)}.br-tele .br-num{font-size:calc(var(--u)*22)}.br-tele[data-paso=diez] .br-num{font-size:calc(var(--u)*35);line-height:.9}.br-tele .br-de{font-size:calc(var(--u)*2.9)}
+.br-tele[data-paso=salud] .br-num{font-size:calc(var(--u)*13)}.br-tele[data-paso=salud] .br-de{font-size:calc(var(--u)*4.4)}.br-tele .br-burbujas i{width:calc(var(--u)*(.7 + var(--r)*.35))}
+@media(max-aspect-ratio:1/1){.br-tele{background:linear-gradient(rgba(19,12,11,.14),rgba(19,12,11,.62) 62%,rgba(19,12,11,.88)),#130c0b url("./assets/biblioteca/celebraciones/brindis-alto.webp") center/cover}.br-tele{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}.br-tele .br-num{font-size:calc(var(--u)*20)}.br-tele[data-paso=diez] .br-num{font-size:calc(var(--u)*26)}}
+@media(max-width:700px){.br-tele{position:fixed;padding:20px}.br-tele .br-num,.br-tele[data-paso=diez] .br-num{font-size:30vw}.br-tele[data-paso=salud] .br-num{font-size:23vw}.br-tele .br-lema{font-size:20px}.br-tele .br-de{font-size:18px}.br-tele[data-paso=salud] .br-de{font-size:26px}}
+@media(max-height:520px){.br:not(.br-tele){background:linear-gradient(90deg,rgba(19,12,11,.1),rgba(19,12,11,.72) 55%),#130c0b url("./assets/biblioteca/celebraciones/brindis-ancho.webp") center/cover}.br:not(.br-tele){grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.2fr);align-items:center}.br:not(.br-tele) .br-copas{grid-row:1/3}.br:not(.br-tele) .br-num{font-size:min(22vw,38vh)}.br[data-paso=salud]:not(.br-tele) .br-num{font-size:min(13vw,30vh)}}
+@media(prefers-reduced-motion:no-preference){
+  .br[data-paso=salud] .br-copa{animation:br-choca .62s cubic-bezier(.3,.1,.3,1.25) both}.br[data-paso=salud] .br-copa:last-child{animation-name:br-choca-2}
+  .br[data-paso=salud] .br-burbujas i{animation:br-sube calc(3.6s + var(--r)*.5s) var(--d) ease-in infinite both}
+  @keyframes br-choca{from{transform:translateX(-150%) rotate(-8deg)}}@keyframes br-choca-2{from{transform:translateX(150%) rotate(8deg)}}
+  @keyframes br-sube{from{transform:translate3d(0,0,0)}to{transform:translate3d(14px,-112vh,0)}}
+}
+@media(prefers-reduced-motion:reduce){.br-burbujas i{bottom:calc((var(--x)*1.7% + var(--r)*19%))}}

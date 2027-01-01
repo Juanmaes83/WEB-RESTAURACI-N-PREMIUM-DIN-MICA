@@ -162,7 +162,7 @@ Va dentro de cada invitación y tiene su documento: `docs/CAMARA-DE-LA-FIESTA.md
 - **Cámara, voz y álbum:** en la fase 4, abajo.
 - **Con el módulo encendido, la página pregunta cada minuto** en qué momento está, y no toca nada mientras alguien escribe.
 - **Pruebas:** `tests/web-evento-pg.mjs` y `tests/web-evento-studio-e2e.mjs`.
-- **La tele de su sala (fase 3, 31/12).** En «La web viva», al publicarla, sale la dirección de la pantalla de esa fiesta. Si cambia una mesa, el invitado la ve en su móvil sin recargar; la tele enseña el plano con el nombre de cada mesa (B53), nunca quién se sienta. Ver [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md).
+- **La tele de su sala (fase 3, 31/12).** En «La web viva», al publicarla, sale la dirección de la pantalla de esa fiesta. Si cambia una mesa, el invitado la ve en su móvil sin recargar; la tele enseña el plano con el nombre de cada mesa (B53), nunca quién se sienta. Desde ahí se lanza también el brindis a la vez (B65), en la tele y en los móviles. Ver [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md).
 
 ### Fase 4 · la cámara, el álbum y la voz a un toque (31/12, dormida)
 

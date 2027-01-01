@@ -183,6 +183,8 @@ function pagina({d,cierra=null,id='',demo=null,call,K='',mine,olvida,suya,vista=
   /* al volver con «atrás», el botón no se queda esperando */
   addEventListener('pageshow',()=>{for(const b of main.querySelectorAll('[aria-busy=true]')){b.disabled=false;b.removeAttribute('aria-busy')}});
   if(web){const M=W=web.monta({q,demo:!!demo,main,d:()=>d,v:()=>v,saved:()=>saved,ahora,tuMesa,elegido,responder,agenda,entra});
+    /* B65 · el brindis a la vez: una franja mientras falta y la copa al final */
+    let B=null,pronto=0;const brinda=async()=>{const x=d.web?.brindis??null;if(x==null&&!B||prueba)return;B??=(await import('./brindis.mjs')).brindis({donde:main,hora:async()=>{const r=await call('hora',{});if(!Number.isFinite(r?.at))throw new Error('hora');return r.at+(demo?salto:0)},titulo:()=>v.title,marca:()=>v.color||v.brand});window.brindisFiesta=B;B.pon(x,x==null?0:ahora());clearTimeout(pronto);if(x!=null&&!demo)pronto=setTimeout(mira,2e4)};
     /* otro momento, la misma página: lo escrito y sin enviar se guarda en «empezado» y vuelve a salir al volver a «Antes» */
     let empezado=null,turno=0;
     /* de verdad: cada minuto, y al volver a la página, se pregunta en qué momento estamos. Si está escribiendo, no se toca nada */
@@ -190,17 +192,18 @@ function pagina({d,cierra=null,id='',demo=null,call,K='',mine,olvida,suya,vista=
       const quieto=()=>busy||document.hidden||(edit&&!!main.querySelector('form')&&(F.coming!==null||main.querySelector('form').contains(document.activeElement)));if(quieto())return;
       const k=suya?.(),antes=saved;let x;try{x=await call('invitacionVer',k?{key:k}:{})}catch{return}
       if(quieto()||antes!==saved||x?.status>=500)return;
-      if(!x?.ok||x.family||(d.unit&&!x.unit)){clearInterval(cada);main.replaceChildren();document.querySelector('.inv-abrir')?.remove();return gate(x?.family?'Para ver esta invitación, abre el enlace que te mandaron a ti.':'Esta invitación no existe o ya ha pasado.')}
+      if(!x?.ok||x.family||(d.unit&&!x.unit)){clearInterval(cada);d={...d,web:null};brinda();main.replaceChildren();document.querySelector('.inv-abrir')?.remove();return gate(x?.family?'Para ver esta invitación, abre el enlace que te mandaron a ti.':'Esta invitación no existe o ya ha pasado.')}
+      if(d.web)d={...d,web:{...d.web,brindis:x.web?.brindis}};brinda();
       const a=JSON.stringify(saved?.tables||[]),b=JSON.stringify(x.mine?.tables||[]);if(cara(x.web)===cara(d.web)&&a===b&&JSON.stringify(x.invitation)===JSON.stringify(d.invitation)&&x.open===d.open&&x.event===d.event)return;
       const movida=d.movida||(saved?.tables||[]).some(Boolean)&&a!==b;d={...d,...x,web:x.web,movida};salto=d.web?Date.parse(d.web.serverNow)-Date.now():0;W=d.web?M:null;if(!W)delete main.dataset.fase;
-      if(x.mine){saved=x.mine;if(!edit)F=copia(saved)}lee(d.invitation);const y=scrollY;draw();scrollTo(0,y)};
+      if(x.mine){saved=x.mine;if(!edit)F=copia(saved)}lee(d.invitation);const y=scrollY;draw();scrollTo(0,y);brinda()};
     if(prueba){/* «Pruébala», en el Studio: otro momento u otro invitado, sin red ni enlaces que salgan de aquí */
       if(!d.web){W=null;delete main.dataset.fase}
       prueba.pon=x=>{d={...x};salto=d.web?Date.parse(d.web.serverNow)-Date.now():0;W=d.web?M:null;if(!W)delete main.dataset.fase;saved=x.mine;F=saved?copia(saved):vacio();edit=!saved;msg='';lee(d.invitation);draw();scrollTo(0,0)};
       addEventListener('click',e=>{if(e.target.closest?.('a[href]'))e.preventDefault()},true);}
-    repasa=mira;let cada=0;if(!demo&&!prueba){cada=setInterval(mira,60000);document.addEventListener('visibilitychange',mira)}
+    repasa=mira;brinda();let cada=0;if(!demo&&!prueba){cada=setInterval(mira,60000);document.addEventListener('visibilitychange',mira)}
     if(demo)main.before(web.mando(q,async()=>{const n=++turno;let x,antes;/* solo vale la última petición; si ha contestado mientras tanto, se vuelve a preguntar */
-      try{do{antes=saved;x=await call('invitacionVer',{})}while(n===turno&&antes!==saved)}catch{return}if(!x.ok||n!==turno)return;d={...d,...x};salto=Date.parse(d.web.serverNow)-Date.now();lee(d.invitation);if(x.mine){if(!saved)empezado=F;if(!saved||!edit){saved=x.mine;F=copia(saved);edit=false}else saved=x.mine}else if(saved){saved=null;F=empezado||vacio();edit=true}draw();scrollTo(0,0)}))}
+      try{do{antes=saved;x=await call('invitacionVer',{})}while(n===turno&&antes!==saved)}catch{return}if(!x.ok||n!==turno)return;d={...d,...x};salto=Date.parse(d.web.serverNow)-Date.now();lee(d.invitation);if(x.mine){if(!saved)empezado=F;if(!saved||!edit){saved=x.mine;F=copia(saved);edit=false}else saved=x.mine}else if(saved){saved=null;F=empezado||vacio();edit=true}draw();scrollTo(0,0);brinda()}))}
   if(!vista&&!prueba&&!saved&&(!d.web||d.web.phase==='before'))abrir(v,d.event,()=>{reanuda();const y=main.querySelector('h1');if(y){y.tabIndex=-1;y.focus({preventScroll:true})}});
   I.onChange(()=>{lee();draw()});draw();document.documentElement.dataset.celebraciones='awake';
 }

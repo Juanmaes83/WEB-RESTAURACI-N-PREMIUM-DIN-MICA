@@ -7,6 +7,8 @@ export async function awake(id){try{const r=await post({restaurantId:UUID.test(i
 export async function card(id){if(!UUID.test(id||''))return {ok:false,reason:'restaurant'};const r=await post({restaurantId:id,action:'salaCarta'}),d=await r.json().catch(()=>null);if(!d||r.status>=500)throw new Error('servidor');return d}
 /* la pantalla de una celebración: la del enlace, no la de hoy */
 export async function evento(id,invitation){if(!UUID.test(id||'')||!UUID.test(invitation||''))return {ok:false,reason:'fiesta'};const r=await post({restaurantId:id,action:'salaEvento',invitation}),d=await r.json().catch(()=>null);if(!d||r.status>=500||r.status===429)throw new Error('servidor');return d}
+/* B65 · qué hora es en el servidor */
+export async function hora(id){const r=await post({restaurantId:UUID.test(id||'')?id:ZERO,action:'hora'}),d=await r.json();if(!Number.isFinite(d?.at))throw new Error('servidor');return d.at}
 export const h=(tag,a={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(a)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else if(k in n&&typeof v!=='string')n[k]=v;else n.setAttribute(k,v===true?'':v)}for(const k of kids.flat(Infinity))if(k!=null&&k!==false)n.append(k);return n};
 export const script=(src,key)=>new Promise((ok,no)=>{if(window[key])return ok(window[key]);const s=document.createElement('script');s.src='./'+src;s.onload=()=>ok(window[key]);s.onerror=no;document.head.append(s)});
 /* foto de un plato, y si está recortada (con fondo transparente) o es una foto entera */

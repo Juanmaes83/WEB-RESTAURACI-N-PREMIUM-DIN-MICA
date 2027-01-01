@@ -1,6 +1,7 @@
 /* La web viva del evento (C49, fase 1): qué momento es, qué se puede hacer y cuál es la primera acción. Reglas puras: ni red, ni página, ni base.
    Recibe la hora y lo que ya está permitido; nunca decide permisos. Ver docs/WEB-VIVA-EVENTO-IMPLEMENTACION.md */
 import {horario} from './programa-evento.mjs';
+import {brindisDe} from './brindis.mjs';
 export const FASES=Object.freeze(['before','during','after']);
 /* los trozos que puede llevar la web. Lo que no esté en esta lista, no sale */
 export const BLOQUES=Object.freeze({save:['before'],rsvp:['before'],answer:['before'],program:['before','during','after'],guide:['before','during'],myTable:['during'],camera:['during'],voice:['during','after'],reveal:['after'],album:['during','after'],book:['after']});
@@ -47,7 +48,8 @@ export function webPublica(live,event,now,{content:c,mine=null,open=false,media:
   const w=webDe(T,now,{tiene,mine,avance:c.avance===true});if(!w||w.phase==='ended')return null;
   /* al que no viene no se le anuncia lo que no va a tener */
   const va=mine?.coming!==false&&!c.avance;
-  return {revision:live.revision||0,...w,...(va?{next:{during:pone('myTable')||tiene.program||cam&&suya('camera'),after:!!book||cam&&suya('camera'),...(cam&&suya('camera')?{camera:true}:{}),...(book?{book:true}:{})}}:{}),...(va&&cam?{media:{reveal:m.reveal,shots:m.shots,photos:m.photos}}:{}),
+  const brindis=va&&w.phase==='during'?brindisDe(live.toast,now):null;
+  return {revision:live.revision||0,...w,...(brindis?{brindis}:{}),...(va?{next:{during:pone('myTable')||tiene.program||cam&&suya('camera'),after:!!book||cam&&suya('camera'),...(cam&&suya('camera')?{camera:true}:{}),...(book?{book:true}:{})}}:{}),...(va&&cam?{media:{reveal:m.reveal,shots:m.shots,photos:m.photos}}:{}),
     /* quien entra con el enlace general no recibe pase: se le dice dónde está el código */
     ...(va&&cam&&m.can&&!suya('camera')&&w.phase==='during'?{qr:true}:{}),...(book&&w.blocks.includes('book')?{book}:{})};
 }
