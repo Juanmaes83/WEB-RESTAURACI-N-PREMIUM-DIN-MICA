@@ -101,6 +101,7 @@ Tarda segundos y no instala nada. Dice qué falla, dónde y cómo se arregla. Co
 | `espera` | Ninguna instalación espera sin límite |
 | `imagen` | Cada imagen, vídeo o sonido, con su origen apuntado |
 | `captura` | Las capturas de las pruebas no se guardan en el repositorio |
+| `paquete` | Lo que pide el servidor, de forma que Vercel lo vea y lo suba |
 | `publico` | Ni claves, ni enlaces privados, ni correos personales |
 
 Lo que ya estaba mal antes está contado en `tests/fixtures/reglas-deuda.json`. Está congelado: ningún caso nuevo pasa y ninguno viejo crece. Al arreglar uno, o al añadir una página, una sección o un módulo:

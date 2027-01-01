@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {moduleOn} from './encendido.mjs';
 import {siteService,mediaRefs} from './site.mjs';
 import {groups} from '../kitchen-review.mjs';
-const projectModel=createRequire(import.meta.url)('../project-model.js');
+const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
 export const qrPlatoEnabled=(e=process.env,id)=>moduleOn('QR_PLATO_TEST',id,e);
 const FOTO=/^(https:\/\/|\.?\/?assets\/)[^\s"'<>]{1,900}$/,txt=(v,n)=>typeof v==='string'||typeof v==='number'?String(v).replace(/\s+/g,' ').trim().slice(0,n):'';
 const ingredientes=v=>txt(Array.isArray(v)?v.filter(x=>typeof x==='string').join(', '):v,400);
