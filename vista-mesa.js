@@ -40,6 +40,8 @@
     const minis=()=>mesas.forEach((m,k)=>Promise.resolve(m.foto(S.noche)).then(u=>{const g=tira.children[k]?.querySelector('img');if(g&&u)g.src=u}).catch(()=>{}));
     tira.append(...mesas.map((m,k)=>h('li',{},h('button',{type:'button','data-mesa':m.id,'aria-label':t('Sentarse en {x}',{x:m.nombre}),onclick:()=>ir(k,{foco:false})},h('img',{alt:'',draggable:'false',decoding:'async'}),h('span',{},m.nombre)))));
     const cierra=()=>{if(D.open)D.close()},ro=new root.ResizeObserver(()=>{root.cancelAnimationFrame(ro.f);ro.f=root.requestAnimationFrame(talla)});
+    /* Safari no da el foco a un botón al pulsarlo con el ratón: se lo damos, o al llegar al borde se pierde el sitio */
+    D.addEventListener('click',e=>e.target.closest?.('button')?.focus({preventScroll:true}),true);
     D.addEventListener('close',()=>{vez++;ro.disconnect();root.cancelAnimationFrame(cuadro);D.remove();doc.documentElement.classList.remove('vm-abierta');if(viva===yo)viva=null;if(desde?.isConnected)desde.focus({preventScroll:true});luego?.()});
     doc.body.append(D);doc.documentElement.classList.add('vm-abierta');D.showModal();nombre.focus({preventScroll:true});ro.observe(escena);minis();ir(S.i);
     const yo={ir:k=>ir(mesas.findIndex(m=>m.id===k)),cierra,state:()=>({mesa:mesas[S.i].id,x:tx,y:ty,noche:S.noche,error:S.error,ocupada:S.ocupada})};viva=yo;return yo;
