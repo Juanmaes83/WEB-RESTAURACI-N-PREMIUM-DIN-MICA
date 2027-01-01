@@ -38,7 +38,7 @@
     }
     function textos(){const m=mesas[S.i];nombre.textContent=m.nombre;zona.textContent=[m.zona,m.plazas].filter(Boolean).join(' · ');pie.textContent=[(m.nota||m.pie||'').replace(/\.$/,''),...(m.rasgos||[])].filter(Boolean).join(' · ');pie.hidden=!pie.textContent;aviso.textContent=m.aviso||'';aviso.hidden=!m.aviso;for(const [k,b] of [...tira.querySelectorAll('button')].entries()){b.setAttribute('aria-pressed',String(k===S.i));if(k===S.i)tira.scrollTo?.({left:b.offsetLeft-tira.clientWidth/2+b.offsetWidth/2,behavior:MQ.matches?'instant':'smooth'})}}
     const minis=()=>mesas.forEach((m,k)=>Promise.resolve(m.foto(S.noche)).then(u=>{const g=tira.children[k]?.querySelector('img');if(g&&u)g.src=u}).catch(()=>{}));
-    tira.append(...mesas.map((m,k)=>h('li',{},h('button',{type:'button','data-mesa':m.id,'aria-label':t('Sentarse en {x}',{x:m.nombre}),onclick:()=>ir(k,{foco:false})},h('img',{alt:'',draggable:'false',decoding:'async'}),h('span',{},m.nombre)))));
+    tira.append(...mesas.map((m,k)=>h('li',{},h('button',{type:'button','data-mesa':m.id,'aria-label':t('Sentarse en {x}',{x:m.nombre}),onclick:()=>ir(k,{foco:false})},h('img',{alt:'',draggable:'false',decoding:'async',onerror:e=>{if(!/^data:/.test(e.target.src))e.target.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'}}),h('span',{},m.nombre)))));
     const cierra=()=>{if(D.open)D.close()},ro=new root.ResizeObserver(()=>{root.cancelAnimationFrame(ro.f);ro.f=root.requestAnimationFrame(talla)});
     /* Safari no da el foco a un botón al pulsarlo con el ratón: se lo damos, o al llegar al borde se pierde el sitio */
     D.addEventListener('click',e=>e.target.closest?.('button')?.focus({preventScroll:true}),true);
