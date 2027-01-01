@@ -226,7 +226,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
-| **F23** | Llegada con mesa asignada | Reservas (M17) y lista de espera (C05) | Al llegar una reserva se le da mesa, y se ve ocupada. **Construida el 1/1/2027, dormida (`mesa-al-llegar`); espera el sí visual de Juan. Su SQL está por aplicar.** Ver [MESA-AL-LLEGAR](MESA-AL-LLEGAR.md) |
+| **F23** | Llegada con mesa asignada | Reservas (M17) y lista de espera (C05) | Al llegar una reserva se le da mesa, y se ve ocupada. **Construida el 1/1/2027, dormida (`mesa-al-llegar`). Juan aprobó su aspecto el 1/1/2027; para fusionar, aplicar su SQL y encender faltan el verde, la auditoría de Muse y su OK expreso.** Ver [MESA-AL-LLEGAR](MESA-AL-LLEGAR.md) |
 | **F24** | Cierre de turno | Reservas y pedidos | Al cerrar no queda nada abierto sin decidir. **Construida el 1/1/2027, dormida (`cierre-turno`); espera el sí visual de Juan. Su SQL está por aplicar.** Ver [CERRAR-EL-TURNO](CERRAR-EL-TURNO.md) |
 | **F38** | Terraza y tiempo | Plano y reservas | Avisa si una reserva de terraza coincide con lluvia. Pide un servicio del tiempo |
 | **F39** | Ritmo de cocina | Pantalla de cocina y pedidos | Se ve cuándo sobra trabajo y se frena la entrada |
