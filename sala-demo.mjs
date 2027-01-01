@@ -20,9 +20,10 @@ export function demoCard(q,calls={n:0}){
   };
 }
 /* C49, fase 3 · la pantalla de una celebración: ?ver=fiesta&momento=antes|llegada|fiesta|madrugada|gracias · &familias (la web es solo para ellas) · &sin-programa · ?estado=sin-red */
+const MESAS=['Olivo','Romero','Lavanda','Azahar','Jazmín','Hierbabuena','Presidencia','Los primos de Cuenca','Tomillo','Salvia','Higuera','Las amigas del colegio y sus parejas'].map((name,i)=>({name,shape:i===6?'long':'round',seats:[8,10,8,9,6,10,14,12,8,7,10,11][i]}));
 export function demoFiesta(q){
   const dia=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'}),n={n:0},content={...FIESTA,place:'En el jardín del olivo',look:'jardin',photo:FIESTA.image,house:'Casa Aurora',zona:'Europe/Madrid',actos:q.has('sin-programa')?[]:[['a','14:00','Aperitivo en el patio','Patio de los naranjos'],['b','15:30','Comida','Salón de la chimenea'],['c','18:30','Los novios parten la tarta','Salón de la chimenea'],['d','20:00','Baile','Jardín del olivo']].map(([id,inicio,titulo,lugar])=>({id,dia:0,inicio,fin:'',titulo,lugar}))};
   content.en=Object.fromEntries([['title',content.title,'Nuria and Tomás’s silver wedding'],...content.actos.map((a,i)=>[`acto.${a.id}.t`,a.titulo,['Drinks in the courtyard','Lunch','Cutting the cake','Dancing'][i]])].map(([k,es,en])=>[k,[huella(es),en]]));
-  const web={schema:1,audience:q.has('familias')?'family':'link',start:'14:00',end:'01:00',blocks:['program']},de=Date.parse(tiempos(web,dia).startsAt),m={antes:-40,llegada:10,fiesta:380,madrugada:640,gracias:680}[q.get('momento')]??-40,t0=Date.now();
-  return async()=>{if(q.get('estado')==='sin-red'&&n.n++)throw new Error('sin red');const at=de+m*6e4+(Date.now()-t0),fiesta=pantallaDe({content,event:dia,web},at);return fiesta?{ok:true,at,fiesta}:{ok:false}};
+  const web={schema:1,audience:q.has('familias')?'family':'link',start:'14:00',end:'01:00',blocks:['program','myTable']},tables=q.has('mesas')?MESAS.slice(0,Number(q.get('mesas'))||12):[],de=Date.parse(tiempos(web,dia).startsAt),m={antes:-40,llegada:10,fiesta:380,madrugada:640,gracias:680}[q.get('momento')]??-40,t0=Date.now();
+  return async()=>{if(q.get('estado')==='sin-red'&&n.n++)throw new Error('sin red');const at=de+m*6e4+(Date.now()-t0),fiesta=pantallaDe({content,event:dia,web,tables},at);return fiesta?{ok:true,at,fiesta}:{ok:false}};
 }

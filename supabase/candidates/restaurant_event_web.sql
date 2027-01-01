@@ -89,9 +89,11 @@ begin
 end $$;
 
 /* fase 3 · la pantalla de UNA celebración: la que dice su enlace, nunca «la de hoy». Solo con la web publicada y la casilla «Enseñarlo ese día».
-   Ni respuestas, ni mesas, ni nombres de invitados: el servidor aún quita el programa si la web es solo para familias */
-create function public.restaurant_event_web_screen(p_restaurant uuid, p_id uuid) returns jsonb language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('content', i.content, 'event', i.event_on, 'web', w.live || jsonb_build_object('audience', w.audience, 'revision', w.live_revision))
+   Ni respuestas ni nombres de invitados. De las mesas, solo nombre, forma y sillas (B53), y solo si el dueño ya deja que cada invitado vea la suya y la web no es solo para familias.
+   El servidor aún quita el programa si la web es solo para familias */
+create or replace function public.restaurant_event_web_screen(p_restaurant uuid, p_id uuid) returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('content', i.content, 'event', i.event_on, 'web', w.live || jsonb_build_object('audience', w.audience, 'revision', w.live_revision),
+      'tables', case when w.audience = 'link' and i.seating->'shown' = 'true'::jsonb then (select coalesce(jsonb_agg(jsonb_build_object('name', t->>'name', 'shape', t->>'shape', 'seats', t->'seats') order by n), '[]'::jsonb) from jsonb_array_elements(i.seating->'tables') with ordinality x(t, n)) else '[]'::jsonb end)
     from public.restaurant_invitations i join public.restaurant_event_web w on w.invitation_id = i.id
     where i.id = p_id and i.project_id = p_restaurant and w.live is not null and i.links->'screen' = 'true'::jsonb;
 $$;

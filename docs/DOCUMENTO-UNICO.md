@@ -587,7 +587,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
 | **B51** · Check-in | **En `main` y dormida** con E2: la puerta marca llegadas con cola sin conexión y apunta a quien no estaba. Falta leer un código con la cámara | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
 | **B52** · Cartel de entrada | **Hecho, en `main`** (#505): A4 o A3, en español, en inglés o en las dos, y qué hacer si no te encuentras | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
-| **B53** · Plano en pantalla | **Espera a Juan** (1/1/2027): la tele de la fiesta, ya aprobada, no enseña ni invitados ni mesas. Propuesta: el plano con el nombre de cada mesa y el buscador en el móvil, sin nombres de personas | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
+| **B53** · Plano en pantalla | **Hecho, en revisión** (1/1/2027). Juan dijo que sí a los nombres de las mesas. La tele de la fiesta turna el programa con el plano, de ocho en ocho, con «Parar» y «Pasar». Nunca dice quién se sienta. Falta su sí a la imagen y pasar la función de la base | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
 | **B63** · Ruta a la mesa | **Hecho, en `main`** (#505): una frase por mesa, y a cada invitado le llega solo la suya. El día de la fiesta se entera si le cambian de sitio | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
 
 ### Fotos, voz y recuerdos
