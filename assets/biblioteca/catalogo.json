@@ -7935,6 +7935,17 @@
     "job": "tools/material-brindis.py",
     "modelo": "código propio",
     "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-flauta-vacia",
+    "es": "Copa de champagne vacía",
+    "en": "Empty champagne flute",
+    "file": "assets/biblioteca/celebraciones/flauta-vacia.webp",
+    "sha256": "8bfc47c1975eaa76eeb87b45c06809d765633e9b3c779a48c22256c7e5afb898",
+    "origen": "biblioteca",
+    "job": "tools/material-brindis.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
    }
   ],
   "entrada-cuerda": [

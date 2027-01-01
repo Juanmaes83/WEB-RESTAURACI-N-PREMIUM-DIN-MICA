@@ -1,12 +1,12 @@
 /* B65 · el brindis a la vez, en la tele de la fiesta y en los móviles que tienen la web abierta. Una copa que se llena mientras baja la cuenta, y «¡Salud!» en todos a la vez.
    La hora la pone la base; aquí solo se pone en hora el reloj con el servidor y se pinta. Las reglas están en commerce/brindis.mjs */
 import {diferencia,paso,reloj,SALUD} from './commerce/brindis.mjs';
-const I=window.RestaurantIdiomas,t=I.t,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,A='./assets/biblioteca/bebidas-champagne/';
+const I=window.RestaurantIdiomas,t=I.t,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,LLENA='./assets/biblioteca/bebidas-champagne/flauta.webp',VACIA='./assets/biblioteca/celebraciones/flauta-vacia.webp';
 I.add({'Brindis en {r}':'Toast in {r}','Coged la copa':'Get your glass','Brindamos todos a la vez':'We all toast at the same time','¡Salud!':'Cheers!','Cerrar el brindis':'Close the toast','Ten la copa a mano.':'Keep your glass at hand.'});
-const el=(tag,cls,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids.filter(Boolean));return n},foto=s=>{const i=el('img');i.src=A+s;i.alt='';return i};
-const copa=()=>el('span','br-copa',foto('flauta-vacia.webp'),el('span','br-cava',foto('flauta.webp')),el('span','br-vaso',el('span','br-espuma')));
+const el=(tag,cls,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids.filter(Boolean));return n},foto=s=>{const i=el('img');i.src=s;i.alt='';return i};
+const copa=()=>el('span','br-copa',foto(VACIA),el('span','br-cava',foto(LLENA)),el('span','br-vaso',el('span','br-espuma')));
 /* lo de la copa, pedido antes: al llegar la hora ya está en el móvil */
-const estilo=new Promise(ok=>{const l=el('link');l.rel='stylesheet';l.href='./brindis.css';l.onload=l.onerror=ok;document.head.append(l);for(const s of [A+'flauta.webp',A+'flauta-vacia.webp','./assets/biblioteca/celebraciones/brindis-'+(innerWidth>innerHeight?'ancho':'alto')+'.webp'])new Image().src=s});
+const estilo=new Promise(ok=>{const l=el('link');l.rel='stylesheet';l.href='./brindis.css';l.onload=l.onerror=ok;document.head.append(l);for(const s of [LLENA,VACIA,'./assets/biblioteca/celebraciones/brindis-'+(innerWidth>innerHeight?'ancho':'alto')+'.webp'])new Image().src=s});
 /* o: {donde: el nodo que se tapa o delante del que se avisa, tele, hora: pregunta la hora al servidor, titulo(), marca()} */
 export function brindis({donde,tele=false,hora,titulo,marca}){
   let at=null,off=0,error=null,estado='',cerrado=null,cada=0,justo=0,cero=null,dicho='';

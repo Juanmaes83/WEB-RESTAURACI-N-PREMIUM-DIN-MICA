@@ -1,5 +1,5 @@
 """B65 · los materiales del brindis, a partir de fotos que ya eran nuestras. Repetirlo da los mismos archivos: python3 tools/material-brindis.py
-- bebidas-champagne/flauta-vacia.webp: la misma copa sin cava. Los reflejos del borde se continúan hacia abajo.
+- celebraciones/flauta-vacia.webp: la misma copa sin cava. Los reflejos del borde se continúan hacia abajo.
 - celebraciones/brindis-ancho.webp y brindis-alto.webp: el salón de noche, desenfocado como con un objetivo."""
 from PIL import Image
 import numpy as np
@@ -15,7 +15,7 @@ def vacia():
         l,r=borde(y);xs=np.arange(l,r+1);u=L0+(xs-l)/(r-l)*(R0-L0);f=1-.5*min(1,max(0,(y-96)/300))
         v=np.interp(u,np.arange(W),src);va=np.interp(u,np.arange(W),srca);k=min(1,(y-92)/6)*min(1,max(0,(505-y)/60));d=np.minimum(xs-l,r-xs)
         out[y,xs]=out[y,xs]*(1-k)+k*v*(.45+.55*f);oa[y,xs]=oa[y,xs]*(1-k)+k*np.where(d<5,al[y,xs],va*f*.9)
-    Image.fromarray(np.dstack([out,out,np.minimum(255,out*1.02),oa]).clip(0,255).astype('uint8'),'RGBA').save(B+'bebidas-champagne/flauta-vacia.webp',quality=86,method=6)
+    Image.fromarray(np.dstack([out,out,np.minimum(255,out*1.02),oa]).clip(0,255).astype('uint8'),'RGBA').save(B+'celebraciones/flauta-vacia.webp',quality=86,method=6)
 
 def fondo(foto,sale,ancho,brillo=.5):
     i=Image.open(f'assets/momentos/{foto}.webp').convert('RGB');i=i.resize((ancho,i.height*ancho//i.width))
