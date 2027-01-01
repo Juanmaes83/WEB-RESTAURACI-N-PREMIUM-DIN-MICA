@@ -74,6 +74,7 @@ export function start({now=()=>Date.now(),booked=()=>new Map(),geo=()=>W.navigat
       if(s.timezone!=='Europe/Madrid')next.textContent+=` · ${s.timezone}`;
     }else{next.textContent=REASONS[r.reason]||'No disponible.';
       if(r.reopen)next.textContent+=` Vuelve a abrir el ${r.reopen.localDate.split('-').reverse().slice(0,2).join('/')} a las ${r.reopen.localTime}.`}
+    if(r.vuelve)next.textContent+=` Prueba otra vez a las ${r.vuelve}.`;
     next.dataset.reason=r.reason||'';
     const pick=el('button','fs-loc-pick',`Elegir ${r.name}`);pick.type='button';pick.dataset.locPick=r.id;pick.disabled=!r.available;
     if(readSel()?.id===r.id&&readSel()?.mode===r.mode){pick.textContent='Elegido';pick.setAttribute('aria-pressed','true')}

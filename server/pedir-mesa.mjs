@@ -11,7 +11,7 @@ import {tableService} from './table-calls.mjs';
 import {mediaRefs} from './site.mjs';
 import {opcionesDe} from './quotes.mjs';
 import {buildCatalog} from '../commerce/catalog.mjs';
-import {normalizeSites,isOpenAt} from '../commerce/locations.mjs';
+import {normalizeSites,isOpenAt,enPausa} from '../commerce/locations.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js'),orderModel=require('../class32-order-model.js');
 export const pedirMesaEnabled=(e=process.env,id)=>moduleOn('PEDIR_MESA_TEST',id,e)&&qrEnabled(e,id);
 const off={status:404,ok:false,reason:'pedir-mesa'};
@@ -45,7 +45,8 @@ export async function mesaCarta({rpc,restaurantId,code,solo=false,cobro=false,si
   const p=await publicada({rpc,restaurantId});
   if((await falta({rpc,restaurantId,p,cobro})).length)return {status:200,ok:true,label:mesa.label,listo:false};   /* al cliente no se le cuenta qué falta */
   if(solo)return {status:200,ok:true,label:mesa.label,listo:true};   /* la pantalla de la mesa solo pregunta si puede ofrecerlo */
-  return {status:200,ok:true,label:mesa.label,listo:true,abierto:isOpenAt(p.sites[0],now),...await cartaDe(p,{sign})};
+  const vuelve=enPausa(p.sites[0],now,true);   /* F39: la cocina ha parado también las mesas */
+  return {status:200,ok:true,label:mesa.label,listo:true,abierto:isOpenAt(p.sites[0],now)&&!vuelve,...(vuelve?{vuelve}:{}),...await cartaDe(p,{sign})};
 }
 /* la carta publicada, con precio y foto. todo:true añade lo que hoy no se puede pedir: para dividir la cuenta (F60) también vale */
 export async function cartaDe(p,{sign=async()=>({}),todo=false}={}){

@@ -19,6 +19,7 @@ import {restaurantAllowed} from './commerce-rollout.mjs';
 import {moduleOn} from './encendido.mjs';   /* donde más abajo dice «nunca en Producción»: desde el 29/12, salvo en el local que nombre MODULES_BY_RESTAURANT */
 import {quotesService} from './quotes.mjs';
 import {conAgotados,agotadoService,agotadoEnabled} from './agotado.mjs';
+import {conFrenos,ritmoService,ritmoEnabled} from './ritmo.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
 import {logFailure} from './stripe-errors.mjs';
@@ -52,7 +53,7 @@ function gate(){
 export let rpcFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   try{return url&&key?rpcSupabase({url,secretKey:key}):null}catch{return null}};
 export const setRpcFactory=f=>{rpcFactory=f};
-const base=()=>{const r=rpcFactory();return r?conAgotados(r):null};   /* C46: a la carta publicada se le suma lo que se acaba de agotar */
+const base=()=>{const r=rpcFactory();return r?conFrenos(conAgotados(r)):null};   /* C46: a la carta publicada se le suma lo que se acaba de agotar */
 export let signerFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
 export const setSignerFactory=f=>{signerFactory=f};
@@ -169,6 +170,7 @@ export async function quotes(req,res){
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='cierre-status')return send(res,{status:200,ok:true,enabled:cierreEnabled(process.env,p.body.restaurantId)});   /* F24: docs/CERRAR-EL-TURNO.md */
     if(p.body.action==='llegada-status')return send(res,{status:200,ok:true,enabled:llegadaEnabled(process.env,p.body.restaurantId)});   /* F23: docs/MESA-AL-LLEGAR.md */
+    if(p.body.action==='ritmo-status')return send(res,{status:200,ok:true,enabled:ritmoEnabled(process.env,p.body.restaurantId)});   /* F39: docs/RITMO-DE-COCINA.md */
     if(p.body.action==='costes-status')return send(res,{status:200,ok:true,enabled:costesEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
@@ -605,7 +607,14 @@ export async function kitchen(req,res){
       const l=llegadaService({rpc:p.rpc,restaurantId:b.restaurantId,sites});
       return send(res,b.action==='llegada'?await l.lee(user):b.action==='llegada-libre'?await l.libera(user,b.id):await l.sienta(user,b));
     }
-    if(b.action==='locations'){const l=await k.locations(user);return send(res,l.ok&&agotar?{...l,agotar:true}:l)}
+    const ritmo=ritmoEnabled(process.env,b.restaurantId);
+    if(b.action==='ritmo'||b.action==='ritmo-tope'||b.action==='ritmo-freno'){   /* F39: con los locales sin frenar, para decir a qué hora se recogería con cada freno */
+      if(!ritmo)return send(res,{status:404,ok:false,reason:'off'});
+      const raw=rpcFactory(),c=await raw('quotes_context',{p_restaurant:b.restaurantId}),booked=new Map();for(const x of c?.bookings||[]){if(!booked.has(x.locationId))booked.set(x.locationId,new Map());booked.get(x.locationId).set(x.slot,x.booked)}
+      const s=ritmoService({rpc:raw,restaurantId:b.restaurantId,sites:c?.publication?pricingFromSnapshot(c.publication.snapshot).sites:[],booked,ingest:()=>k.ingest()}),l=String(b.locationId||'');
+      return send(res,b.action==='ritmo'?await s.lee(user,l):b.action==='ritmo-tope'?await s.tope(user,l,b.platos):await s.frena(user,l,b));
+    }
+    if(b.action==='locations'){const l=await k.locations(user);return send(res,l.ok&&(agotar||ritmo)?{...l,...(agotar?{agotar:true}:{}),...(ritmo?{ritmo:true}:{})}:l)}
     if(b.action==='team')return send(res,await k.team(user,{op:b.op,email:b.email,locationId:b.locationId,role:b.role,userId:b.userId}));
     if(b.action==='since')return send(res,await k.since(user,String(b.locationId||''),Number(b.lastSeq)||0));
     const board=await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null});

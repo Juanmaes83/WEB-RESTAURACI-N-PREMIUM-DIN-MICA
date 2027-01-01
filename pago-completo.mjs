@@ -11,6 +11,7 @@ const EN={'Cómo y cuándo':'How and when','Tus datos':'Your details','Pagar':'P
   '¿Cómo lo quieres?':'How would you like it?','Lo recojo':'I’ll pick it up','Me lo traéis':'Bring it to me','En el local':'At the restaurant','Sin coste':'No charge','Entrega a domicilio: {v}':'Home delivery: {v}','Entrega a domicilio gratis':'Free home delivery','Se recoge en el local':'Pick up at the restaurant','Te lo llevamos a casa':'We bring it to you','¿En qué local?':'Which restaurant?',
   '¿Dónde te lo llevamos?':'Where should we bring it?','Calle y número':'Street and number','Piso y puerta (opcional)':'Flat (optional)','Código postal':'Postcode','Para quien lo lleva (opcional)':'For the driver (optional)','El timbre, el portal…':'Bell, entrance…',
   '¿Para cuándo?':'What time?','Lo antes posible':'As soon as possible','Hoy':'Today','Mañana':'Tomorrow','sobre las {h}':'around {h}','Ver más horas':'See more times','Seguir':'Continue','Cargando las horas…':'Loading the times…',
+  'La cocina va llena y ahora no entran más pedidos. Prueba otra vez a las {h}.':'The kitchen is full and is not taking more orders right now. Try again at {h}.','La cocina va llena: ahora no entran más pedidos.':'The kitchen is full: no more orders right now.',
   'Ahora no quedan horas para pedir. Prueba más tarde o llama al local.':'There are no times left to order right now. Try later or call the restaurant.','No hemos podido cargar las horas. Mira tu conexión.':'We could not load the times. Check your connection.','Probar otra vez':'Try again','Este local no acepta pedidos por aquí ahora.':'This restaurant is not taking orders here right now.',
   '¿Eres del club? Entra antes y usa tus puntos.':'In the club? Sign in first and use your points.','Entrar en mi cuenta':'Sign in','Lo que tienes en la bolsa te espera.':'Your bag will be waiting for you.',
   '¿A nombre de quién?':'Who is it for?','Nombre':'Name','Correo':'Email','Ahí te mandamos el recibo y cómo va tu pedido.':'We send your receipt and order updates there.','Teléfono (opcional)':'Phone (optional)','Teléfono':'Phone','Por si no te encuentran.':'In case we cannot find you.',
@@ -24,7 +25,7 @@ const EN={'Cómo y cuándo':'How and when','Tus datos':'Your details','Pagar':'P
   'Esa hora se ha llenado. Elige otra.':'That time has filled up. Choose another.','La carta no está publicada todavía.':'The menu is not published yet.','La bolsa está vacía.':'Your bag is empty.','El restaurante aún no puede cobrar por aquí. Llama y haz tu pedido por teléfono.':'The restaurant cannot take payments here yet. Please order by phone.','Hay algo en la bolsa que ya no se puede pedir. Ciérralo y revísala.':'Something in your bag is no longer available. Close this and check your bag.','No hay conexión. Inténtalo de nuevo.':'No connection. Try again.','No se ha podido seguir. Inténtalo de nuevo.':'We could not continue. Try again.',
   'No conocemos ese código.':'We do not know that code.','Ese código ya ha caducado.':'That code has expired.','Ese código todavía no ha empezado.':'That code is not active yet.','Ese código no vale en este local.':'That code is not valid at this restaurant.','Tu pedido no llega al mínimo de ese código.':'Your order does not reach the minimum for that code.','Ese código ya se ha usado.':'That code has already been used.','Ese código no vale para estos platos.':'That code does not apply to these dishes.'};
 const CUPON={unknown:'No conocemos ese código.',expired:'Ese código ya ha caducado.',early:'Ese código todavía no ha empezado.',location:'Ese código no vale en este local.',min:'Tu pedido no llega al mínimo de ese código.',used:'Ese código ya se ha usado.',empty:'Ese código no vale para estos platos.'};
-const NO={'slot-full':'Esa hora se ha llenado. Elige otra.','no-slot':'Ahora no quedan horas para pedir. Prueba más tarde o llama al local.','not-published':'La carta no está publicada todavía.',empty:'La bolsa está vacía.','restaurant-not-ready':'El restaurante aún no puede cobrar por aquí. Llama y haz tu pedido por teléfono.','clave de Stripe no configurada':'El restaurante aún no puede cobrar por aquí. Llama y haz tu pedido por teléfono.','compra desactivada':'El restaurante aún no puede cobrar por aquí. Llama y haz tu pedido por teléfono.','unknown-item':'Hay algo en la bolsa que ya no se puede pedir. Ciérralo y revísala.','not-orderable':'Hay algo en la bolsa que ya no se puede pedir. Ciérralo y revísala.',address:'Escribe la calle y el número.','no-delivery-zone':'A ese código postal no llegamos.'};
+const NO={paused:'La cocina va llena: ahora no entran más pedidos.','slot-full':'Esa hora se ha llenado. Elige otra.','no-slot':'Ahora no quedan horas para pedir. Prueba más tarde o llama al local.','not-published':'La carta no está publicada todavía.',empty:'La bolsa está vacía.','restaurant-not-ready':'El restaurante aún no puede cobrar por aquí. Llama y haz tu pedido por teléfono.','clave de Stripe no configurada':'El restaurante aún no puede cobrar por aquí. Llama y haz tu pedido por teléfono.','compra desactivada':'El restaurante aún no puede cobrar por aquí. Llama y haz tu pedido por teléfono.','unknown-item':'Hay algo en la bolsa que ya no se puede pedir. Ciérralo y revísala.','not-orderable':'Hay algo en la bolsa que ya no se puede pedir. Ciérralo y revísala.',address:'Escribe la calle y el número.','no-delivery-zone':'A ese código postal no llegamos.'};
 const FOTO={pickup:'./assets/biblioteca/envases/_fotogramas/bolsa/44.webp',delivery:'./assets/biblioteca/envases/_fotogramas/restaurante/44.webp'},A_LA_VISTA=8;
 function h(tag,attrs={},...kids){
   const n=document.createElement(tag);
@@ -117,6 +118,7 @@ export async function openCheckout({restaurantId,lines,locationId,codes=[],nota=
     put(pie,mal,seguir('Seguir','seguir'));pie.querySelector('.pc-si').disabled=!s||!s.slots.length;
   }
   function horas(s){
+    if(s.vuelve)return h('p',{class:'pc-aviso'},T('La cocina va llena y ahora no entran más pedidos. Prueba otra vez a las {h}.',{h:s.vuelve}));
     if(!s.slots.length)return h('p',{class:'pc-aviso'},T('Ahora no quedan horas para pedir. Prueba más tarde o llama al local.'));
     const dias=[...new Set(s.slots.map(x=>x.day))],pr=s.slots[0],otras=s.slots.filter(x=>x.day===S.dia),lista=S.mas||otras.findIndex(x=>x.start===S.hora)>=A_LA_VISTA?otras:otras.slice(0,A_LA_VISTA);
     const pon=(v,sel)=>{S.hora=v;S.aviso='';if(sel)pinta(false)};
@@ -152,7 +154,7 @@ export async function openCheckout({restaurantId,lines,locationId,codes=[],nota=
     const fin=ocupado(b,'Calculando…'),r=await presupuesto();fin();if(r.ok){S.aviso=S.hora&&r.quote.slot!==S.hora?T('La hora que elegiste se acaba de llenar. Te proponemos las {h}.',{h:cuando(r.quote.slot)}):'';return va(3)}
     /* un cupón guardado en la bolsa que ya no vale no corta el paso: se quita y se dice */
     if(r.reason==='coupon'&&S.cupon){const t=why(r);S.cupon='';const z=await presupuesto();if(z.ok){S.aviso=t;return va(3)}}
-    mal.textContent=why(r);if(['address','no-delivery-zone','no-slot'].includes(r.reason)){S.aviso=why(r);await opciones();va(1)}
+    mal.textContent=why(r);if(['address','no-delivery-zone','no-slot','paused'].includes(r.reason)){S.aviso=why(r);await opciones();va(1)}
   }
 
   /* ---------- 3 · el total ---------- */
@@ -217,7 +219,7 @@ export async function openCheckout({restaurantId,lines,locationId,codes=[],nota=
         if(d.status===410&&await repasa('Ha pasado un rato: hemos vuelto a mirar el precio y la hora.'))return;
         if(d.status===401){S.puntos=0;S.ops.club={...S.ops.club,session:false,balance:null};if(await repasa('Tu sesión ha caducado. Entra otra vez para usar los puntos.'))return}
         if(['points-balance','points-limit'].includes(d.reason)){S.puntos=0;if(d.balance!=null)S.ops.club.balance=d.balance;if(await repasa('Tus puntos han cambiado. Míralo antes de pagar.'))return}
-        if(['slot-full','no-slot'].includes(d.reason)){S.hora=null;await opciones();S.aviso=why(d);return va(1)}
+        if(['slot-full','no-slot','paused'].includes(d.reason)){S.hora=null;await opciones();S.aviso=why(d);return va(1)}
         if(['coupon','coupon-used'].includes(d.reason)){S.cupon='';if(await repasa(d.reason==='coupon'?CUPON[d.detail?.reason]||CUPON.unknown:CUPON.used))return}
       }
       mal.textContent=why(d);

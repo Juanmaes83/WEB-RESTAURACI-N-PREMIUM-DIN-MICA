@@ -17,7 +17,7 @@
    · Códigos: 201 creado · 200 confirmado · 409 cambio o conflicto · 410 caducado ·
      422 elección imposible. (429 y 503 son del servidor real.) */
 import {breakdown,codeOf,maxPointBlocks,withPoints} from './promotions.mjs';
-import {evaluate,nextSlot,localParts,isOpenAt,withinDays} from './locations.mjs';
+import {evaluate,nextSlot,localParts,isOpenAt,withinDays,enPausa,prepDeMesa} from './locations.mjs';
 import {revalidate,kitchenText} from './configurator.mjs';
 
 const text=v=>String(v??'').trim();
@@ -111,6 +111,7 @@ export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=ne
     }
     const mesa=body.mode==='pickup'&&body.mesa?.label?body.mesa:null;   /* la pone el servidor tras comprobar el código; requestBody no la deja pasar */
     if(mesa&&!isOpenAt(site,now()))return fail(409,'cerrado');
+    const vuelve=enPausa(site,now(),!!mesa);if(vuelve)return fail(409,'paused',{vuelve});   /* F39 */
     const ev=mesa?null:evaluate(site,{postcode:body.address?.postcode||[...site.postcodes][0]||'',mode:body.mode,now:now(),booked});
     if(body.mode==='delivery'){
       if(!body.address?.street||!body.address?.postcode)return fail(422,'address');
@@ -121,7 +122,7 @@ export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=ne
     const slotOk=s=>{if(!s)return false;const t=Date.parse(s);if(!Number.isFinite(t)||t<now()+site.prepMinutes*60000)return false;
       const lp=localParts(t,site.timezone);if(lp.minutes%site.slotMinutes||!withinDays(site,t,now()))return false;   /* C10: ni una hora de otro día que el local no admite */
       return evaluate({...site,prepMinutes:0},{postcode:'',mode:'pickup',now:t,booked}).nextSlot?.start===new Date(t).toISOString()};
-    const slot=mesa?(esDeMesa(body.slot)?body.slot:horaDeMesa(now(),site.prepMinutes)):slotOk(body.slot)?new Date(Date.parse(body.slot)).toISOString():ev.nextSlot?.start||null;
+    const slot=mesa?(esDeMesa(body.slot)?body.slot:horaDeMesa(now(),prepDeMesa(site))):slotOk(body.slot)?new Date(Date.parse(body.slot)).toISOString():ev.nextSlot?.start||null;
     if(!slot)return fail(409,'no-slot',{reason2:ev.reason});
     let d=breakdown({lines:lines.map(l=>({...l,dishId:l.id})),promos,codes:body.coupon?[body.coupon]:[],fulfilment:body.mode,
       deliveryFeeMinor:site.delivery.feeMinor??0,taxPercent,
