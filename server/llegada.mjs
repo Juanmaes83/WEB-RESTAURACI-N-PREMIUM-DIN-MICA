@@ -8,7 +8,7 @@ import {createRequire} from 'node:module';
 import {moduleOn} from './encendido.mjs';
 import {clave,pedido} from '../commerce/llegada.mjs';
 import {conExtras} from './extras.mjs';
-const plano=createRequire(import.meta.url)('../class41-reservations-model.js');
+const require=createRequire(import.meta.url),plano=require('../class41-reservations-model.js');
 export const llegadaEnabled=(env=process.env,id)=>moduleOn('MESA_AL_LLEGAR_TEST',id,env);
 const off={status:503,ok:false,reason:'unavailable'};
 /* las mesas de la sala: las del plano, y debajo las que solo tienen QR (sin saber cuántas sillas tienen) */

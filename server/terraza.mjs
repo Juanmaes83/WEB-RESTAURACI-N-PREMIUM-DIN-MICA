@@ -6,7 +6,7 @@
 import {createRequire} from 'node:module';
 import {moduleOn} from './encendido.mjs';
 import {DIAS,cambio,fuera,mesaDe} from '../commerce/terraza.mjs';
-const plano=createRequire(import.meta.url)('../class41-reservations-model.js');
+const require=createRequire(import.meta.url),plano=require('../class41-reservations-model.js');
 export const terrazaEnabled=(env=process.env,id)=>moduleOn('TERRAZA_TEST',id,env);
 const off={status:503,ok:false,reason:'unavailable'};
 export function terrazaService({rpc,restaurantId,sites=[],now=()=>Date.now()}){

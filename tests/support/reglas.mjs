@@ -20,10 +20,11 @@ export const REGLAS=Object.freeze({
   espera:'Flujo que instala las bibliotecas de Ubuntu sin límite de tiempo. Usa «timeout 150 npx playwright install-deps … || echo aviso»',
   imagen:'Imagen, vídeo o sonido que no consta por su nombre. Apunta su origen en assets/biblioteca/catalogo.json o en el documento de la pieza',
   captura:'Captura de una prueba, dentro del repositorio. Las sube GitHub como adjunto; aquí no se guardan',
+  paquete:'Vercel no ve este archivo y no lo sube: la función se cae en Producción. Escribe «const require=createRequire(import.meta.url)» y luego «require(…)»',
   publico:'El repositorio es público: aquí hay una clave, un enlace privado, un correo personal o una carpeta que no va'
 });
 /* estas no admiten ni un caso, tampoco viejo */
-export const CERO=Object.freeze(['zona','jerga','vigilada','letra-licencia','apuntada','modulo','publico']);
+export const CERO=Object.freeze(['zona','jerga','vigilada','letra-licencia','apuntada','modulo','paquete','publico']);
 
 /* lo que un hostelero no tiene por qué saber */
 export const JERGA=/\b(presets?|project state|media library|media|assets?|CTA|hero|copy|composer|engine|frame|runtime|schema|slug|endpoint|draft|fallback|overlay|wipe|scroll|hover|class ?\d+|motion|JSON|IndexedDB|slot|tilt|parallax|loop|preview|release|query|issues?|canonical|OAuth|webhooks?|UUID|HMAC|backend|embed|override|render|token|MiB|sandbox|noindex|robots|wordmark|kicker|eyebrow|headline|layout|landing|footer|header|widget|slider|carousel|sticky|snippet|sitemap|cache|staging|deploy|build|commit|guards|adapter|payload|snapshot|debug|theme|template|theater|canvas|WebGL|GSAP|easing|stagger|marquee|pipeline|workflow|dashboard|bucket|opacity|transparent|slices|layers)\b|#id\b/i;
@@ -83,6 +84,8 @@ export function revisa(A,{FLAGS,CLOSED}){
   /* imágenes: cada una por su nombre. Las series que solo constan por su carpeta se cuentan por carpeta: una más ya se nota */
   const dicho=docs+F.filter(f=>/^assets\/.*\.(md|json)$/.test(f)).map(lee).join('\n');
   for(const f of F)if(MEDIO.test(f)&&f.startsWith('assets/')){const t=f.split('/');const sin=f.replace(/\.\w+$/,'.');let hay=dicho.includes(sin)||dicho.includes(sin.replace('assets/biblioteca/',''));if(t[2]==='studio-orden')hay=lee('docs/STUDIO-ORDEN.md').includes('`'+t[3].replace(/\.\w+$/,'')+'`');if(!hay)pon('imagen',t.slice(0,-1).join('/'))}
+  /* lo que el servidor pide con createRequire de un tirón, o con otro nombre, no viaja en el paquete de Vercel */
+  for(const f of F)if(/^(server|commerce|api)\/.*\.m?js$/.test(f)){const s=quita(lee(f));pon('paquete',f,(s.match(/createRequire\s*\([^)]*\)\s*\(/g)||[]).length+[...s.matchAll(/([\w$]+)\s*=\s*createRequire\s*\([^)]*\)(?!\s*\()/g)].filter(m=>m[1]!=='require').length)}
   /* público */
   for(const f of F){if(/^tests\/screenshots\/|^output\//.test(f))pon('captura',f.split('/').slice(0,-1).join('/'));if(/(^|\/)node_modules(\/|$)|^\.env(?!\.example)|\.pem$/.test(f))pon('publico',f);
     pon('publico',f,(lee(f).match(/_vercel_share=[A-Za-z0-9]{12,}|\bsk_(live|test)_[A-Za-z0-9]{16,}|\brk_live_[A-Za-z0-9]{12,}|\bsb_secret_[A-Za-z0-9]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|\bwhsec_[A-Za-z0-9+/]{20,}|\bre_[A-Za-z0-9]{8}_[A-Za-z0-9]{16,}|\bgh[pousr]_[A-Za-z0-9]{30,}|\b[\w.+-]+@(gmail|hotmail|outlook|yahoo|icloud)\.(com|es)\b/g)||[]).length)}
