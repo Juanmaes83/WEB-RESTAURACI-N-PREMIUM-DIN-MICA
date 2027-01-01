@@ -311,3 +311,14 @@ Encargo de Juan: poner el documento al día sin tocar código, Producción ni SQ
 - Qué se cambió, con qué se comprobó y qué sigue sin verificar: [`REVISION-DOCUMENTO-1-1.md`](REVISION-DOCUMENTO-1-1.md).
 - Lo primero que conviene auditar: la clasificación de las 86 ideas de Bodas (apartado 12) y la lista cerrada (0.9) de [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md).
 - El documento madre no se ha tocado: desde aquí no se puede editar.
+
+## Noche del 1 al 2/1/2027 · lecturas del buzón
+
+Orden de Juan: leer la última anotación de Muse en el documento madre tras cada tarea, corregir los desvíos y apuntarlo aquí.
+
+**Qué hay en el documento madre:** su última modificación es del 30/12/2026, 18:49 (CET). La última anotación es la de las 18:48, el Rincón del Brindis. **No hay ninguna auditoría de Muse posterior.** Las que ha traído Juan al chat (#530 a #536) no están allí. Tampoco hay comentarios de Muse en las PR #532 y #535 a #537.
+
+| Hora (UTC) | Tras qué tarea | Última anotación de Muse | Qué se ha aplicado |
+|---|---|---|---|
+| 21:33 | Cierre de #536 y #532 | 30/12, 18:48: el Rincón del Brindis, primero QR, sorpresa sellada, ausentes, moderación y muro. Y 30/12, 00:48: nada se fusiona sin auditoría y OK | Leída. El Rincón del Brindis está en la lista, con su estado y lo que falta ([documento único](DOCUMENTO-UNICO.md), 12.1). No se construye ahora: Juan ha puesto antes la cola de Sala. El archivo que cita, `EVENTOS-BODAS-PLAYLIST-KARAOKE-QUIZ-TRUCOS.md`, no está en el repositorio |
+| 21:38 | F63, #538 | La misma. Sin desvíos nuevos | Sin nada que corregir |
