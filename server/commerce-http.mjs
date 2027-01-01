@@ -270,6 +270,8 @@ export async function quotes(req,res){
     /* Carta Pop Art Viva (26/12): carta-pop.html, la pestaña del Studio y la carta pública; dormida salvo CARTA_POP_TEST, nunca en Producción */
     if(p.body.action==='carta-pop-status')return send(res,{status:200,ok:true,enabled:cartaPopEnabled(process.env,p.body.restaurantId)});
     /* Katana Viva (28/12): katana-viva.html, su pestaña del Studio y la web pública; dormida salvo KATANA_TEST, nunca en Producción */
+    /* F63 · vista desde la mesa (1/1/2027): las fotos que ya tienen las mesas, a pantalla completa. Dormida salvo VISTA_MESA_TEST */
+    if(p.body.action==='vista-mesa-status')return send(res,{status:200,ok:true,enabled:moduleOn('VISTA_MESA_TEST',p.body.restaurantId,process.env)});
     /* La casa abierta (29/12): dormida salvo CASA_ABIERTA_TEST, nunca en Producción */
     if(p.body.action==='casa-abierta-status')return send(res,{status:200,ok:true,enabled:casaAbiertaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='fotos-nube-status')return send(res,{status:200,ok:true,enabled:fotosNubeEnabled(process.env,p.body.restaurantId)});

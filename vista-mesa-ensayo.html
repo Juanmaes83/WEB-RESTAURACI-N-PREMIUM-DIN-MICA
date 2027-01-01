@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Vista desde la mesa · ensayo</title>
+<link rel="stylesheet" href="./assets/fuentes/css/fiesta.css"><link rel="stylesheet" href="./casa-abierta.css"><link rel="stylesheet" href="./vista-mesa.css">
+<style>*{box-sizing:border-box}body{margin:0;background:#e9e4da;color:#1d1712;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}#gate{padding:24px;margin:0}#lang{padding:16px clamp(16px,4vw,64px) 0}#lang .idiomas{margin:0}body:has(.cas.is-noche){background:#0e1322;color:#f6ead8;--studio-ink:#f6ead8}body:has(.cas.is-noche) .idiomas button[aria-pressed=true]{color:#0e1322}#nota{padding:28px clamp(16px,4vw,64px) 48px;margin:0;max-width:calc(62ch + 8vw)}</style>
+</head>
+<body>
+<!-- F63 · ensayo con un local INVENTADO (1/1/2027). DORMIDO: solo si vista-mesa-status responde encendido (VISTA_MESA_TEST). ?mesa=terraza abre esa mesa · ?noche=1 · ?falla=barra. No reserva nada. -->
+<p id="gate" role="status">…</p>
+<main hidden><div id="lang"></div><div id="aqui"></div><p id="nota" role="status"></p></main>
+<script src="./dos-idiomas.js"></script><script src="./casa-abierta.js"></script><script src="./casa-abierta-ejemplo.js"></script><script src="./vista-mesa.js"></script>
+<script>
+(async()=>{
+  const I=RestaurantIdiomas,t=I.t,$=s=>document.querySelector(s),root=document.documentElement,q=new URLSearchParams(location.search),L='assets/biblioteca/casa-abierta/';
+  I.add({'Esta página no está disponible.':'This page is not available.','Ensayo con un local inventado: entra en una sala y pulsa «Siéntate y mira». Las imágenes son renders propios.':'Rehearsal with an invented place: step into a room and tap “Sit down and look”. The images are our own renders.','Aquí se abre tu reserva con «{x}» ya elegida. Es un ensayo: no se reserva nada.':'Your booking opens here with “{x}” already chosen. This is a rehearsal: nothing is booked.','Mesa 7':'Table 7','Barra 2':'Bar 2','Mesa larga':'Long table','Terraza 3':'Terrace 3','De 2 a 4 personas':'2 to 4 people','De 1 a 2 personas':'1 to 2 people','De 8 a 12 personas':'8 to 12 people','Local de ejemplo: no es un restaurante real.':'Example place: not a real restaurant.','En el centro, bajo la lámpara grande':'In the middle, under the big lamp','Frente a las botellas':'Facing the bottles','Con el horno de leña al fondo':'With the wood oven in view','Bajo el toldo, junto al seto':'Under the awning, by the hedge'});
+  if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'vista-mesa-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+  if(!on){const s=()=>{$('#gate').textContent=t('Esta página no está disponible.')};$('main').remove();s();I.onChange(s);root.dataset.vistaMesa='off';return}
+  $('#gate').remove();$('main').hidden=false;$('#lang').append(I.picker());
+  const mesas=()=>{const E=RestaurantCasaEjemplo.salas();return [['sala','Mesa 7','De 2 a 4 personas','En el centro, bajo la lámpara grande'],['barra','Barra 2','De 1 a 2 personas','Frente a las botellas'],['reservado','Mesa larga','De 8 a 12 personas','Con el horno de leña al fondo'],['terraza','Terraza 3','De 2 a 4 personas','Bajo el toldo, junto al seto']].map(([id,n,p,x])=>({id,nombre:t(n),plazas:t(p),zona:E.find(s=>s.id===id).nombre,pie:t(x),aviso:t('Local de ejemplo: no es un restaurante real.'),foto:S=>L+(q.get('falla')===id?'no-existe':id)+(S?'-noche':'-dia')+'.webp'}))};
+  const nota=()=>{$('#nota').textContent=t('Ensayo con un local inventado: entra en una sala y pulsa «Siéntate y mira». Las imágenes son renders propios.')},abre=(id,b,noche)=>RestaurantVistaMesa.abre({mesas:mesas(),id,desde:b,noche,hayNoche:true,reserva:m=>{$('#nota').textContent=t('Aquí se abre tu reserva con «{x}» ya elegida. Es un ensayo: no se reserva nada.',{x:m.nombre});$('#nota').scrollIntoView({block:'nearest'})}});
+  let viva=null;const pon=()=>{const antes=viva?.state();viva?.destroy();viva=RestaurantCasaAbierta.render({casa:RestaurantCasaEjemplo.casa(),salas:RestaurantCasaEjemplo.salas().map(s=>({...s,mesas:()=>s.id!=='cocina'})),ejemplo:true,sienta:(s,b,noche)=>abre(s.id,b,noche)});$('#aqui').append(viva.node);window.casaAbierta=viva;if(antes?.sala)viva.ir(antes.sala,{foco:false});nota()};
+  pon();let l=I.lang();I.onChange(()=>{if(I.lang()!==l){l=I.lang();pon()}});root.dataset.vistaMesa='awake';if(q.get('mesa'))abre(q.get('mesa'),null,q.get('noche')==='1');
+})();
+</script>
+</body>
+</html>

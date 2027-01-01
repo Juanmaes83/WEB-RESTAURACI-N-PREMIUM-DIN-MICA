@@ -74,6 +74,7 @@
    "versiones-ensayo.html",
    "video-platos.html",
    "visita.html",
+   "vista-mesa-ensayo.html",
    "voz.html"
   ],
   "secciones": [
@@ -233,6 +234,7 @@
    "TPV_PAREJAS_TEST",
    "TRADUCCIONES_TEST",
    "VIDEO_PLATOS_TEST",
+   "VISTA_MESA_TEST",
    "VOZ_FIESTA_TEST",
    "VUELTA_ATRAS_TEST",
    "WAITLIST_TEST",

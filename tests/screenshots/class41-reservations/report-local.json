@@ -1,8 +1,8 @@
 {
   "mode": "recursos locales",
-  "commit": "426d6c4",
-  "passed": 86,
-  "total": 86,
+  "commit": "81495838",
+  "passed": 113,
+  "total": 113,
   "status": "PASS",
   "checks": [
     {
@@ -88,7 +88,7 @@
     {
       "name": "escritorio · el selector de fecha no ofrece días cerrados",
       "ok": true,
-      "detail": "2026-12-11,2026-12-12,2026-12-15,2026-12-16"
+      "detail": "2026-12-08,2026-12-09,2026-12-10,2026-12-11"
     },
     {
       "name": "escritorio · clic en el plano: plano, lista y ficha señalan la MISMA mesa",
@@ -183,7 +183,7 @@
     {
       "name": "reserva · confirmada con referencia; el plano la marca",
       "ok": true,
-      "detail": "DEMO-S6RQE"
+      "detail": "DEMO-H9GWT"
     },
     {
       "name": "reserva · cancelar libera la mesa",
@@ -198,7 +198,7 @@
     {
       "name": "reserva · la retención usa la duración configurada (2 s)",
       "ok": true,
-      "detail": "1981 ms"
+      "detail": "1955 ms"
     },
     {
       "name": "reserva · la retención caduca y ofrece «volver a retener»",
@@ -336,6 +336,21 @@
       "detail": ""
     },
     {
+      "name": "a última hora · el día por defecto es el siguiente con horas, no «hoy» sin horas",
+      "ok": true,
+      "detail": "2026-12-12 19:30"
+    },
+    {
+      "name": "a última hora · eligiendo «hoy» (sin horas) no se puede retener",
+      "ok": true,
+      "detail": "{\"time\":\"\",\"holdOff\":true,\"phase\":\"selected\"}"
+    },
+    {
+      "name": "a última hora · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "servidor · el aviso dice que es el servidor de reservas (no la demo) y respeta su ocupación",
       "ok": true,
       "detail": ""
@@ -363,7 +378,7 @@
     {
       "name": "servidor · reinicio: la retención perdida se dice «caducada» y no se reserva",
       "ok": true,
-      "detail": ""
+      "detail": "{\"fase\":\"expired\",\"aviso\":\"Otra persona acaba de retener esta mesa. Elige otra o prueba en unos minutos.\",\"error\":\"\",\"confirmadas\":1,\"log\":[\"GET /availability\",\"GET /availability\",\"POST /holds\",\"POST /bookings\"]}"
     },
     {
       "name": "servidor · reinicio: la reserva confirmada sigue ocupando su mesa",
@@ -398,7 +413,7 @@
     {
       "name": "Studio → página · «Ver en Reservas» cierra el Studio y abre el diálogo con esa mesa",
       "ok": true,
-      "detail": "s2 · free"
+      "detail": " · busy"
     },
     {
       "name": "Studio → Preview real · el iframe hijo tiene las reservas con el titular y el nombre nuevos",
@@ -432,6 +447,126 @@
     },
     {
       "name": "MAREA móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · preferencias del plano: Mesa 1 junto a la ventana y tranquila; barra; terraza al aire libre",
+      "ok": true,
+      "detail": "s1=ventana,tranquila b1=barra t1=terraza s5=tranquila"
+    },
+    {
+      "name": "modelo · a mano manda: «tags» añade, «notTags» quita, lo desconocido se ignora",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · zonas redondas o rectangulares (otra forma → rectangular)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · tiempo: coordenadas con coma valen; sin coordenadas válidas no se enciende; sólo endpoint https",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"lat\":38.3452,\"lon\":-0.481,\"place\":\"\",\"endpoint\":\"\",\"provider\":\"met-norway\"}"
+    },
+    {
+      "name": "tiempo · la hora elegida (21:30 → 21:00): temperatura, cielo y lluvia; más de 16 días → «aún no hay previsión»",
+      "ok": true,
+      "detail": "{\"kind\":\"forecast\",\"provider\":\"open-meteo\",\"hour\":\"21:00\",\"temp\":15,\"code\":63,\"text\":\"Lluvia\",\"icon\":\"rain\",\"rain\":80,\"wind\":9}"
+    },
+    {
+      "name": "tiempo · MET Norway: la hora local pedida, «Lluvia» (código 63, avisa en terraza), mm y viento en km/h; a 10 días «aún no»; si falla, nada",
+      "ok": true,
+      "detail": "{\"m\":{\"kind\":\"forecast\",\"provider\":\"met-norway\",\"hour\":\"21:00\",\"temp\":14,\"code\":63,\"text\":\"Lluvia\",\"icon\":\"rain\",\"rain\":null,\"mm\":1.3,\"wind\":9},\"m2\":\"Casi despejado\",\"mfar\":{\"kind\":\"far\",\"days\":10}}"
+    },
+    {
+      "name": "tiempo · al cargar la página no se pide nada a Open-Meteo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cabecera · la foto del restaurante (DEMO) y los tres pasos, en el paso 1",
+      "ok": true,
+      "detail": "assets/immersive-visit/sala.webp"
+    },
+    {
+      "name": "cabecera · el aviso de demo sigue diciendo SIMULADA, ahora como etiqueta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tiempo · al abrir, la previsión de ese día y esa hora, sólo con las coordenadas del restaurante",
+      "ok": true,
+      "detail": "forecast {\"kind\":\"forecast\",\"provider\":\"open-meteo\",\"hour\":\"19:00\",\"temp\":14,\"code\":2,\"text\":\"Parcialmente nuboso\",\"icon\":\"sun-cloud\",\"rain\":5,\"wind\":11} ?latitude=38.3452&longitude=-0.4810&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&timezone=auto&start_date=2026-12-08&end_date=2026-12-08"
+    },
+    {
+      "name": "tiempo · cita la fuente (Open-Meteo, enlace) y dice que es una previsión",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tiempo · cambiar la hora cambia la previsión (mediodía seco, noche con lluvia)",
+      "ok": true,
+      "detail": "19:30:5 20:00:75"
+    },
+    {
+      "name": "preferencias · se ofrecen las cuatro que cumple alguna mesa",
+      "ok": true,
+      "detail": "ventana,barra,tranquila,terraza"
+    },
+    {
+      "name": "preferencias · «Junto a la ventana» resalta esas mesas (plano) y las pone primero (lista), sin esconder las demás",
+      "ok": true,
+      "detail": "{\"pref\":[\"s1\",\"s2\",\"s3\",\"s4\"],\"no\":15,\"first\":\"s1\",\"tags\":\"Junto a la ventana · Rincón tranquilo\"}"
+    },
+    {
+      "name": "preferencias · una mesa sin esa preferencia se sigue pudiendo elegir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tiempo · la ficha de una mesa de terraza avisa si a esa hora es probable la lluvia",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preferencias · la ficha dice qué cumple la mesa; en sala no hay aviso de lluvia",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preferencias · «Me da igual» quita el resalte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · con el diálogo arriba, el plano cabe hasta la terraza",
+      "ok": true,
+      "detail": "{\"bottom\":776,\"h\":351,\"vh\":900,\"scroll\":0}"
+    },
+    {
+      "name": "zonas · una terraza redonda se dibuja redonda en el plano y en la vista 3D",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tiempo · apagado en el Studio: no se ve ni se pide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "rediseño · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · la foto ocupa el ancho, preferencias de 44 px, nada desborda; si Open-Meteo falla no se ve el tiempo",
+      "ok": true,
+      "detail": "{\"coverW\":362,\"vw\":390,\"pref\":44,\"doc\":true,\"wx\":\"none\"}"
+    },
+    {
+      "name": "móvil (rediseño) · sin errores de JS",
       "ok": true,
       "detail": ""
     }

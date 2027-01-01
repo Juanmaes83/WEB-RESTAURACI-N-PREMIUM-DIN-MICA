@@ -9,11 +9,11 @@
   'use strict';
   if(root.RestaurantCasaAbierta)return;
   const doc=root.document,I=root.RestaurantIdiomas,t=I.t,NS='http://www.w3.org/2000/svg';
-  I.add({'Pasa y mira':'Come in and look','Pulsa una sala para entrar.':'Tap a room to step inside.','El local, visto desde arriba':'The restaurant, seen from above','Salas del local':'Rooms','Ver la casa entera':'See the whole place','Sala anterior':'Previous room','Sala siguiente':'Next room','Reservar en {x}':'Book {x}','Reservar mesa':'Book a table','Menús para grupos':'Group menus','Seguir la visita aquí':'Continue the visit here',
+  I.add({'Pasa y mira':'Come in and look','Pulsa una sala para entrar.':'Tap a room to step inside.','El local, visto desde arriba':'The restaurant, seen from above','Salas del local':'Rooms','Ver la casa entera':'See the whole place','Sala anterior':'Previous room','Sala siguiente':'Next room','Reservar en {x}':'Book {x}','Reservar mesa':'Book a table','Siéntate y mira':'Sit down and look','Menús para grupos':'Group menus','Seguir la visita aquí':'Continue the visit here',
     'Hasta {n} personas':'Up to {n} people','{n} sitios':'{n} seats','Las salas, una a una':'The rooms, one by one','Entrar':'Step in','Entrar en {x}':'Step into {x}','De noche':'At night','De día':'By day','Estás en {x}.':'You are in {x}.','Estás viendo la casa entera.':'You are seeing the whole place.','La foto de esta sala no ha llegado. El resto funciona.':'The photo of this room did not load. Everything else works.','Local de ejemplo: no es un restaurante real.':'Example place: not a real restaurant.','Arrastra para mirar a los lados.':'Drag to look around.'});
   const el=(q,c,x)=>{const n=doc.createElement(q);if(c)n.className=c;if(x!=null)n.textContent=x;return n},boton=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b};
   const espera=ms=>new Promise(r=>root.setTimeout(r,ms)),MQ=root.matchMedia('(prefers-reduced-motion: reduce)');
-  function render({casa,salas,textos={},quieto=false,reserva,grupos,visita,ejemplo=false,barras=()=>[0,0]}){
+  function render({casa,salas,textos={},quieto=false,reserva,grupos,visita,sienta,ejemplo=false,barras=()=>[0,0]}){
     const node=el('section','cas'),N=salas.length,S={i:-1,noche:false,ocupada:false,viaje:'',error:false};for(const m of casa.mandos||[])S[m.id]=m.on!==false;
     let vez=0,vivo=true,video=null;const calma=()=>quieto||MQ.matches,ahorro=()=>!!root.navigator.connection?.saveData,listo=new Map();
     const id='cas-'+Math.random().toString(36).slice(2,7),titulo=el('h2','cas-titulo',textos.titulo||t('Pasa y mira'));titulo.id=id;node.setAttribute('aria-labelledby',id);
@@ -85,7 +85,7 @@
       const s=salas[S.i];node.classList.toggle('is-sala',!!s);node.classList.toggle('is-noche',S.noche);node.setAttribute('aria-busy',S.ocupada?'true':'false');pines.hidden=!!s;pines.inert=!!s;ficha.hidden=!s;
       for(const b of IN){const k=b.dataset.mando;b.setAttribute('aria-checked',S[k]?'true':'false');b.hidden=!!s&&k!=='noche'}
       if(!s)return;nombre.textContent=s.nombre;dice.textContent=s.texto||'';dice.hidden=!s.texto;aforo.textContent=cuantos(s);aforo.hidden=!cuantos(s);
-      const a=[];if(s.reservable&&reserva){const b=boton('cas-btn is-fuerte',t('Reservar en {x}',{x:s.enFrase||s.nombre}),()=>reserva(s,b));a.push(b)}if(s.grupos&&grupos){const b=boton('cas-btn',t('Menús para grupos'),()=>grupos(s,b));a.push(b)}if(s.visita&&visita){const b=boton('cas-btn',t('Seguir la visita aquí'),()=>visita(s,b));a.push(b)}
+      const a=[];if(s.reservable&&reserva){const b=boton('cas-btn is-fuerte',t('Reservar en {x}',{x:s.enFrase||s.nombre}),()=>reserva(s,b));a.push(b)}if(sienta&&s.mesas?.()){const b=boton('cas-btn',t('Siéntate y mira'),()=>sienta(s,b,S.noche));a.push(b)}if(s.grupos&&grupos){const b=boton('cas-btn',t('Menús para grupos'),()=>grupos(s,b));a.push(b)}if(s.visita&&visita){const b=boton('cas-btn',t('Seguir la visita aquí'),()=>visita(s,b));a.push(b)}
       if(acc.dataset.de!==s.id+I.lang()){acc.dataset.de=s.id+I.lang();acc.replaceChildren(...a)}
     }
     /* cambia la luz, el toldo o el horno: la vista nueva funde sobre la de antes */

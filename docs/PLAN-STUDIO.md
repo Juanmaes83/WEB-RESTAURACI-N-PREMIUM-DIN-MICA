@@ -135,7 +135,7 @@ Adornos para tu web. Con dos o tres basta.
 | Pizza: de la masa a la caja (contar cómo lo haces) | Obrador | `oven-to-box` | — |
 | Del crudo al horneado (contar cómo lo haces) | Horno | `oven-journey` | — |
 | Kebab: del asador al pan (contar cómo lo haces) | Kebab | `doner-journey` | — |
-| Tu local desde arriba (enseñar tu local) | La casa abierta | `casa-abierta` | La casa abierta (`CASA_ABIERTA_TEST`) |
+| Tu local desde arriba (enseñar tu local) | La casa abierta | `casa-abierta` | La casa abierta (`CASA_ABIERTA_TEST`), con «Siéntate y mira» en las salas que tienen mesas con foto (`VISTA_MESA_TEST`) |
 | Paseo por el local (enseñar tu local) | Visita 2.5D | `immersive-visit` | — |
 | Escenas de tu casa (dar ambiente) | Momentos | `momentos` | Las 20 escenas y la pizarra desde el móvil |
 | Cómo se mueve tu carta (dar ambiente) | Motion | `motion` | Carta apilada y comparar dos platos |
@@ -160,7 +160,7 @@ El orden nuevo no toca ninguna.
 |---|---|---|
 | Las que ve tu cliente | Tu web, un QR o un mensaje | `index.html`, `reservar.html`, `espera.html`, `cuenta.html`, `q.html`, `mesa.html`, `mesa-pedir.html`, `cuenta-mesa.html`, `opinion.html`, `sumiller.html`, `tu-fiesta.html`, `configurador.html`, `seguimiento.html`, `mientras-esperas.html`, `libro.html`, `invitacion.html`, `evento.html`, `camara.html`, `voz.html`, `accion.html`, `experiencias.html`, `noches.html`, `plato.html` |
 | Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html`, `costes-ensayo.html`, `cierre-ensayo.html`, `llegada-ensayo.html`, `ritmo-ensayo.html`, `extras-ensayo.html` |
-| Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `versiones-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html`, `qr-plato-ensayo.html` |
+| Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `versiones-ensayo.html`, `vista-mesa-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html`, `qr-plato-ensayo.html` |
 | Catálogos de portadas y escenas | Su contenido está en Portadas de cine y en Escenas de tu casa | `heroes-wow.html`, `heroes-wow-lote2.html`, `heroes-wow-lote3.html`, `heroes-wow-lote4.html`, `heroes-wow-lote5.html`, `heroes-wow-lote6.html`, `momentos-antojo.html`, `momentos-cena.html`, `momentos-horas.html`, `momentos-mantel.html`, `momentos-oficio.html`, `momentos-vista.html`, `momentos-volver.html` |
 | Las de Food Studio | Herramientas comerciales y nuestras pruebas | `home-comercial.html`, `legal.html`, `visita.html`, `prepago.html`, `reservas.html` |
 
