@@ -1,4 +1,4 @@
-/* La web viva del evento (C49, fase 1, solo ensayo): la misma invitación, que cambia de portada y de primera acción según el momento.
+/* La web viva del evento (C49, fases 1 y 2): la misma invitación, que cambia de portada y de primera acción según el momento.
    No repite nada: recibe de la página sus trozos (programa, guía, mesa, respuesta) y los ordena. Las reglas están en commerce/web-evento.mjs */
 import {h} from './celebraciones-api.mjs';
 import {fase as faseActo,horario} from './commerce/programa-evento.mjs';
@@ -9,7 +9,7 @@ I.add({'Antes':'Before','Durante':'During','Después':'After','Ensayo: elige el 
   'Es hoy. Os estamos esperando':'It’s today. We are waiting for you','Está pasando ahora':'Happening now','Gracias por venir':'Thank you for coming','Las fotos ya están aquí':'The photos are here','Os hemos echado de menos':'We missed you','Ahora':'Now','Después, a las {h}':'Next, at {h}','Pedir ayuda':'Ask for help',
   'La cámara de la fiesta':'The party camera','24 fotos en cada móvil. Se revelan todas a la vez.':'24 photos on each phone. They are all revealed at once.','Dejar un mensaje de voz':'Leave a voice message','Solo lo oyen {q}.':'Only {q} will hear it.','quienes celebran':'the hosts',
   'Este apartado se abre el día de la fiesta: tu mesa, la hora de cada cosa, la cámara y un mensaje para {q}.':'This section opens on the day: your table, what is on and when, the camera and a message for {q}.','Aquí estarán las fotos y el libro, cuando acabe la fiesta.':'The photos and the book will be here when the party is over.',
-  'Las fotos se están revelando':'The photos are being developed','Se enseñan todas a la vez, el {d}.':'They are all shown at once, on {d}.','{n} fotos, elegidas y listas':'{n} photos, chosen and ready','Fotos de muestra':'Sample photos','El libro de la fiesta':'The party book','Lo guarda el restaurante. Se abre con el código que os dieron.':'The restaurant keeps it. It opens with the code you were given.',
+  'Este apartado se abre el día de la fiesta: tu mesa y la hora de cada cosa.':'This section opens on the day: your table and what is on and when.','Aquí estará el libro, cuando acabe la fiesta.':'The book will be here when the party is over.','Las fotos se están revelando':'The photos are being developed','Se enseñan todas a la vez, el {d}.':'They are all shown at once, on {d}.','{n} fotos, elegidas y listas':'{n} photos, chosen and ready','Fotos de muestra':'Sample photos','El libro de la fiesta':'The party book','Lo guarda el restaurante. Se abre con el código que os dieron.':'The restaurant keeps it. It opens with the code you were given.',
   'Todavía puedes dejar tu mensaje de voz.':'You can still leave your voice message.','Así fue el día':'How the day went','Lo que elegisteis':'What you chose','Todavía no tienes mesa asignada. Pregunta en la entrada.':'You do not have a table yet. Ask at the entrance.','Habéis dicho que no podíais venir. Gracias por avisar.':'You said you could not come. Thank you for letting us know.','Este enlace ha terminado.':'This link has ended.'});
 const NOMBRE={reserva:'Reserva la fecha ',invitacion:'La invitación ',llegada:'Al llegar',fiesta:'En plena fiesta',noche:'A la mañana siguiente',recuerdos:'Los recuerdos'},GRUPO={before:'Antes',during:'Durante',after:'Después'};
 /* la portada de cada momento. Antes, la que eligió quien invita */
@@ -23,9 +23,11 @@ export function mando(q,cambia){
   const elige=async(m,foco)=>{q.set('momento',m);history.replaceState(null,'',location.pathname+'?'+q.toString().replace(/=(?=&|$)/g,''));pinta();caja.querySelector(`[name=we-${foco}]:checked`)?.focus({preventScroll:true});await cambia()};
   const caja=h('fieldset',{class:'we-mando'});pinta();I.onChange(pinta);return caja;
 }
-/* x: {q, main, d(), v(), saved(), ahora(), tuMesa, elegido, responder, agenda} */
+/* x: {q, demo, main, d(), v(), saved(), ahora(), tuMesa, elegido, responder, agenda} */
 export function monta(x){
-  const web=()=>x.d().web,k=()=>momentoDe(x.q),hay=b=>web().blocks.includes(b),quien=()=>x.v().hosts||t('quienes celebran'),no=()=>x.saved()?.coming===false,mod=(pag,mas='')=>`./${pag}?${mas?mas+'&':''}desde=fiesta&momento=${k()}`;
+  const web=()=>x.d().web,
+    /* de verdad manda el servidor; el momento solo elige la foto */
+    k=()=>x.demo?momentoDe(x.q):web().phase==='before'?'invitacion':web().phase==='after'?'noche':web().primary==='myTable'?'llegada':'fiesta',hay=b=>web().blocks.includes(b),quien=()=>x.v().hosts||t('quienes celebran'),no=()=>x.saved()?.coming===false,mod=(pag,mas='')=>!x.demo?`./libro.html?r=${encodeURIComponent(x.q.get('r'))}&l=${encodeURIComponent(web().book||'')}`:`./${pag}?${mas?mas+'&':''}desde=fiesta&momento=${k()}`;
   const ve=s=>()=>{const n=x.main.querySelector(`[data-we="${s}"]`);if(!n)return;n.tabIndex=-1;n.focus({preventScroll:true});n.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   /* lo que pasa ahora y lo siguiente. Sale del mismo programa que se lee abajo */
   const ahora=()=>{const f=horario(x.v(),x.d().event).filas||[],i=f.findIndex(a=>faseActo(a,x.ahora(),x.v().zona)==='actual');return {es:f[i],luego:f.find(a=>a.desde>x.ahora())}};
@@ -40,7 +42,7 @@ export function monta(x){
     const tel=web().phase==='during'&&!no()&&x.v().guia?.tel;return [b,tel?h('a',{class:'we-ayuda',href:'tel:'+tel.replace(/ /g,'')},t('Pedir ayuda')):null];
   }
   /* la línea que dice en qué momento estamos, encima del nombre */
-  const sello=()=>{const f=web().phase;if(f==='before')return null;const a=ahora().es;return h('p',{class:'we-sello','data-fase':f},no()?t('Os hemos echado de menos'):f==='during'?k()==='llegada'?t('Es hoy. Os estamos esperando'):[t('Está pasando ahora'),a?h('b',{},a.titulo+(a.lugar?' · '+a.lugar:'')):null]:t(hay('album')?'Las fotos ya están aquí':'Gracias por venir'))};
+  const sello=()=>{const f=web().phase;if(f==='before')return null;const a=hay('program')?ahora().es:null;return h('p',{class:'we-sello','data-fase':f},no()?t('Os hemos echado de menos'):f==='during'?k()==='llegada'?t('Es hoy. Os estamos esperando'):[t('Está pasando ahora'),a?h('b',{},a.titulo+(a.lugar?' · '+a.lugar:'')):null]:t(hay('album')?'Las fotos ya están aquí':'Gracias por venir'))};
   const copias=n=>h('div',{class:'we-copias'},COPIAS.slice(0,n).map((s,i)=>h('span',{style:`--i:${i-(n-1)/2};--g:${[-5,3,-2,6,-4][i]}deg`},h('img',{src:s,alt:''}))));
   const foto=()=>{const s=FOTO[k()];return s?h('img',{src:s,alt:''}):k()==='recuerdos'?h('span',{class:'we-mesa'},copias(3)):null};
   /* lo que se dibuja en cada losa es el objeto que hay detrás: las copias, el disco donde suenan las voces y el libro con sus nombres */
@@ -51,20 +53,22 @@ export function monta(x){
   const caja=(id,tit,...k)=>h('section',{class:'we-parte',id:'we-'+id,'data-we':id,'aria-labelledby':'we-t-'+id},h('h2',{id:'we-t-'+id,class:'we-titulo'},t(tit)),...k),pronto=(id,tit,txt)=>h('section',{class:'we-parte we-pronto',id:'we-'+id,'data-we':id,'aria-labelledby':'we-t-'+id},h('h2',{id:'we-t-'+id,class:'we-titulo'},t(tit)),h('p',{},txt));
   const nav=ids=>h('nav',{class:'we-nav','aria-label':t('Apartados')},ids.map(([id,txt])=>h('button',{type:'button',onclick:ve(id)},t(txt)))),TRES=[['boda','La celebración'],['fiesta','En la fiesta'],['recuerdos','Recuerdos']];
   const marca=(id,...n)=>h('div',{'data-we':id,class:'we-ancla'},...n);
+  /* lo que viene, sin prometer lo que quien invita no ha puesto */
+  const luego=b=>x.demo||web().next?.[b]===true;
   /* p: los trozos de la página, cada uno una función que lo dibuja cuando hace falta */
   function papel(p){
-    const f=web().phase,futuraFiesta=()=>pronto('fiesta','En la fiesta',t('Este apartado se abre el día de la fiesta: tu mesa, la hora de cada cosa, la cámara y un mensaje para {q}.',{q:quien()})),futuro=()=>pronto('recuerdos','Recuerdos',t('Aquí estarán las fotos y el libro, cuando acabe la fiesta.')),cita=()=>[p.nota(),p.firma(),p.cita()];
+    const f=web().phase,prog=()=>hay('program')?p.programa():[],guia=()=>hay('guide')?marca('guia',p.guia()):null,ver=(...ids)=>{const l=TRES.filter(([id])=>ids.includes(id)).sort((a,b)=>ids.indexOf(a[0])-ids.indexOf(b[0]));return l.length>1?nav(l):null},futuraFiesta=()=>pronto('fiesta','En la fiesta',x.demo?t('Este apartado se abre el día de la fiesta: tu mesa, la hora de cada cosa, la cámara y un mensaje para {q}.',{q:quien()}):t('Este apartado se abre el día de la fiesta: tu mesa y la hora de cada cosa.')),futuro=()=>pronto('recuerdos','Recuerdos',t(x.demo?'Aquí estarán las fotos y el libro, cuando acabe la fiesta.':'Aquí estará el libro, cuando acabe la fiesta.')),cita=()=>[p.nota(),p.firma(),p.cita()];
     if(x.v().avance)return [p.cita(),p.faltan(),p.avance()];
     if(no()&&f!=='before')return [h('p',{class:'we-gracias'},t('Habéis dicho que no podíais venir. Gracias por avisar.')),p.nota(),p.firma()];
-    if(f==='before'){const r=x.saved();return [nav(TRES),caja('boda','La celebración',...cita(),p.faltan(),r?p.responde():null,marca('programa',...p.programa()),p.ropa(),marca('guia',p.guia()),r?null:p.responde()),no()?null:futuraFiesta(),no()?null:futuro()]}
-    const sitio=()=>marca('mesa',hay('myTable')?x.tuMesa():h('p',{class:'we-gracias'},t('Todavía no tienes mesa asignada. Pregunta en la entrada.')),C2());
+    if(f==='before'){const r=x.saved(),fi=!no()&&luego('during'),re=!no()&&luego('after');return [ver('boda',fi&&'fiesta',re&&'recuerdos'),caja('boda','La celebración',...cita(),p.faltan(),r?p.responde():null,marca('programa',...prog()),p.ropa(),guia(),r?null:p.responde()),fi?futuraFiesta():null,re?futuro():null]}
+    const sitio=()=>marca('mesa',hay('myTable')?x.tuMesa():!x.demo&&!x.saved()?null:h('p',{class:'we-gracias'},t('Todavía no tienes mesa asignada. Pregunta en la entrada.')),C2());
     const C2=()=>{const e=x.saved()?.coming?x.elegido():null;return e?h('details',{class:'inv-preguntas'},h('summary',{},t('Lo que elegisteis')),e):null};
     if(f==='during'){const llega=k()==='llegada',losas=()=>h('div',{class:'we-losas'},hay('camera')?losa('camera',mod('camara.html'),t('La cámara de la fiesta'),t('24 fotos en cada móvil. Se revelan todas a la vez.')):null,voz());
-      return [nav([TRES[1],TRES[0],TRES[2]]),caja('fiesta','En la fiesta',...(llega?[sitio(),franja(),losas()]:[franja(),losas(),sitio()]),marca('programa',...p.programa())),caja('boda','La celebración',...cita(),marca('guia',p.guia())),futuro()]}
-    return [nav([TRES[2],TRES[1],TRES[0]]),caja('recuerdos','Recuerdos',
-      hay('album')?h('a',{class:'we-album',href:mod('camara.html','ver=album')},copias(5),h('b',{},t('{n} fotos, elegidas y listas',{n:x.d().fotos})),h('small',{},t('Fotos de muestra'))):hay('reveal')?h('div',{class:'we-revela'},h('img',{src:C+'tela.webp',alt:''}),h('h3',{},t('Las fotos se están revelando')),h('p',{},t('Se enseñan todas a la vez, el {d}.',{d:revela()}))):null,
+      return [ver('fiesta','boda',luego('after')&&'recuerdos'),caja('fiesta','En la fiesta',...(llega?[sitio(),hay('program')?franja():null,losas()]:[hay('program')?franja():null,losas(),sitio()]),marca('programa',...prog())),caja('boda','La celebración',...cita(),guia()),luego('after')?futuro():null]}
+    const re=['album','reveal','book','voice'].some(hay),dia=hay('program');return [ver(re&&'recuerdos',dia&&'fiesta','boda'),!re?null:caja('recuerdos','Recuerdos',
+      hay('album')?h('a',{class:'we-album',href:mod('camara.html','ver=album')},copias(5),h('b',{},t('{n} fotos, elegidas y listas',{n:x.d().fotos})),x.demo?h('small',{},t('Fotos de muestra')):null):hay('reveal')?h('div',{class:'we-revela'},h('img',{src:C+'tela.webp',alt:''}),h('h3',{},t('Las fotos se están revelando')),h('p',{},t('Se enseñan todas a la vez, el {d}.',{d:revela()}))):null,
       h('div',{class:'we-losas'},hay('book')?losa('book',mod('libro.html'),t('El libro de la fiesta'),t('Lo guarda el restaurante. Se abre con el código que os dieron.')):null,voz())),
-      caja('fiesta','Así fue el día',p.programa()[0]),caja('boda','La celebración',...cita())];
+      dia?caja('fiesta','Así fue el día',p.programa()[0]):null,caja('boda','La celebración',...cita())];
   }
   return {accion,sello,foto,papel};
 }

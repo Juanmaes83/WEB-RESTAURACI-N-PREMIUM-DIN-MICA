@@ -1,6 +1,6 @@
 name: La web viva del evento · antes, durante y después
 
-# C49, fase 1 (31/12/2026): invitacion.html?web, solo en el ensayo. Reglas y recorrido por los seis momentos, con datos inventados.
+# C49 (31/12/2026). Fase 1: invitacion.html?web, el ensayo por los seis momentos. Fase 2: se publica desde el Studio, dormida salvo WEB_EVENTO_TEST. Datos inventados.
 # Ver docs/DOCUMENTO-UNICO.md, 4.3. Solo corre si el PR toca estos archivos.
 on:
   pull_request:
@@ -9,6 +9,11 @@ on:
       - 'web-evento*'
       - 'commerce/web-evento.mjs'
       - 'commerce/programa-evento.mjs'
+      - 'studio-web-evento.mjs'
+      - 'studio-invitaciones.mjs'
+      - 'server/celebraciones.mjs'
+      - 'supabase/candidates/restaurant_event_web.sql'
+      - 'supabase/candidates/restaurant_invitation*.sql'
       - 'invitacion.html'
       - 'invitacion.css'
       - 'invitacion-*.mjs'
@@ -65,18 +70,26 @@ jobs:
       - name: Instalar Playwright y GSAP (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
-          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
       - name: Instalar el navegador
         run: |
           npx playwright install ${{ matrix.motor }}
           if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
       - name: Reglas
         run: node tests/web-evento.mjs
+      - name: Base y servidor
+        if: matrix.parte == 'chrome'
+        run: node tests/web-evento-pg.mjs
       - name: Web viva · con recursos locales
         env:
           MOTOR: ${{ matrix.motor }}
           FOTOS: tests/screenshots/web-evento
         run: node --import ./tests/support/local-resources.mjs tests/web-evento-e2e.mjs
+      - name: Studio e invitados · con la base de verdad
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/web-evento
+        run: node --import ./tests/support/local-resources.mjs tests/web-evento-studio-e2e.mjs
       - name: Capturas
         if: always()
         uses: actions/upload-artifact@v4

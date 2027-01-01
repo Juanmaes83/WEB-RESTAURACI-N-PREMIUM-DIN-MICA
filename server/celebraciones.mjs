@@ -22,6 +22,7 @@ import {contentFrom,firmaFrom,replyFrom} from '../commerce/invitacion.mjs';
 import {soloFecha,soloMesas} from '../commerce/invitacion-guia.mjs';
 import {tablesFrom} from '../commerce/evento-mesas.mjs';
 import {QUOTE,boardFrom,marksFrom} from '../commerce/evento.mjs';
+import {webPublica} from '../commerce/web-evento.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
 export const celebracionesEnabled=(e=process.env,id)=>moduleOn('CELEBRACIONES_TEST',id,e);
 export const ACTIONS=['libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar','eventoVer','eventoLlegada'];
@@ -53,11 +54,13 @@ export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64ur
 }
 /* la mesa solo va si el dueño ha querido enseñarla */
 const mio=m=>{if(!m)return null;const {tables,...x}=m,l=tablesFrom(tables,1+(x.extra||0));return l.length?{...x,tables:l}:x};
-export function invitacionService({rpc}){
+/* C49 · la web viva: solo si el módulo está encendido en ese local y el dueño la ha publicado. «Solo familias» lo decide la base, encendida o no */
+export function invitacionService({rpc,web=()=>false,now=()=>Date.now()}){
   const gone=()=>fail(404,'invitation'),bad=b=>!UUID.test(String(b.invitation||'')),key=b=>typeof b.key==="string"&&/^[A-Za-z0-9_-]{43}$/.test(b.key)?"p"+hash(b.key):PASS.test(String(b.key||''))?hash(b.key):null;
   return {
-    async get(id,b){if(bad(b))return gone();const r=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:key(b)});if(!r)return gone();
-      return {status:200,ok:true,...(r.unit?{unit:r.unit,...(r.seats?{seats:r.seats}:{})}:{}),...(r.personal?{personal:true}:{}),invitation:soloMesas(soloFecha(contentFrom(r.content)),r.mine?.tables),event:r.event,closes:r.closes,open:r.open===true,mine:mio(r.mine)}},
+    async get(id,b){if(bad(b))return gone();const r=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:key(b)});if(!r)return gone();if(r.family)return {status:200,ok:true,family:true};
+      const invitation=soloMesas(soloFecha(contentFrom(r.content)),r.mine?.tables),mine=mio(r.mine),w=r.web&&web(id)?webPublica(r.web,r.event,now(),{content:invitation,mine,open:r.open===true}):null;
+      return {status:200,ok:true,...(w?{web:w}:{}),...(r.unit?{unit:r.unit,...(r.seats?{seats:r.seats}:{})}:{}),...(r.personal?{personal:true}:{}),invitation,event:r.event,closes:r.closes,open:r.open===true,mine}},
     async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent,picks,guests=[],needs='',ride='',song=''}=r.reply;
       /* con «Reserva la fecha» todavía no se contesta: lo que se ve no dice dónde ni a qué hora */
       const antes=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:k});if(!antes)return gone();if(antes.content?.avance===true)return fail(409,'soon');
@@ -98,7 +101,7 @@ export function fiestaService({rpc,now=()=>Date.now(),newId=()=>'f_'+randomBytes
     }
   };
 }
-export async function celebraciones({rpc},id,body){
-  const L=libroService({rpc}),F=fiestaService({rpc}),V=invitacionService({rpc}),E=eventoService({rpc,quote:(r,b)=>F.get(r,b)});
+export async function celebraciones({rpc,env=process.env,now},id,body){
+  const L=libroService({rpc}),F=fiestaService({rpc}),V=invitacionService({rpc,web:x=>moduleOn('WEB_EVENTO_TEST',x,env),...(now?{now}:{})}),E=eventoService({rpc,quote:(r,b)=>F.get(r,b)});
   switch(body.action){case 'eventoVer':return E.get(id,body);case 'eventoLlegada':return E.arrive(id,body);case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
 }
