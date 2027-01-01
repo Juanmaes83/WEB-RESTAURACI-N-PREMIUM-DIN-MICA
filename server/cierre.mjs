@@ -5,7 +5,8 @@
 import {createRequire} from 'node:module';
 import {moduleOn} from './encendido.mjs';
 import {decisiones,falta,clave,resumen} from '../commerce/cierre.mjs';
-const operaciones=createRequire(import.meta.url)('../restaurant-operations.js');
+/* «require» con su nombre: así Vercel ve el archivo y lo mete en el paquete. Pedirlo de un tirón, sin nombre, tiró Producción el 1/1/2027 */
+const require=createRequire(import.meta.url),operaciones=require('../restaurant-operations.js');
 export const cierreEnabled=(env=process.env,id)=>moduleOn('CIERRE_TURNO_TEST',id,env);
 const off={status:503,ok:false,reason:'unavailable'};
 /* ingest: los pedidos recién cobrados que aún no han entrado en la bandeja también cuentan */
