@@ -8,6 +8,7 @@ import {createRequire} from 'node:module';
 import {moduleOn} from './encendido.mjs';
 import {clave,pedido} from '../commerce/llegada.mjs';
 import {conExtras} from './extras.mjs';
+/* «require» con su nombre: así Vercel ve el archivo y lo mete en el paquete. Pedirlo de un tirón, sin nombre, tiró Producción el 1/1/2027 */
 const require=createRequire(import.meta.url),plano=require('../class41-reservations-model.js');
 export const llegadaEnabled=(env=process.env,id)=>moduleOn('MESA_AL_LLEGAR_TEST',id,env);
 const off={status:503,ok:false,reason:'unavailable'};
