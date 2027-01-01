@@ -26,12 +26,13 @@ Para la tele, en horizontal o de pie. Van pasando el plato con su precio, la piz
 
 - **Tres momentos, solos:** la bienvenida con lo primero del programa; lo que pasa ahora y a qué hora va lo siguiente; y las gracias, durante tres horas. Después se apaga.
 - **Solo si el dueño quiere:** la web viva publicada y la casilla «Enseñarlo ese día». Al retirarla o quitarla, se apaga y borra lo que había. Su dirección está en el Studio, dentro de «La web viva».
-- **Lo que no sale nunca:** invitados, mesas, alergias, teléfonos, notas ni enlaces de familia. La mesa la ve cada uno en su móvil, con el QR.
+- **Lo que no sale nunca:** invitados, alergias, teléfonos, notas ni enlaces de familia.
+- **El plano de las mesas (B53, 1/1/2027).** Se turna con el programa: el nombre de cada mesa, su forma y sus sillas, de ocho en ocho. Quién se sienta en cada una lo ve cada invitado en su móvil, con el QR. Sale solo si el dueño marcó «Que cada invitado vea su mesa en su enlace», la web lleva «Mi mesa» y no es solo para familias. «Parar» (o la barra espaciadora) la deja quieta al momento; «Pasar» (o la flecha derecha) va a lo siguiente. **La colocación es orientativa:** el plano del Studio no guarda dónde está cada mesa en la sala, y la tele lo dice. Si una mesa se llama como una persona, ese nombre sale: lo escribe el dueño.
 - **Si la web es solo para las familias:** ni programa ni QR, porque el enlace general no les sirve. Se enciende tres horas antes. Sin red, a los diez minutos se apaga.
 - **Llaves:** `SALA_TEST`, `CELEBRACIONES_TEST` y `WEB_EVENTO_TEST`, las tres. Base: la función `restaurant_event_web_screen`, dentro de `restaurant_event_web.sql`.
-- **Archivos:** `commerce/pantalla-evento.mjs` (reglas), `pantalla-evento.mjs` (página), acción `salaEvento` en `server/sala.mjs`.
-- **Ensayo:** `pantalla.html?ver=fiesta&momento=antes|llegada|fiesta|madrugada|gracias`, con `&familias`, `&sin-programa` o `&idioma=en`.
-- **Pruebas:** `tests/pantalla-evento.mjs` (8) y `tests/pantalla-evento-e2e.mjs` (11), en Chromium, Firefox y el motor de Safari. **Sin probar en una tele de verdad.**
+- **Archivos:** `commerce/pantalla-evento.mjs` (reglas), `pantalla-evento.mjs` (página), `pantalla-mesas.mjs` (el plano), acción `salaEvento` en `server/sala.mjs`.
+- **Ensayo:** `pantalla.html?ver=fiesta&momento=antes|llegada|fiesta|madrugada|gracias`, con `&mesas` (o `&mesas=3`), `&familias`, `&sin-programa` o `&idioma=en`.
+- **Pruebas:** `tests/pantalla-evento.mjs` (9) y `tests/pantalla-evento-e2e.mjs` (12), en Chromium, Firefox y el motor de Safari. **Sin probar en una tele de verdad.**
 
 ## Mientras esperas
 Cuatro juegos cortos con las fotos de la carta. Hacen falta al menos 4 platos con foto.
