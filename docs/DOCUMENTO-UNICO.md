@@ -22,9 +22,9 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
-## 0. Estado vigente · 1/1/2027, 20:10 UTC
+## 0. Estado vigente · 1/1/2027, 20:22 UTC
 
-**Aviso.** #528, #529 y #531 están en `main`, dormidas. Al entrar #529 y #531, la API de Producción dio error 500 unos 2 minutos y medio (20:02 a 20:05 UTC). Producción se devolvió a la versión de #528 y responde. El arreglo está en [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533), en borrador. **Hasta que entre, no se promociona `main` a Producción.** Vercel puede no pasar solo a Producción lo que se fusione después de una vuelta atrás: tras #533 hay que comprobarlo. Las cifras de módulos, base y pruebas son las de las 17:02.
+**Caída resuelta.** Al entrar #529 y #531, la API de Producción dio error 500 unos 2 minutos y medio (20:02 a 20:05 UTC). Se volvió a la versión de #528 y se arregló con [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533). Producción va otra vez con `main` y Vercel vuelve a publicar solo cada fusión. Tras cada fusión hay que abrir `/api/quotes` y `/api/kitchen`: que Vercel diga «lista» no basta. Las cifras de módulos, base y pruebas son las de las 17:02.
 
 **Si otra parte de este documento dice algo distinto, vale este apartado.** Sale de mirar el código de `main`, GitHub, Vercel y Supabase ese día, no de memoria. Qué se corrigió y qué sigue sin verificar: [`REVISION-DOCUMENTO-1-1.md`](REVISION-DOCUMENTO-1-1.md).
 
@@ -32,10 +32,10 @@
 
 | Qué | Cómo está | De dónde sale |
 |---|---|---|
-| Cabeza de `main` | `7f0d1682` | GitHub |
-| Última fusionada | [#531](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/531), mesa al llegar (F23), 20:03 UTC | GitHub |
-| Producción | **No va con `main`**: sirve `19bff772` (#528), por la vuelta atrás de las 20:05 UTC. `/api/quotes` y `/api/kitchen` responden | Vercel |
-| PR abiertas | **38, todas en borrador**, con la de esta revisión (#530), F39 (#532) y el arreglo (#533). Contadas a las 20:10 UTC | GitHub |
+| Cabeza de `main` | `dc2b93e7` | GitHub |
+| Última fusionada | [#530](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/530), este documento, 20:20 UTC | GitHub |
+| Producción | Lista con esa misma versión. `/api/quotes` y `/api/kitchen` responden y no hay errores nuevos (20:21 UTC) | Vercel |
+| PR abiertas | **37, todas en borrador**, con F39 (#532) y la de este registro | GitHub |
 | Módulos que se encienden por local | **81** | `FLAGS` en `server/encendido.mjs` |
 | Encendidos en «Casa Prueba M01» | **66** | `MODULES_BY_RESTAURANT` en Vercel, leída con el propio código |
 | Encendidos en otro local | **0** | La misma variable |
@@ -44,13 +44,12 @@
 | Base de Producción | 34 migraciones y 74 tablas, todas con seguridad por filas. 0 errores del asesor | Supabase |
 | Pedir y pagar | Solo el local de prueba, con Stripe de prueba | Registros anteriores; hoy no se ha hecho ningún pago |
 
-**Las 38 PR abiertas:**
+**Las 37 PR abiertas:**
 
 | Cuáles | Qué son | Qué toca |
 |---|---|---|
-| [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533) | Arreglo urgente de la API en Vercel | Verde, auditoría de Muse y OK de Juan |
-| [#532](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/532) | Ritmo de cocina (F39) | En verde. Auditoría de Muse y OK de Juan |
-| [#530](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/530) | Esta revisión del documento | Auditoría de Muse y OK de Juan |
+| [#532](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/532) | Ritmo de cocina (F39) | Llevarle el arreglo de #533 y verde nuevo. Después, auditoría de Muse y OK de Juan |
+| La de este registro | Anota las fusiones de #533 y #530 | Auditoría de Muse y OK de Juan |
 | #504 | Los documentos de la web viva (C49) | Su contenido ya está en `main`. Juan decide si se cierra |
 | #475, #476, #477 y #479 | Bodas, de Codex | Superadas por la #487. Igual |
 | #458, #460, #461, #463 a #467 y #469 a #471 | Experiencias EX02 a EX12, de Codex (11) | Superadas por las #473 y #482. EX09 y EX10 están guardadas en `labs/`. Igual |
@@ -661,6 +660,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #530 (`dc2b93e7`), el documento al día. Cabeza `0afe1ac4` auditada por Muse; OK de Juan. 4 en verde. Solo documentación | 20:21 UTC, versión `dc2b93e7`, publicada por Vercel sin ayuda. Las dos rutas de la API responden y no hay errores en los últimos 10 minutos |
+| 1/1/2027 | #533 (`011b0bf2`), el arreglo de la API. Cabeza `aecedb53` auditada por Muse; OK de Juan. 50 en verde. Sin SQL ni encender: la lista de módulos no ha cambiado | 20:20 UTC. Vercel no la pasó sola tras la vuelta atrás. Se probó en su dirección, se promovió a mano, y las dos rutas de la API responden |
 | 1/1/2027 | **Caída y vuelta atrás.** `server/cierre.mjs` y `server/llegada.mjs` pedían un archivo de una forma que el empaquetador de Vercel no ve, y `/api/quotes` y `/api/kitchen` daban 500 aunque todo estuviera dormido. Arreglo y regla nueva en #533, sin fusionar | 20:05 UTC, devuelta a `19bff772`; las dos rutas responden |
 | 1/1/2027 | #531 (`7f0d1682`), mesa al llegar (F23), dormida. Cabeza `b3460c08` auditada por Muse; OK de Juan. 295 en verde. Sin SQL ni encender | Desplegada con la API caída. Retirada |
 | 1/1/2027 | #529 (`7e607abf`), cerrar el turno (F24), dormido. Cabeza `f2814ea8` auditada por Muse; OK de Juan. 292 en verde. Sin SQL ni encender | 20:02 UTC, **origen de la caída**. Retirada |
