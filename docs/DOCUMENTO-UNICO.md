@@ -242,7 +242,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
-| **F58** | **Construido y dormido** (1/1/2027, `studio/coste-plato`, `COSTES_TEST`): coste a mano o por receta, lo que queda de cada precio y la despensa. Ver [`COSTE-POR-PLATO.md`](COSTE-POR-PLATO.md) | Carta | Faltan las imágenes para Juan y aplicar `owner_recipes.sql`. Sin bebidas ni extras |
+| **F58** | **Construido y dormido** (1/1/2027, `studio/coste-plato`, `COSTES_TEST`): coste a mano o por receta, lo que queda de cada precio y la despensa. Ver [`COSTE-POR-PLATO.md`](COSTE-POR-PLATO.md) | Carta | Su tabla está en Producción desde el 1/1/2027. Falta el sí de Juan a las imágenes. Sin bebidas ni extras |
 | **F57** | Compras y mermas | F58 | Se apunta lo que entra y lo que se tira |
 | **F59** | Previsión | Reservas, pedidos y resumen semanal | Dice cuánta gente se espera y con qué datos lo calcula |
 | **F66** | Seguridad alimentaria | Studio del móvil | Registro de temperaturas y limpieza que se puede imprimir. Lo valida un técnico |
@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #526 (`50cb78f9`), el brindis a la vez en la tele y en los móviles (B65), aprobado por Juan. 93 comprobaciones en verde, también en un Mac. Su función ya estaba en la base. Va con la web viva, sin llave nueva | 15:08 UTC, versión `50cb78f9`: lista, responde y sin errores en la última hora. Sin probar en una tele ni en móviles de verdad |
 | 1/1/2027 | #525 (`62117970`), los papeles de la fiesta con QR (B49), aprobados por Juan. 96 comprobaciones en verde, también en un Mac. De paso, los desplegables de las mesas ya miden 44 px en Safari de Mac. Sin llave nueva ni migración | 14:36 UTC, versión `62117970`: lista, responde y sin errores en la última hora. Sin imprimir ni leer el QR en papel |
 | 1/1/2027 | #524 (`0dfd1732`), la tele ya no se cierra en Safari, pedido por Juan. La tablilla la pinta el procesador. 12 comprobaciones en verde, también en un Mac. Antes, 5 cierres de 15 en el Safari de pruebas; después, 0 de 39 | 13:26 UTC, versión `0dfd1732`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
 | 1/1/2027 | #523 (`302b373e`), el plano de las mesas en la tele de la fiesta (B53), aprobado por Juan. 61 comprobaciones en verde. La función `restaurant_event_web_screen` se cambió antes en la base: solo la llama el servidor. Sin llave nueva | 13:03 UTC, versión `302b373e`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
@@ -638,7 +639,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
 | **B62** · Carta sellada | Tiene base | Desbloquear pases desde sala, mantener seguridad alimentaria previa | Pase futuro ausente de red y DOM |
-| **B65** · Brindis sincronizado | **Hecho, en revisión** (1/1/2027, `studio/brindis`). El dueño lo lanza desde el Studio; la tele y los móviles llegan a cero con milésimas de diferencia aunque tengan mal la hora. Sin llave nueva; con migración | Preparar sala y disparar cuenta atrás común | Medir diferencia entre dos clientes |
+| **B65** · Brindis sincronizado | **En `main`** (1/1/2027, #526). El dueño lo lanza desde el Studio; la tele y los móviles llegan a cero con milésimas de diferencia aunque tengan mal la hora. Sin llave nueva; con migración | Preparar sala y disparar cuenta atrás común | Medir diferencia entre dos clientes |
 | **B74** · Pantalla viva | Tiene base | Ordenar parrilla, urgencias, pausa y retirada | Urgencia interrumpe y retirada deja de verse |
 | **B75** · Rondas | Tiene base | Agrupar líneas, portavoz y límites de barra | Dos rondas simultáneas no se mezclan |
 | **B76** · Cuenta clara | Tiene base | Imputar consumos, redondeo, disputa y recibos | Partes suman total al céntimo |
