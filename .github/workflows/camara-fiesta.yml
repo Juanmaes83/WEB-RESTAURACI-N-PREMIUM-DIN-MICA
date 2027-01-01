@@ -21,6 +21,7 @@ on:
       - 'supabase/candidates/restaurant_invitation_day.sql'
       - 'supabase/candidates/restaurant_party_camera.sql'
       - 'tests/camara-fiesta*.mjs'
+      - 'tests/fotomaton-e2e.mjs'
       - 'tests/support/**'
       - '.github/workflows/camara-fiesta.yml'
   workflow_dispatch:
@@ -47,7 +48,9 @@ jobs:
         include:
           - {parte: base-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: camara-fiesta}
           - {parte: paginas, maquina: ubuntu-24.04, motor: chromium, archivo: camara-fiesta-e2e}
+          - {parte: fotomaton-chromium, maquina: ubuntu-24.04, motor: chromium, archivo: fotomaton-e2e}
           - {parte: paginas-motor-de-safari, maquina: macos-15, motor: webkit, archivo: camara-fiesta-e2e}
+          - {parte: fotomaton-webkit, maquina: macos-15, motor: webkit, archivo: fotomaton-e2e}
           - {parte: punta-a-punta, maquina: ubuntu-24.04, motor: chromium, archivo: camara-fiesta-studio-e2e}
           - {parte: punta-a-punta-motor-de-safari, maquina: macos-15, motor: webkit, archivo: camara-fiesta-studio-e2e}
     name: camara-fiesta (${{ matrix.parte }})

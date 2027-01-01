@@ -186,7 +186,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas y en `main` (#502, 31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
 3. Mesas y llegada, encima de E2: ~~B27, B28, B29, B43 y B46~~ (#489), ~~B45, B47 y B48~~ en `main` (#503, 31/12), ~~B44, B52 y B63~~ en `main` (#505, 31/12). De B51 falta leer la llegada con la cámara.
-4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). ~~B40~~ en `studio/fotos-sala` (31/12). ~~B54 y la voz de B55~~ en `studio/voz-fiesta` (31/12). Faltan los capítulos de B20, B22 a B24, el resto de B55 y B56 a B58.
+4. Fotos y recuerdos, con el motor de E5: ~~B17, B18, B19, B39, B42 y B66~~ en `studio/camara-fiesta` (31/12). ~~B21 y B59~~ en `studio/fotos-descarga` (31/12). ~~B40~~ en `studio/fotos-sala` (31/12). ~~B54 y la voz de B55~~ en `studio/voz-fiesta` (31/12). ~~B24~~ en `studio/fotomaton` (1/1/2027). Faltan los capítulos de B20, B22, B23, el resto de B55 y B56 a B58.
 5. Juegos, con el motor de Acciones: B25, B41, B64, B67 a B73.
 6. Sala, venta y vuelta: el resto.
 
@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #516 (`729216e5`), la web viva del evento, fase 5: la fiesta de ejemplo. 68 comprobaciones en verde. Con esta, las cinco primeras fases de C49 están en `main`; la 6 son los extras, cada uno con su permiso. Sin base ni llave nueva | 03:55 UTC, versión `729216e5`: lista, responde y sin errores en la última hora |
 | 1/1/2027 | #515 (`5039718a`), la web viva del evento, fase 4: de la web a la cámara y a las voces. 272 comprobaciones en verde. Dos rojos antes, arreglados: la página de cookies no declaraba el pase y un recuento de acciones se había quedado corto. Sin llave nueva | 03:40 UTC, versión `5039718a`: lista, responde y sin errores en la última hora. Sin probar en un móvil físico |
 | 1/1/2027 | #514 (`1839cb51`), la web viva del evento, fase 3: la pantalla de la sala. 242 comprobaciones en verde. Sin llave nueva | 03:01 UTC, versión `1839cb51`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
 | 1/1/2027 | #513 (`b8639def`), la web viva del evento, fase 2: elegir, probar y publicar. 277 comprobaciones en verde. `web-evento` encendida solo en Casa Prueba | 00:44 UTC, versión `b8639def`: lista, responde y sin errores en la última hora. Se aplicó ya la base de la fase 4 (`pase_de_la_web_viva`). El encendido se comprobó con el código y el valor de la variable, no con una petición a Producción |
@@ -594,7 +595,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B21** · Descarga segmentada | **Hecha** (31/12, `studio/fotos-descarga`): por horas, por autor o de una en una. El ZIP se hace en el móvil de quien revisa y no caduca porque no queda en el servidor | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
 | **B22** · Selección de álbum | Tiene base | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
-| **B24** · Fotomatón | Sin construir | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
+| **B24** · Fotomatón | **Hecho en rama** (1/1/2027, `studio/fotomaton`), aprobado por Juan. En el móvil de cada uno; el quiosco fijo va con B56 | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
 | **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
 | **B40** · Galería en vivo | **Hecha** (31/12, `studio/fotos-sala`): `camara.html` con `vista=sala`, para la tele. Lo aprobado entra solo y lo retirado se quita | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
 | **B42** · Desechable con revelado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin previsualización | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
