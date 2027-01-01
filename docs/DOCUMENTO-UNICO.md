@@ -22,7 +22,7 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 80 módulos en `main` que se pueden encender local a local, y 65 están encendidos en el local de prueba. En Producción solo tiene módulos encendidos el local de prueba, desde el 31/12. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 81 módulos en `main` que se pueden encender local a local, y 66 están encendidos en el local de prueba. En Producción solo tiene módulos encendidos el local de prueba, desde el 31/12. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
@@ -242,7 +242,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
-| **F58** | **Construido y dormido** (1/1/2027, `studio/coste-plato`, `COSTES_TEST`): coste a mano o por receta, lo que queda de cada precio y la despensa. Ver [`COSTE-POR-PLATO.md`](COSTE-POR-PLATO.md) | Carta | Su tabla está en Producción desde el 1/1/2027. Falta el sí de Juan a las imágenes. Sin bebidas ni extras |
+| **F58** | **En `main` y encendido en el local de prueba** (1/1/2027, #527, `COSTES_TEST`): coste a mano o por receta, lo que queda de cada precio y la despensa. Ver [`COSTE-POR-PLATO.md`](COSTE-POR-PLATO.md) | Carta | Su tabla está en Producción desde el 1/1/2027. Sin bebidas ni extras |
 | **F57** | Compras y mermas | F58 | Se apunta lo que entra y lo que se tira |
 | **F59** | Previsión | Reservas, pedidos y resumen semanal | Dice cuánta gente se espera y con qué datos lo calcula |
 | **F66** | Seguridad alimentaria | Studio del móvil | Registro de temperaturas y limpieza que se puede imprimir. Lo valida un técnico |
@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #527 (`167cbc06`), lo que deja cada plato (F58), aprobado por Juan. 274 comprobaciones en verde. Su tabla ya estaba en la base. `costes` encendido solo en el local de prueba | 16:26 UTC, versión `167cbc06` lista, responde y sin errores en la última hora |
 | 1/1/2027 | #526 (`50cb78f9`), el brindis a la vez en la tele y en los móviles (B65), aprobado por Juan. 93 comprobaciones en verde, también en un Mac. Su función ya estaba en la base. Va con la web viva, sin llave nueva | 15:08 UTC, versión `50cb78f9`: lista, responde y sin errores en la última hora. Sin probar en una tele ni en móviles de verdad |
 | 1/1/2027 | #525 (`62117970`), los papeles de la fiesta con QR (B49), aprobados por Juan. 96 comprobaciones en verde, también en un Mac. De paso, los desplegables de las mesas ya miden 44 px en Safari de Mac. Sin llave nueva ni migración | 14:36 UTC, versión `62117970`: lista, responde y sin errores en la última hora. Sin imprimir ni leer el QR en papel |
 | 1/1/2027 | #524 (`0dfd1732`), la tele ya no se cierra en Safari, pedido por Juan. La tablilla la pinta el procesador. 12 comprobaciones en verde, también en un Mac. Antes, 5 cierres de 15 en el Safari de pruebas; después, 0 de 39 | 13:26 UTC, versión `0dfd1732`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
