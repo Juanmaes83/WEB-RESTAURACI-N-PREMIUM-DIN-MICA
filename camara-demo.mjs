@@ -17,7 +17,7 @@ export function demoApi(q=new URLSearchParams(location.search)){
     if(action==='camaraFoto')return mine.some(f=>f.id===b.shot)?{status:200,ok:true,done:true}:usadas()>=24?fail(409,'full'):{status:200,ok:true,url:'ensayo:'+b.shot};
     if(action==='camaraLista'){const x=api.subidas.get(b.shot);if(!x)return fail(422,'photo');const f={id:b.shot,url:URL.createObjectURL(new Blob([x.bytes],{type:'image/jpeg'})),author:x.author||'',w:4,h:3,at:x.at,status:'wait',mine:true};const i=await createImageBitmap(await(await fetch(f.url)).blob());Object.assign(f,{w:i.width,h:i.height});mine.push(f);fotos.push(f);return {status:200,ok:true}}
     if(action==='camaraQuitar'){mine=mine.filter(f=>f.id!==b.shot);const i=fotos.findIndex(f=>f.id===b.shot);if(i>=0)fotos.splice(i,1);return {status:200,ok:true}}
-    if(action==='camaraAlbum'){if(!revealed())return fail(409,'hidden');const l=fotos.filter(f=>f.status==='yes'||f.mine);return {status:200,ok:true,total:l.length,photos:l}}
+    if(action==='camaraAlbum'){if(!revealed())return fail(409,'hidden');const l=fotos.filter(f=>f.status==='yes'||f.mine);const o=b?.offset||0;return {status:200,ok:true,total:l.length,photos:l.slice(o,o+48)}}
     if(action==='camaraMesa'){const n=s=>fotos.filter(f=>f.status===s).length;return {status:200,ok:true,content,event:hoy,now:Date.now(),reveal,revealed:revealed(),counts:{wait:n('wait'),yes:n('yes'),no:n('no'),people:how==='vacio'?0:7},photos:fotos.filter(f=>f.status===(b.status||'wait')).sort((x,y)=>x.at-y.at).slice(b.offset||0,(b.offset||0)+48)}}
     if(action==='camaraMarcar'){let n=0;for(const f of fotos)if(b.shots.includes(f.id)){f.status=b.status;n++}return {status:200,ok:true,marked:n}}
     return fail(422,'form');

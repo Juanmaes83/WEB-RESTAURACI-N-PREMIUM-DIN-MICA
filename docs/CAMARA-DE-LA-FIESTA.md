@@ -48,6 +48,15 @@ Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con
 | Servidor | `server/camara-fiesta.mjs`, por `/api/quotes` |
 | Base | `supabase/candidates/restaurant_party_camera.sql`, aplicada en Producción el 31/12 |
 
+## El álbum, por horas o por quién las hizo (B20)
+
+- Con dos fotos o más, el invitado elige: «Por horas», como siempre, o «Por quién las hizo».
+- Por autor van primero las suyas, luego cada firma por orden alfabético y al final las que no llevan nombre. La foto grande pasa en ese mismo orden.
+- «Inés» e «ines» son la misma firma. Dos invitados que escriban el mismo nombre salen juntos: la cámara no sabe quién es cada uno.
+- Con tres capítulos o más hay un índice que lleva a cada uno.
+- Por autor se traen todas las fotos antes de enseñarlas, para que no falte ninguna de nadie. Si se corta la conexión, vuelve a «Por horas» y lo dice.
+- No cambia lo que se ve: las aprobadas y las propias. Una foto retirada desaparece también de su capítulo.
+
 ## Pruebas
 
 - `tests/camara-fiesta.mjs`: reglas, base y servidor.
@@ -58,6 +67,6 @@ Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con
 
 1. Probarla con la cámara de un móvil de verdad, sobre todo en iPhone.
 2. Decisiones de Juan: la hora de revelado que se propone (hoy, el día siguiente a las 12:00) y qué se hace con las fotos de menores. El texto, con el abogado.
-3. B20: capítulos por mesa en el álbum.
+3. B20: capítulos por mesa. Ninguna foto guarda hoy en qué mesa se hizo, y enseñarlo diría a todos dónde se sentó cada uno. No se hace sin decidirlo antes.
 4. La pantalla, en una tele de verdad: aquí se ha medido a 1920×1080, 1280×720 y de pie.
 5. La descarga, en un iPhone de verdad y con fotos del almacén real: aquí se ha probado con las de la casa.
