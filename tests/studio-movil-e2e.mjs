@@ -30,7 +30,7 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mo
   await page.route('**/api/**',async r=>{
     const q=r.request(),p=new URL(q.url()).pathname;if(net.down)return r.abort();if(p.endsWith('restaurant-preview-config'))return json(r,200,{url:SB,key:'publica'});
     const b=q.postDataJSON()||{};net.calls.push(b.action);
-    if(p.endsWith('/quotes'))return json(r,200,{ok:true,enabled:/^(movil|qr)-status$/.test(b.action)?enabled:b.action==='cierre-status'&&!!net.cierre});
+    if(p.endsWith('/quotes'))return json(r,200,{ok:true,enabled:/^(movil|qr)-status$/.test(b.action)?enabled:(b.action==='cierre-status'&&!!net.cierre)||(b.action==='llegada-status'&&!!net.llegada)});
     if(b.action?.startsWith('movil-')){
       const a=q.headers().authorization||'';if(net.revoked||!a)return json(r,401,{ok:false,reason:'session'});const id=JSON.parse(Buffer.from(a.split('.')[1],'base64url')).sub;
       const s=B.service(b.restaurantId,{sign:async l=>Object.fromEntries(l.map(k=>[k,SB+'/fotos/'+k])),signUpload:async k=>SB+'/subir/'+k,...mods}),x=await s.handle({id},a,b);
@@ -38,6 +38,7 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mo
     if(b.action==='locations')return json(r,200,{ok:true,locations:[{id:'centro',name:'Centro',role:who}]});
     if(b.action==='list')return json(r,200,{ok:true,rows:[{id:'o1',ref:'P-0001',status:'pending',version:1,mode:'pickup',promisedAt:new Date().toISOString(),prep:[{qty:2,name:'Croquetas de jamón'}],kitchenNote:'Sin prisa'}],lastSeq:1});
     if(b.action==='agotados'||b.action==='agotar'){const w=(net.agota??=new Map([['gamb','hay'],['croq','hay'],['viejo','carta']]));if(b.action==='agotar')w.set(b.dishId,b.out?'ya':'hay');return json(r,200,{ok:true,locales:1,platos:[...w].map(([id,estado])=>({id,name:{gamb:'Gambas al ajillo',croq:'Croquetas de jamón',viejo:'Chuletón'}[id],category:'Carta',estado}))})}
+    if(/^llegada/.test(b.action||'')&&net.llegada)return json(r,200,await net.llegada(b));
     if(/^cierre/.test(b.action||'')&&net.cierre)return json(r,200,await net.cierre(b));
     if(b.action==='team')return json(r,200,{ok:true,team:[]});if(b.action==='pizarra-leer')return json(r,200,{ok:true,board:null,live:false,published:true});
     if(b.action==='inbox')return json(r,200,{ok:true,messages:[{id:'m',subject:'reserva',message:'¿Tenéis terraza?',name:'Persona ficticia',createdAt:new Date().toISOString()}]});if(b.action==='customers')return json(r,200,{ok:true,rows:[]});
@@ -133,6 +134,13 @@ const PARTS={
       const m=await open({who:'manager'});m.net.cierre=demoCall(new URLSearchParams());await m.go('servicio');await m.page.getByText('Cerrar el turno').first().click();await m.page.locator('.cie-sala').first().waitFor();await m.page.locator('[data-k="aviso:a1:hecho"]').click();assert.equal(await m.page.locator('.cie-casa polygon.ya').count(),1);assert.ok(await m.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await m.page.evaluate(()=>scrollTo(0,0));await m.shot('40-cierre');
       const pie=await m.page.evaluate(()=>{const b=document.querySelector('.cie-b').getBoundingClientRect(),x=document.elementFromPoint(b.left+b.width-40,b.bottom-20);return !!x?.closest('.cie-b')});assert.ok(pie,'la barra de cerrar no queda tapada');await m.end();
       const c=await open({who:'kitchen'});c.net.cierre=demoCall(new URLSearchParams());await c.go('servicio');await c.page.waitForTimeout(300);assert.equal(await c.page.getByText('Cerrar el turno').count(),0);await c.end()});
+    await ok('servicio · atención sienta a quien llega desde el móvil; cocina no lo ve, y apagado no sale',async()=>{
+      const {demoCall}=await import('../llegada-demo.mjs');assert.equal(await page.getByText('Mesa al llegar').count(),0);
+      const m=await open({who:'attention'});m.net.llegada=demoCall(new URLSearchParams());await m.go('servicio');await m.page.getByText('Mesa al llegar').first().click();await m.page.locator('.lle [data-k="reserva:3"]').click();
+      await m.page.waitForFunction(()=>{const v=document.querySelector('.lle-v').getBoundingClientRect(),e=document.querySelector('.lle-m.ya').getBoundingClientRect();return e.left>=v.left-1&&e.right<=v.right+1&&e.top>=0&&e.bottom<=innerHeight});await m.page.waitForTimeout(500);assert.ok(await m.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const pie=await m.page.evaluate(()=>{const b=document.querySelector('.lle [data-k=sienta]').getBoundingClientRect(),x=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return x?.dataset.k==='sienta'});assert.ok(pie,'el botón de sentar se ve y no queda tapado');await m.shot('41-llegada');
+      await m.page.locator('.lle [data-k=sienta]').click();await m.page.getByText('Hugo, en Terraza 4.').first().waitFor();await m.end();
+      const c=await open({who:'kitchen'});c.net.llegada=demoCall(new URLSearchParams());await c.go('servicio');await c.page.waitForTimeout(300);assert.equal(await c.page.getByText('Mesa al llegar').count(),0);await c.end()});
     await ok('servicio · el equipo no se cambia desde pedidos, donde no pide contraseña',async()=>{await o.go('pedidos');await page.getByText('P-0001').waitFor();assert.equal(await page.locator('[data-team]').count(),0);assert.ok(!o.net.calls.includes('team'))});
     await ok('servicio · sin conexión, Clientes lo dice; y salir mientras se abre no deja ningún error',async()=>{
       await o.go('clientes');await page.getByLabel('Buscar cliente').waitFor();o.net.down=true;await page.getByRole('button',{name:'Buscar',exact:true}).click();await page.getByText('No se pudo buscar.').waitFor();await page.getByRole('button',{name:'Exportar CSV'}).click();await page.getByText('No se pudo exportar.').waitFor();o.net.down=false;

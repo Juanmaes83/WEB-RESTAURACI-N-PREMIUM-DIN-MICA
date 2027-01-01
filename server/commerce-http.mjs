@@ -38,6 +38,7 @@ import {marcaStatus} from './marca.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
 import {costesService,costesEnabled} from './costes.mjs';
 import {cierreService,cierreEnabled} from './cierre.mjs';
+import {llegadaService,llegadaEnabled} from './llegada.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
@@ -167,6 +168,7 @@ export async function quotes(req,res){
     if(p.body.action==='juegos-status')return send(res,await juegosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='cierre-status')return send(res,{status:200,ok:true,enabled:cierreEnabled(process.env,p.body.restaurantId)});   /* F24: docs/CERRAR-EL-TURNO.md */
+    if(p.body.action==='llegada-status')return send(res,{status:200,ok:true,enabled:llegadaEnabled(process.env,p.body.restaurantId)});   /* F23: docs/MESA-AL-LLEGAR.md */
     if(p.body.action==='costes-status')return send(res,{status:200,ok:true,enabled:costesEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
@@ -597,6 +599,11 @@ export async function kitchen(req,res){
       if(!cierreEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
       const c=cierreService({rpc:p.rpc,restaurantId:b.restaurantId,sites,ingest:()=>k.ingest()});
       return send(res,b.action==='cierre'?await c.lee(user):await c.cierra(user,b.decisions));
+    }
+    if(b.action==='llegada'||b.action==='llegada-sentar'||b.action==='llegada-libre'){   /* F23 */
+      if(!llegadaEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
+      const l=llegadaService({rpc:p.rpc,restaurantId:b.restaurantId,sites});
+      return send(res,b.action==='llegada'?await l.lee(user):b.action==='llegada-libre'?await l.libera(user,b.id):await l.sienta(user,b));
     }
     if(b.action==='locations'){const l=await k.locations(user);return send(res,l.ok&&agotar?{...l,agotar:true}:l)}
     if(b.action==='team')return send(res,await k.team(user,{op:b.op,email:b.email,locationId:b.locationId,role:b.role,userId:b.userId}));
