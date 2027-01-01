@@ -11,6 +11,7 @@ Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con
 4. **Al llegar la hora** la página cambia sola: el rollo de todos, por horas. Cada foto se puede ver grande y guardar.
 5. **Llevárselas.** Quien revisa toca «Descargar las que se ven», deja fuera las que no quiera (de una en una, por horas o por autor) y se guarda un `.zip` ordenado por horas.
 6. **En la tele de la sala.** El mismo enlace de los invitados con `&vista=sala`; el Studio lo da hecho. Antes de la hora: cuánto falta y el QR. Después: las aprobadas, una tras otra, con su tira de película.
+7. **El fotomatón (B24, 1/1/2027).** Desde la cámara, «Hacer una tira de fotos»: cuenta atrás, cuatro fotos y una tira con el nombre de la fiesta. En color o en blanco y negro. Se guarda, se comparte o se imprime en el acto.
 
 ## Reglas
 
@@ -24,6 +25,7 @@ Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con
 - **Se borran a los noventa días** de la fiesta. Lo descargado, no: se avisa antes de descargar.
 - **Solo se descarga lo aprobado, y solo quien revisa.** La lista se pide otra vez al empezar y antes de guardar: una foto retirada o apartada entretanto no entra, y se dice cuántas. El `.zip` se hace en su aparato y no queda copia en el servidor. De 150 en 150, para que un móvil aguante.
 - **La pantalla de la sala no enseña nada que no vean los invitados.** Pregunta cada quince segundos (algo menos si hay muchas fotos): una recién aprobada pasa la primera y una retirada se quita, aunque se esté viendo. Con un minuto sin conexión deja de enseñar fotos, porque podría haberse retirado alguna, y vuelve sola. Se puede parar.
+- **La tira del fotomatón no sale del móvil** si no se pide. Si se pone en el álbum, gasta una foto del carrete y pasa la misma revisión. No se guarda sola: al salir se pierde, y se avisa. No tiene llave propia: va con la cámara.
 - **Las dos llaves no se guardan.** La base solo tiene su huella. Si se pierden, se hacen otras y las viejas dejan de valer.
 
 ## Lo que hay que saber
@@ -38,6 +40,7 @@ Cubre B17, B18, B19, B39, B42 y B66, B21, B40, B59 y la base de B20. Dormida con
 |---|---|
 | Página del invitado y de quien revisa | `camara.html`, `camara.css`, `camara-pagina.mjs`, `camara-cola.mjs`, `camara-foto.mjs` |
 | Pantalla de la sala | `camara-sala.mjs` |
+| El fotomatón | `camara-tira.mjs`, `tests/fotomaton-e2e.mjs` |
 | Descargar | `camara-rollo.mjs`, `commerce/zip.mjs` |
 | Ensayo con fotos de la casa | `camara-demo.mjs`: `?ver=espera`, `album` o `mesa` (`&n=320` para muchas); `?vista=sala` y `?vista=sala&ver=album` |
 | Apartado del Studio | `studio-camara.mjs`, dentro de `studio-invitaciones.mjs` |
