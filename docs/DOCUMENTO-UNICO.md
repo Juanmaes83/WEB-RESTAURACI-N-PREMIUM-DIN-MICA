@@ -693,6 +693,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | Auditoría de Muse de las 22:56 CET, leída y aplicada: Sala se cierra de una en una, y queda apuntado qué autorizó cada fusión de #523 a #534. **#523 a #527 no tienen auditoría de Muse registrada.** Detalle en [BUZON-MUSE](BUZON-MUSE.md) | Sin cambios |
 | 1/1/2027 | Cuatro rojos en GitHub, mirados en sus registros. Dos son el mismo fallo de F63: su nombre salía en español en el Studio en inglés; arreglado. Otro es la prueba de pagar: a última hora del día quedan menos horas de las que pedía. Y otro, la de «Ritmo de cocina» en Safari, que miraba tarde una animación. Las dos pruebas, arregladas en la #535. Un solo envío por rama, de la #535 a la #542 | Sin cambios |
 | 1/1/2027 | F38, «Terraza y tiempo», en la #542, en borrador y dormida, con 11 capturas. Al repasar su código salió un fallo: la mesa de quien llevaba sentado más de 90 minutos podía proponerse como libre. Arreglado en el SQL candidato, sin aplicar, y con prueba | Sin cambios |
 | 1/1/2027 | F30, «Recuerdo de la degustación», en la #541, en borrador y dormida, con 9 capturas. Al hacerlas salió un fallo: dos avisos iban pegados al borde del papel. Arreglado y con prueba | Sin cambios |

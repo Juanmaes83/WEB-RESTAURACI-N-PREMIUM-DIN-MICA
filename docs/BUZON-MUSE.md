@@ -327,3 +327,44 @@ Orden de Juan: leer la última anotación de Muse en el documento madre tras cad
 | 21:53 | F38, #542 | La misma: el documento madre no ha cambiado desde el 30/12, 18:49. Sin desvíos nuevos | Sin nada que corregir |
 
 **21:53 UTC · cola de Sala entera en borrador:** #535, #538, #540, #541 y #542. Tampoco hay comentarios ni revisiones de Muse en las PR #535 a #541. Esperan su auditoría.
+
+### Auditoría de Muse de las 22:56 CET (21:56 UTC) · leída entera a las 22:08 UTC
+
+Muse confirma: `main` en `2ebcbc62`; orden #536 → #532 cumplida; sin señal de SQL aplicado, encendidos ni cobros.
+
+| Desvío que señala | Qué se ha hecho | Qué queda |
+|---|---|---|
+| **1.** El documento único de `main` es anterior a #536 y #532 | El estado real está en la #539, que lleva dentro la #537. Las dos siguen en borrador, listas para auditar | Auditoría de Muse y OK de Juan. Hasta entonces, el de `main` seguirá atrasado |
+| **2.** Cinco piezas de Sala abiertas casi a la vez | Cierto. Desde ahora se cierran de una en una: #535 → #538 → #540 → #541 → #542. No se toca la siguiente hasta cerrar o bloquear la anterior. Los cuatro rojos quedan identificados abajo | El verde oficial de cada una |
+| **3.** Fusiones #523 a #534 sin su autorización apuntada | Abajo, PR a PR. **Se reconoce el desvío:** #523 a #527 entraron sin auditoría de Muse registrada, y la #524 sin un «fusiona» expreso | Que Muse audite #523 a #527 a posteriori, si lo ve necesario |
+
+Un matiz: las dos rutas se comprueban con una petición GET, y dormidas contestan 405. Muse anota 401 sin llave. Las dos respuestas dicen que la API está viva; una API rota da 500.
+
+**Los rojos de la noche, uno a uno**
+
+| PR y cabeza | Comprobación | Causa | Arreglo |
+|---|---|---|---|
+| #535, `68179740` | ritmo-de-cocina (motor-de-safari) | La prueba miraba tarde si la animación seguía en marcha | En `bd6c50c5` |
+| #538, `c07e3a75` | pago-completo (ventana-y-bolsa) | La prueba pedía la tercera hora libre de hoy, y de noche no la hay | En `bd6c50c5`, en la #535 |
+| #538, `c07e3a75` | studio en claro (inglés y letra ancha) | Fallo real: «Vista desde la mesa» salía en español | En `64ba5464` |
+| #535, `bd6c50c5` | ritmo-de-cocina (cuentas-y-servidor) | La prueba se quedaba sin horas libres a partir de las 23 h | En la cabeza siguiente de la #535 |
+
+**Qué autorizó cada fusión del 1/1/2027** (horas UTC; palabras de Juan en el chat)
+
+| PR | Fusión | Autorización | Auditoría de Muse |
+|---|---|---|---|
+| [#523](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/523) | 13:02 | 12:45, «Apruebo el plano, fusiona la 523 en verde y sigue» | No consta |
+| [#524](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/524) | 13:25 | 13:02, «Arregla la caída de Safari y sigue en loop». Pide el arreglo; **no dice «fusiona»**. Se fusionó en verde con el permiso general que Juan había dado antes | No consta |
+| [#525](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/525) | 14:35 | 14:34, respuesta afirmativa: «los papeles con QR y el brindis para fusionarlos cuando estén en verde» | No consta |
+| [#526](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/526) | 15:06 | La misma, y 14:46, «Fusiona el brindis en verde y pasa a sala y gestión» | No consta |
+| [#527](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/527) | 15:44 | 15:21, respuesta afirmativa: «Coste por plato» para fusionarlo en verde | No consta |
+| [#528](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/528) | 20:01 | 17:12, «Fusiona la 528 y la 529 en verde», y 20:00, orden de fusión | Sí, `e00da27`, citada por Juan |
+| [#529](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/529) | 20:02 | Las mismas | Sí, `f2814ea`, citada por Juan |
+| [#531](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/531) | 20:03 | 20:00, orden de fusión: #528, #529, #531 y después #530 | Sí, `b3460c0`, citada por Juan |
+| [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533) | 20:19 | 20:18, «Juan da OK expreso para fusionar #533 y después #530» | Sí, `aecedb5`, citada por Juan |
+| [#530](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/530) | 20:20 | La misma | Sí, `0afe1ac`, citada por Juan |
+| [#534](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/534) | 20:27 | 20:27, «Juan da OK expreso para fusionarla» | Sí, `9174502`, citada por Juan |
+
+Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas en el documento madre.
+
+**Orden nueva de Juan, de noche:** cerrar Sala de una en una; después, la siguiente tarea desbloqueada, empezando por C47, siempre en borrador y dormida. Aparcadas para él, sin bloquear: M08 y las condiciones de MET Norway. Sin fusionar, sin SQL y sin encender.
