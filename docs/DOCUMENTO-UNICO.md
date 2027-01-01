@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #515 (`5039718a`), la web viva del evento, fase 4: de la web a la cámara y a las voces. 272 comprobaciones en verde. Dos rojos antes, arreglados: la página de cookies no declaraba el pase y un recuento de acciones se había quedado corto. Sin llave nueva | 03:40 UTC, versión `5039718a`: lista, responde y sin errores en la última hora. Sin probar en un móvil físico |
 | 1/1/2027 | #514 (`1839cb51`), la web viva del evento, fase 3: la pantalla de la sala. 242 comprobaciones en verde. Sin llave nueva | 03:01 UTC, versión `1839cb51`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
 | 1/1/2027 | #513 (`b8639def`), la web viva del evento, fase 2: elegir, probar y publicar. 277 comprobaciones en verde. `web-evento` encendida solo en Casa Prueba | 00:44 UTC, versión `b8639def`: lista, responde y sin errores en la última hora. Se aplicó ya la base de la fase 4 (`pase_de_la_web_viva`). El encendido se comprobó con el código y el valor de la variable, no con una petición a Producción |
 | 31/12 | #512 (`8158d22b`), la web viva del evento, fase 1: antes, durante y después. 54 comprobaciones en verde. Solo el visor, con una fiesta de ensayo | 23:39 UTC, versión `8158d22b`: lista, responde y sin errores en las últimas seis horas. Se aplicó ya la base de las fases 2 y 3 (`web_viva_del_evento`): sus funciones son iguales a las del repositorio y no había ninguna invitación guardada |
