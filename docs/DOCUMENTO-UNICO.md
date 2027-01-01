@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #519 (`029f4892`), la tarjeta que avisa de que las fotos ya están (B58), aprobada por Juan. 21 comprobaciones en verde. Va con la cámara, sin llave nueva | 04:26 UTC, versión `029f4892`: lista, responde y sin errores en la última hora. Sin probar en un móvil ni mandada por un chat |
 | 1/1/2027 | #518 (`c9108d97`), el álbum de la fiesta por quién hizo cada foto (B20). 31 comprobaciones en verde. Va con la cámara, sin llave nueva | 04:13 UTC, versión `c9108d97`: lista, responde y sin errores en la última hora. Sin probar en un móvil físico |
 | 1/1/2027 | #517 (`e4145afe`), el fotomatón de la fiesta (B24). 19 comprobaciones en verde. Va con la cámara, sin llave nueva | 04:03 UTC, versión `e4145afe`: lista, responde y sin errores en la última hora. Sin probar en un móvil ni con impresora |
 | 1/1/2027 | #516 (`729216e5`), la web viva del evento, fase 5: la fiesta de ejemplo. 68 comprobaciones en verde. Con esta, las cinco primeras fases de C49 están en `main`; la 6 son los extras, cada uno con su permiso. Sin base ni llave nueva | 03:55 UTC, versión `729216e5`: lista, responde y sin errores en la última hora |
@@ -595,7 +596,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B19** · Revelado diferido | **Hecho y dormido** (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
 | **B20** · Álbum de invitados | **Por horas y por autor, en `main`** (#518, 1/1/2027). Por mesa no: las fotos no guardan la mesa, y habría que decidir si se enseña | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
 | **B21** · Descarga segmentada | **Hecha** (31/12, `studio/fotos-descarga`): por horas, por autor o de una en una. El ZIP se hace en el móvil de quien revisa y no caduca porque no queda en el servidor | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
-| **B22** · Selección de álbum | **Hecho en rama** (1/1/2027, `studio/album-impreso`), falta que Juan lo vea. Hasta 40 fotos, en hojas A4, para imprimir o guardar en PDF. La licencia, con el abogado | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
+| **B22** · Selección de álbum | **Hecho en rama** (1/1/2027, `studio/album-impreso`), aprobado por Juan. Hasta 40 fotos, en hojas A4, para imprimir o guardar en PDF. La licencia, con el abogado | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
 | **B24** · Fotomatón | **Hecho, en `main`** (#517, 1/1/2027). En el móvil de cada uno; el quiosco fijo va con B56 | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
 | **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
@@ -605,7 +606,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B55** · Libro multimedia | **Hecha la voz** (31/12, `studio/voz-fiesta`). Faltan el vídeo y el quiosco | Aceptar texto, audio o vídeo en quiosco aislado | Limpiar sesión entre autores |
 | **B56** · Cabina | Sin construir | Gestionar ocupación, turno y salida QR accesible | Equipo caído ofrece móvil |
 | **B57** · Cápsula | Sin construir | Sellar selección y abrir en aniversario | Reloj adelantado en cliente no abre |
-| **B58** · Tarjeta de galería | **La tarjeta, hecha en rama** (1/1/2027, `studio/aviso-revelado`), falta que Juan la vea. El límite de descarga por licencia, sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
+| **B58** · Tarjeta de galería | **La tarjeta, en `main`** (#519, 1/1/2027). El límite de descarga por licencia, sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
 | **B59** · Rollo colectivo | **Hecho el orden por horas** (31/12, `studio/camara-fiesta`). **Y la descarga de una selección** (`studio/fotos-descarga`): lo retirado no entra, ni a mitad | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
 | **B66** · Cámara de la noche | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin ubicación y con retirada propia | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
 | **B80** · Libro automático | Tiene base | Componer capítulos consentidos y revisar antes de entregar | Retirada ausente del archivo final |
