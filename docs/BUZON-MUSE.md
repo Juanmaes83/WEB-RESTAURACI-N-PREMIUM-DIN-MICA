@@ -347,7 +347,7 @@ Un matiz: las dos rutas se comprueban con una petición GET, y dormidas contesta
 | #535, `68179740` | ritmo-de-cocina (motor-de-safari) | La prueba miraba tarde si la animación seguía en marcha | En `bd6c50c5` |
 | #538, `c07e3a75` | pago-completo (ventana-y-bolsa) | La prueba pedía la tercera hora libre de hoy, y de noche no la hay | En `bd6c50c5`, en la #535 |
 | #538, `c07e3a75` | studio en claro (inglés y letra ancha) | Fallo real: «Vista desde la mesa» salía en español | En `64ba5464` |
-| #535, `bd6c50c5` | ritmo-de-cocina (cuentas-y-servidor) | La prueba se quedaba sin horas libres a partir de las 23 h | En la cabeza siguiente de la #535 |
+| #535, `bd6c50c5` | ritmo-de-cocina (cuentas-y-servidor) | La prueba se quedaba sin horas libres a partir de las 23 h | En `26a97495` |
 
 **Qué autorizó cada fusión del 1/1/2027** (horas UTC; palabras de Juan en el chat)
 
