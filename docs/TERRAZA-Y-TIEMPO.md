@@ -2,6 +2,8 @@
 
 1 de enero de 2027. **Dormida** con `TERRAZA_TEST` (módulo `terraza`). Ensayo con datos ficticios: `terraza-ensayo.html`.
 
+**Aspecto aprobado por Juan el 1/1/2027, solo el aspecto.** Muse validó las diez capturas en GitHub. Después se pulió lo que pidieron: el nombre largo de una mesa se lee entero en el desplegable, y en el móvil el desplegable y el botón ocupan el mismo ancho. Capturas: [terraza-y-tiempo](capturas/terraza-y-tiempo/README.md). Fusionar, aplicar el SQL y encender piden otro OK expreso.
+
 **La promesa:** avisa si una reserva de terraza coincide con lluvia, y la pasa dentro de un toque.
 
 ## Qué se ve
