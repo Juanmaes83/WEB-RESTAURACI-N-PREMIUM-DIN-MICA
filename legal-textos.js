@@ -109,6 +109,7 @@ const GUARDA=[
   {n:['club-qr*'],t:['El alta en el club y tu tarjeta de sellos','Joining the club and your stamp card'],d:SIEMPRE},
   {n:['fs-puerta:*'],t:['La llave de la puerta de un evento, para el equipo','The key to an event’s door, for staff'],d:SIEMPRE},
   {n:['fs-camara:*','fs-camara'],t:['Tu carrete en la cámara de una fiesta y las fotos o mensajes de voz que esperan cobertura','Your film in a party camera and the photos or voice messages waiting for signal'],d:SIEMPRE},
+  {n:['fs-pase:*','fs-inv-vuelve:*'],t:['El pase de tu familia para la cámara y las voces de una fiesta. Vale tres días como mucho','Your family’s pass for a party’s camera and voices. It is valid for three days at most'],d:CIERRA},
   {n:['fs-inv-taller:*'],t:['La invitación que el local está preparando en el Studio, para no perderla si se cierra','The invitation the restaurant is preparing in the Studio, so it is not lost if it closes'],d:['14 días, o hasta que se guarda','14 days, or until it is saved']},
   {n:['fs-invitacion:*','fs-inv-*','configurador:*','fiesta-*'],t:['Tu respuesta a una invitación o el menú de tu fiesta','Your reply to an invitation or your party menu'],d:SIEMPRE},
   {n:['accion:*','accion-*','momentos-conserva:*'],t:['Tu participación en un juego o un sorteo','Your entry in a game or draw'],d:SIEMPRE},
