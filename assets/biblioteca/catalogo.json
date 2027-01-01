@@ -7913,6 +7913,28 @@
     "job": "tools/materiales-telon.py",
     "modelo": "código propio",
     "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-brindis-ancho",
+    "es": "El salón de noche, desenfocado, tumbado",
+    "en": "The dining room at night, out of focus, landscape",
+    "file": "assets/biblioteca/celebraciones/brindis-ancho.webp",
+    "sha256": "34f72479b5c5796cdae732f8b045af51aa946cf353927d52633e8adf158e8786",
+    "origen": "biblioteca",
+    "job": "tools/material-brindis.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-brindis-alto",
+    "es": "El salón de noche, desenfocado, de pie",
+    "en": "The dining room at night, out of focus, portrait",
+    "file": "assets/biblioteca/celebraciones/brindis-alto.webp",
+    "sha256": "0d4ee92c8856d485be91ff485f832fac3f394859cbd3b48adcdde9fc28cd47dc",
+    "origen": "biblioteca",
+    "job": "tools/material-brindis.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
    }
   ],
   "entrada-cuerda": [
