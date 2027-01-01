@@ -7869,6 +7869,50 @@
     "job": "tools/escenas-invitacion.py",
     "modelo": "composición propia",
     "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-telon-tela",
+    "es": "Telón de terciopelo, gris neutro",
+    "en": "Velvet curtain, neutral grey",
+    "file": "assets/biblioteca/celebraciones/telon-tela.webp",
+    "sha256": "7ab9718073aafc2c3868394bcd5166e8d001aea71397890f34818c692f1e0c91",
+    "origen": "biblioteca",
+    "job": "tools/materiales-telon.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-telon-fleco",
+    "es": "Galón y fleco dorado del telón",
+    "en": "Gold braid and fringe of the curtain",
+    "file": "assets/biblioteca/celebraciones/telon-fleco.webp",
+    "sha256": "36c4b47228b905489ed9801c50ce21695cce6d813a1a3126a297c9ad33d14529",
+    "origen": "biblioteca",
+    "job": "tools/materiales-telon.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-telon-bambalina",
+    "es": "Bambalina recogida, gris neutra",
+    "en": "Draped valance, neutral grey",
+    "file": "assets/biblioteca/celebraciones/telon-bambalina.webp",
+    "sha256": "940eba0a8e966c3f564cbe57f1ef08f8eb3b3afbcd542ea3dba28519882b7e2b",
+    "origen": "biblioteca",
+    "job": "tools/materiales-telon.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-telon-bambalina-oro",
+    "es": "Fleco dorado de la bambalina",
+    "en": "Gold fringe of the valance",
+    "file": "assets/biblioteca/celebraciones/telon-bambalina-oro.webp",
+    "sha256": "ad27ebc355e054c99fd147eab6e87f76e4f282d514c2e3d08d85d0ef553926a9",
+    "origen": "biblioteca",
+    "job": "tools/materiales-telon.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
    }
   ],
   "entrada-cuerda": [

@@ -197,15 +197,17 @@ function pagina({d,cierra=null,id='',demo=null,call,K='',mine,olvida,suya,vista=
 const hoja=href=>new Promise(ok=>{const l=h('link',{rel:'stylesheet',href});l.onload=l.onerror=ok;document.head.append(l)});
 /* un motor de la casa, solo cuando hace falta */
 const guion=(src,key)=>new Promise((ok,no)=>{if(window[key])return ok();const s=document.createElement('script');s.src='./'+src;s.onload=ok;s.onerror=no;document.head.append(s)});
-/* la apertura. «caja» es el envase de «La caja que se abre» (caja.mjs), impreso con el nombre de la fiesta; las otras tres se dibujan aquí.
+/* la apertura. «caja» es el envase de «La caja que se abre» (caja.mjs), impreso con el nombre de la fiesta; las demás se dibujan aquí.
    Un toque la abre. Si la caja no llega, se entra directamente; quien pide menos movimiento entra sin animación */
 function abrir(v,dia,luego){
   document.querySelector('.inv-abrir')?.remove();if(v.open==='no')return luego();const c=v.color||v.brand||'#5b2230',calma=matchMedia('(prefers-reduced-motion:reduce)').matches,H=tag=>(cls,...k)=>h(tag,{class:cls},...k),i=H('i'),s=H('span'),foto=(x,cls)=>h('img',{class:cls,src:'./assets/biblioteca/'+x+'.webp',alt:''});let caja=null,hecho=false;
   const fin=()=>{if(hecho)return;hecho=true;capa.classList.add('fuera');setTimeout(()=>{caja?.destroy();capa.remove();$('cb').inert=false;luego()},calma?0:420)};
-  const DIBUJO={caja:()=>s('inv-caja'),carta:()=>s('inv-pliego',s('hoja medio',s('inv-carton mano escribe',h('span',{style:'--s:1.3s;--d:1s'},v.title))),i('hoja alto'),i('hoja bajo'),s('inv-sello',initials(v))),sobre:()=>s('inv-sobre',i('fondo'),s('inv-carton',v.title),i('cuerpo'),i('solapa'),s('inv-sello',initials(v))),campana:()=>s('inv-pase',s('inv-carton',v.title),foto('momentos-volver/campana-plata'))};
+  const DIBUJO={caja:()=>s('inv-caja'),carta:()=>s('inv-pliego',s('hoja medio',s('inv-carton mano escribe',h('span',{style:'--s:1.3s;--d:1s'},v.title))),i('hoja alto'),i('hoja bajo'),s('inv-sello',initials(v))),sobre:()=>s('inv-sobre',i('fondo'),s('inv-carton',v.title),i('cuerpo'),i('solapa'),s('inv-sello',initials(v))),campana:()=>s('inv-pase',s('inv-carton',v.title),foto('momentos-volver/campana-plata')),
+    /* el sitio espera detrás. Si una imagen no llega, queda la tela lisa con su color y se abre igual */
+    telon:()=>s('inv-telon',h('img',{class:'sitio',src:'./'+(v.photo||PHOTOS[v.look]||PHOTOS.comedor),alt:''}),s('titulo',v.title),i('pano izq'),i('pano der'),i('bamba'),i('oro'))};
   const escena=DIBUJO[v.open]();escena.setAttribute('aria-hidden','true');
   const capa=h('div',{class:'inv-abrir a-'+v.open,style:`--marca:${c};--sobre-marca:${inkOn(c)};--letra:"${FONTS[v.font]}"`},h('button',{type:'button','data-abrir':'',onclick:()=>{if(capa.dataset.abierta)return;capa.dataset.abierta='1';capa.querySelector('.escribe')?.classList.add('ya');if(calma)return fin();
-      if(!caja)return setTimeout(fin,{campana:1300,sobre:1900,carta:3000}[v.open]||0);caja.set({ref:'',mode:'pickup',status:'ready',lines:[]});const t0=performance.now(),mira=()=>{const e=caja.state();if(performance.now()-t0>7000||e.at>=e.to)return setTimeout(fin,1100);setTimeout(mira,120)};mira()}},
+      if(!caja)return setTimeout(fin,{campana:1300,sobre:1900,carta:3000,telon:3400}[v.open]||0);caja.set({ref:'',mode:'pickup',status:'ready',lines:[]});const t0=performance.now(),mira=()=>{const e=caja.state();if(performance.now()-t0>7000||e.at>=e.to)return setTimeout(fin,1100);setTimeout(mira,120)};mira()}},
     escena,s('inv-llama',v.hosts?t('De parte de {h}',{h:v.hosts}):t('Tienes una invitación')),h('b',{},t('Abrir la invitación'))));
   document.body.append(capa);$('cb').inert=true;if(window.parent===window)capa.querySelector('button').focus({preventScroll:true});
   if(v.open==='caja')import('./caja.mjs').then(async m=>{if(hecho)return;const dice={'¡Listo!':t('¡Te esperamos!'),'Que aproveche':dayText(dia,I.lang())};

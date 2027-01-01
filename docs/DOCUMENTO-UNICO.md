@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #520 (`7e621fcf`), el álbum de la fiesta para imprimir (B22), aprobado por Juan. 60 comprobaciones en verde; una de las voces en Safari se colgó una vez y pasó al repetirla. Lleva también un arreglo: el número de pedido podía salirse en móviles pequeños. Va con la cámara, sin llave nueva | 04:47 UTC, versión `7e621fcf`: lista, responde y sin errores en la última hora. Sin probar en un móvil ni en una impresora |
 | 1/1/2027 | #519 (`029f4892`), la tarjeta que avisa de que las fotos ya están (B58), aprobada por Juan. 21 comprobaciones en verde. Va con la cámara, sin llave nueva | 04:26 UTC, versión `029f4892`: lista, responde y sin errores en la última hora. Sin probar en un móvil ni mandada por un chat |
 | 1/1/2027 | #518 (`c9108d97`), el álbum de la fiesta por quién hizo cada foto (B20). 31 comprobaciones en verde. Va con la cámara, sin llave nueva | 04:13 UTC, versión `c9108d97`: lista, responde y sin errores en la última hora. Sin probar en un móvil físico |
 | 1/1/2027 | #517 (`e4145afe`), el fotomatón de la fiesta (B24). 19 comprobaciones en verde. Va con la cámara, sin llave nueva | 04:03 UTC, versión `e4145afe`: lista, responde y sin errores en la última hora. Sin probar en un móvil ni con impresora |
@@ -546,7 +547,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B13** · Quiz de acceso | Sin construir | Preguntas opcionales con entrada directa | Fallar o saltar abre RSVP |
 | **B14** · Plantilla Canva | Sin construir | Entregar plantilla duplicable y guía de imprenta | Probar copia manual y lectura del PDF |
 | **B15** · Estilos | Tiene base | Previsualizar y aplicar tipografía, portada y apertura | Cambiar dos veces conserva fecha y respuestas |
-| **B34** · Telón | Sin construir | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
+| **B34** · Telón | **Hecho en rama** (1/1/2027, `studio/telon`), falta que Juan lo vea. Del color de la fiesta; se abre con un toque y sin movimiento se entra directo | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
 | **B35** · RSVP con sellos | Tiene base | Marcar pasos completos sin alterar confirmación | Rechazo digno y cero preguntas opcionales |
 | **B36** · Invitación bilingüe | Hecho, en `main` (#502) | Editar traducciones por bloque y conservar idioma base | Cambiar idioma conserva datos |
 | **B37** · Guía del invitado | Hecho, en `main` (#502) | Agrupar acceso, transporte, horarios y ayuda | Mapa caído conserva dirección autorizada |
@@ -596,7 +597,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B19** · Revelado diferido | **Hecho y dormido** (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
 | **B20** · Álbum de invitados | **Por horas y por autor, en `main`** (#518, 1/1/2027). Por mesa no: las fotos no guardan la mesa, y habría que decidir si se enseña | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
 | **B21** · Descarga segmentada | **Hecha** (31/12, `studio/fotos-descarga`): por horas, por autor o de una en una. El ZIP se hace en el móvil de quien revisa y no caduca porque no queda en el servidor | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
-| **B22** · Selección de álbum | **Hecho en rama** (1/1/2027, `studio/album-impreso`), aprobado por Juan. Hasta 40 fotos, en hojas A4, para imprimir o guardar en PDF. La licencia, con el abogado | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
+| **B22** · Selección de álbum | **En `main`** (1/1/2027, #520), aprobado por Juan. Hasta 40 fotos, en hojas A4, para imprimir o guardar en PDF. La licencia, con el abogado | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
 | **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
 | **B24** · Fotomatón | **Hecho, en `main`** (#517, 1/1/2027). En el móvil de cada uno; el quiosco fijo va con B56 | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
 | **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
