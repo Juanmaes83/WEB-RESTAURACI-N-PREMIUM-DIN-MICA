@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #516 (`729216e5`), la web viva del evento, fase 5: la fiesta de ejemplo. 68 comprobaciones en verde. Con esta, las cinco primeras fases de C49 están en `main`; la 6 son los extras, cada uno con su permiso. Sin base ni llave nueva | 03:55 UTC, versión `729216e5`: lista, responde y sin errores en la última hora |
 | 1/1/2027 | #515 (`5039718a`), la web viva del evento, fase 4: de la web a la cámara y a las voces. 272 comprobaciones en verde. Dos rojos antes, arreglados: la página de cookies no declaraba el pase y un recuento de acciones se había quedado corto. Sin llave nueva | 03:40 UTC, versión `5039718a`: lista, responde y sin errores en la última hora. Sin probar en un móvil físico |
 | 1/1/2027 | #514 (`1839cb51`), la web viva del evento, fase 3: la pantalla de la sala. 242 comprobaciones en verde. Sin llave nueva | 03:01 UTC, versión `1839cb51`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
 | 1/1/2027 | #513 (`b8639def`), la web viva del evento, fase 2: elegir, probar y publicar. 277 comprobaciones en verde. `web-evento` encendida solo en Casa Prueba | 00:44 UTC, versión `b8639def`: lista, responde y sin errores en la última hora. Se aplicó ya la base de la fase 4 (`pase_de_la_web_viva`). El encendido se comprobó con el código y el valor de la variable, no con una petición a Producción |
