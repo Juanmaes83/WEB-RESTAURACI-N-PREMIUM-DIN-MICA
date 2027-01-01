@@ -11,7 +11,7 @@
 En «El día a día › Reservas», y en «Servicio» del móvil. Para dueño, encargado y atención.
 
 - Arriba, la terraza y cuántas reservas se mojan. Debajo, día a día, cada reserva de fuera con el cielo, los grados, la lluvia y el viento a su hora.
-- Si llueve, propone una mesa de dentro: libre en esos 90 minutos y donde caben. La más justa primero; la barra y el reservado, al final. Dos grupos no reciben la misma propuesta.
+- Si llueve, propone una mesa de dentro: libre en esos 90 minutos, sin nadie sentado, y donde caben. La más justa primero; la barra y el reservado, al final. Dos grupos no reciben la misma propuesta.
 - Se puede elegir otra mesa libre y, mientras no se cierre la página, volver atrás.
 
 Cuenta como lluvia lo mismo que ya ve el cliente al reservar: lluvia, nieve, chubascos o tormenta. La llovizna, no.
