@@ -481,6 +481,9 @@
       .catch(() => { /* sin «Probar respuestas», el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
+    /* F42 · extras de las reservas: dormido salvo EXTRAS_RESERVA_TEST y las reservas de la web; sin él no se monta nada */
+    if (!papel) import('./studio-extras.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin ella, el Studio funciona igual */ });
     import('./studio-waitlist.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin lista de espera, el Studio funciona igual */ });
     import('./studio-reservations.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
