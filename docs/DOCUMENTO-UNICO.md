@@ -22,7 +22,7 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
-## 0. Estado vigente · 1/1/2027, 21:41 UTC
+## 0. Estado vigente · 1/1/2027, 21:53 UTC
 
 **Caída resuelta.** Al entrar #529 y #531, la API de Producción dio error 500 unos 2 minutos y medio (20:02 a 20:05 UTC). Se volvió a la versión de #528 y se arregló con [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533). Producción va otra vez con `main` y Vercel vuelve a publicar solo cada fusión. Tras cada fusión hay que abrir `/api/quotes` y `/api/kitchen`: que Vercel diga «lista» no basta. Módulos, encendidos, migraciones y candidatos, vueltos a contar en este cierre. Los avisos del asesor y las pruebas son de las 17:02.
 
@@ -35,7 +35,7 @@
 | Cabeza de `main` | `2ebcbc62` | GitHub |
 | Última fusionada | [#532](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/532), ritmo de cocina (F39), 21:24 UTC | GitHub |
 | Producción | Sirve esa misma versión. `/api/quotes` y `/api/kitchen` responden y no hay errores en los últimos 10 minutos (21:25 UTC) | Vercel |
-| PR abiertas | **40, todas en borrador**, con la del registro de la noche | GitHub |
+| PR abiertas | **42, todas en borrador**, con la del registro de la noche | GitHub |
 | Módulos que se encienden por local | **85** | `FLAGS` en `server/encendido.mjs` |
 | Encendidos en «Casa Prueba M01» | **66** | `MODULES_BY_RESTAURANT` en Vercel, leída con el propio código |
 | Encendidos en otro local | **0** | La misma variable |
@@ -44,13 +44,15 @@
 | Base de Producción | 34 migraciones y 74 tablas, todas con seguridad por filas. 0 errores del asesor | Supabase |
 | Pedir y pagar | Solo el local de prueba, con Stripe de prueba | Registros anteriores; hoy no se ha hecho ningún pago |
 
-**Las 40 PR abiertas:**
+**Las 42 PR abiertas:**
 
 | Cuáles | Qué son | Qué toca |
 |---|---|---|
-| [#535](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/535) | Extras antes de venir (F42) | Falló en Safari: el desplegable del plazo medía menos de 44 px. Arreglado. Falta el verde de la cabeza nueva, la auditoría de Muse y el OK de Juan |
+| [#535](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/535) | Extras antes de venir (F42) | Arreglados el desplegable en Safari y dos pruebas que dependían de la hora y de la máquina. Falta el verde de la cabeza nueva, la auditoría de Muse y el OK de Juan |
 | [#538](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/538) | Vista desde la mesa (F63). Lleva dentro la #535 | Verde oficial, auditoría de Muse y OK de Juan |
 | [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540) | Guía de servicio (F36). Lleva dentro las anteriores de la cola | Verde oficial, auditoría de Muse y OK de Juan |
+| [#541](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/541) | Recuerdo de la degustación (F30). Lleva dentro las anteriores de la cola | Verde oficial, auditoría de Muse y OK de Juan |
+| [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542) | Terraza y tiempo (F38). Lleva dentro las anteriores de la cola | Verde oficial, auditoría de Muse y OK de Juan |
 | [#537](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/537) | Cierre de #536 y #532, y repaso de Bodas. 4 de 4 en verde, cabeza `bfb5cbd8` | Auditoría de Muse y OK de Juan |
 | Registro de la noche | Este documento y el buzón, al día con cada pieza. Lleva dentro la #537: si se fusiona esta, aquella sobra | Auditoría de Muse y OK de Juan |
 | #504 | Los documentos de la web viva (C49), de Codex | **Superada, sin fusionar.** Su contenido ya está en `main`. Juan decide si se cierra |
@@ -133,7 +135,7 @@ No es código. Lo lleva Juan (apartado 3): **nombre y dominio (V1), nueve datos 
 | Bodas (12) | 86 | 36 | 13 | 24 | 13 | — |
 | Web viva del evento, por fases (4.3) | 6 | 5: recorrido, editor, tele, cámara y voces, y ejemplo (#512 a #516) | — | — | 1: los extras | — |
 | Acciones AR01 a AR20 | 20 | 20 en `main`, **ninguna encendida** | — | — | — | — |
-| Sala (4.7) | 11 | F24, F60, F23 y F39, en `main`, dormidas. Sin su SQL (F24, F23 y F39) ni encender | M08 | F38, F63, F30 y C47 | F36 y F42 | — |
+| Sala (4.7) | 11 | F24, F60, F23 y F39, en `main`, dormidas. Sin su SQL (F24, F23 y F39) ni encender | M08 | F38, F63 y F30, construidas y en borrador; y C47 | F36 y F42, construidas y en borrador | — |
 | Gestión (4.8) | 7 | F58 | — | F57, F66 y F54 | F59, F67 y F68 | — |
 | Ventas (4.9) | 9 | 0 | — | F46, F47, M11, M21 y F31 | F43, F44, F49 y M19 | — |
 | Otros (4.10) | 8 | 0 | — | FS19 y F15 | F19, F20, F65, F55 y F35 | F62 con F61 |
@@ -146,9 +148,9 @@ No es código. Lo lleva Juan (apartado 3): **nombre y dominio (V1), nueve datos 
 | Pieza | Lo que ya existe | Lo que falta |
 |---|---|---|
 | M08 | La mesa llama y el panel lo enseña, cada 15 segundos | Que suene en el móvil del equipo |
-| F38 | El motor de reservas de la web avisa de lluvia en terraza | Llevarlo al libro de reservas |
-| F63 | Foto «Vista desde la mesa» en el motor de reservas | Unirla al plano del local |
-| F30 | Memory Maker y el libro | El recuerdo de la degustación |
+| F38 | Construida entera, en la #542 | Auditoría, OK, su SQL y las condiciones de MET Norway |
+| F63 | Construida entera, en la #538 | Auditoría y OK |
+| F30 | Construida entera, en la #541 | Auditoría y OK |
 | C47 | Se puede pedir y pagar varias veces en la mesa | Agrupar por rondas |
 | F57 | La merma cuenta dentro del coste | Apuntar compras y lo que se tira |
 | F66 | Una tarea de temperatura de cámaras, con prueba, en los turnos | El registro completo y el técnico |
@@ -228,11 +230,11 @@ La cabeza, la auditoría y el OK valen para ese commit exacto. Si la cabeza camb
 | F24 · Cerrar el turno | `main`, dormida (#529) | Sí | `restaurant_shift_close.sql`, **sin aplicar** | No: anterior a la regla | Sí, `f2814ea8` | Aspecto y fusión. Falta SQL y encender |
 | F23 · Mesa al llegar | `main`, dormida (#531) | Sí | `restaurant_table_arrival.sql`, **sin aplicar** | No: anterior a la regla | Sí, `b3460c08` | Aspecto y fusión. Falta SQL y encender |
 | F39 · Ritmo de cocina | `main`, dormida (#532) | Sí, 271 | `restaurant_kitchen_pace.sql`, **sin aplicar** | No: anterior a la regla | Sí, `6677e0e4` | Aspecto y fusión. Falta SQL y encender |
-| F42 · Extras antes de venir | #535, borrador, `68179740` | En marcha. La cabeza anterior falló en Safari | `restaurant_reservation_extras.sql`, **sin aplicar** | Sí, 12: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/extras-reserva/docs/capturas/extras-antes-de-venir/README.md) | Falta | Solo aspecto |
-| F63 · Vista desde la mesa | [#538](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/538), borrador, `c07e3a75` | En marcha | No lleva | Sí, 12: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/vista-mesa/docs/capturas/vista-desde-la-mesa/README.md) | Falta | Solo aspecto. Después ha cambiado la pantalla de «la foto no llega» |
-| F36 · Guía de servicio | [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540), borrador, `7da3dc59` | En marcha | `restaurant_service_guide.sql`, **sin aplicar** | Sí, 14: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/guia-servicio/docs/capturas/guia-de-servicio/README.md) | Falta | Solo aspecto |
-| F30 · Recuerdo de la degustación | `studio/recuerdo-degustacion`, `74ea1194`, sin PR | Sin pasar | No lleva | Irán con su PR | Falta | Solo aspecto |
-| F38 · Terraza y tiempo | `studio/terraza-tiempo`, `cd4db782`, sin PR | Sin pasar | `restaurant_terrace.sql`, **sin aplicar** | Sí, 11: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/terraza-tiempo/docs/capturas/terraza-y-tiempo/README.md) | Solo las diez primeras capturas. Falta el código | Solo aspecto. Falta que acepte las condiciones de MET Norway |
+| F42 · Extras antes de venir | #535, borrador, `bd6c50c5` | En marcha. La cabeza anterior, 252 en verde y una en rojo: una prueba, no el producto | `restaurant_reservation_extras.sql`, **sin aplicar** | Sí, 12: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/extras-reserva/docs/capturas/extras-antes-de-venir/README.md) | Falta | Solo aspecto |
+| F63 · Vista desde la mesa | [#538](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/538), borrador, `64ba5464` | En marcha | No lleva | Sí, 12: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/vista-mesa/docs/capturas/vista-desde-la-mesa/README.md) | Falta | Solo aspecto. Después ha cambiado la pantalla de «la foto no llega» |
+| F36 · Guía de servicio | [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540), borrador, `c6e36999` | En marcha | `restaurant_service_guide.sql`, **sin aplicar** | Sí, 14: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/guia-servicio/docs/capturas/guia-de-servicio/README.md) | Falta | Solo aspecto |
+| F30 · Recuerdo de la degustación | [#541](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/541), borrador, `e28ce4a4` | En marcha | No lleva | Sí, 9: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/recuerdo-degustacion/docs/capturas/recuerdo-de-la-degustacion/README.md) | Falta | Solo aspecto. Después ha cambiado el margen de dos avisos |
+| F38 · Terraza y tiempo | [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542), borrador, `8fc53ecd` | En marcha | `restaurant_terrace.sql`, **sin aplicar**. Corregido el 1/1 | Sí, 11: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/terraza-tiempo/docs/capturas/terraza-y-tiempo/README.md) | Falta | Solo aspecto. Falta que acepte las condiciones de MET Norway |
 
 Se fusionan en este orden, de F42 a F38: cada rama lleva dentro las anteriores.
 
@@ -448,13 +450,13 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 |---|---|---|---|
 | **F23** | Llegada con mesa asignada | Reservas (M17) y lista de espera (C05) | Al llegar una reserva se le da mesa, y se ve ocupada. **En `main` desde el 1/1/2027, dormida (`mesa-al-llegar`, #531). Juan aprobó el aspecto y la fusión. Falta su OK expreso para aplicar el SQL y encender.** Ver [MESA-AL-LLEGAR](MESA-AL-LLEGAR.md) |
 | **F24** | Cierre de turno | Reservas y pedidos | Al cerrar no queda nada abierto sin decidir. **En `main` desde el 1/1/2027, dormida (`cierre-turno`, #529). Juan aprobó el aspecto y la fusión. Falta su OK expreso para aplicar el SQL y encender.** Ver [CERRAR-EL-TURNO](CERRAR-EL-TURNO.md) |
-| **F38** | Terraza y tiempo | Plano y reservas | Avisa si una reserva de terraza coincide con lluvia. Pide un servicio del tiempo |
+| **F38** | Terraza y tiempo | Plano y reservas | Avisa si una reserva de terraza coincide con lluvia. Pide un servicio del tiempo. **Construida, en la #542, dormida (`terraza`). Juan aprobó el aspecto. Faltan el verde, la auditoría de Muse y su OK para fusionar y encender** |
 | **F39** | Ritmo de cocina | Pantalla de cocina y pedidos | Se ve cuándo sobra trabajo y se frena la entrada. **En `main` desde el 1/1/2027, dormida (`ritmo-cocina`, #532). Juan aprobó el aspecto y la fusión. Falta su OK expreso para aplicar el SQL y encender.** Ver [RITMO-DE-COCINA](RITMO-DE-COCINA.md) |
 | **F42** | Extras antes de venir | Reservas y carta | El cliente añade una tarta o un vino a su reserva, sin cobro real. **Construida, en la #535, dormida (`extras-reserva`). Juan aprobó el aspecto. Falta el verde, la auditoría de Muse y su OK para fusionar, aplicar el SQL y encender** |
 | **F60** | Dividir la cuenta y propina. Incluye B76. **En `main` desde el 1/1/2027, dormido** (`cuenta-clara`, #528, `docs/DIVIDIR-LA-CUENTA.md`): a partes iguales o cada uno lo suyo, en el móvil del cliente. Solo hace las cuentas: no cobra. Sin SQL. Falta el OK expreso de Juan para encender | C9 | Las partes suman el total al céntimo |
 | **F63** | Vista desde la mesa | «Tu local desde arriba» | El cliente ve lo que verá sentado, con fotos del local. **Construida, en la #538, dormida (`vista-mesa`). Sin SQL. Juan aprobó el aspecto. Faltan el verde, la auditoría de Muse y su OK para fusionar y encender** |
 | **F36** | Guía de servicio para el equipo | Studio del móvil y carta | Cada plato, con cómo se sirve y qué contar. Privada. **Construida, en la #540, dormida (`guia-servicio`). Juan aprobó el aspecto. Faltan el verde, la auditoría de Muse y su OK para fusionar y encender** |
-| **F30** | Recuerdo de la degustación. Incluye B80 | Memory Maker y libro | El cliente se lleva lo que probó, con su permiso |
+| **F30** | Recuerdo de la degustación. Incluye B80 | Memory Maker y libro | El cliente se lleva lo que probó, con su permiso. **Construida, en la #541, dormida (`recuerdo`). Juan aprobó el aspecto. Faltan el verde, la auditoría de Muse y su OK para fusionar y encender** |
 | **C47** | Rondas de mesa. Incluye B75 | C9 y C31 | Dos rondas a la vez no se mezclan |
 | **M08** | Aviso al camarero que no dependa de mirar el panel | Mesa que pide ayuda | Suena en el móvil del equipo (J11) |
 
@@ -691,6 +693,9 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | Cuatro rojos en GitHub, mirados en sus registros. Dos son el mismo fallo de F63: su nombre salía en español en el Studio en inglés; arreglado. Otro es la prueba de pagar: a última hora del día quedan menos horas de las que pedía. Y otro, la de «Ritmo de cocina» en Safari, que miraba tarde una animación. Las dos pruebas, arregladas en la #535. Un solo envío por rama, de la #535 a la #542 | Sin cambios |
+| 1/1/2027 | F38, «Terraza y tiempo», en la #542, en borrador y dormida, con 11 capturas. Al repasar su código salió un fallo: la mesa de quien llevaba sentado más de 90 minutos podía proponerse como libre. Arreglado en el SQL candidato, sin aplicar, y con prueba | Sin cambios |
+| 1/1/2027 | F30, «Recuerdo de la degustación», en la #541, en borrador y dormida, con 9 capturas. Al hacerlas salió un fallo: dos avisos iban pegados al borde del papel. Arreglado y con prueba | Sin cambios |
 | 1/1/2027 | F36, «Guía de servicio», en la #540, en borrador y dormida, con 14 capturas. Su SQL, sin aplicar | Sin cambios |
 | 1/1/2027 | F63, «Vista desde la mesa», en la #538, en borrador y dormida, con 12 capturas. Al hacerlas salió un fallo: el botón «De noche» tapaba el aviso de que la foto no llega. Arreglado y con prueba | Sin cambios |
 | 1/1/2027 | **Repaso de Bodas**, pedido por Juan: B76 pasa a «casi» (36, 13, 24 y 13); 50 de 86, sin terminar; ocho piezas fuera de las 86, en 12.1; derechos sin cerrar, en 12.2; y resuelta la duda de `restaurant_event_web_screen` leyendo la base | Sin cambios |
