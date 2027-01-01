@@ -304,3 +304,10 @@ Tras cada una, lo dormido sigue apagado (503). Falta verlo en un móvil de verda
 
 **Cobertura: no está medida.** No se sabe cuántos vinos españoles tiene Open Food Facts. Se mide con la prueba de 30 botellas, que está escrita paso a paso en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`.
 
+## Revisión del documento · 1/1/2027 (pendiente de auditoría)
+
+Encargo de Juan: poner el documento al día sin tocar código, Producción ni SQL. **Muse todavía no la ha auditado. No se fusiona sin su auditoría y el OK de Juan.**
+
+- Qué se cambió, con qué se comprobó y qué sigue sin verificar: [`REVISION-DOCUMENTO-1-1.md`](REVISION-DOCUMENTO-1-1.md).
+- Lo primero que conviene auditar: la clasificación de las 86 ideas de Bodas (apartado 12) y la lista cerrada (0.9) de [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md).
+- El documento madre no se ha tocado: desde aquí no se puede editar.

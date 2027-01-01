@@ -101,6 +101,7 @@ Tarda segundos y no instala nada. Dice qué falla, dónde y cómo se arregla. Co
 | `espera` | Ninguna instalación espera sin límite |
 | `imagen` | Cada imagen, vídeo o sonido, con su origen apuntado |
 | `captura` | Las capturas de las pruebas no se guardan en el repositorio |
+| `paquete` | Lo que pide el servidor, de forma que Vercel lo vea y lo suba |
 | `publico` | Ni claves, ni enlaces privados, ni correos personales |
 
 Lo que ya estaba mal antes está contado en `tests/fixtures/reglas-deuda.json`. Está congelado: ningún caso nuevo pasa y ninguno viejo crece. Al arreglar uno, o al añadir una página, una sección o un módulo:
@@ -136,6 +137,8 @@ Míralo tú, en una captura grande y con ojos de dueño:
 3. ¿La foto ayuda o adorna?
 4. ¿Parece de la misma casa que las demás?
 5. ¿Lo podría usar con una mano en mitad de un servicio?
+
+**Para pedir el sí al aspecto** (Juan, 1/1/2027), las capturas van a `docs/capturas/<pieza>/`, en la rama de la pieza, con un enlace directo a cada una. Como mínimo, ordenador, móvil y los estados importantes. Así Muse las abre sin que nadie las reenvíe. Siempre con datos ficticios: el repositorio es público. Las que sacan las pruebas solas siguen sin guardarse.
 
 Una captura sale bien y puede estar mal: ábrela. Un móvil de verdad no lo sustituye nada; si no se ha probado, se dice.
 
