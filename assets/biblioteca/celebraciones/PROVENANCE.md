@@ -6,5 +6,6 @@
 | `hoja.webp` | Papel de algodón con grano suave | El mismo programa |
 | `tarta-en-barra.webp` | Escena para la invitación de un cumpleaños (E1, 30/12/2026) | `tools/escenas-invitacion.py`: une `pasteleria/tarta-fresas.webp` y `assets/momentos/vela-fondo-ancho.webp`, ya nuestras, con luz, sombra y reflejo |
 | `tres-copas.webp` | Escena para la invitación de una cata (E1) | El mismo programa, con las tres copas de `bebidas-vinos/` |
+| `telon-tela.webp`, `telon-fleco.webp`, `telon-bambalina.webp`, `telon-bambalina-oro.webp` | El telón de la invitación (B34, 1/1/2027). La tela es gris y se tiñe con el color de la fiesta; el galón y el fleco, dorados | `tools/materiales-telon.py` (numpy): los pliegues como un relieve, con luz lateral y el brillo rasante del terciopelo |
 
-La tela y la hoja están hechas por código propio. Sin IA, sin fotos de terceros y sin licencias de otros. Repetir el programa da los mismos archivos.
+La tela, la hoja y el telón están hechos por código propio. Sin IA, sin fotos de terceros y sin licencias de otros. Repetir el programa da los mismos archivos.

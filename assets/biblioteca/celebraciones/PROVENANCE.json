@@ -45,6 +45,50 @@
     "model": "composición propia",
     "job": "tools/escenas-invitacion.py"
    }
+  },
+  "telon-tela": {
+   "archivo": "telon-tela.webp",
+   "es": "Telón de terciopelo, gris neutro",
+   "en": "Velvet curtain, neutral grey",
+   "bytes": 66396,
+   "sha256": "7ab9718073aafc2c3868394bcd5166e8d001aea71397890f34818c692f1e0c91",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/materiales-telon.py"
+   }
+  },
+  "telon-fleco": {
+   "archivo": "telon-fleco.webp",
+   "es": "Galón y fleco dorado del telón",
+   "en": "Gold braid and fringe of the curtain",
+   "bytes": 41564,
+   "sha256": "36c4b47228b905489ed9801c50ce21695cce6d813a1a3126a297c9ad33d14529",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/materiales-telon.py"
+   }
+  },
+  "telon-bambalina": {
+   "archivo": "telon-bambalina.webp",
+   "es": "Bambalina recogida, gris neutra",
+   "en": "Draped valance, neutral grey",
+   "bytes": 42238,
+   "sha256": "940eba0a8e966c3f564cbe57f1ef08f8eb3b3afbcd542ea3dba28519882b7e2b",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/materiales-telon.py"
+   }
+  },
+  "telon-bambalina-oro": {
+   "archivo": "telon-bambalina-oro.webp",
+   "es": "Fleco dorado de la bambalina",
+   "en": "Gold fringe of the valance",
+   "bytes": 46828,
+   "sha256": "ad27ebc355e054c99fd147eab6e87f76e4f282d514c2e3d08d85d0ef553926a9",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/materiales-telon.py"
+   }
   }
  }
 }

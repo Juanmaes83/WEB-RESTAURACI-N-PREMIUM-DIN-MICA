@@ -546,7 +546,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B13** · Quiz de acceso | Sin construir | Preguntas opcionales con entrada directa | Fallar o saltar abre RSVP |
 | **B14** · Plantilla Canva | Sin construir | Entregar plantilla duplicable y guía de imprenta | Probar copia manual y lectura del PDF |
 | **B15** · Estilos | Tiene base | Previsualizar y aplicar tipografía, portada y apertura | Cambiar dos veces conserva fecha y respuestas |
-| **B34** · Telón | Sin construir | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
+| **B34** · Telón | **Hecho en rama** (1/1/2027, `studio/telon`), falta que Juan lo vea. Del color de la fiesta; se abre con un toque y sin movimiento se entra directo | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
 | **B35** · RSVP con sellos | Tiene base | Marcar pasos completos sin alterar confirmación | Rechazo digno y cero preguntas opcionales |
 | **B36** · Invitación bilingüe | Hecho, en `main` (#502) | Editar traducciones por bloque y conservar idioma base | Cambiar idioma conserva datos |
 | **B37** · Guía del invitado | Hecho, en `main` (#502) | Agrupar acceso, transporte, horarios y ayuda | Mapa caído conserva dirección autorizada |

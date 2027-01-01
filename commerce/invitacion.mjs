@@ -8,7 +8,7 @@ const B='assets/biblioteca/celebraciones/';
 export const PHOTOS=Object.freeze({...Object.fromEntries(Object.entries(VENUES).map(([k,v])=>[k,v.photo])),tarta:B+'tarta-en-barra.webp',cata:B+'tres-copas.webp'});
 export const MAX_EXTRA=12,MAX_STEPS=3,MAX_OPTIONS=10,LOOKS=Object.freeze(Object.keys(PHOTOS)),KINDS=Object.freeze(['boda','cumple','empresa','cata']);
 /* el diseño (E1): cinco papeles, cuatro maneras de abrirla, seis letras de la casa y la carta con una de las pieles de Carta Viva. Una foto solo puede ser de nuestra biblioteca */
-export const STYLES=Object.freeze(['papel','noche','cartel','jardin','mantel']),OPENINGS=Object.freeze(['caja','carta','sobre','campana','no']),SKINS=Object.freeze(['gourmet','noir','atelier','editorial','clasico','no']),FONTS=Object.freeze({playfair:'Playfair Display',fraunces:'Fraunces',italiana:'Italiana',serif:'DM Serif Display',bebas:'Bebas Neue',mano:'Caveat'});
+export const STYLES=Object.freeze(['papel','noche','cartel','jardin','mantel']),OPENINGS=Object.freeze(['caja','carta','sobre','campana','telon','no']),SKINS=Object.freeze(['gourmet','noir','atelier','editorial','clasico','no']),FONTS=Object.freeze({playfair:'Playfair Display',fraunces:'Fraunces',italiana:'Italiana',serif:'DM Serif Display',bebas:'Bebas Neue',mano:'Caveat'});
 const FOTO=/^assets\/(?:[\w-]+\/)+[\w-]+\.(?:webp|jpg|png)$/,HEX=/^#[0-9a-f]{6}$/i;
 export const photoFrom=v=>typeof v==='string'&&v.length<=140&&FOTO.test(v)?v:'';
 /* negro o blanco, el que más se lea sobre ese color */
