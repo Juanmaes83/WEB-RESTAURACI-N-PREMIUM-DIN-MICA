@@ -47,6 +47,8 @@ Encargo de Juan: poner el documento al día, **solo documentación**, contrastan
 8. **Los anexos.** Solo se han corregido los dos de la tabla. Otros, como `PROMPT-CONTINUAR-31-12.md`, pueden tener cifras de su fecha. Manda el documento único.
 9. **El documento madre** sigue con su estado del 18/12. Lo tiene que actualizar quien pueda editarlo.
 
-## Lo que cambia en cuanto entren las dos aprobadas
+## Lo que cambiará si entran la #528 y la #529
 
-La #528 (F60) y la #529 (F24) tienen el sí de Juan. Al fusionarlas cambian la cabeza de `main`, las PR abiertas, los módulos (83, y 68 encendidos), el SQL de F24 y B76. Se corregirán en esta misma rama antes de pedir la fusión.
+**Corrección de las 17:31 UTC, a petición de Juan:** las PR abiertas son 38, no 37 (faltaba contar esta). Y la #528 (F60) y la #529 (F24) están en borrador, **no aprobadas**: no se fusionan, ni se aplica su SQL, ni se encienden hasta que acaben en verde, Muse audite sus cabezas finales y Juan dé su OK expreso.
+
+Si entran, cambian la cabeza de `main`, las PR abiertas, los módulos (83, y 68 encendidos), el SQL de F24 y B76. Se corregirán en esta misma rama.
