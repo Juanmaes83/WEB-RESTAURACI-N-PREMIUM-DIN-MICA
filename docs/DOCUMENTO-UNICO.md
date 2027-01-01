@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #523 (`302b373e`), el plano de las mesas en la tele de la fiesta (B53), aprobado por Juan. 61 comprobaciones en verde. La función `restaurant_event_web_screen` se cambió antes en la base: solo la llama el servidor. Sin llave nueva | 13:03 UTC, versión `302b373e`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
 | 1/1/2027 | #522 (`29bdf88d`), la respuesta de la invitación con sellos (B35), aprobada por Juan. 100 comprobaciones en verde. Va con las invitaciones, sin llave nueva | 10:27 UTC, versión `29bdf88d`: lista, responde y sin errores en la última hora. Sin probar en un móvil ni con lector de pantalla |
 | 1/1/2027 | #521 (`1c3e7823`), el telón de la invitación (B34), aprobado por Juan. 100 comprobaciones en verde. Va con las invitaciones, sin llave nueva | 10:25 UTC, versión `1c3e7823`: lista, responde y sin errores en la última hora. Sin probar en un móvil físico |
 | 1/1/2027 | #520 (`7e621fcf`), el álbum de la fiesta para imprimir (B22), aprobado por Juan. 60 comprobaciones en verde; una de las voces en Safari se colgó una vez y pasó al repetirla. Lleva también un arreglo: el número de pedido podía salirse en móviles pequeños. Va con la cámara, sin llave nueva | 04:47 UTC, versión `7e621fcf`: lista, responde y sin errores en la última hora. Sin probar en un móvil ni en una impresora |
@@ -587,7 +588,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
 | **B51** · Check-in | **En `main` y dormida** con E2: la puerta marca llegadas con cola sin conexión y apunta a quien no estaba. Falta leer un código con la cámara | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
 | **B52** · Cartel de entrada | **Hecho, en `main`** (#505): A4 o A3, en español, en inglés o en las dos, y qué hacer si no te encuentras | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
-| **B53** · Plano en pantalla | **Hecho, en revisión** (1/1/2027). Juan dijo que sí a los nombres de las mesas. La tele de la fiesta turna el programa con el plano, de ocho en ocho, con «Parar» y «Pasar». Nunca dice quién se sienta. Falta su sí a la imagen y pasar la función de la base | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
+| **B53** · Plano en pantalla | **En `main`** (1/1/2027, #523), aprobado por Juan. La tele turna el programa con el plano, de ocho en ocho, con «Parar» y «Pasar»; nunca dice quién se sienta | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
 | **B63** · Ruta a la mesa | **Hecho, en `main`** (#505): una frase por mesa, y a cada invitado le llega solo la suya. El día de la fiesta se entera si le cambian de sitio | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
 
 ### Fotos, voz y recuerdos

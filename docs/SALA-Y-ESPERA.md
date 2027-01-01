@@ -32,7 +32,7 @@ Para la tele, en horizontal o de pie. Van pasando el plato con su precio, la piz
 - **Llaves:** `SALA_TEST`, `CELEBRACIONES_TEST` y `WEB_EVENTO_TEST`, las tres. Base: la función `restaurant_event_web_screen`, dentro de `restaurant_event_web.sql`.
 - **Archivos:** `commerce/pantalla-evento.mjs` (reglas), `pantalla-evento.mjs` (página), `pantalla-mesas.mjs` (el plano), acción `salaEvento` en `server/sala.mjs`.
 - **Ensayo:** `pantalla.html?ver=fiesta&momento=antes|llegada|fiesta|madrugada|gracias`, con `&mesas` (o `&mesas=3`), `&familias`, `&sin-programa` o `&idioma=en`.
-- **Pruebas:** `tests/pantalla-evento.mjs` (9) y `tests/pantalla-evento-e2e.mjs` (12), en Chromium, Firefox y el motor de Safari. **Sin probar en una tele de verdad.**
+- **Pruebas:** `tests/pantalla-evento.mjs` (9) y `tests/pantalla-evento-e2e.mjs` (13), en Chromium, Firefox y el motor de Safari. **Sin probar en una tele de verdad.**
 
 ## Mientras esperas
 Cuatro juegos cortos con las fotos de la carta. Hacen falta al menos 4 platos con foto.
