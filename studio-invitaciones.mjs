@@ -76,7 +76,7 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
   }
   const cocina=(r,s)=>[r.content.title+' · '+dayText(r.event,I.lang()),...tally(r.replies,r.content.choose).flatMap(x=>['',x.label,...x.options.map(o=>`${o.n} × ${o.label}`),...(x.none?[`${x.none} × ${t('sin elegir')}`]:[])]),...(s.diets.length?['',t('Alergias para cocina'),...s.diets.map(x=>`${x.name}: ${x.diet}`),t('Las ha escrito cada invitado. Confírmalas antes de cocinar.')]:[])].join('\n');
   const CM=camara({box,request,projectId,origin,t,lang:I.lang,tell,copy,redraw:()=>{if(rows&&!D)repinta()}});
-  const WE=webEvento({box,request,projectId,t,I,tell,redraw:()=>{if(rows&&!D)repinta()}});
+  const WE=webEvento({box,request,projectId,t,I,tell,camara:CM,redraw:()=>{if(rows&&!D)repinta()}});
   const MS=mesas({box,rpc,t,lang:I.lang,load,redraw:()=>{if(rows&&!D)repinta()},ultima:id=>rows?.find(x=>x.id===id)});
   const FM=familias({box,rpc,t,load,tell,copia:x=>navigator.clipboard?.writeText(x).then(()=>true,()=>false)??Promise.resolve(false),redraw:()=>{if(rows&&!D)repinta()},url:r=>inviteUrl(origin,projectId,r.id),texto:r=>{const c=soloFecha(contentFrom(r.content));return `${c.title}. ${dayText(r.event,I.lang())}${c.time?', '+c.time:''}. ${t(c.avance?'Guárdate el día:':'Dinos si vienes:')}`}});
   const quien=(x,i)=>{const g=i&&x.guests?.[i-1];return i?(g?.name||t('Acompañante {n}',{n:i}))+(g?.age?` (${t(g.age==='bebe'?'bebé':'niño o niña')})`:''):x.name};
