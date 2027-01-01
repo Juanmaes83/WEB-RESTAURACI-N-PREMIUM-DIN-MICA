@@ -334,7 +334,7 @@ Muse confirma: `main` en `2ebcbc62`; orden #536 → #532 cumplida; sin señal de
 
 | Desvío que señala | Qué se ha hecho | Qué queda |
 |---|---|---|
-| **1.** El documento único de `main` es anterior a #536 y #532 | El estado real está en la #539, que lleva dentro la #537. Las dos siguen en borrador, listas para auditar | Auditoría de Muse y OK de Juan. Hasta entonces, el de `main` seguirá atrasado |
+| **1.** El documento único de `main` es anterior a #536 y #532 | El estado real está en la #539, que lleva dentro la #537. Las dos siguen en borrador, listas para auditar. Añadidas las [capturas de la #532](capturas/ritmo-de-cocina/README.md), que faltaban | Auditoría de Muse y OK de Juan. Hasta entonces, el de `main` seguirá atrasado |
 | **2.** Cinco piezas de Sala abiertas casi a la vez | Cierto. Desde ahora se cierran de una en una: #535 → #538 → #540 → #541 → #542. No se toca la siguiente hasta cerrar o bloquear la anterior. Los cuatro rojos quedan identificados abajo | El verde oficial de cada una |
 | **3.** Fusiones #523 a #534 sin su autorización apuntada | Abajo, PR a PR. **Se reconoce el desvío:** #523 a #527 entraron sin auditoría de Muse registrada, y la #524 sin un «fusiona» expreso | Que Muse audite #523 a #527 a posteriori, si lo ve necesario |
 
