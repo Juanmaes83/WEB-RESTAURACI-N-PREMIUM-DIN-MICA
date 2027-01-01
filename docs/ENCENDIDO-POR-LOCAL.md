@@ -38,7 +38,7 @@ Vercel no aplica una variable nueva a lo que ya está publicado: hay que volver 
 
 ## Los 79 que se pueden entregar y los 8 que no
 
-Los 79 están en `server/encendido.mjs`, en `FLAGS`. Un interruptor nuevo se añade ahí, o la prueba falla: así ninguno se queda fuera sin querer. Estos ocho siguen cerrados en Producción aunque alguien los escriba en la lista:
+Los 81 (al 1/1/2027) están en `server/encendido.mjs`, en `FLAGS`. Un interruptor nuevo se añade ahí, o la prueba falla: así ninguno se queda fuera sin querer. Estos ocho siguen cerrados en Producción aunque alguien los escriba en la lista:
 
 | Interruptor | Por qué |
 |---|---|
@@ -69,7 +69,7 @@ La lista solo abre la puerta. Para un local de verdad hacen falta, por orden:
 - **Los enlaces del móvil llevan el local.** En Producción, `studio-movil.html` y `pizarra.html` se abren con `?local=<id>`. Sin él dicen «no disponible». El enlace de la pizarra ya sale así del Studio.
 - **Tres piezas siguen pidiendo una palabra de ensayo en la dirección:** la tienda (`?tienda=ensayo`), los platos para montar (`?configurador=ensayo`) y los alérgenos firmados en el Studio (`?cocina=ensayo`). Se pueden encender por local, pero antes de venderlas hay que quitarles esa palabra. El título de `configurador.html` también dice «ensayo».
 - **Atención 24/7** tiene su propia puerta en Producción y no pasa por aquí.
-- **No se ha probado en Producción**, porque no se ha encendido nada.
+- **Histórico:** «no se ha probado en Producción, porque no se ha encendido nada». Desde el 31/12 hay módulos encendidos en el local de prueba; recorrerlos allí con un navegador sigue pendiente.
 
 ## Cómo está hecho
 
