@@ -231,7 +231,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | **F38** | Terraza y tiempo | Plano y reservas | Avisa si una reserva de terraza coincide con lluvia. Pide un servicio del tiempo |
 | **F39** | Ritmo de cocina | Pantalla de cocina y pedidos | Se ve cuándo sobra trabajo y se frena la entrada |
 | **F42** | Extras antes de venir | Reservas y carta | El cliente añade una tarta o un vino a su reserva, sin cobro real |
-| **F60** | Dividir la cuenta y propina. Incluye B76 | C9 | Las partes suman el total al céntimo |
+| **F60** | Dividir la cuenta y propina. Incluye B76. **Construido y dormido el 1/1/2027** (`CUENTA_CLARA_TEST`, `docs/DIVIDIR-LA-CUENTA.md`): a partes iguales o cada uno lo suyo, en el móvil del cliente. Solo hace las cuentas: no cobra. Falta el sí de Juan a las imágenes | C9 | Las partes suman el total al céntimo |
 | **F63** | Vista desde la mesa | «Tu local desde arriba» | El cliente ve lo que verá sentado, con fotos del local |
 | **F36** | Guía de servicio para el equipo | Studio del móvil y carta | Cada plato, con cómo se sirve y qué contar. Privada |
 | **F30** | Recuerdo de la degustación. Incluye B80 | Memory Maker y libro | El cliente se lleva lo que probó, con su permiso |
@@ -642,7 +642,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B65** · Brindis sincronizado | **En `main`** (1/1/2027, #526). El dueño lo lanza desde el Studio; la tele y los móviles llegan a cero con milésimas de diferencia aunque tengan mal la hora. Sin llave nueva; con migración | Preparar sala y disparar cuenta atrás común | Medir diferencia entre dos clientes |
 | **B74** · Pantalla viva | Tiene base | Ordenar parrilla, urgencias, pausa y retirada | Urgencia interrumpe y retirada deja de verse |
 | **B75** · Rondas | Tiene base | Agrupar líneas, portavoz y límites de barra | Dos rondas simultáneas no se mezclan |
-| **B76** · Cuenta clara | Tiene base | Imputar consumos, redondeo, disputa y recibos | Partes suman total al céntimo |
+| **B76** · Cuenta clara | Construido con F60, dormido | Quién tomó qué, redondeo, diferencia con el tique y reparto para compartir. Sin recibo fiscal: depende del TPV | Partes suman total al céntimo |
 | **B77** · Sumiller | Tiene base | Maridar por pase y ofrecer alternativa sin alcohol | Agotado impide pedir |
 | **B78** · Etiqueta con historia | Tiene base | Vincular QR, relato comprobado y archivo | Retirar relato corregido |
 | **B79** · Caja de medianoche | Tiene base | Disparar sorpresa con inventario y caducidad | Última unidad se reclama una vez |
