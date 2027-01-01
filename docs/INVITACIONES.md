@@ -27,6 +27,7 @@ Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llav
 - **Platos:** se traen los de sus menús para grupos, o se buscan en la biblioteca y en su carta. Hasta 3 apartados de 10.
 - **La lista** enseña el cartel de cada fiesta, las sillas ocupadas, los platos para cocina con foto y número, las alergias y quién ha contestado.
 - **Tarjeta con QR** en PNG. La prueba lee el QR y comprueba que lleva a esa invitación.
+- **Papeles con QR (B49).** Cartel de la entrada (A4 o A3), tarjetón de mesa que se dobla y se queda de pie, y cuatro tarjetas de mano por hoja. Con la foto, la letra, el color y el estilo de la invitación, en español o en inglés. El QR es siempre el mismo enlace, antes y durante la fiesta. Cada papel lleva su versión y su fecha. Al pulsar «Imprimir» se apunta qué decía; si luego cambia la hora, el día o el sitio, el panel dice qué papel se ha quedado viejo. No se sabe si la impresora lo sacó, solo que se pulsó. Lo apuntado va en la invitación (`content.papel`) y el servidor no se lo manda a nadie. Código: `evento-papel.mjs` y `commerce/evento-papel.mjs`. Prueba: `tests/evento-papel-e2e.mjs`.
 - **«Mandar por WhatsApp»** abre el WhatsApp del dueño con el enlace escrito. La plataforma no envía nada.
 
 ### Lo que no cambia
