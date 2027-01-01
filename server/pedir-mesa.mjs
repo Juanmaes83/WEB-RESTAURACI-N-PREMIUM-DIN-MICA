@@ -20,7 +20,7 @@ const FOTO=/^(https:\/\/|\.?\/?assets\/)[^\s"'<>]{1,900}$/,txt=(v,n)=>String(v??
 /* el código de la mesa → su nombre, comprobado en la base; null si no existe, está retirada o es de otro local */
 export const mesaDe=({rpc,restaurantId})=>async code=>{const r=await tableService({rpc}).table(String(code||''),restaurantId);return r.ok?{code:String(code),label:txt(r.label,40)}:null};
 
-async function publicada({rpc,restaurantId}){
+export async function publicada({rpc,restaurantId}){
   const x=await rpc('quotes_context',{p_restaurant:restaurantId,p_now:null});if(!x?.publication)return null;
   const id=x.publication.projectId||restaurantId,config=projectModel.toRuntime(x.publication.snapshot).config||{};
   return {id,config,sites:normalizeSites(config.modules?.storefront?.locations),version:x.publication.version};
@@ -45,7 +45,11 @@ export async function mesaCarta({rpc,restaurantId,code,solo=false,cobro=false,si
   const p=await publicada({rpc,restaurantId});
   if((await falta({rpc,restaurantId,p,cobro})).length)return {status:200,ok:true,label:mesa.label,listo:false};   /* al cliente no se le cuenta qué falta */
   if(solo)return {status:200,ok:true,label:mesa.label,listo:true};   /* la pantalla de la mesa solo pregunta si puede ofrecerlo */
-  const {config,sites:[site],version}=p,mods=config.modules||{},dishes=config.dishes||[],en=config.i18n?.en?.dishes||{};
+  return {status:200,ok:true,label:mesa.label,listo:true,abierto:isOpenAt(p.sites[0],now),...await cartaDe(p,{sign})};
+}
+/* la carta publicada, con precio y foto. todo:true añade lo que hoy no se puede pedir: para dividir la cuenta (F60) también vale */
+export async function cartaDe(p,{sign=async()=>({}),todo=false}={}){
+  const {config,version}=p,site=p.sites[0]||{id:'local',currency:'EUR'},mods=config.modules||{},dishes=config.dishes||[],en=config.i18n?.en?.dishes||{};
   const cat=buildCatalog({locationId:site.id,revision:version,currency:site.currency,dishes,pizzas:[],drinks:orderModel.drinks(mods.cellar),order:mods.order,admin:mods.storefront?.catalog||null,lang:'es'},orderModel);
   const opciones=opcionesDe(config),vende=i=>i.orderable&&i.status==='available';
   const refs=new Map();for(const d of dishes){const r=mediaRefs({dishes:[d]},p.id)[0];if(r)refs.set(d.id,r)}
@@ -53,8 +57,8 @@ export async function mesaCarta({rpc,restaurantId,code,solo=false,cobro=false,si
   const foto=i=>{const u=refs.has(i.id)?urls[refs.get(i.id)]:i.image;return FOTO.test(String(u||''))?u:''};
   const items=cat.items.filter(i=>i.priceMinor>0).slice(0,400).map(i=>({id:i.id,sec:i.categoryId,name:txt(i.name,120),short:txt(i.short||i.ingredients,240),priceMinor:i.priceMinor,desde:i.fromPrice,foto:foto(i),
     estado:i.status==='sold_out'?'agotado':!vende(i)?'no':i.hasOptions?'elegir':'si',...opciones.get(i.id),
-    ...(en[i.id]?{en:{name:txt(en[i.id].name,120),short:txt(en[i.id].short||en[i.id].ingredients,240),sec:txt(en[i.id].category,60)}}:{})})).filter(i=>i.estado!=='no');
+    ...(en[i.id]?{en:{name:txt(en[i.id].name,120),short:txt(en[i.id].short||en[i.id].ingredients,240),sec:txt(en[i.id].category,60)}}:{})})).filter(i=>todo||i.estado!=='no');
   const usadas=new Set(items.map(i=>i.sec));
-  return {status:200,ok:true,label:mesa.label,listo:true,abierto:isOpenAt(site,now),currency:site.currency,version,
+  return {currency:site.currency,version,
     secciones:cat.categories.filter(c=>usadas.has(c.id)).map(c=>({id:c.id,label:txt(c.label,60)})),items};
 }

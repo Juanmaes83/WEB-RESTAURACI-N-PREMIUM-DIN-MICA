@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Dividir la cuenta</title>
+  <!-- F60 · Dividir la cuenta (dormida con CUENTA_CLARA_TEST). Se llega desde mesa.html. Ver docs/DIVIDIR-LA-CUENTA.md -->
+  <link rel="stylesheet" href="./mesa-pedir.css" />
+  <link rel="stylesheet" href="./cuenta-mesa.css" />
+</head>
+<body>
+  <main id="app"><p>Cargando…</p></main>
+  <script src="./dos-idiomas.js"></script>
+  <script type="module">
+    import {start} from './cuenta-mesa.mjs';
+    start();
+  </script>
+<script type="module" src="./marca-local.mjs"></script>
+</body>
+</html>
