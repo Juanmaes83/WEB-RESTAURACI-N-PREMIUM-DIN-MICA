@@ -15,6 +15,7 @@ Primer lote de «Grupos y eventos». Amplía esta misma pieza, con la misma llav
 ### El invitado
 
 - **La abre como un regalo**, con motores que ya teníamos: la caja (`caja.mjs`) impresa con el nombre de la fiesta, la carta plegada con el nombre a mano, el sobre lacrado, la campana de plata, el telón de terciopelo (B34, 1/1/2027: se abre y aparece el sitio con el nombre de la fiesta), o directa.
+- **Los sellos de la respuesta (B35, 1/1/2027).** Encima de «Enviar», un lacre por paso: si viene, el nombre, los platos, las alergias y, si se piden, el autobús y la canción. Se estampan al completarse y llevan a su sitio. Solo enseñan: ni cambian la respuesta ni impiden enviarla. Quien no viene tiene dos, sin preguntas opcionales. Código: `invitacion-sellos.mjs`.
 - **Cinco estilos:** papel, noche, cartel, jardín y mantel. Seis letras y colores a elegir.
 - **Unas palabras escritas a mano**, palabra a palabra, y la **firma del anfitrión** trazo a trazo.
 - **Se sienta a la mesa:** añade sillas y cada persona elige sus platos con foto, o en la Carta Viva (`carta-pop.js`).
