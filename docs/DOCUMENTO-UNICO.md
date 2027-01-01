@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | #524 (`0dfd1732`), la tele ya no se cierra en Safari, pedido por Juan. La tablilla la pinta el procesador. 12 comprobaciones en verde, también en un Mac. Antes, 5 cierres de 15 en el Safari de pruebas; después, 0 de 39 | 13:26 UTC, versión `0dfd1732`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
 | 1/1/2027 | #523 (`302b373e`), el plano de las mesas en la tele de la fiesta (B53), aprobado por Juan. 61 comprobaciones en verde. La función `restaurant_event_web_screen` se cambió antes en la base: solo la llama el servidor. Sin llave nueva | 13:03 UTC, versión `302b373e`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
 | 1/1/2027 | #522 (`29bdf88d`), la respuesta de la invitación con sellos (B35), aprobada por Juan. 100 comprobaciones en verde. Va con las invitaciones, sin llave nueva | 10:27 UTC, versión `29bdf88d`: lista, responde y sin errores en la última hora. Sin probar en un móvil ni con lector de pantalla |
 | 1/1/2027 | #521 (`1c3e7823`), el telón de la invitación (B34), aprobado por Juan. 100 comprobaciones en verde. Va con las invitaciones, sin llave nueva | 10:25 UTC, versión `1c3e7823`: lista, responde y sin errores en la última hora. Sin probar en un móvil físico |
@@ -584,7 +585,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B46** · Asignar silla | **En `main`, dormida** (#489) | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
 | **B47** · Plano desde hoja | Hecho, en `main` (#503). Trae nombre, sillas y forma; el plano no guarda coordenadas ni zonas | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
 | **B48** · Plano desde texto | Hecho, en `main` (#503) | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
-| **B49** · Papel y QR | Tiene base | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
+| **B49** · Papel y QR | **Hecho, en revisión** (1/1/2027, `studio/papel-qr`). Cartel, tarjetón y tarjetas con versión; avisa de qué papel se ha quedado viejo. Sin llave nueva ni migración | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
 | **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
 | **B51** · Check-in | **En `main` y dormida** con E2: la puerta marca llegadas con cola sin conexión y apunta a quien no estaba. Falta leer un código con la cámara | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
 | **B52** · Cartel de entrada | **Hecho, en `main`** (#505): A4 o A3, en español, en inglés o en las dos, y qué hacer si no te encuentras | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |

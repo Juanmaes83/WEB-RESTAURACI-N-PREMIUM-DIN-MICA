@@ -22,6 +22,7 @@ on:
       - 'studio-mesas.mjs'
       - 'studio-traer-hoja.mjs'
       - 'commerce/evento-hoja.mjs'
+      - 'commerce/evento-papel.mjs'
       - 'tests/evento-hoja-e2e.mjs'
       - 'tests/evento-llegada-e2e.mjs'
       - 'commerce/invitacion.mjs'
@@ -82,6 +83,8 @@ jobs:
           - {parte: mesas-reglas, maquina: ubuntu-24.04, motor: chromium, archivo: evento-mesas, pruebas: ''}
           - {parte: mesas, maquina: ubuntu-24.04, motor: chromium, archivo: evento-mesas-e2e, pruebas: ''}
           - {parte: mesas-motor-de-safari, maquina: macos-15, motor: webkit, archivo: evento-mesas-e2e, pruebas: ''}
+          - {parte: papel, maquina: ubuntu-24.04, motor: chromium, archivo: evento-papel-e2e, pruebas: ''}
+          - {parte: papel-motor-de-safari, maquina: macos-15, motor: webkit, archivo: evento-papel-e2e, pruebas: ''}
           - {parte: programa-reglas, maquina: ubuntu-24.04, motor: chromium, archivo: programa-evento, pruebas: ''}
           - {parte: programa, maquina: ubuntu-24.04, motor: chromium, archivo: programa-evento-e2e, pruebas: ''}
           - {parte: programa-motor-de-safari, maquina: macos-15, motor: webkit, archivo: programa-evento-e2e, pruebas: ''}
