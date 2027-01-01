@@ -1,6 +1,6 @@
 # Lo que deja cada plato (F58)
 
-**Estado (1/1/2027): construido y dormido, con la llave `COSTES_TEST`.** Solo lo ve el dueño. No sale en la web.
+**Estado (1/1/2027): en `main` (#527) y encendido solo en el local de prueba, con la llave `COSTES_TEST`.** Solo lo ve el dueño. No sale en la web.
 
 Está en el Studio, en **Mi carta › Platos y precios › Lo que te deja**. Ensayo con datos ficticios: `costes-ensayo.html`.
 
