@@ -138,7 +138,8 @@ export async function mountLlegada(host,{call,cambia=null}){
     if(mesa){const e=estados(D,quien).get(mesa);if(!e)mesa='';else if(quien&&quien.kind!=='mover'&&['ocupada','apartada'].includes(e.que)){mesa=sugiere(D,quien)||'';nota=t('Esa mesa se acaba de ocupar. Elige otra.')}else if(!quien&&e.que!=='ocupada'){mesa='';ida=false}}
     pinta();
   }
-  I.onChange(()=>{if(box.isConnected){nota='';pinta()}});new ResizeObserver(()=>{if(state==='ok'&&D.tables.length&&Math.abs(box.clientWidth-ancho)>2)pinta()}).observe(box);
+  I.onChange(()=>{if(box.isConnected){nota='';pinta()}});let luego=0;   /* pintar cambia el alto de lo mismo que se vigila: se hace en el fotograma siguiente, y así Safari no avisa de un ajuste sin entregar */
+  new ResizeObserver(()=>{cancelAnimationFrame(luego);luego=requestAnimationFrame(()=>{if(state==='ok'&&D.tables.length&&Math.abs(box.clientWidth-ancho)>2)pinta()})}).observe(box);
   await carga();return {box,carga,repasa};
 }
 
