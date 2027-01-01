@@ -10,7 +10,7 @@ export const PAPELES={
   editor:{nombre:'Editor',frase:'Cambias la carta y la web. El dueño publica.',entra:'platos',guarda:true,
     ve:['dishes','order','beverages','cellar','experiencias','content','class6','media','library','visit','modules','producers','memories','noches','seo-geo','publicar-redes','video-platos',...EFECTOS]},
   manager:{nombre:'Encargado',frase:'Llevas el día a día, la carta y la web. El dueño publica.',entra:'pedidos',guarda:true,
-    no:['negocio-equipo','negocio-costes','negocio-guia','negocio-turno','negocio-reservas','negocio-llegada','negocio-mesa','negocio-fiestas','negocio-hoy','reservations','project','gallery','services','sales-tools']}};
+    no:['negocio-equipo','negocio-costes','negocio-guia','negocio-turno','negocio-reservas','negocio-llegada','negocio-terraza','negocio-mesa','negocio-fiestas','negocio-hoy','reservations','project','gallery','services','sales-tools']}};
 export const deja=(papel,panel)=>{const p=PAPELES[papel];return !p||(p.ve?p.ve.includes(panel):!p.no.includes(panel))};
 const EN={'Cocina':'Kitchen','Atención al cliente':'Front desk','Editor':'Editor','Encargado':'Manager','Ves los pedidos y marcas cada paso.':'You see the orders and mark each step.','Ves pedidos, clientes y mensajes.':'You see orders, customers and messages.',
   'Cambias la carta y la web. El dueño publica.':'You change the menu and the website. The owner publishes.','Llevas el día a día, la carta y la web. El dueño publica.':'You run the day, the menu and the website. The owner publishes.',

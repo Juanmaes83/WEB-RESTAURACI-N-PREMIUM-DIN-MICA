@@ -43,6 +43,7 @@ import {llegadaService,llegadaEnabled} from './llegada.mjs';
 import {extrasService,extrasEnabled} from './extras.mjs';
 import {guiaService,guiaEnabled} from './guia.mjs';
 import {recuerdo,recuerdoEnabled} from './recuerdo.mjs';
+import {terrazaService,terrazaEnabled} from './terraza.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
@@ -172,6 +173,7 @@ export async function quotes(req,res){
     if(p.body.action==='juegos-status')return send(res,await juegosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='cierre-status')return send(res,{status:200,ok:true,enabled:cierreEnabled(process.env,p.body.restaurantId)});   /* F24: docs/CERRAR-EL-TURNO.md */
+    if(p.body.action==='terraza-status')return send(res,{status:200,ok:true,enabled:terrazaEnabled(process.env,p.body.restaurantId)});   /* F38: docs/TERRAZA-Y-TIEMPO.md */
     if(p.body.action==='llegada-status')return send(res,{status:200,ok:true,enabled:llegadaEnabled(process.env,p.body.restaurantId)});   /* F23: docs/MESA-AL-LLEGAR.md */
     if(p.body.action==='ritmo-status')return send(res,{status:200,ok:true,enabled:ritmoEnabled(process.env,p.body.restaurantId)});   /* F39: docs/RITMO-DE-COCINA.md */
     if(p.body.action==='costes-status')return send(res,{status:200,ok:true,enabled:costesEnabled(process.env,p.body.restaurantId)});
@@ -626,6 +628,10 @@ export async function kitchen(req,res){
       if(!extrasEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
       const x=extrasService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory()});
       return send(res,b.action==='extras'?await x.lee(user):b.action==='extras-listo'?await x.listo(user,b):await x.ajusta(user,b));
+    }
+    if(b.action==='terraza'||b.action==='terraza-mueve'){   /* F38 */
+      if(!terrazaEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
+      const x=terrazaService({rpc:p.rpc,restaurantId:b.restaurantId,sites});return send(res,b.action==='terraza'?await x.lee(user):await x.mueve(user,b));
     }
     if(b.action==='llegada'||b.action==='llegada-sentar'||b.action==='llegada-libre'){   /* F23 */
       if(!llegadaEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});

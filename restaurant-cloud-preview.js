@@ -500,6 +500,9 @@
     import('./studio-envases.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {projectId:draft.id}); })
       .catch(() => { /* sin envases, el Studio funciona igual */ });
     /* F23 · mesa al llegar: dueño y encargado (atención, desde el móvil). Dormido salvo MESA_AL_LLEGAR_TEST; sin él no se monta nada */
+    /* F38 · terraza y tiempo: dormida salvo TERRAZA_TEST; sin ella no se monta nada */
+    if (!papel) import('./studio-terraza.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin ella, el Studio funciona igual */ });
     if (!papel) import('./studio-llegada.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
       .catch(() => { /* sin ella, el Studio funciona igual */ });
     /* F24 · cerrar el turno: dueño y encargado. Dormido salvo CIERRE_TURNO_TEST; sin él no se monta nada */
