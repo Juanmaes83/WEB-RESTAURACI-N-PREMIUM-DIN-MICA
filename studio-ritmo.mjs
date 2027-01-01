@@ -72,6 +72,8 @@ export async function ritmo({call,fijo=false}){
       hay&&h('div',{class:'rit-x',style:'margin-top:6px'},h('label',{},h('input',{type:'checkbox','data-k':'mesas',checked:sel.mesas,onchange:e=>{sel.mesas=e.target.checked;suyo=true;pinta()}}),h('span',{},t('También lo que se pide desde las mesas')))),
       hay&&h('button',{type:'button',class:'ok','data-k':'frena',style:'margin-top:16px',disabled:manda,onclick:()=>envia({action:'ritmo-freno',...sel})},manda?t('Guardando…'):t(D.freno?'Cambiar el freno: {r}':sel.pausa?'Parar {r}':'Frenar {r}',{r:rato(sel.dura)})));
   }
+  /* Safari no da el foco a un botón al pulsarlo con el ratón: se lo damos, o al repintar se pierde el sitio */
+  cuerpo.addEventListener('click',e=>e.target.closest?.('button,input,summary')?.focus({preventScroll:true}),true);
   function pinta(){
     const act=box.contains(document.activeElement)?document.activeElement.dataset.k||(document.activeElement.tagName==='SUMMARY'?'summary':''):'';
     if(!D){cuerpo.replaceChildren(h('div',{class:'rit-cab'},h('h4',{class:'rit-t'},t('Ritmo de cocina')),h('p',{class:'rit-e'},mal||t('Mirando la cocina…'))),...(mal?[h('div',{class:'rit-b'},h('button',{type:'button','data-k':'otra',onclick:()=>lee()},t('Probar otra vez')))]:[]));return}
