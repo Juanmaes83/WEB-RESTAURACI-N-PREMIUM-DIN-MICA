@@ -4,7 +4,7 @@ import {h} from './sala-api.mjs';
 import {VENUES} from './commerce/fiesta.mjs';
 const I=window.RestaurantIdiomas,t=I.t,G='./assets/biblioteca/momentos-horas-grupos/';
 export const GRUPO=8;
-I.add({'Busca tu mesa':'Find your table','¿Cuál es la tuya? Míralo en el móvil':'Which one is yours? Look on your phone','El plano es orientativo.':'The plan is only a guide.','Mesas {a} a {b} de {n}':'Tables {a} to {b} of {n}','Mesa {b} de {n}':'Table {b} of {n}','{n} mesas':'{n} tables','1 mesa':'1 table','Parar':'Pause','Seguir':'Resume','Pasar':'Next','Mesas':'Tables'});
+I.add({'Busca tu mesa':'Find your table','¿Cuál es la tuya? Míralo en el móvil':'Which one is yours? Look on your phone','El plano es orientativo.':'The plan is only a guide.','Mesas {a}–{b} de {n}':'Tables {a}–{b} of {n}','Mesa {b} de {n}':'Table {b} of {n}','{n} mesas':'{n} tables','1 mesa':'1 table','Parar':'Pause','Seguir':'Resume','Pasar':'Next','Mesas':'Tables'});
 /* todo en centésimas del ancho de la mesa; las sillas, en círculo o a los dos lados largos */
 function una(m){
   const larga=m.shape==='long',n=m.seats,l=[],por=Math.ceil(n/2),ancho=larga?Math.max(34,Math.min(78,por*9)):46,paso=ancho/por,t1=larga?Math.min(14,paso*1.05):Math.min(16,182/n),s1=larga?Math.min(9,paso*.86):Math.min(11,104/n);
@@ -21,5 +21,5 @@ export function mapa(d,pie){
   const mide=()=>{const n=lista.children.length,e=getComputedStyle(lista),w=lista.clientWidth-parseFloat(e.paddingLeft)*2,a=lista.clientHeight-parseFloat(e.paddingTop)*2;if(!n||w<=0)return;let mejor=[0,1];for(let c=1;c<=n;c++){const f=Math.ceil(n/c),k=Math.min(w/c/104,a/f/106);if(k>mejor[0])mejor=[k,c]}lista.style.setProperty('--cols',mejor[1]);lista.style.setProperty('--c',Math.min(mejor[0],6.4).toFixed(3)+'px')};
   const ro=new ResizeObserver(mide);ro.observe(lista);
   return {nodo,mide,quita:()=>ro.disconnect(),pon(i){const l=d.mesas,a=i*GRUPO,g=l.slice(a,a+GRUPO);if(i!==va){va=i;lista.replaceChildren(...g.map(una));lista.dataset.n=g.length}
-    cual.textContent=l.length<=GRUPO?t(l.length===1?'1 mesa':'{n} mesas',{n:l.length}):t(g.length===1?'Mesa {b} de {n}':'Mesas {a} a {b} de {n}',{a:a+1,b:a+g.length,n:l.length});mide()}};
+    cual.textContent=l.length<=GRUPO?t(l.length===1?'1 mesa':'{n} mesas',{n:l.length}):t(g.length===1?'Mesa {b} de {n}':'Mesas {a}–{b} de {n}',{a:a+1,b:a+g.length,n:l.length});mide()}};
 }
