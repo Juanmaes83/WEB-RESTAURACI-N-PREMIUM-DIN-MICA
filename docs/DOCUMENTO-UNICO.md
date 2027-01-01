@@ -6,12 +6,14 @@
 - Los demás documentos son anexos: explican el detalle o cuentan la historia. Si alguno choca con este, manda este.
 - Lo pendiente se apunta, se cambia y se tacha **solo aquí**, en la misma PR que lo resuelve.
 - Cada pendiente tiene un código (V1, C3, J5…). Se usa para hablar de él.
-- **Dormido** quiere decir: el código está en `main`, solo se enciende en una Preview y el cliente no lo ve.
+- **Dormido** quiere decir: el código está en `main` y el cliente no lo ve. Desde el 31/12, muchos módulos dormidos están **encendidos en un solo local de prueba**, con datos ficticios. Donde un texto de antes diga «dormido», vale la lista del apartado 0.
+- **Histórico** quiere decir: era verdad en su fecha. Se conserva, pero no cuenta cómo está hoy.
 - El repositorio es público. Aquí no van claves, correos, enlaces privados ni datos de empresa.
 
 | Busco… | Apartado |
 |---|---|
-| Cómo está todo hoy | 1 |
+| **Cómo está todo hoy, con fecha y hora** | **0** |
+| El resumen por partes | 1 |
 | **Todo lo que falta por construir, por tandas** | **4** |
 | Lo que hay que probar con aparatos de verdad | 5 |
 | Lo que lleva Juan para vender | 3 |
@@ -20,16 +22,207 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
+## 0. Estado vigente · 1/1/2027, 20:10 UTC
+
+**Aviso.** #528, #529 y #531 están en `main`, dormidas. Al entrar #529 y #531, la API de Producción dio error 500 unos 2 minutos y medio (20:02 a 20:05 UTC). Producción se devolvió a la versión de #528 y responde. El arreglo está en [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533), en borrador. **Hasta que entre, no se promociona `main` a Producción.** Vercel puede no pasar solo a Producción lo que se fusione después de una vuelta atrás: tras #533 hay que comprobarlo. Las cifras de módulos, base y pruebas son las de las 17:02.
+
+**Si otra parte de este documento dice algo distinto, vale este apartado.** Sale de mirar el código de `main`, GitHub, Vercel y Supabase ese día, no de memoria. Qué se corrigió y qué sigue sin verificar: [`REVISION-DOCUMENTO-1-1.md`](REVISION-DOCUMENTO-1-1.md).
+
+### 0.1 De un vistazo
+
+| Qué | Cómo está | De dónde sale |
+|---|---|---|
+| Cabeza de `main` | `7f0d1682` | GitHub |
+| Última fusionada | [#531](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/531), mesa al llegar (F23), 20:03 UTC | GitHub |
+| Producción | **No va con `main`**: sirve `19bff772` (#528), por la vuelta atrás de las 20:05 UTC. `/api/quotes` y `/api/kitchen` responden | Vercel |
+| PR abiertas | **38, todas en borrador**, con la de esta revisión (#530), F39 (#532) y el arreglo (#533). Contadas a las 20:10 UTC | GitHub |
+| Módulos que se encienden por local | **81** | `FLAGS` en `server/encendido.mjs` |
+| Encendidos en «Casa Prueba M01» | **66** | `MODULES_BY_RESTAURANT` en Vercel, leída con el propio código |
+| Encendidos en otro local | **0** | La misma variable |
+| Apagados en todas partes | **15** | La resta; motivos en 0.2 |
+| Interruptores cerrados, que no van por local | **8** | `CLOSED` en `server/encendido.mjs` |
+| Base de Producción | 34 migraciones y 74 tablas, todas con seguridad por filas. 0 errores del asesor | Supabase |
+| Pedir y pagar | Solo el local de prueba, con Stripe de prueba | Registros anteriores; hoy no se ha hecho ningún pago |
+
+**Las 38 PR abiertas:**
+
+| Cuáles | Qué son | Qué toca |
+|---|---|---|
+| [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533) | Arreglo urgente de la API en Vercel | Verde, auditoría de Muse y OK de Juan |
+| [#532](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/532) | Ritmo de cocina (F39) | En verde. Auditoría de Muse y OK de Juan |
+| [#530](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/530) | Esta revisión del documento | Auditoría de Muse y OK de Juan |
+| #504 | Los documentos de la web viva (C49) | Su contenido ya está en `main`. Juan decide si se cierra |
+| #475, #476, #477 y #479 | Bodas, de Codex | Superadas por la #487. Igual |
+| #458, #460, #461, #463 a #467 y #469 a #471 | Experiencias EX02 a EX12, de Codex (11) | Superadas por las #473 y #482. EX09 y EX10 están guardadas en `labs/`. Igual |
+| #426 a #432, #434 a #438, #440 y #442 a #447 | Acciones AR02 a AR20 (19) | Superadas por la #456. Igual |
+
+### 0.2 Módulos apagados, y por qué
+
+| Módulo | Por qué |
+|---|---|
+| Los 13 de Acciones: `acciones`, `-atencion`, `-ficha`, `-fotos`, `-freno`, `-fuentes`, `-juego`, `-limpieza`, `-mensajes`, `-parada`, `-participar`, `-publicar` y `-referidos` | Su base no está aplicada. Antes hacen falta gestoría y bases legales. Faltan también el reloj de la cola y las cuentas de redes |
+| `restaurant-kitchen-review` (alérgenos firmados por cocina) | Espera a la asesoría. Su SQL es solo para bases de prueba |
+| `tpv-envio` | No hay un TPV al otro lado (J1) |
+
+| Cerrado para todos | Por qué |
+|---|---|
+| `ATTENTION_SYNC` | Une la base con un solo local de prueba; no distingue locales |
+| `HOME_COMERCIAL` | Es la portada de Food Studio. Espera el sí de Juan (V9) |
+| `INFORME_LOCAL` y `VISITA` | Herramientas comerciales nuestras, no de un restaurante |
+| `LEGAL` | Faltan los nueve datos y el abogado |
+| `RESERVAS_ENSAYO` | Páginas con datos inventados |
+| `SERVICIOS` | Falta su texto de privacidad |
+| `TALLER` | Solo en la Preview, decidido así |
+
+### 0.3 Base de datos: aplicado frente a candidato
+
+**Aplicadas, 34:** las 18 de `supabase/migrations/` y 16 más desde el 31/12. Las dos últimas son de hoy: `restaurant_event_toast` (14:40, el brindis) y `owner_recipes` (15:10, el coste por plato).
+
+**Candidatos sin aplicar, en `supabase/candidates/`:**
+
+| Archivo | Por qué |
+|---|---|
+| `acciones.sql`, `acciones_qr.sql` y `acciones_freno.sql` | Acciones sigue apagada. Su cabecera pide no aplicarlos a bases compartidas |
+| `attention_sync.sql` y `food_studio_service_demand.sql` | Sus interruptores están cerrados |
+| `restaurant_kitchen_reviews.sql` | Decide alérgenos: asesoría |
+| `restaurant_public_release.sql` | Lo podría ejecutar cualquiera. Solo ensayo aislado |
+| `restaurant_shift_close.sql` | De F24, en `main`. **Sin aplicar**: espera el OK expreso de Juan |
+
+`restaurant_project_roles.sql` y `restaurant_revision_log.sql` están sustituidos por `restaurant_project_roles_reviewed.up.sql`, aplicado; su `.down.sql` es la vuelta atrás. El resto de los 47 archivos está aplicado.
+
+**Avisos del asesor, sin errores:** 56 informativos de tablas que solo usa el servidor, y 28 de funciones con permisos propios que puede llamar un usuario con sesión. Los 28 no se han revisado uno a uno en esta revisión.
+
+### 0.4 Interruptores
+
+| Interruptor | Hoy |
+|---|---|
+| `X_TEST` | En Producción no cuentan: lo impide el código. Encienden en la Preview. La rama `review/escaparates-todo` tiene 65 variables propias, pero es anterior a lo último: no lleva, por ejemplo, la web viva ni los costes |
+| `MODULES_BY_RESTAURANT` | La única llave de los módulos en Producción. Nombra un local |
+| `COMMERCE_ENABLED`, `COMMERCE_ALLOW_PRODUCTION` y `COMMERCE_PRODUCTION_RESTAURANTS` | Existen en Producción. Pedidos, solo para los locales de esa lista |
+| `SITE_HEAD_ENABLED` y `SITE_HOSTS_ENABLED` | Cabecera y dominio propios de cada local. Encendidos en la Preview; no aparecen entre lo que Vercel enseña de Producción |
+
+**Ojo:** Vercel enseña 100 de las 158 variables. La lista de Producción puede estar incompleta.
+
+### 0.5 Fusionado y dormido
+
+- **Para todos los locales menos el de prueba:** los 81 módulos.
+- **Para todos, también el de prueba:** los 15 apagados y los 8 cerrados de 0.2.
+- **Aparte:** la cabecera propia (V15) y el dominio propio (C3) de cada local; y EX09 y EX10, guardadas sin conectar.
+
+### 0.6 Probado en aparatos de verdad
+
+**Casi nada.** Consta una sola cosa: el visto bueno en móvil a la primera versión de la invitación (C33), del 30/12, apuntado en `INVITACIONES.md`. Lo demás está probado con navegadores automáticos, o visto por Juan en imágenes, que no es lo mismo.
+
+**Sin probar:** móvil, tableta y televisión con lo nuevo; papel y QR impresos; NFC; micrófono; el botón de compartir; lector de pantalla; fotos HEIC; las 30 botellas; Stripe real; un dominio real; un TPV; y los módulos encendidos en Producción, con un navegador y la sesión de un dueño.
+
+### 0.7 Qué bloquea vender
+
+No es código. Lo lleva Juan (apartado 3): **nombre y dominio (V1), nueve datos legales y abogado (V2 y V3), local piloto (V5), precio (V7), Stripe real (V8), portada comercial (V9), correo (V10), soporte (V11), repositorio privado (V12), licencias (V13) y saber qué TPV usa el local (J1).**
+
+### 0.8 Recuento por bloques
+
+| Bloque | Total | Hecho | Casi | Con base | Sin construir | Aparcado |
+|---|---|---|---|---|---|---|
+| Bodas (12) | 86 | 36 | 12 | 25 | 13 | — |
+| Web viva del evento, por fases (4.3) | 6 | 5: recorrido, editor, tele, cámara y voces, y ejemplo (#512 a #516) | — | — | 1: los extras | — |
+| Acciones AR01 a AR20 | 20 | 20 en `main`, **ninguna encendida** | — | — | — | — |
+| Sala (4.7) | 11 | F24, F60 y F23, en `main`, dormidas. Sin su SQL (F24 y F23) ni encender | M08 | F38, F39, F63, F30 y C47 | F36 y F42 | — |
+| Gestión (4.8) | 7 | F58 | — | F57, F66 y F54 | F59, F67 y F68 | — |
+| Ventas (4.9) | 9 | 0 | — | F46, F47, M11, M21 y F31 | F43, F44, F49 y M19 | — |
+| Otros (4.10) | 8 | 0 | — | FS19 y F15 | F19, F20, F65, F55 y F35 | F62 con F61 |
+| Ideas abiertas (4.6) | 7 | 0 | — | I4 e I6 | I2, I3 e I5 | I1 e I7 |
+| Experiencias EX01 a EX36 | 36 | 11: EX01 a EX08 y EX11 a EX13 | — | — | 23: EX14 a EX36, sin ficha escrita | 2: EX09 y EX10 |
+| Table Connect y laboratorios | 6 | 1: LAB01, el brindis (B65) | — | — | 5 | — |
+
+**Qué hay debajo de «con base»:**
+
+| Pieza | Lo que ya existe | Lo que falta |
+|---|---|---|
+| M08 | La mesa llama y el panel lo enseña, cada 15 segundos | Que suene en el móvil del equipo |
+| F23 | Reservas y espera ya guardan «sentado» | Elegir mesa y verla ocupada |
+| F38 | El motor de reservas de la web avisa de lluvia en terraza | Llevarlo al libro de reservas |
+| F39 | Ritmo de cocina en «Recogida y entrega» | Verlo y frenar también en sala |
+| F63 | Foto «Vista desde la mesa» en el motor de reservas | Unirla al plano del local |
+| F30 | Memory Maker y el libro | El recuerdo de la degustación |
+| C47 | Se puede pedir y pagar varias veces en la mesa | Agrupar por rondas |
+| F57 | La merma cuenta dentro del coste | Apuntar compras y lo que se tira |
+| F66 | Una tarea de temperatura de cámaras, con prueba, en los turnos | El registro completo y el técnico |
+| F54 | El equipo y la bolsa ya distinguen locales | La consola que los junta |
+| F46 | Enlaces para abrir WhatsApp | La conexión (J5) |
+| F47 y M11 | El informe del local | Ficha de Google y lista de locales |
+| M21 | Una rama de ensayo, sin fusionar | Traerla y ensayar la compra |
+| F31 | Manual de marca y referidos | La página de prensa |
+| FS19 | El contrato escrito (`commerce/assistant.mjs`) | El asistente |
+| F15 | QR, envases y manual de marca | Los carteles de puerta y escaparate |
+| I4 e I6 | La caja que se abre; el mantel con móviles simulados | La de desayuno; móviles de verdad |
+
+**A medias (4.2):** V4 (datos y abogado), C39 (permiso para guardar el historial), C40 (reloj de la cola y redes), V9 + V11 (portada cerrada), C29 (bajar lo viejo), C46 (nombres en inglés de 875 fotos y mesa con varios locales) y Firefox en lo que queda de R9.
+
+### 0.9 La lista cerrada
+
+| **Tenemos** | **A medias** |
+|---|---|
+| Web, carta y Studio, a la vista | Las 12 ideas de Bodas a las que les falta un trozo |
+| Pedidos y pago de prueba en un local | Acciones: construida, sin base ni gestoría |
+| 66 módulos encendidos en el local de prueba | Legal: escrito, sin datos ni abogado |
+| Web viva del evento, fases 1 a 5 | Aviso al camarero (M08) |
+| 36 ideas de Bodas | F24, F60 y F23: en `main`, dormidas. Falta el OK expreso de Juan para el SQL y encender |
+| Coste por plato (F58) | C29, C39, C40, C46 y Firefox |
+| Volver atrás, copias y permisos del equipo | TPV: la parte nuestra, sin un TPV real |
+| Once experiencias y Memory Maker | Portada comercial: hecha, cerrada |
+
+| **Falta** | **Aparcado** |
+|---|---|
+| 25 ideas de Bodas con base y 13 desde cero | Lo que queda de Bodas, la fase 6 de la web viva y E4: después de sala y gestión |
+| Sala: 7 piezas, sin contar M08, F23, F24 ni F60 | EX09 y EX10 (J12) |
+| Gestión: 6 | Ambiente sonoro y música en sala (F61 y F62) |
+| Ventas: 9 | El Hilo de Humo (I1) y dos variantes de vídeo (I7) |
+| Otros: 7, e ideas: 5 | Conexiones con buscadores, hasta el dominio |
+| EX14 a EX36, Table Connect y laboratorios | TPV propio (ficha 70), descartado |
+| Fase 6 de la web viva y E4, sorteo entre asistentes | Captación (M11), hasta después del piloto |
+| **Pruebas con aparatos de verdad (5)** | Bajar el gasto de comprobaciones y borrar ramas (P7) |
+
+Aparcado no es otra cuenta: algunas piezas salen también en «Falta», con su sitio en el orden del apartado 8.
+
+### 0.10 Decisiones de Juan
+
+| Tema | Qué hay que decidir |
+|---|---|
+| Vender | V1, V2, V3, V5, V7, V8, V9, V10, V11, V12 y V13 |
+| TPV y tique | J1 y J2 |
+| Acciones | Gestoría y bases legales, antes de aplicar su base (C30) |
+| Asesoría | Alérgenos firmados, alergias de invitados y datos de menores |
+| Fotos de las fiestas | Licencia de las fotos, hora de revelado, menores y plazos de borrado. Hoy se borran a los 90 días, y la cápsula de aniversario (B57) choca con eso |
+| Historial del cliente | El texto del permiso (C39) |
+| PR y ramas viejas | Cerrar las 35 PR superadas, y las ramas de P7 |
+| Web pública | C14, C20 y C21 |
+| Cuentas | Redes y WhatsApp (J5), Wallet (J6) |
+| Producto | J7, J9, J10, J11 y J12. Y si «lanzado» es la primera venta (J8) |
+| El Rincón del Brindis | Qué entra (0.11) |
+| Eventos | Qué tipo de evento va primero, qué entra en cada plan, sorteos, música, pago y piloto (`GRUPOS-Y-EVENTOS.md`) |
+
+### 0.11 Contraste con el documento madre
+
+El documento madre (Google Docs, «Food Studio — documento común de trabajo») se leyó entero. Su última entrada es del 30/12, 18:48. Aquí no se pone su enlace: este repositorio es público.
+
+| Qué dice la madre | Qué vale hoy |
+|---|---|
+| Su estado auditado es del 18/12 | **Histórico.** Vale este apartado |
+| Producción no se toca | Juan lo cambió el 31/12: se puede, para el local de prueba y con datos ficticios |
+| **El Rincón del Brindis** (30/12): dedicatorias por QR, sorpresa sellada, ausentes, muro, brindis, teléfono de los deseos, coro, aniversario y puesto ligero | **No estaba en este documento. Se apunta ahora.** Ya cubierto en parte: dedicatorias del libro, voces (B54), brindis (B65) y fotos en la tele (B40). Falta: sorpresa sellada, mensajes de ausentes, coro, aniversario, el puesto y karaoke, lista de canciones y concurso. El archivo que cita no está en el repositorio |
+| Ampliación de grupos y eventos: 45 ideas, 10 tipos de evento y 8 decisiones | En el repositorio solo hay un resumen, `GRUPOS-Y-EVENTOS.md`. Las decisiones, en 0.10 |
+| Auditorías de Muse | La constancia está en `BUZON-MUSE.md`; la última cola apuntada es del 29/12 |
+
 ## 1. Dónde estamos
 
 **La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 81 módulos en `main` que se pueden encender local a local, y 66 están encendidos en el local de prueba. En Producción solo tiene módulos encendidos el local de prueba, desde el 31/12. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
-| Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
+| Web, carta y Studio | Funcionan | Volver atrás está en `main` y encendido en el local de prueba. Falta ensayarlo con una copia real (V6) |
 | Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
-| Los módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| Los módulos por local | 66 de 81 encendidos en el local de prueba; ninguno en otro | Una prueba de verdad y un local real (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
 | Legal y cookies | Escrito en borrador y dormido (`legal.html`, `LEGAL_TEST`) | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
@@ -41,7 +234,7 @@
 
 **Auditoría doble.** Juan recorre todo en la Preview `review/escaparates-todo`; Claude hace la suya con Playwright. Luego se comparan y se decide qué se mejora.
 
-**Encendido solo en la Preview de revisión, con permiso de Juan (30/12):** próximas noches, juegos del club y pedir desde la mesa. Las noches y los juegos se abren. Pedir desde la mesa se enciende, pero el local de prueba todavía no está listo para cobrar ahí y la página manda llamar al camarero.
+**Histórico (30/12). Hoy los tres están también encendidos en el local de prueba de Producción.** Encendido solo en la Preview de revisión, con permiso de Juan: próximas noches, juegos del club y pedir desde la mesa. Las noches y los juegos se abren. Pedir desde la mesa se enciende, pero el local de prueba todavía no está listo para cobrar ahí y la página manda llamar al camarero.
 
 **¿Está bloqueado el proyecto? No.** Faltan datos de Juan y ahora no puede darlos (29/12). Frenan la venta, no la construcción. Lo que espera a Juan está en los apartados 3, 4.11 y 4.12.
 
@@ -94,9 +287,9 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | Tanda | Qué | Cuánto | Quién |
 |---|---|---|---|
 | 0 | ~~La cola abierta (4.1)~~ | Hecha el 31/12 | Claude |
-| 1 | Lo que está a medias (4.2) | 8, sin contar lo hecho | Claude |
+| 1 | Lo que está a medias (4.2) | 6 filas sin tachar: V4, C39, C40, V9 + V11, C29 y C46, más Firefox (R9) | Claude |
 | 2 | Eventos, E2 a E5, y **C49, la web viva del evento** (4.3) | 5 | Claude. **E2, E3, E5 y las fases 1 a 5 de C49, en `main`**; faltan E4 (bloqueada por Acciones) y la fase 6 de C49 |
-| 3 | Bodas (4.4 y 12). **En pausa desde el 1/1/2027:** Juan pone antes Sala y Gestión | 86 ideas: 40 hechas o casi, 21 con base y 25 sin construir | Claude |
+| 3 | Bodas (4.4 y 12). **En pausa desde el 1/1/2027:** Juan pone antes Sala y Gestión | 86 ideas: 36 hechas, 12 casi, 25 con base y 13 sin construir (recontadas el 1/1/2027) | Claude |
 | 4 | EX14 a EX36, Table Connect y laboratorios (4.5) | 29 | Claude, con lo que suba Codex |
 | 5 | Ideas abiertas (4.6) | 7 | Claude |
 | 6 | Sala (4.7) | 11 | Claude |
@@ -107,6 +300,8 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 **Lo que ninguna tanda hace sola:** encender en Producción, cobrar, enviar mensajes, aplicar tablas en Producción o cambiar lo que ya ve un cliente. Eso sigue con el sí de Juan (4.11).
 
 ### 4.1 Tanda 0 · La cola abierta, en este orden
+
+**Histórico: cerrada el 31/12.** Lo abierto hoy en GitHub está en el apartado 0.
 
 | Orden | Qué | Cómo está (30/12) | Falta |
 |---|---|---|---|
@@ -121,6 +316,8 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 9 | ~~**C48, «Recogida y entrega» en el Studio** (#492)~~ | Fusionada el 31/12, dormida para todos salvo el local de prueba. Ver [`RECOGIDA-Y-ENTREGA.md`](RECOGIDA-Y-ENTREGA.md) | Que Juan la mire: parada N13 de la Preview |
 
 ### 4.2 Tanda 1 · Lo que está a medias
+
+**Al 1/1/2027:** V6, C10, C38, C39 (barra y cocina), C43, C44, C45 y la hoja del local están encendidos en el local de prueba. Donde la fila diga «dormido», es para los demás locales. C40 sigue apagado del todo: su base no está aplicada.
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
@@ -148,7 +345,7 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 | ~~**E2**~~ | El organizador y la llegada. **Fusionado dormido** (30/12, #483) | E1 | Quien organiza ve quién viene sin entrar en el Studio y sin ver alergias. El equipo marca quién llega, también sin cobertura |
 | ~~**E3**~~ | Unir presupuesto, pantalla, libro y tocadiscos al mismo evento. **Fusionado dormido** (30/12, #483) | Tu fiesta, pantalla del local, libro y recuerdos | Cada pieza toma el nombre y la fecha del evento sola |
 | **E4** | Sorteo entre asistentes | Motor de Acciones (C30), sin hacer otro | Solo entran quienes han llegado y quieren. Premios de verdad, con la gestoría |
-| **E5** | **Hecha y dormida la cámara** (31/12, `studio/camara-fiesta`). Cámara de un solo uso, con revelado. Es la misma que B17 a B19, B39, B42, B59 y B66 | Libro y muro de fotos | Límite, permiso, revisión y retirada funcionan. Juan decide cuándo se revela y qué pasa con los menores |
+| **E5** | **Hecha, en `main` (#506) y encendida en el local de prueba.** Cámara de un solo uso, con revelado. Es la misma que B17 a B19, B39, B42, B59 y B66 | Libro y muro de fotos | Límite, permiso, revisión y retirada funcionan. Juan decide cuándo se revela y qué pasa con los menores |
 
 #### C49 · La web viva del evento: antes, durante y después
 
@@ -173,15 +370,15 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 **Dónde está cada cosa.** El plan de las 86 ideas, en la rama `docs/bodas-86`, y copiado entero en el apartado 12. El programa del día, en `clientes/bodas-programa` (#477). La respuesta por familia, en `clientes/bodas-rsvp` (#479), que ya lleva dentro el programa. La auditoría, en `docs/auditoria-bodas`. Las #475 y #476 son versiones superadas.
 
-**Relevo de Codex (30/12, recibido).** Bodas lo sigue Claude desde `06e70736` (#479). Fuentes: `BODAS-RSVP.md` y `BODAS-PROGRAMA.md` en esa rama, y `BODAS-86.md` en `docs/bodas-86`. Las ideas 9, 10 y 11 están **a medias**:
+**Relevo de Codex (30/12, recibido).** Bodas lo sigue Claude desde `06e70736` (#479). Fuentes: `BODAS-RSVP.md` y `BODAS-PROGRAMA.md` en esa rama, y `BODAS-86.md` en `docs/bodas-86`. **Histórico: las ideas 9, 10 y 11 estaban a medias; se cerraron en la #487.**
 
 - Hecho por Codex, en ensayo: enlace por familia que se puede retirar, confirmar y cambiar, acompañantes con nombre, alergias por persona con permiso, panel de pendientes y consulta cada 30 segundos. Dice 17 comprobaciones de PostgreSQL y dos recorridos en Chromium. Sin probar en Safari.
 - ~~Falta 1: que una familia no cuente dos veces, reemitir un enlace, tope por familia y cerrar las respuestas sin enlace propio.~~ Hecha, en `main` y dormida (#487).
 - ~~Falta 2: la pareja y la cocina.~~ Hecha ampliando los enlaces de E2.
-- ~~Falta 3: menores, cuidados, autobús, canción y borrador.~~ Hecha. **Falta que Juan la vea en imágenes y su PR.** Las alergias y los datos de menores, con la asesoría antes de encender.
+- ~~Falta 3: menores, cuidados, autobús, canción y borrador.~~ Hecha y en `main` (#487). Las alergias y los datos de menores, con la asesoría antes de encender.
 - Después: mesas y llegada. La llegada sin cobertura **ya está hecha en E2**.
 
-**Orden:**
+**Orden** (donde diga `studio/…`, ya está en `main`; el estado de cada idea, en el apartado 12):
 
 1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ En `main`, dormido (30/12, #487).
 2. Invitación y respuestas: ~~B04, B08, B36, B37 y B38~~ hechas y en `main` (#502, 31/12). Faltan B12 (exige enviar, y la plataforma no envía) y B13 (va con los juegos).
@@ -279,6 +476,8 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 ### 4.11 Pide el sí de Juan antes
 
+**Al 1/1/2027:** P1 y P2 hablan de la base de ensayo de diciembre. Sus tablas están aplicadas en Producción desde el 31/12, con el sí de Juan. De P4, lo mismo con las tablas de los módulos del local de prueba; la de la música propia del tocadiscos **sigue sin escribirse**. P3 está hecho para el local de prueba; para cualquier otro, sigue pidiendo su sí.
+
 | Código | Qué | Por qué se pregunta |
 |---|---|---|
 | **P1** | Aplicar en la **base de ensayo** `pos_outbound.sql` y `product_lookups.sql` | **Con su sí del 29/12. Sin aplicar:** la cuenta de Supabase conectada ahora no llega a esa base |
@@ -290,7 +489,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | **P7** | Bajar el gasto de comprobaciones y borrar las 315 ramas ya fusionadas (`DEUDA-26-12.md`) | Cambia las comprobaciones de todas las PR, y borra ramas |
 | ~~**P8**~~ | **Hecho** (31/12), con el sí de Juan. La ficha del plato ya no da un salto: mientras la foto vuela se guarda su hueco, al abrir y al cerrar (`class6-product.js` y `app-v4.js`). En un móvil de 390 px el texto se movía 266 px; ahora, 0. Prueba: `tests/ficha-sin-salto-e2e.mjs` | Cambia la web pública |
 | **C14** | Quitar los textos de muestra que quedan en el código | Cambia la web pública |
-| **C20** | `opinion.html` y `espera.html` se salen 26 px a 320 | Páginas ya publicadas |
+| **C20** | `opinion.html` y `espera.html` se salían 26 px a 320. El 1/1/2027, con un enlace no válido, no se salen; con un local válido no se ha comprobado | Páginas ya publicadas |
 | **C21** | Un enlace a un local que no existe enseña LÚMINA | Cambia la web pública |
 
 ### 4.12 Espera un dato o una decisión de Juan
@@ -299,7 +498,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 |---|---|---|
 | **J1** | Qué TPV y qué versión usan los dos locales, si tienen la declaración de VeriFactu y si su contrato incluye conexión con otras aplicaciones | Preguntarlo esta semana. Sin esto no se escribe el conector |
 | **J2** | Quién emite el tique de lo que se paga en la web si el local no tiene un TPV adaptado | Que la gestoría lo diga antes de cobrar pedidos reales |
-| **J3** | Conectar la cuenta de Supabase que tiene la base de ensayo | Desbloquea P1 y P2 |
+| **J3** | Conectar la cuenta de Supabase que tiene la base de ensayo | Ya no frena P1 ni P2, aplicadas en Producción. Solo haría falta para volver a tener una base de ensayo aparte |
 | **J4** | Correo de empresa para identificarnos ante Open Food Facts | El del dominio nuevo |
 | **J5** | WhatsApp e Instagram de empresa, para Atención 24/7 (M12) y los canales (M19) | Después del piloto |
 | **J6** | Cuentas de Apple y Google para la tarjeta en el móvil (Wallet) | Después de la tarjeta de sellos |
@@ -311,6 +510,8 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | **J12** | Qué se hace con EX09 y EX10. **E2 a E5 y FS19: decididas, entran en las tandas** (30/12) | EX09 y EX10, guardadas |
 
 ### 4.13 Construido y dormido: el detalle de cada pieza
+
+**Histórico en lo de «dormida» y «falta aplicar su tabla».** Cada fila cuenta cómo entró la pieza. Al 1/1/2027, C5, C6, C7, C9, C11, C13, C15 a C17, C19, C22 a C27, C31, C33 a C35 y EX13 están encendidas en el local de prueba y sus tablas, aplicadas. Siguen apagadas C30 (Acciones) y C32 (informe del local, que no va por local).
 
 Ya está hecho. Aquí queda lo que se decidió y lo que falta para usarlo con clientes. Lo que falta por programar de cada una está arriba.
 
@@ -369,7 +570,7 @@ Ninguna prueba automática sustituye esto.
 
 ## 6. Meta 2: entregar cada módulo dormido
 
-**31/12:** las tablas de estos módulos ya están en Producción, y 58 módulos están nombrados para el local de prueba. Qué se aplicó, qué no y por qué: [`PRODUCCION-31-12.md`](PRODUCCION-31-12.md).
+**1/1/2027:** 66 módulos están encendidos en el local de prueba (apartado 0). **Histórico, 31/12:** las tablas se llevaron a Producción y se nombraron los primeros 58. Qué se aplicó, qué no y por qué: [`PRODUCCION-31-12.md`](PRODUCCION-31-12.md).
 
 La lista completa de módulos, con su interruptor y su tabla, está en los puntos 3.2 y 3.3 de [`HANDOFF-29-12.md`](HANDOFF-29-12.md). Para entregar uno a un local, siempre los mismos cinco pasos:
 
@@ -390,13 +591,15 @@ La lista completa de módulos, con su interruptor y su tabla, está en los punto
 7. Celebraciones y Tu fiesta.
 8. TPV: en cuanto se sepa cuál (J1).
 
-Seis interruptores más no van por local: Atención 24/7, portada comercial, páginas de reservas de ensayo, servicios «En desarrollo», Taller y hoja de visita.
+Ocho interruptores más no van por local: Atención 24/7, portada comercial, informe del local, textos legales, páginas de reservas de ensayo, servicios «En desarrollo», Taller y hoja de visita. El motivo de cada uno, en el apartado 0.
 
 ## 7. Las 70 fichas del plan original
 
 Son las de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12, revisadas contra el código el 30/12. Lo que falta de cada una ya tiene su fila en el apartado 4, con el código F y su número.
 
 Es una comprobación de código, no una aceptación en un local.
+
+**La tabla es histórica (30/12).** Desde entonces han entrado en `main` la 05 (vuelta atrás), la 08 (QR por plato), la 45 (franja y reparto) y la 58 (costes). La 23, la 24 y la 60 también están en `main`, dormidas (#531, #529 y #528). Recuento al 1/1/2027: el del apartado 0.
 
 | Estado | Fichas |
 |---|---|
@@ -430,7 +633,7 @@ Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.
 10. Tras cada fusión, comprobar que Producción sigue apagada y apuntarlo en el apartado 11.
 11. Si algo bloquea, anotarlo aquí y pasar a lo siguiente.
 
-**Bases de datos.** La de **ensayo** es la única en la que se aplica una tabla candidata, con el sí de Juan. La de **Producción** existe desde el 21/12 y no se toca. Antes de aplicar nada se comprueba en cuál se está.
+**Bases de datos.** La de **ensayo** es la única en la que se aplica una tabla candidata, con el sí de Juan. La de **Producción** existe desde el 21/12. Desde el 31/12, con el permiso de Juan, recibe las tablas de los módulos del local de prueba, ya revisadas; nunca datos reales. Antes de aplicar nada se comprueba en cuál se está.
 
 ## 10. Para seguir desde otra cuenta
 
@@ -458,6 +661,10 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 1/1/2027 | **Caída y vuelta atrás.** `server/cierre.mjs` y `server/llegada.mjs` pedían un archivo de una forma que el empaquetador de Vercel no ve, y `/api/quotes` y `/api/kitchen` daban 500 aunque todo estuviera dormido. Arreglo y regla nueva en #533, sin fusionar | 20:05 UTC, devuelta a `19bff772`; las dos rutas responden |
+| 1/1/2027 | #531 (`7f0d1682`), mesa al llegar (F23), dormida. Cabeza `b3460c08` auditada por Muse; OK de Juan. 295 en verde. Sin SQL ni encender | Desplegada con la API caída. Retirada |
+| 1/1/2027 | #529 (`7e607abf`), cerrar el turno (F24), dormido. Cabeza `f2814ea8` auditada por Muse; OK de Juan. 292 en verde. Sin SQL ni encender | 20:02 UTC, **origen de la caída**. Retirada |
+| 1/1/2027 | #528 (`19bff772`), dividir la cuenta (F60), dormida. Cabeza `e00da272` auditada por Muse; OK de Juan. 273 en verde | 20:01 UTC, lista y respondiendo. Es la que sirve Producción |
 | 1/1/2027 | #527 (`167cbc06`), lo que deja cada plato (F58), aprobado por Juan. 274 comprobaciones en verde. Su tabla ya estaba en la base. `costes` encendido solo en el local de prueba | 16:26 UTC, versión `167cbc06` lista, responde y sin errores en la última hora |
 | 1/1/2027 | #526 (`50cb78f9`), el brindis a la vez en la tele y en los móviles (B65), aprobado por Juan. 93 comprobaciones en verde, también en un Mac. Su función ya estaba en la base. Va con la web viva, sin llave nueva | 15:08 UTC, versión `50cb78f9`: lista, responde y sin errores en la última hora. Sin probar en una tele ni en móviles de verdad |
 | 1/1/2027 | #525 (`62117970`), los papeles de la fiesta con QR (B49), aprobados por Juan. 96 comprobaciones en verde, también en un Mac. De paso, los desplegables de las mesas ya miden 44 px en Safari de Mac. Sin llave nueva ni migración | 14:36 UTC, versión `62117970`: lista, responde y sin errores en la última hora. Sin imprimir ni leer el QR en papel |
@@ -537,132 +744,143 @@ Antes del 29/12: punto 3.4 de `HANDOFF-29-12.md` y punto 0 de `PROMPT-MAESTRO-28
 
 ## 12. Las 86 ideas de Bodas
 
-Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los permisos, las imágenes y las referencias de cada una. **Todas se juntan en C49, la web viva del evento (4.3)**: su mapa dice en qué parte de la web cae cada idea. «Tiene base» quiere decir que hay una pieza relacionada, no que la idea esté hecha.
+Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los permisos, las imágenes y las referencias de cada una. **Todas se juntan en C49, la web viva del evento (4.3)**: su mapa dice en qué parte de la web cae cada idea. 
+
+**Recuento del 1/1/2027, idea a idea: 36 hechas, 12 casi, 25 con base por completar y 13 sin construir. Suman 86.**
+
+| Estado | Qué quiere decir | Ideas |
+|---|---|---|
+| Hecha | Está en `main` y cubre lo principal de la idea. No quiere decir probada en un aparato de verdad | B02, B04, B08, B09, B10, B11, B15, B17, B18, B19, B21, B24, B27, B28, B30, B34, B35, B36, B37, B38, B39, B40, B42, B43, B44, B45, B46, B47, B48, B49, B52, B53, B59, B63, B65, B66 |
+| Casi | Está en `main` y le falta un trozo concreto, escrito en su fila | B01, B05, B06, B07, B20, B22, B29, B51, B54, B55, B58, B60 |
+| Base por completar | Hay una pieza parecida que se puede reutilizar. La idea **no** está hecha | B12, B13, B14, B25, B33, B41, B50, B61, B62, B68, B69, B70, B72, B74, B75, B76, B77, B78, B79, B80, B81, B82, B83, B84, B85 |
+| Sin construir | No se ha encontrado nada de ella en el código | B03, B16, B23, B26, B31, B32, B56, B57, B64, B67, B71, B73, B86 |
+
+Se ha hecho leyendo y buscando en el código, no probando cada idea. «Qué hay que hacer» y «Hecha cuando» son las del plan original. Lo hecho va con los módulos de celebraciones, cámara, voz o web viva, encendidos solo en el local de prueba.
 
 ### Invitación
 
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
-| **B01** · Invitación web | Tiene base | Unir hora, programa, FAQ y salto a confirmar en el enlace existente | Cambiar hora y volver sin perder RSVP |
-| **B02** · Sobre y lacre | Hecha en la E1 | Abrir, recordar visita y repetir sin alterar permisos | Teclado, segunda visita y movimiento reducido |
-| **B03** · Llave temática | Sin construir | Elegir puerta y abrir por arco o botón | Gesto cortado permite continuar |
-| **B04** · Reserva la fecha | Hecho, en `main` (#502) | Emitir ICS con ciudad y convertir el mismo vínculo en invitación | Importar fecha sin revelar calle |
-| **B05** · Cuenta atrás | Tiene base | Calcular fases con hora y zona del lugar | Medianoche local desde otra zona |
-| **B06** · Programa vivo | **En `main`** (#487) | Ya ordena por entrada y destaca el actual. Falta aprobación de cambios | Rechazar solapes y avanzar reloj |
-| **B07** · Cómo llegar | Tiene base | Mostrar uno o dos trayectos y acceso alternativo | Sin coordenadas hay texto, sin permiso no hay dirección en JSON |
-| **B08** · Vestimenta | Hecho, en `main` (#502) | Aplicar paleta, terreno y tarjeta descargable | Sin fotos conservar texto, impedir uso sin licencia |
-| **B13** · Quiz de acceso | Sin construir | Preguntas opcionales con entrada directa | Fallar o saltar abre RSVP |
-| **B14** · Plantilla Canva | Sin construir | Entregar plantilla duplicable y guía de imprenta | Probar copia manual y lectura del PDF |
-| **B15** · Estilos | Tiene base | Previsualizar y aplicar tipografía, portada y apertura | Cambiar dos veces conserva fecha y respuestas |
-| **B34** · Telón | **En `main`** (1/1/2027, #521), aprobado por Juan. Del color de la fiesta; se abre con un toque y sin movimiento se entra directo | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
-| **B35** · RSVP con sellos | **En `main`** (1/1/2027, #522), aprobado por Juan. Encima de «Enviar», un lacre por paso; lleva a lo que falta y no bloquea. Quien no viene, dos y ninguna pregunta más | Marcar pasos completos sin alterar confirmación | Rechazo digno y cero preguntas opcionales |
-| **B36** · Invitación bilingüe | Hecho, en `main` (#502) | Editar traducciones por bloque y conservar idioma base | Cambiar idioma conserva datos |
-| **B37** · Guía del invitado | Hecho, en `main` (#502) | Agrupar acceso, transporte, horarios y ayuda | Mapa caído conserva dirección autorizada |
-| **B38** · Asistente | Hecho, en `main` (#502) | Guardar borrador por pasos y revisar antes de compartir | Fecha pasada bloquea publicación sin perder texto |
-| **B60** · Invitación caja | Tiene base | Reutilizar gesto y enlazar respuesta con pase | Confirmar y declinar sin exponer alergias |
-| **B61** · Entrada coleccionable | Tiene base | Emitir serie, activar y reemitir pase distinto del recuerdo | Captura anterior no permite segunda llegada |
+| **B01** · Invitación web | **Casi**. Hora, programa, preguntas y salto a responder existen (`invitacion-pagina.mjs`, `invitacion-programa.mjs`). Falta comprobar entero «cambiar la hora y volver sin perder la respuesta» | Unir hora, programa, FAQ y salto a confirmar en el enlace existente | Cambiar hora y volver sin perder RSVP |
+| **B02** · Sobre y lacre | **Hecha**. En la E1 | Abrir, recordar visita y repetir sin alterar permisos | Teclado, segunda visita y movimiento reducido |
+| **B03** · Llave temática | **Sin construir** | Elegir puerta y abrir por arco o botón | Gesto cortado permite continuar |
+| **B04** · Reserva la fecha | **Hecha**. En `main` (#502) | Emitir ICS con ciudad y convertir el mismo vínculo en invitación | Importar fecha sin revelar calle |
+| **B05** · Cuenta atrás | **Casi**. «Faltan n días» y «Es hoy» en la invitación. Falta calcularla con la hora y la zona del lugar | Calcular fases con hora y zona del lugar | Medianoche local desde otra zona |
+| **B06** · Programa vivo | **Casi**. En `main` (#487) | Ya ordena por entrada y destaca el actual. Falta aprobación de cambios | Rechazar solapes y avanzar reloj |
+| **B07** · Cómo llegar | **Casi**. Dirección escrita, mapa y copiar (`invitacion-guia.mjs`). Falta esconder la dirección hasta tener permiso, fuera de «reserva la fecha» | Mostrar uno o dos trayectos y acceso alternativo | Sin coordenadas hay texto, sin permiso no hay dirección en JSON |
+| **B08** · Vestimenta | **Hecha**. En `main` (#502) | Aplicar paleta, terreno y tarjeta descargable | Sin fotos conservar texto, impedir uso sin licencia |
+| **B13** · Quiz de acceso | **Base por completar**. Hay cuestionario en Acciones (`commerce/acciones-juego.mjs`), apagado. Falta llevarlo a la puerta de la invitación | Preguntas opcionales con entrada directa | Fallar o saltar abre RSVP |
+| **B14** · Plantilla Canva | **Base por completar**. Los papeles de B49 se imprimen. Falta la plantilla para editar fuera y la guía de imprenta | Entregar plantilla duplicable y guía de imprenta | Probar copia manual y lectura del PDF |
+| **B15** · Estilos | **Hecha**. Cinco estilos, seis letras y seis aperturas en el taller de la invitación (`studio-invitacion-taller.mjs`) | Previsualizar y aplicar tipografía, portada y apertura | Cambiar dos veces conserva fecha y respuestas |
+| **B34** · Telón | **Hecha**. En `main` (1/1/2027, #521), aprobado por Juan. Del color de la fiesta; se abre con un toque y sin movimiento se entra directo | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
+| **B35** · RSVP con sellos | **Hecha**. En `main` (1/1/2027, #522), aprobado por Juan. Encima de «Enviar», un lacre por paso; lleva a lo que falta y no bloquea. Quien no viene, dos y ninguna pregunta más | Marcar pasos completos sin alterar confirmación | Rechazo digno y cero preguntas opcionales |
+| **B36** · Invitación bilingüe | **Hecha**. En `main` (#502) | Editar traducciones por bloque y conservar idioma base | Cambiar idioma conserva datos |
+| **B37** · Guía del invitado | **Hecha**. En `main` (#502) | Agrupar acceso, transporte, horarios y ayuda | Mapa caído conserva dirección autorizada |
+| **B38** · Asistente | **Hecha**. En `main` (#502) | Guardar borrador por pasos y revisar antes de compartir | Fecha pasada bloquea publicación sin perder texto |
+| **B60** · Invitación caja | **Casi**. La apertura en caja existe (`commerce/invitacion.mjs`). Falta unir la respuesta con el pase | Reutilizar gesto y enlazar respuesta con pase | Confirmar y declinar sin exponer alergias |
+| **B61** · Entrada coleccionable | **Base por completar**. Existe «La entrada» (`entrada-cuerda.html`), sin serie, sin QR y sin pase | Emitir serie, activar y reemitir pase distinto del recuerdo | Captura anterior no permite segunda llegada |
 
 ### Respuestas, equipo y permisos
 
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
-| **B09** · RSVP personal | Tiene base | Emitir invitación revocable por unidad y permitir duda hasta cierre | Dos navegadores no duplican unidad |
-| **B10** · RSVP completo | Tiene base | Añadir progreso, edades, transporte, acceso y canción por persona | Reanudar parcial y comprobar resumen de cocina |
-| **B11** · Panel vivo | Tiene base | Separar vistas de pareja, sala y planner con actualización incremental | Sala no recibe contactos ni canciones |
-| **B12** · Recordatorio | Sin construir | Programar máximo de intentos y cancelar al contestar | Responder entre dos tandas cancela la segunda |
-| **B30** · Enlace del local | **En `main`**, con E2 (#483) | Proyectar secciones elegidas con caducidad | Rechazar escritura y revocación inmediata |
-| **B31** · Panel planner | Sin construir | Cartera, tareas y delegación por boda | Revocar una boda conserva las otras |
+| **B09** · RSVP personal | **Hecha**. En `main` (#487): enlace por familia que se retira y se vuelve a emitir, sin contar dos veces | Emitir invitación revocable por unidad y permitir duda hasta cierre | Dos navegadores no duplican unidad |
+| **B10** · RSVP completo | **Hecha**. En `main` (#487): personas, edades, cuidados, autobús, canción y borrador | Añadir progreso, edades, transporte, acceso y canción por persona | Reanudar parcial y comprobar resumen de cocina |
+| **B11** · Panel vivo | **Hecha**. En `main` (#487, con E2): vistas separadas del dueño, de quien organiza, de la puerta y de cocina. La de planner es B31 | Separar vistas de pareja, sala y planner con actualización incremental | Sala no recibe contactos ni canciones |
+| **B12** · Recordatorio | **Base por completar**. Hay lista «Faltan por contestar» (`evento-pagina.mjs`). No avisa a nadie: la plataforma no envía | Programar máximo de intentos y cancelar al contestar | Responder entre dos tandas cancela la segunda |
+| **B30** · Enlace del local | **Hecha**. En `main`, con E2 (#483) | Proyectar secciones elegidas con caducidad | Rechazar escritura y revocación inmediata |
+| **B31** · Panel planner | **Sin construir** | Cartera, tareas y delegación por boda | Revocar una boda conserva las otras |
 
 ### Mesas y llegada
 
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
-| **B26** · Marcasitios luminoso | Sin construir | Imprimir puesto y sincronizar señal de sala | Dos navegadores y un solo registro de llegada |
-| **B27** · Plano de mesas | **En `main`, dormida** (#489) | Distribuir confirmados por arrastre o toque y deshacer | Cerrar sin duplicados ni sobreaforo |
-| **B28** · Conflictos | **En `main`, dormida** (#489): familias separadas y menores sin un adulto suyo; la alergia se marca en su silla | Avisar de familias separadas, menores y restricciones | Sala solo recibe alertas operativas |
-| **B29** · Plano imprimible | **En `main`, dormida** (#489): cartel, hoja de montaje y cocina por mesas. Falta marcar una versión como revisada | Separar montaje, cocina y cartel con revisión | Reabrir invalida revisión y cartel excluye salud |
-| **B32** · Salón 3D | Sin construir | Escalar sala, obstáculos, giros y salida 2D | Bloquear salidas y marcar plano sin escala |
-| **B43** · Bandeja de pendientes | **En `main`, dormida** (#489) | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
-| **B44** · Buscar mesa | **Hecho, en `main`** (#505): en la puerta, «Que cada uno busque su mesa». Pide tres letras, enseña cuatro como mucho y se borra solo. Busca por quien contestó: los acompañantes no llegan a la puerta | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
-| **B45** · Excel de invitados | Hecho, en `main` (#503) | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
-| **B46** · Asignar silla | **En `main`, dormida** (#489) | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
-| **B47** · Plano desde hoja | Hecho, en `main` (#503). Trae nombre, sillas y forma; el plano no guarda coordenadas ni zonas | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
-| **B48** · Plano desde texto | Hecho, en `main` (#503) | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
-| **B49** · Papel y QR | **En `main`** (1/1/2027, #525), aprobado por Juan. Cartel, tarjetón y tarjetas con versión; avisa de qué papel se ha quedado viejo. Sin llave nueva ni migración | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
-| **B50** · NFC | Sin construir | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
-| **B51** · Check-in | **En `main` y dormida** con E2: la puerta marca llegadas con cola sin conexión y apunta a quien no estaba. Falta leer un código con la cámara | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
-| **B52** · Cartel de entrada | **Hecho, en `main`** (#505): A4 o A3, en español, en inglés o en las dos, y qué hacer si no te encuentras | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
-| **B53** · Plano en pantalla | **En `main`** (1/1/2027, #523), aprobado por Juan. La tele turna el programa con el plano, de ocho en ocho, con «Parar» y «Pasar»; nunca dice quién se sienta | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
-| **B63** · Ruta a la mesa | **Hecho, en `main`** (#505): una frase por mesa, y a cada invitado le llega solo la suya. El día de la fiesta se entera si le cambian de sitio | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
+| **B26** · Marcasitios luminoso | **Sin construir** | Imprimir puesto y sincronizar señal de sala | Dos navegadores y un solo registro de llegada |
+| **B27** · Plano de mesas | **Hecha**. En `main` (#489) | Distribuir confirmados por arrastre o toque y deshacer | Cerrar sin duplicados ni sobreaforo |
+| **B28** · Conflictos | **Hecha**. En `main` (#489): familias separadas y menores sin un adulto suyo; la alergia se marca en su silla | Avisar de familias separadas, menores y restricciones | Sala solo recibe alertas operativas |
+| **B29** · Plano imprimible | **Casi**. En `main` (#489): cartel, hoja de montaje y cocina por mesas. Falta marcar una versión como revisada | Separar montaje, cocina y cartel con revisión | Reabrir invalida revisión y cartel excluye salud |
+| **B32** · Salón 3D | **Sin construir** | Escalar sala, obstáculos, giros y salida 2D | Bloquear salidas y marcar plano sin escala |
+| **B43** · Bandeja de pendientes | **Hecha**. En `main` (#489) | Derivar pendientes de confirmados menos asignados | Desasignar devuelve a bandeja |
+| **B44** · Buscar mesa | **Hecha**. En `main` (#505): en la puerta, «Que cada uno busque su mesa». Pide tres letras, enseña cuatro como mucho y se borra solo. Busca por quien contestó: los acompañantes no llegan a la puerta | Consultar puesto con token o coincidencia limitada | Homónimos y exceso de intentos sin filtrar |
+| **B45** · Excel de invitados | **Hecha**. En `main` (#503) | Mapear CSV/XLSX, resolver duplicados y confirmar | Cancelar no guarda filas ni contacta |
+| **B46** · Asignar silla | **Hecha**. En `main` (#489) | Numerar asientos y permitir intercambio atómico | Dos personas no ocupan una silla |
+| **B47** · Plano desde hoja | **Hecha**. En `main` (#503). Trae nombre, sillas y forma; el plano no guarda coordenadas ni zonas | Importar capacidad, forma, coordenadas y zonas | Mesa retirada devuelve invitados a pendientes |
+| **B48** · Plano desde texto | **Hecha**. En `main` (#503) | Interpretar mesas y nombres con corrección previa | Homónimos sin fusión automática |
+| **B49** · Papel y QR | **Hecha**. En `main` (1/1/2027, #525), aprobado por Juan. Cartel, tarjetón y tarjetas con versión; avisa de qué papel se ha quedado viejo. Sin llave nueva ni migración | Versionar impreso sin cambiar destino al actualizar | Mismo QR antes y durante |
+| **B50** · NFC | **Base por completar**. NFC (M15) y QR existen para las mesas. Falta una tarjeta por invitado que se pueda anular | Asociar tarjeta revocable y QR alternativo | Pérdida invalida ambos y prueba física |
+| **B51** · Check-in | **Casi**. En `main` con E2: la puerta marca llegadas con cola sin conexión y apunta a quien no estaba. Falta leer un código con la cámara | Marcar presentes con cola sin conexión y revisión de imprevistos | Dos escaneos y reconexión cuentan uno |
+| **B52** · Cartel de entrada | **Hecha**. En `main` (#505): A4 o A3, en español, en inglés o en las dos, y qué hacer si no te encuentras | A3/A4 bilingüe y alternativa humana | Leer a distancia y tratar búsqueda fallida |
+| **B53** · Plano en pantalla | **Hecha**. En `main` (1/1/2027, #523), aprobado por Juan. La tele turna el programa con el plano, de ocho en ocho, con «Parar» y «Pasar»; nunca dice quién se sienta | Rotar zonas y permitir pausa inmediata | 1920×1080 sin datos de cocina |
+| **B63** · Ruta a la mesa | **Hecha**. En `main` (#505): una frase por mesa, y a cada invitado le llega solo la suya. El día de la fiesta se entera si le cambian de sitio | Guiar por hitos y actualizar traslado | Cambio en vivo y petición de ayuda |
 
 ### Fotos, voz y recuerdos
 
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
-| **B17** · Cámara QR | **Hecho y dormido** (31/12, `studio/camara-fiesta`): visor, la cámara del móvil o una foto ya hecha, y cola sin cobertura | Permitir captura o galería con pausa y cola local | Negar cámara, reconectar sin duplicar |
-| **B18** · Carrete limitado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): descuenta al subir. El carrete es por móvil, no por persona | Reservar cupo por entrada y descontar al confirmar subida | Doble toque y segundo móvil conservan saldo |
-| **B19** · Revelado diferido | **Hecho y dormido** (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
-| **B20** · Álbum de invitados | **Por horas y por autor, en `main`** (#518, 1/1/2027). Por mesa no: las fotos no guardan la mesa, y habría que decidir si se enseña | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
-| **B21** · Descarga segmentada | **Hecha** (31/12, `studio/fotos-descarga`): por horas, por autor o de una en una. El ZIP se hace en el móvil de quien revisa y no caduca porque no queda en el servidor | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
-| **B22** · Selección de álbum | **En `main`** (1/1/2027, #520), aprobado por Juan. Hasta 40 fotos, en hojas A4, para imprimir o guardar en PDF. La licencia, con el abogado | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
-| **B23** · Videopodcast | Sin construir | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
-| **B24** · Fotomatón | **Hecho, en `main`** (#517, 1/1/2027). En el móvil de cada uno; el quiosco fijo va con B56 | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
-| **B39** · Cámara de 25 | **Hecho y dormido** (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
-| **B40** · Galería en vivo | **Hecha** (31/12, `studio/fotos-sala`): `camara.html` con `vista=sala`, para la tele. Lo aprobado entra solo y lo retirado se quita | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
-| **B42** · Desechable con revelado | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin previsualización | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
-| **B54** · Teléfono vintage | **Hecha la grabación web** (31/12, `studio/voz-fiesta`): un minuto, se escucha antes de mandar y solo lo oye quien celebra. Falta el aparato | Empezar con grabación web y límite de duración | Micrófono denegado y escucha privada |
-| **B55** · Libro multimedia | **Hecha la voz** (31/12, `studio/voz-fiesta`). Faltan el vídeo y el quiosco | Aceptar texto, audio o vídeo en quiosco aislado | Limpiar sesión entre autores |
-| **B56** · Cabina | Sin construir | Gestionar ocupación, turno y salida QR accesible | Equipo caído ofrece móvil |
-| **B57** · Cápsula | Sin construir | Sellar selección y abrir en aniversario | Reloj adelantado en cliente no abre |
-| **B58** · Tarjeta de galería | **La tarjeta, en `main`** (#519, 1/1/2027). El límite de descarga por licencia, sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
-| **B59** · Rollo colectivo | **Hecho el orden por horas** (31/12, `studio/camara-fiesta`). **Y la descarga de una selección** (`studio/fotos-descarga`): lo retirado no entra, ni a mitad | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
-| **B66** · Cámara de la noche | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin ubicación y con retirada propia | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
-| **B80** · Libro automático | Tiene base | Componer capítulos consentidos y revisar antes de entregar | Retirada ausente del archivo final |
-| **B82** · Vídeo del día siguiente | Tiene base | Montar 30 s verticales subtitulados con aprobación | Retirar plano antes de renderizar |
+| **B17** · Cámara QR | **Hecha**. En `main` (31/12, `studio/camara-fiesta`): visor, la cámara del móvil o una foto ya hecha, y cola sin cobertura | Permitir captura o galería con pausa y cola local | Negar cámara, reconectar sin duplicar |
+| **B18** · Carrete limitado | **Hecha**. En `main` (31/12, `studio/camara-fiesta`): descuenta al subir. El carrete es por móvil, no por persona | Reservar cupo por entrada y descontar al confirmar subida | Doble toque y segundo móvil conservan saldo |
+| **B19** · Revelado diferido | **Hecha**. En `main` (31/12, `studio/camara-fiesta`): la hora la dice la base, y sin revisar no sale | Separar hora de publicación y moderación por foto | Pendientes siguen ocultas tras apertura |
+| **B20** · Álbum de invitados | **Casi**. Por horas y por autor, en `main` (#518, 1/1/2027). Por mesa no: las fotos no guardan la mesa, y habría que decidir si se enseña | Capítulos por momento, mesa y autor | Retirar foto corta acceso anterior |
+| **B21** · Descarga segmentada | **Hecha**. En `main` (31/12, `studio/fotos-descarga`): por horas, por autor o de una en una. El ZIP se hace en el móvil de quien revisa y no caduca porque no queda en el servidor | Preparar ZIP temporales según filtro autorizado | Auditar contenido, vencimiento y revocación |
+| **B22** · Selección de álbum | **Casi**. En `main` (1/1/2027, #520), aprobado por Juan. Hasta 40 fotos, en hojas A4, para imprimir o guardar en PDF. La licencia, con el abogado | Ordenar pliegos y limitar selección | Bloquear exportación sin licencia |
+| **B23** · Videopodcast | **Sin construir** | Capturar clips de 60 s por pregunta y montar capítulos | Corte de subida reanudable y micrófono denegado |
+| **B24** · Fotomatón | **Hecha**. En `main` (#517, 1/1/2027). En el móvil de cada uno; el quiosco fijo va con B56 | Cuenta atrás, tira y entrega temporal | Sin papel entregar digital sin alta |
+| **B39** · Cámara de 25 | **Hecha**. En `main` (31/12, `studio/camara-fiesta`): 12, 24 o 36 por móvil, y cuántos han hecho fotos | Configurar límite y medir participación agregada | Subida fallida no consume la foto 25 |
+| **B40** · Galería en vivo | **Hecha**. En `main` (31/12, `studio/fotos-sala`): `camara.html` con `vista=sala`, para la tele. Lo aprobado entra solo y lo retirado se quita | Sincronizar aprobaciones y retiradas con pantalla | Reconectar y retirar en ambos clientes |
+| **B42** · Desechable con revelado | **Hecha**. En `main` (31/12, `studio/camara-fiesta`): sin previsualización | Modo sin previsualización, aviso y apertura | URL directa denegada antes de hora |
+| **B54** · Teléfono vintage | **Casi**. En `main`, la grabación web (31/12, `studio/voz-fiesta`): un minuto, se escucha antes de mandar y solo lo oye quien celebra. Falta el aparato | Empezar con grabación web y límite de duración | Micrófono denegado y escucha privada |
+| **B55** · Libro multimedia | **Casi**. Hecha la voz (31/12, `studio/voz-fiesta`). Faltan el vídeo y el quiosco | Aceptar texto, audio o vídeo en quiosco aislado | Limpiar sesión entre autores |
+| **B56** · Cabina | **Sin construir** | Gestionar ocupación, turno y salida QR accesible | Equipo caído ofrece móvil |
+| **B57** · Cápsula | **Sin construir** | Sellar selección y abrir en aniversario | Reloj adelantado en cliente no abre |
+| **B58** · Tarjeta de galería | **Casi**. La tarjeta, en `main` (#519, 1/1/2027). El límite de descarga por licencia, sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
+| **B59** · Rollo colectivo | **Hecha**. Hecho el orden por horas (31/12, `studio/camara-fiesta`). Y la descarga de una selección (`studio/fotos-descarga`): lo retirado no entra, ni a mitad | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
+| **B66** · Cámara de la noche | **Hecha**. En `main` (31/12, `studio/camara-fiesta`): sin ubicación y con retirada propia | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
+| **B80** · Libro automático | **Base por completar**. Existe el libro (`libro.html`). Falta que se componga solo con lo autorizado | Componer capítulos consentidos y revisar antes de entregar | Retirada ausente del archivo final |
+| **B82** · Vídeo del día siguiente | **Base por completar**. Existe el motor de vídeo de los platos (`video-platos.html`). Falta montar el resumen de la fiesta | Montar 30 s verticales subtitulados con aprobación | Retirar plano antes de renderizar |
 
 ### Juegos y votos
 
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
-| **B25** · Rasca de pareja | Sin construir | Personalizar la misma tarjeta de 70 y validar en barra | Doble canje rechazado |
-| **B41** · Retos fotográficos | Sin construir | Una candidatura por mesa y voto limitado | Cierre sin candidaturas y voto repetido |
-| **B64** · Elegir final | Sin construir | Voto editable hasta cierre y resultado sellado | Sin marcador anticipado en API |
-| **B67** · Reto de mesa | Sin construir | Aceptar prueba, revisar y puntuar por mesa | Rechazo motivado no bloquea pedidos |
-| **B68** · Pasaporte | Tiene base | Sellar momentos acreditados y premiar una vez | Repetir QR no duplica premio |
-| **B69** · Ruleta de mesa | Sin construir | Controlar giros, probabilidades y pausa | Recarga no cambia resultado |
-| **B70** · Rasca personalizado | Sin construir | Asignar en servidor y canjear por código único | Caducidad y doble reclamación |
-| **B71** · Bingo gastronómico | Sin construir | Generar cartones y verificar línea y bingo | Rechazar línea falsa y repetida |
-| **B72** · Quiz de pareja | Sin construir | Rondas, empate y revelación tras cierre | Respuesta tardía no puntúa |
-| **B73** · Votación directa | Sin construir | Una decisión por pase y aplicación simulada | Cierre concurrente y cero votos |
+| **B25** · Rasca de pareja | **Base por completar**. Hay rasca y gana del club (`commerce/juegos.mjs`). Falta la versión de la pareja | Personalizar la misma tarjeta de 70 y validar en barra | Doble canje rechazado |
+| **B41** · Retos fotográficos | **Base por completar**. Hay galería con voto en Acciones (`accion-galeria.mjs`), apagada. Falta la versión por mesa | Una candidatura por mesa y voto limitado | Cierre sin candidaturas y voto repetido |
+| **B64** · Elegir final | **Sin construir** | Voto editable hasta cierre y resultado sellado | Sin marcador anticipado en API |
+| **B67** · Reto de mesa | **Sin construir** | Aceptar prueba, revisar y puntuar por mesa | Rechazo motivado no bloquea pedidos |
+| **B68** · Pasaporte | **Base por completar**. Hay sellos del club (`commerce/sellos.mjs`). Falta sellar momentos de la fiesta | Sellar momentos acreditados y premiar una vez | Repetir QR no duplica premio |
+| **B69** · Ruleta de mesa | **Base por completar**. Hay ruleta del club (`commerce/juegos.mjs`). Falta por mesa y con pausa | Controlar giros, probabilidades y pausa | Recarga no cambia resultado |
+| **B70** · Rasca personalizado | **Base por completar**. El servidor ya sortea el rasca del club. Falta personalizarlo para la boda | Asignar en servidor y canjear por código único | Caducidad y doble reclamación |
+| **B71** · Bingo gastronómico | **Sin construir** | Generar cartones y verificar línea y bingo | Rechazar línea falsa y repetida |
+| **B72** · Quiz de pareja | **Base por completar**. Hay cuestionario en Acciones, apagado. Faltan rondas, empate y revelación | Rondas, empate y revelación tras cierre | Respuesta tardía no puntúa |
+| **B73** · Votación directa | **Sin construir** | Una decisión por pase y aplicación simulada | Cierre concurrente y cero votos |
 
 ### En sala
 
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
-| **B62** · Carta sellada | Tiene base | Desbloquear pases desde sala, mantener seguridad alimentaria previa | Pase futuro ausente de red y DOM |
-| **B65** · Brindis sincronizado | **En `main`** (1/1/2027, #526). El dueño lo lanza desde el Studio; la tele y los móviles llegan a cero con milésimas de diferencia aunque tengan mal la hora. Sin llave nueva; con migración | Preparar sala y disparar cuenta atrás común | Medir diferencia entre dos clientes |
-| **B74** · Pantalla viva | Tiene base | Ordenar parrilla, urgencias, pausa y retirada | Urgencia interrumpe y retirada deja de verse |
-| **B75** · Rondas | Tiene base | Agrupar líneas, portavoz y límites de barra | Dos rondas simultáneas no se mezclan |
+| **B62** · Carta sellada | **Base por completar**. Existe la carta en pantalla. Falta abrir cada pase desde sala | Desbloquear pases desde sala, mantener seguridad alimentaria previa | Pase futuro ausente de red y DOM |
+| **B65** · Brindis sincronizado | **Hecha**. En `main` (1/1/2027, #526). El dueño lo lanza desde el Studio; la tele y los móviles llegan a cero con milésimas de diferencia aunque tengan mal la hora. Sin llave nueva; con migración | Preparar sala y disparar cuenta atrás común | Medir diferencia entre dos clientes |
+| **B74** · Pantalla viva | **Base por completar**. La tele de la fiesta ya turna y se para (`pantalla-evento.mjs`). Faltan urgencias y parrilla | Ordenar parrilla, urgencias, pausa y retirada | Urgencia interrumpe y retirada deja de verse |
+| **B75** · Rondas | **Base por completar**. C9 permite pedir y pagar varias veces. Falta agruparlo en rondas | Agrupar líneas, portavoz y límites de barra | Dos rondas simultáneas no se mezclan |
 | **B76** · Cuenta clara | Construido con F60, dormido | Quién tomó qué, redondeo, diferencia con el tique y reparto para compartir. Sin recibo fiscal: depende del TPV | Partes suman total al céntimo |
-| **B77** · Sumiller | Tiene base | Maridar por pase y ofrecer alternativa sin alcohol | Agotado impide pedir |
-| **B78** · Etiqueta con historia | Tiene base | Vincular QR, relato comprobado y archivo | Retirar relato corregido |
-| **B79** · Caja de medianoche | Tiene base | Disparar sorpresa con inventario y caducidad | Última unidad se reclama una vez |
-| **B81** · Tocadiscos | Tiene base | Recoger sugerencias, moderar y proteger momentos | Veto y pausa conservan turno |
+| **B77** · Sumiller | **Base por completar**. Existe el sumiller (`sumiller.html`). Falta por pase de menú | Maridar por pase y ofrecer alternativa sin alcohol | Agotado impide pedir |
+| **B78** · Etiqueta con historia | **Base por completar**. Existe el archivo de etiquetas. Falta unir QR y relato comprobado | Vincular QR, relato comprobado y archivo | Retirar relato corregido |
+| **B79** · Caja de medianoche | **Base por completar**. Hay existencias en Acciones. Falta la sorpresa con hora y caducidad | Disparar sorpresa con inventario y caducidad | Última unidad se reclama una vez |
+| **B81** · Tocadiscos | **Base por completar**. Existe el tocadiscos. Falta recoger y moderar sugerencias | Recoger sugerencias, moderar y proteger momentos | Veto y pausa conservan turno |
 
 ### Vender y volver
 
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
-| **B16** · Venta de invitaciones | Sin construir | Demo señalada y oferta vinculada al precio real | Pago simulado rechazado conserva selección |
-| **B33** · Propuestas Canva | Sin construir | Versionar oferta, extras, vigencia y aceptación | Vencida no se acepta, aceptar no cobra |
-| **B83** · Aniversario | Sin construir | Programar recuerdo y oferta como fines distintos | Sin marketing no se envía oferta |
-| **B84** · Cupón con historia | Tiene base | Emitir ventaja individual y validar visita | Doble canje y caducidad |
-| **B85** · Grupo que trae grupo | Sin construir | Atribuir reserva confirmada y premiar a ambas partes | Reintento no repite ventajas |
-| **B86** · Paquete recuerdo | Sin construir | Niveles digital, impreso y premium con revisión e incidencia | Precio final, entrega y devolución simulada |
+| **B16** · Venta de invitaciones | **Sin construir** | Demo señalada y oferta vinculada al precio real | Pago simulado rechazado conserva selección |
+| **B33** · Propuestas Canva | **Base por completar**. «Tu fiesta» guarda presupuesto con caducidad (`commerce/fiesta.mjs`). Faltan versiones, extras y aceptación | Versionar oferta, extras, vigencia y aceptación | Vencida no se acepta, aceptar no cobra |
+| **B83** · Aniversario | **Base por completar**. «Volver» tiene aniversario en la web de muestra. Falta programarlo para una boda | Programar recuerdo y oferta como fines distintos | Sin marketing no se envía oferta |
+| **B84** · Cupón con historia | **Base por completar**. Hay cupones (`studio-cupones.mjs`). Falta que sea individual y de un solo uso por visita | Emitir ventaja individual y validar visita | Doble canje y caducidad |
+| **B85** · Grupo que trae grupo | **Base por completar**. Hay referidos en Acciones (`accion-referido.mjs`), apagado. Falta unirlo a una reserva | Atribuir reserva confirmada y premiar a ambas partes | Reintento no repite ventajas |
+| **B86** · Paquete recuerdo | **Sin construir** | Niveles digital, impreso y premium con revisión e incidencia | Precio final, entrega y devolución simulada |
 
 ## 13. Qué está integrado
 
-Foto del 30/12, hecha comparando los planes con el código de `main` y de la cola. No se ha vuelto a ejecutar cada módulo. Lo que falta de cada fila está en el apartado 4.
+**Histórico: todo el apartado 13 es una foto del 30/12.** Se conserva para saber de dónde viene cada cosa; cómo está hoy, en el apartado 0. Hecha comparando los planes con el código de `main` y de la cola. No se ha vuelto a ejecutar cada módulo. Lo que falta de cada fila está en el apartado 4.
 
 | Señal | Significa |
 |---|---|
@@ -672,6 +890,8 @@ Foto del 30/12, hecha comparando los planes con el código de `main` y de la col
 | ⬜ | Sin construir |
 
 ### 13.1 Piedras
+
+**Histórico (30/12).** Desde entonces: las tablas de M06 y el resto están aplicadas; M09 tiene ya barra y cocina por separado (#494).
 
 | Piedra | Estado | Qué falta |
 |---|---|---|
@@ -717,6 +937,8 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 
 ### 13.3 Fases
 
+**Histórico (30/12).** Desde entonces: la D tiene su función aplicada, y el equipo ya puede entrar en el Studio del ordenador (#496).
+
 | Fase | Estado | Qué falta |
 |---|---|---|
 | A · Motores | ✅ | Dos variantes con vídeo (5.2 y 5.4), aplazadas por Juan |
@@ -750,6 +972,8 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | SEO, bloques A, B y C | ✅ | Nada |
 
 ### 13.5 Food Studio, Acciones y experiencias
+
+**Histórico (30/12).** Desde entonces: E5 está hecha (#506), E4 sigue sin hacer, Acciones tiene ya freno y borrado por plazo (#495), y Bodas se cuenta en el apartado 12.
 
 | Serie | Estado | Qué falta |
 |---|---|---|
