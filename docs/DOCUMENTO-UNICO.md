@@ -1,6 +1,6 @@
 # Food Studio · Documento único
 
-**Aquí está todo lo que falta. No hay otra lista.** Al día a 30/12/2026.
+**Aquí está todo lo que falta. No hay otra lista.** Al día a 1/1/2027.
 
 - **Orden de Juan (30/12):** todo lo que falta, en este documento; se construye por tandas y, con todo en verde, se fusiona dormido.
 - Los demás documentos son anexos: explican el detalle o cuentan la historia. Si alguno choca con este, manda este.
@@ -22,7 +22,7 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 71 módulos en `main` que se pueden encender local a local. En Producción solo tiene módulos encendidos el local de prueba, desde el 31/12. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 80 módulos en `main` que se pueden encender local a local, y 65 están encendidos en el local de prueba. En Producción solo tiene módulos encendidos el local de prueba, desde el 31/12. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
@@ -96,7 +96,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 0 | ~~La cola abierta (4.1)~~ | Hecha el 31/12 | Claude |
 | 1 | Lo que está a medias (4.2) | 8, sin contar lo hecho | Claude |
 | 2 | Eventos, E2 a E5, y **C49, la web viva del evento** (4.3) | 5 | Claude. **E2, E3, E5 y las fases 1 a 5 de C49, en `main`**; faltan E4 (bloqueada por Acciones) y la fase 6 de C49 |
-| 3 | Bodas (4.4 y 12) | 86 ideas: 1 hecha, 34 con base o en rama y 51 sin construir | Claude, con lo que suba Codex |
+| 3 | Bodas (4.4 y 12). **En pausa desde el 1/1/2027:** Juan pone antes Sala y Gestión | 86 ideas: 40 hechas o casi, 21 con base y 25 sin construir | Claude |
 | 4 | EX14 a EX36, Table Connect y laboratorios (4.5) | 29 | Claude, con lo que suba Codex |
 | 5 | Ideas abiertas (4.6) | 7 | Claude |
 | 6 | Sala (4.7) | 11 | Claude |
@@ -207,7 +207,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | EX20, EX21 y EX24 | Pistas, competición y varias pantallas | La 24, Table Connect |
 | EX25 a EX28 | Plato animado, realidad aumentada, viaje de los ingredientes y chef interactivo | Coste y alternativa en 2D |
 | EX35 y EX36 | Calendario y ambiente según el momento | No se perfila al cliente |
-| LAB01 a LAB05 | Brindis sincronizado, camarero holográfico, mantel interactivo, escape room y universo paralelo | Son investigación |
+| LAB01 a LAB05 | Brindis sincronizado (**hecho**, es B65), camarero holográfico, mantel interactivo, escape room y universo paralelo | Son investigación |
 | EX09 y EX10 | Hechas y guardadas: repiten el tocadiscos | Decisión de Juan (J12) |
 
 ### 4.6 Tanda 5 · Ideas abiertas
@@ -242,7 +242,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
-| **F58** | Coste por plato: la primera, porque es la que más ahorra | Carta | Cada plato, con su coste y su margen. Lo escribe el local |
+| **F58** | **Construido y dormido** (1/1/2027, `studio/coste-plato`, `COSTES_TEST`): coste a mano o por receta, lo que queda de cada precio y la despensa. Ver [`COSTE-POR-PLATO.md`](COSTE-POR-PLATO.md) | Carta | Faltan las imágenes para Juan y aplicar `owner_recipes.sql`. Sin bebidas ni extras |
 | **F57** | Compras y mermas | F58 | Se apunta lo que entra y lo que se tira |
 | **F59** | Previsión | Reservas, pedidos y resumen semanal | Dice cuánta gente se espera y con qué datos lo calcula |
 | **F66** | Seguridad alimentaria | Studio del móvil | Registro de temperaturas y limpieza que se puede imprimir. Lo valida un técnico |
@@ -412,7 +412,7 @@ Es una comprobación de código, no una aceptación en un local.
 
 ## 8. El orden, en una línea
 
-**Cola abierta → a medias → Bodas ya hechas en rama → C49, la web viva del evento → E4 y el resto de Bodas → EX14 a EX36 → ideas → sala → gestión → ventas → otros.** Y a la vez, por parte de Juan: nombre, legal, local piloto y cobro real.
+**Gestión y sala, empezando por F58 (coste por plato), F60 (dividir la cuenta) y F24 (cierre de turno) → resto de sala y gestión → E4 y el resto de Bodas → fase 6 de C49 → EX14 a EX36 → ideas → ventas → otros.** Orden de Juan del 1/1/2027. Y a la vez, por parte de Juan: nombre, legal, local piloto y cobro real.
 
 Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.
 
@@ -546,7 +546,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B03** · Llave temática | Sin construir | Elegir puerta y abrir por arco o botón | Gesto cortado permite continuar |
 | **B04** · Reserva la fecha | Hecho, en `main` (#502) | Emitir ICS con ciudad y convertir el mismo vínculo en invitación | Importar fecha sin revelar calle |
 | **B05** · Cuenta atrás | Tiene base | Calcular fases con hora y zona del lugar | Medianoche local desde otra zona |
-| **B06** · Programa vivo | En rama (#477) | Ya ordena por entrada y destaca el actual. Falta aprobación de cambios | Rechazar solapes y avanzar reloj |
+| **B06** · Programa vivo | **En `main`** (#487) | Ya ordena por entrada y destaca el actual. Falta aprobación de cambios | Rechazar solapes y avanzar reloj |
 | **B07** · Cómo llegar | Tiene base | Mostrar uno o dos trayectos y acceso alternativo | Sin coordenadas hay texto, sin permiso no hay dirección en JSON |
 | **B08** · Vestimenta | Hecho, en `main` (#502) | Aplicar paleta, terreno y tarjeta descargable | Sin fotos conservar texto, impedir uso sin licencia |
 | **B13** · Quiz de acceso | Sin construir | Preguntas opcionales con entrada directa | Fallar o saltar abre RSVP |
@@ -568,7 +568,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B10** · RSVP completo | Tiene base | Añadir progreso, edades, transporte, acceso y canción por persona | Reanudar parcial y comprobar resumen de cocina |
 | **B11** · Panel vivo | Tiene base | Separar vistas de pareja, sala y planner con actualización incremental | Sala no recibe contactos ni canciones |
 | **B12** · Recordatorio | Sin construir | Programar máximo de intentos y cancelar al contestar | Responder entre dos tandas cancela la segunda |
-| **B30** · Enlace del local | En construcción con E2 | Proyectar secciones elegidas con caducidad | Rechazar escritura y revocación inmediata |
+| **B30** · Enlace del local | **En `main`**, con E2 (#483) | Proyectar secciones elegidas con caducidad | Rechazar escritura y revocación inmediata |
 | **B31** · Panel planner | Sin construir | Cartera, tareas y delegación por boda | Revocar una boda conserva las otras |
 
 ### Mesas y llegada

@@ -1,0 +1,96 @@
+name: Lo que deja cada plato
+
+# F58 (1/1/2027): coste, receta y margen de cada plato, dormido salvo COSTES_TEST.
+# Ver docs/COSTE-POR-PLATO.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'commerce/costes.mjs'
+      - 'server/costes.mjs'
+      - 'server/commerce-http.mjs'
+      - 'supabase/candidates/owner_recipes.sql'
+      - 'supabase/candidates/owner_insights.sql'
+      - 'studio-costes.mjs'
+      - 'costes-*'
+      - 'insights-demo.mjs'
+      - 'studio-insights.mjs'
+      - 'class32-order-model.js'
+      - 'accesos-studio.js'
+      - 'studio-orden-datos.js'
+      - 'studio-papel.mjs'
+      - 'restaurant-cloud-preview.js'
+      - 'tests/costes-*.mjs'
+      - '.github/workflows/costes.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  costes:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: base-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: costes-pg, pruebas: ''}
+          - {parte: paginas, maquina: ubuntu-24.04, motor: chromium, archivo: costes-e2e, pruebas: mesa plato despensa casos medidas}
+          - {parte: studio, maquina: ubuntu-24.04, motor: chromium, archivo: costes-e2e, pruebas: studio}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: costes-e2e, pruebas: mesa plato despensa casos medidas}
+          - {parte: studio-safari, maquina: macos-15, motor: webkit, archivo: costes-e2e, pruebas: studio}
+          - {parte: firefox, maquina: ubuntu-24.04, motor: firefox, archivo: costes-e2e, pruebas: mesa plato despensa casos medidas}
+    name: costes (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        if: matrix.archivo != 'costes-pg'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright, GSAP y Postgres en memoria (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar el navegador
+        if: matrix.archivo != 'costes-pg'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Costes · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/costes
+        run: node --import ./tests/support/local-resources.mjs tests/${{ matrix.archivo }}.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: insights-${{ matrix.parte }}
+          path: tests/screenshots/costes/
+          retention-days: 7

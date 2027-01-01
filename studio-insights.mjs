@@ -80,6 +80,8 @@ export async function mountInsights(host,{call,date,first='weak'}){
     }
   };
   function costs(w){
+    /* con «Lo que deja cada plato» encendido (F58), los costes se escriben allí: un solo sitio, para que una receta y un coste a mano no se pisen */
+    if(D.costes)return P('in-n',t('Los costes se escriben en «Lo que deja cada plato», en Tu carta.'),' ',window.RestaurantStudioOrden&&document.querySelector('[data-costes-panel]')?h('button',{type:'button','data-ir-costes':'',onclick:()=>window.RestaurantStudioOrden.va('costes')},t('Ir a mis costes')):null);
     const say=P('in-n',note?t(note):'');say.setAttribute('role','status');const val=id=>draft[id]??(D.costs.costs[id]!=null?(D.costs.costs[id]/100).toLocaleString(loc(),{minimumFractionDigits:2,useGrouping:false}):'');
     const go=h('button',{type:'submit',class:'in-go','aria-disabled':saving?'true':null},t(saving?'Guardando…':'Guardar costes'));
     return h('details',{'data-costes':'',open:openCosts||w.state==='nocosts',ontoggle:e=>{openCosts=e.target.open}},h('summary',{},t('Escribir mis costes')),P('in-n',t('Lo que te cuesta cada plato, en euros y sin IVA. Solo lo ves tú: no sale en tu web.')),

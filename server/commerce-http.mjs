@@ -35,6 +35,7 @@ import {recordatorioService,recordatorioEnabled} from './recordatorio.mjs';
 import {accesos} from './accesos.mjs';
 import {marcaStatus} from './marca.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
+import {costesService,costesEnabled} from './costes.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
@@ -58,15 +59,16 @@ export let almacenFactory=async(cubo,mas)=>{const url=serverSupabaseUrl();const 
 export const setAlmacenFactory=f=>{almacenFactory=f};
 
 const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.statusCode=r?.status||500;res.end(JSON.stringify(r))};
+const MAX_LIBRO=256*1024;   /* el libro de recetas de un local entero (F58), solo en /api/pos */
 const MAX=32*1024;   /* un presupuesto no necesita más */
-const readJson=req=>new Promise(ok=>{let n=0;const c=[];
-  req.on('data',d=>{n+=d.length;if(n<=MAX)c.push(d)});req.on('end',()=>{if(n>MAX)return ok({__tooLarge:true});try{ok(JSON.parse(Buffer.concat(c).toString('utf8')||'{}'))}catch{ok(null)}});req.on('error',()=>ok(null))});
+const readJson=(req,max=MAX)=>new Promise(ok=>{let n=0;const c=[];
+  req.on('data',d=>{n+=d.length;if(n<=max)c.push(d)});req.on('end',()=>{if(n>max)return ok({__tooLarge:true});try{ok(JSON.parse(Buffer.concat(c).toString('utf8')||'{}'))}catch{ok(null)}});req.on('error',()=>ok(null))});
 
-async function prepare(req,res){
+async function prepare(req,res,max){
   if(req.method!=='POST'){send(res,{status:405,ok:false,reason:'method'});return null}
   const g=gate();if(g){send(res,{status:503,ok:false,reason:g});return null}
   const rpc=base();if(!rpc){send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});return null}
-  const body=await readJson(req);
+  const body=await readJson(req,max);
   if(body?.__tooLarge){send(res,{status:413,ok:false,reason:'too-large'});return null}
   if(!body||typeof body!=='object'){send(res,{status:400,ok:false,reason:'body'});return null}
   if(!UUID.test(String(body.restaurantId||''))){send(res,{status:422,ok:false,reason:'restaurant'});return null}
@@ -162,6 +164,7 @@ export async function quotes(req,res){
     if(p.body.action==='sellos-status')return send(res,await sellosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='juegos-status')return send(res,await juegosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
+    if(p.body.action==='costes-status')return send(res,{status:200,ok:true,enabled:costesEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
     /* el paso al móvil desde «Vinos» (29/12): solo si ese local tiene la bodega en el móvil */
@@ -653,7 +656,7 @@ export async function pos(req,res){
     try{return send(res,await posService({rpc,restaurantId:rid}).event(raw,String(sig)))}
     catch{return send(res,{status:500,ok:false,reason:'retry'})}
   }
-  const p=await prepare(req,res);if(!p)return;
+  const p=await prepare(req,res,MAX_LIBRO);if(!p)return;
   try{
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
@@ -675,10 +678,15 @@ export async function pos(req,res){
       return send(res,b.action==='out'?await o.view():b.action==='out-set'?await o.configure(b):b.action==='out-run'?await o.run():b.action==='out-codes'?await o.codes(b.codes):await o.resolve(b,user.id));
     }
     if(b.action==='week')return send(res,weekEnabled(process.env,p.body.restaurantId)?await s.week({endDate:String(b.endDate||'')}):{status:404,ok:false,reason:'week'});
+    if(b.action==='costes'||b.action==='costes-guardar'){
+      if(!costesEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'costes'});
+      const c=costesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+      return send(res,b.action==='costes'?await c.read():await c.save({revision:b.revision,vat:b.vat,manual:b.manual,book:b.book}));
+    }
     if(b.action==='insights'||b.action==='insights-costs'){
       if(!insightsEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'insights'});
       const q=insightsService({rpc:p.rpc,restaurantId:p.body.restaurantId});
-      return send(res,b.action==='insights'?await q.read({endDate:String(b.endDate||'')}):await q.costs({vat:b.vat,costs:b.costs}));
+      return send(res,b.action==='insights'?{...await q.read({endDate:String(b.endDate||'')}),...(costesEnabled(process.env,p.body.restaurantId)?{costes:true}:{})}:await q.costs({vat:b.vat,costs:b.costs}));
     }
     if(b.action==='summary')return send(res,{...await s.summary({businessDate:String(b.businessDate||'')}),...(insightsEnabled(process.env,p.body.restaurantId)?{insights:true}:{})});
     return send(res,{...await s.status(),...(outEnabled(process.env,p.body.restaurantId)?{out:true}:{})});
