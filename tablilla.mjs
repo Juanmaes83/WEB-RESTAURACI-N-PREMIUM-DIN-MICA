@@ -12,11 +12,12 @@ export function wrap(text,cols,rows){
 /* el panel no cambia de tamaño entre platos: se elige una vez, con el nombre más largo de la carta */
 export const fitCols=(names,rows,steps=[11,13,15,18,22])=>steps.find(c=>names.every(n=>!wrap(n,c,rows).cut&&!String(n).split(/\s+/).some(w=>w.length>c)))||steps.at(-1);
 export function createFlap(canvas,{cols=13,rows=4,calm=false}={}){
-  const x=canvas.getContext('2d'),cells=[];let W=0,H=0,R=1,cw=0,ch=0,gap=0,raf=0,last=0,cache=new Map(),pad=0,dead=false;
+  /* lo pinta el procesador, no la tarjeta gráfica: con otra animación a la vez, el motor de Safari se cerraba al segundo de abrir (1 de cada 4; 1/1/2027) */
+  const CPU={willReadFrequently:true},x=canvas.getContext('2d',CPU),cells=[];let W=0,H=0,R=1,cw=0,ch=0,gap=0,raf=0,last=0,cache=new Map(),pad=0,dead=false;
   const make=()=>{cells.length=0;for(let i=0;i<cols*rows;i++)cells.push({now:' ',next:' ',ink:0,nink:0,k:1,wait:0,todo:[]})};make();
   const key=(c,i)=>c+i;
   function plate(c,ink){ /* una tablilla entera, ya con su letra */
-    const id=key(c,ink);if(cache.has(id))return cache.get(id);const k=document.createElement('canvas');k.width=Math.ceil(cw*R);k.height=Math.ceil(ch*R);const g=k.getContext('2d');g.scale(R,R);
+    const id=key(c,ink);if(cache.has(id))return cache.get(id);const k=document.createElement('canvas');k.width=Math.ceil(cw*R);k.height=Math.ceil(ch*R);const g=k.getContext('2d',CPU);g.scale(R,R);
     g.beginPath();g.roundRect(0,0,cw,ch,Math.min(7,cw*.09));g.clip();const l=g.createLinearGradient(0,0,0,ch);l.addColorStop(0,'#2b2a29');l.addColorStop(.49,'#201f1e');l.addColorStop(.5,'#272625');l.addColorStop(1,'#171615');g.fillStyle=l;g.fillRect(0,0,cw,ch);
     g.fillStyle='rgba(255,255,255,.018)';for(let i=0;i<cw*ch/26;i++)g.fillRect(Math.random()*cw,Math.random()*ch,1,1);
     if(c!==' '){g.font=`600 ${ch*.82}px ${FONT}`;g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=ink?'#ffc766':'#f6f1e6';const m=g.measureText('H'),w=g.measureText(c).width,s=Math.min(1,cw*.84/w,cw*.84/g.measureText('N').width);g.save();g.translate(cw/2,ch/2+m.actualBoundingBoxAscent/2);g.scale(s,1);g.fillText(c,0,0);g.restore();const v=g.createLinearGradient(0,0,0,ch);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.5,'rgba(0,0,0,.16)');v.addColorStop(.501,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.22)');g.fillStyle=v;g.fillRect(0,0,cw,ch)}
