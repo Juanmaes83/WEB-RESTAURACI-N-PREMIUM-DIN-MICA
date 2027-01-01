@@ -138,6 +138,8 @@ Míralo tú, en una captura grande y con ojos de dueño:
 4. ¿Parece de la misma casa que las demás?
 5. ¿Lo podría usar con una mano en mitad de un servicio?
 
+**Para pedir el sí al aspecto** (Juan, 1/1/2027), las capturas van a `docs/capturas/<pieza>/`, en la rama de la pieza, con un enlace directo a cada una. Como mínimo, ordenador, móvil y los estados importantes. Así Muse las abre sin que nadie las reenvíe. Siempre con datos ficticios: el repositorio es público. Las que sacan las pruebas solas siguen sin guardarse.
+
 Una captura sale bien y puede estar mal: ábrela. Un móvil de verdad no lo sustituye nada; si no se ha probado, se dice.
 
 ## 9. Subirla
