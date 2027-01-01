@@ -27,7 +27,7 @@ import {QUOTE,boardFrom,marksFrom} from '../commerce/evento.mjs';
 import {webPublica} from '../commerce/web-evento.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
 export const celebracionesEnabled=(e=process.env,id)=>moduleOn('CELEBRACIONES_TEST',id,e);
-export const ACTIONS=['eventoAcceso','libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar','eventoVer','eventoLlegada'];
+export const ACTIONS=['hora','eventoAcceso','libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar','eventoVer','eventoLlegada'];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,PASS=/^[A-Za-z0-9_-]{32}$/,SLOT=/^[a-z0-9]{1,12}$/,hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
 export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64url')}){
@@ -108,5 +108,6 @@ export function fiestaService({rpc,ejemplo=()=>false,now=()=>Date.now(),newId=()
 }
 export async function celebraciones({rpc,env=process.env,now},id,body){
   const L=libroService({rpc}),F=fiestaService({rpc,ejemplo:x=>['WEB_EVENTO_TEST','CAMARA_FIESTA_TEST','VOZ_FIESTA_TEST'].every(k=>moduleOn(k,x,env))}),V=invitacionService({rpc,web:x=>moduleOn('WEB_EVENTO_TEST',x,env),medios:x=>({camera:moduleOn('CAMARA_FIESTA_TEST',x,env),voice:moduleOn('VOZ_FIESTA_TEST',x,env)}),...(now?{now}:{})}),E=eventoService({rpc,quote:(r,b)=>F.get(r,b)});
-  switch(body.action){case 'eventoAcceso':{const m={camera:'CAMARA_FIESTA_TEST',voice:'VOZ_FIESTA_TEST'}[body.to];return m&&moduleOn('WEB_EVENTO_TEST',id,env)&&moduleOn(m,id,env)?acceso({rpc},id,body):fail(403,'pass')}case 'eventoVer':return E.get(id,body);case 'eventoLlegada':return E.arrive(id,body);case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
+  /* B65 · qué hora es aquí, sin tocar la base: la tele y los móviles ponen su reloj con esta */
+  switch(body.action){case 'hora':return {status:200,ok:true,at:(now||Date.now)()};case 'eventoAcceso':{const m={camera:'CAMARA_FIESTA_TEST',voice:'VOZ_FIESTA_TEST'}[body.to];return m&&moduleOn('WEB_EVENTO_TEST',id,env)&&moduleOn(m,id,env)?acceso({rpc},id,body):fail(403,'pass')}case 'eventoVer':return E.get(id,body);case 'eventoLlegada':return E.arrive(id,body);case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
 }

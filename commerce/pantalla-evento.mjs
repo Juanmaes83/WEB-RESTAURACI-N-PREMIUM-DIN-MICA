@@ -6,6 +6,7 @@ import {horario} from './programa-evento.mjs';
 import {plan} from './evento-mesas.mjs';
 import {eventCard} from './sala.mjs';
 import {fase,tiempos} from './web-evento.mjs';
+import {brindisDe} from './brindis.mjs';
 const H=36e5;
 /* con «solo familias», la tele se abre tres horas antes y ya; las gracias se quedan tres horas */
 export const ANTES=3*H,GRACIAS=3*H,SIN_PERMISO=10*6e4;
@@ -16,7 +17,7 @@ export function pantallaDe(r,now){
   if(!c.title||c.avance||now>=until||cerrada&&now<de-ANTES)return null;
   const {title,seal,hosts,time,place,image,color}=eventCard(c,until),prog=!cerrada&&Array.isArray(r.web.blocks)&&r.web.blocks.includes('program');
   const filas=prog?horario(c,r.event).filas||[]:[],enActo=Object.fromEntries((en.actos||[]).map(a=>[a.id,a.titulo]));
-  return {title,titleEn:en.title,seal,hosts,time,place,image,color,house:c.house||'',event:r.event,startsAt:de,endsAt:Date.parse(T.endsAt),until,familia:cerrada,look:c.look,
+  return {title,titleEn:en.title,seal,hosts,time,place,image,color,house:c.house||'',event:r.event,startsAt:de,endsAt:Date.parse(T.endsAt),until,familia:cerrada,look:c.look,brindis:now>=de&&now<Date.parse(T.endsAt)?brindisDe(r.web.toast,now):null,
     /* B53: con «solo familias» o sin «Mi mesa» en la web, la tele tampoco dice las mesas */
     mesas:cerrada||!r.web.blocks?.includes('myTable')||!Array.isArray(r.tables)?[]:plan({tables:r.tables.map((m,i)=>({...m,id:'t'+i}))},[]).tables.map(({name,shape,seats})=>({name,shape,seats})),
     /* el último acto sin hora de fin dura hasta que acaba la fiesta, también pasada la medianoche */

@@ -1,12 +1,13 @@
 /* C49, fase 3 · La pantalla de una celebración (pantalla.html?r=<local>&i=<invitación>), para la tele de su sala.
    La bienvenida, lo que pasa ahora con lo que viene después, y las gracias. Se sirve de la tablilla, el cartón con sello y el QR de la pantalla del local.
    Solo de la fiesta que dice el enlace. Si el dueño deja ver las mesas, se turna con su plano (B53): nombres de mesa, nunca de personas. Quién va a cuál lo ve cada uno en su móvil. Ver docs/SALA-Y-ESPERA.md */
-import {codigoQR,evento,h} from './sala-api.mjs';
+import {codigoQR,evento,h,hora} from './sala-api.mjs';
 import {serverClock} from './commerce/sala.mjs';
 import {ahoraEn,invitadosUrl,SIN_PERMISO} from './commerce/pantalla-evento.mjs';
 import {createFlap,fitCols,wrap} from './tablilla.mjs';
 import {inkOn} from './commerce/invitacion.mjs';
 import {grupos,mapa} from './pantalla-mesas.mjs';
+import {brindis} from './brindis.mjs';
 const I=window.RestaurantIdiomas,t=I.t,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ROWS=4,M='assets/momentos/',FOTO={during:'assets/biblioteca/celebraciones/tres-copas.webp',after:M+'noche-alta-1.webp'};
 I.add({'Os damos la bienvenida':'Welcome','Está pasando ahora':'Happening now','Gracias por venir':'Thank you for coming','Ahora':'Now','Luego':'Next','Hoy':'Today','Después, a las {h}':'Next, at {h}','Vuestra mesa y el programa, en el móvil':'Your table and the schedule, on your phone','Apunta con la cámara.':'Point your camera here.','Vuestra mesa está en vuestro enlace':'Your table is in your own link','Abre en el móvil el que os mandaron. Si no lo encuentras, pregunta en la entrada.':'Open the one you were sent on your phone. If you can’t find it, ask at the entrance.',
   'Código QR de la invitación':'Invitation QR code','Esta pantalla se enciende el día de la fiesta.':'This screen turns on on the day of the party.','Sin conexión. Vuelve sola en cuanto haya red.':'No connection. It comes back on its own once there is a network.'});
@@ -18,15 +19,17 @@ export async function abre({q,id,gate,root,sleep}){
   if(['es','en'].includes(q.get('idioma')))html.lang=html.dataset.locale=q.get('idioma');
   const tele=h('div',{class:'pe'}),lee=h('p',{class:'pl-lee',role:'status'}),red=h('span',{class:'pl-red'}),plena=h('button',{type:'button',class:'pe-plena',onclick:()=>document.fullscreenElement?document.exitFullscreen():html.requestFullscreen?.()}),para=h('button',{type:'button',class:'pe-plena','data-para':'',hidden:true,onclick:()=>{parado=!parado;desde=performance.now();palabras()}}),pasa=h('button',{type:'button',class:'pe-plena','data-pasa':'',hidden:true,onclick:()=>ve(turno+1)}),mandos=h('div',{class:'pl-mandos'},demo?h('span',{class:'pl-ensayo'}):null,red,para,pasa,I.picker(),html.requestFullscreen?plena:null);
   root.replaceChildren(tele,lee,mandos);root.classList.add('pe-tele');
+  /* B65 · el brindis tapa la pantalla dos minutos; debajo, todo sigue igual */
+  const B=brindis({donde:root,tele:true,hora:demo?async()=>(await pide()).at:()=>hora(id),titulo:()=>d?titulo():'',marca:()=>/^#[0-9a-f]{6}$/i.test(d?.color||'')?d.color:''});
   /* B53 · los turnos: lo que pasa ahora y, después, cada grupo de mesas */
   const ve=n=>{const k=plano?1+grupos(d.mesas):1;turno=n%k;desde=performance.now();tele.dataset.ve=turno?'mesas':'ahora';if(turno)plano.pon(turno-1)},suelta=()=>{plano?.quita();plano=null};
-  const calla=txt=>{suelta();turno=0;d=null;vista='';clave='';flap?.stop();flap=null;tele.replaceChildren();lee.textContent='';root.hidden=true;gate.hidden=false;sleep(t(txt))};
+  const calla=txt=>{B.pon(null);suelta();turno=0;d=null;vista='';clave='';flap?.stop();flap=null;tele.replaceChildren();lee.textContent='';root.hidden=true;gate.hidden=false;sleep(t(txt))};
   let otra=0;async function mira(){
     clearTimeout(otra);
-    try{const x=await pide();if(x.ok){d=x.fiesta;clock.set(x.at);visto=performance.now();root.dataset.red='1';pinta()}else calla('Esta pantalla se enciende el día de la fiesta.')}
+    try{const x=await pide();if(x.ok){d=x.fiesta;clock.set(x.at);visto=performance.now();root.dataset.red='1';pinta();if(d)B.pon(d.brindis,x.at)}else calla('Esta pantalla se enciende el día de la fiesta.')}
     catch{root.dataset.red='0';if(d)pinta();if(!d)calla('Sin conexión. Vuelve sola en cuanto haya red.')}
     palabras();
-    clearTimeout(otra);otra=setTimeout(mira,CADA);
+    clearTimeout(otra);otra=setTimeout(mira,B.activo()?Math.min(CADA,1e4):CADA);
   }
   const en=()=>I.lang()==='en',titulo=()=>en()?d.titleEn:d.title,acto=a=>en()?a.tituloEn:a.titulo,dia=ms=>new Date(ms).toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
   const carton=(linea,...mas)=>h('div',{class:'pl-carton'},h('span',{class:'pl-sello','aria-hidden':'true'},d.seal),h('p',{},linea),h('h1',{class:titulo().length>34?'largo':''},titulo()),...mas);
@@ -74,5 +77,5 @@ export async function abre({q,id,gate,root,sleep}){
   /* cada segundo, por si toca otra cosa; cada minuto, unos píxeles de aquí para allá: una tele no debe quedarse con la imagen marcada */
   setInterval(()=>{pinta();if(plano&&!parado&&!document.hidden&&performance.now()-desde>(turno?TURNO.mesas:TURNO.ahora)/(demo?2:1))ve(turno+1);if(++giro%60===0){const n=giro/60;root.style.setProperty('--dx',[0,5,-4,3][n%4]+'px');root.style.setProperty('--dy',[0,-4,3,5][n%4]+'px')}},1e3);
   const enciende=async()=>{try{if(!document.hidden)luz=await navigator.wakeLock?.request('screen')}catch{}};enciende();document.addEventListener('visibilitychange',enciende);
-  await mira();html.dataset.pantalla='viva';muestra();window.pantallaEvento={mira,estado:()=>({d,ahora:ya(),flap:flap?.read?.()||null,cols,turno,parado})};
+  await mira();html.dataset.pantalla='viva';muestra();window.pantallaEvento={mira,brindis:B,estado:()=>({d,ahora:ya(),flap:flap?.read?.()||null,cols,turno,parado})};
 }

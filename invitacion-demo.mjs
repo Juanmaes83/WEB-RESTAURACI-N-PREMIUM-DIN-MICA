@@ -28,15 +28,17 @@ export function demoApi(q=new URLSearchParams(location.search)){
 
 /* la web viva: la misma familia, la misma fiesta y la misma fecha en los seis momentos. Contesta lo que contestaría el servidor, con la hora que toca */
 function webViva(q){
+  /* B65 · ?brindis=25 (segundos) o una hora larga */
+  const nace=Date.now(),b65=Number(q.get('brindis')),toca=b65>0?b65<1e6?nace+b65*1e3:b65:0;
   const con=new URLSearchParams(q);con.delete('web');for(const k of ['programa','guia'])con.set(k,'');if(!con.get('familia'))con.set('familia','4');con.set('mesa','');
   const base=demoApi(con),av=new URLSearchParams(con);av.set('avance','');const avance=demoApi(av),event=day(40);
   return async(action,b)=>{
-    if(action!=='invitacionVer')return base(action,b);
+    if(action==='hora')return {ok:true,at:Date.now()};if(action!=='invitacionVer')return base(action,b);
     const k=momentoDe(q),r=await(k==='reserva'?avance:base)(action,b);if(!r.ok)return r;
     const f=horario(r.invitation.actos?.length?r.invitation:(await base('invitacionVer')).invitation,event).filas,ini=f[0].desde,S={startsAt:new Date(ini).toISOString(),endsAt:new Date(ini+11.5*36e5).toISOString(),expiresAt:new Date(ini+20*864e5).toISOString()},now=horaDe(k,S,Date.now()),reveal=Date.parse(S.endsAt)+35*36e5;
     /* quien entra directamente en la fiesta sin haber contestado ve a la familia de muestra, ya confirmada */
     if(!r.mine&&now>=ini)r.mine={name:'Familia Prado',coming:true,extra:3,picks:[{'plato-principal':'paella-de-marisco',postre:'tarta-de-queso'},{'plato-principal':'carrillera-al-vino-tinto',postre:'tarta-de-queso'},{'plato-principal':'arroz-de-verduras'},{'plato-principal':'paella-de-marisco'}],guests:[{name:'Leo'},{name:'Inés'},{name:'Carmen'}],tables:Array(4).fill('Olivo')};
     const si=r.mine?.coming===true,mine=r.mine&&(k==='llegada'||k==='fiesta'?r.mine:(({tables,...m})=>m)(r.mine)),open=k==='invitacion'&&r.open;
-    return {...r,event,closes:day(30),open,mine,reveal,fotos:13,web:webDe(S,now,{avance:k==='reserva',mine,tiene:{save:true,rsvp:open,answer:true,program:true,guide:true,myTable:si,camera:true,voice:true,reveal:now<reveal,album:now>=reveal,book:true}})};
+    return {...r,event,closes:day(30),open,mine,reveal,fotos:13,web:{...(toca&&now>=ini&&now<Date.parse(S.endsAt)?{brindis:now+toca-Date.now()}:{}),...webDe(S,now,{avance:k==='reserva',mine,tiene:{save:true,rsvp:open,answer:true,program:true,guide:true,myTable:si,camera:true,voice:true,reveal:now<reveal,album:now>=reveal,book:true}})}};
   };
 }

@@ -636,7 +636,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | Idea | Estado | Qué hay que hacer | Hecha cuando |
 |---|---|---|---|
 | **B62** · Carta sellada | Tiene base | Desbloquear pases desde sala, mantener seguridad alimentaria previa | Pase futuro ausente de red y DOM |
-| **B65** · Brindis sincronizado | Sin construir | Preparar sala y disparar cuenta atrás común | Medir diferencia entre dos clientes |
+| **B65** · Brindis sincronizado | **Hecho, en revisión** (1/1/2027, `studio/brindis`). El dueño lo lanza desde el Studio; la tele y los móviles llegan a cero con milésimas de diferencia aunque tengan mal la hora. Sin llave nueva; con migración | Preparar sala y disparar cuenta atrás común | Medir diferencia entre dos clientes |
 | **B74** · Pantalla viva | Tiene base | Ordenar parrilla, urgencias, pausa y retirada | Urgencia interrumpe y retirada deja de verse |
 | **B75** · Rondas | Tiene base | Agrupar líneas, portavoz y límites de barra | Dos rondas simultáneas no se mezclan |
 | **B76** · Cuenta clara | Tiene base | Imputar consumos, redondeo, disputa y recibos | Partes suman total al céntimo |
