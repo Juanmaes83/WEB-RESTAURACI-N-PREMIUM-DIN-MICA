@@ -41,6 +41,7 @@ import {costesService,costesEnabled} from './costes.mjs';
 import {cierreService,cierreEnabled} from './cierre.mjs';
 import {llegadaService,llegadaEnabled} from './llegada.mjs';
 import {extrasService,extrasEnabled} from './extras.mjs';
+import {guiaService,guiaEnabled} from './guia.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
@@ -270,6 +271,8 @@ export async function quotes(req,res){
     /* Carta Pop Art Viva (26/12): carta-pop.html, la pestaña del Studio y la carta pública; dormida salvo CARTA_POP_TEST, nunca en Producción */
     if(p.body.action==='carta-pop-status')return send(res,{status:200,ok:true,enabled:cartaPopEnabled(process.env,p.body.restaurantId)});
     /* Katana Viva (28/12): katana-viva.html, su pestaña del Studio y la web pública; dormida salvo KATANA_TEST, nunca en Producción */
+    /* F36 · guía de servicio para el equipo (1/1/2027): privada, se lee en /api/kitchen con sesión. Dormida salvo GUIA_SERVICIO_TEST */
+    if(p.body.action==='guia-status')return send(res,{status:200,ok:true,enabled:guiaEnabled(process.env,p.body.restaurantId)});
     /* F63 · vista desde la mesa (1/1/2027): las fotos que ya tienen las mesas, a pantalla completa. Dormida salvo VISTA_MESA_TEST */
     if(p.body.action==='vista-mesa-status')return send(res,{status:200,ok:true,enabled:moduleOn('VISTA_MESA_TEST',p.body.restaurantId,process.env)});
     /* La casa abierta (29/12): dormida salvo CASA_ABIERTA_TEST, nunca en Producción */
@@ -610,6 +613,10 @@ export async function kitchen(req,res){
       if(!cierreEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
       const c=cierreService({rpc:p.rpc,restaurantId:b.restaurantId,sites,ingest:()=>k.ingest()});
       return send(res,b.action==='cierre'?await c.lee(user):await c.cierra(user,b.decisions));
+    }
+    if(b.action==='guia'||b.action==='guia-guarda'){   /* F36 */
+      if(!guiaEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
+      const g=guiaService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory()});return send(res,b.action==='guia'?await g.lee(user):await g.guarda(user,b));
     }
     if(b.action==='extras'||b.action==='extras-listo'||b.action==='extras-ajustes'){   /* F42 */
       if(!extrasEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
