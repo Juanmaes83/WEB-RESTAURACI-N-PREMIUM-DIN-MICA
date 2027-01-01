@@ -458,6 +458,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 31/12 | #512 (`8158d22b`), la web viva del evento, fase 1: antes, durante y después. 54 comprobaciones en verde. Solo el visor, con una fiesta de ensayo | 23:39 UTC, versión `8158d22b`: lista, responde y sin errores en las últimas seis horas. Se aplicó ya la base de las fases 2 y 3 (`web_viva_del_evento`): sus funciones son iguales a las del repositorio y no había ninguna invitación guardada |
 | 31/12 | #511 (`785350f4`), el nuevo aspecto del libro, la cámara y las voces, aprobado por Juan. 47 comprobaciones en verde. Sin base ni llave nuevas | 17:38 UTC, versión `785350f4`: lista, responde y sin errores en la última hora |
 | 31/12 | #510 (`694c0c95`), los mensajes de voz de la fiesta (B54 y B55). 258 comprobaciones en verde. Dos pruebas corregidas: una miraba fotos que tapaba el pie y otra no aguantaba un repintado. `voz-fiesta` encendida solo en Casa Prueba | 17:28 UTC, versión `694c0c95`: lista, responde y sin errores en la última hora. El encendido se comprobó con el código y el valor de la variable, no con una petición a Producción. Sin probar con un micrófono de verdad |
 | 31/12 | #509 (`e0525a6f`), las fotos de la fiesta en la tele de la sala (B40). 50 comprobaciones en verde. Antes de entrar se corrigió un texto que se salía del cartel del QR en móviles estrechos, y ahora se prueba con letras más anchas | 15:44 UTC, versión `e0525a6f`: lista, responde y sin errores en la última hora. Sin probar en una tele de verdad |
