@@ -37,6 +37,7 @@ import {accesos} from './accesos.mjs';
 import {marcaStatus} from './marca.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
 import {costesService,costesEnabled} from './costes.mjs';
+import {cierreService,cierreEnabled} from './cierre.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
@@ -165,6 +166,7 @@ export async function quotes(req,res){
     if(p.body.action==='sellos-status')return send(res,await sellosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='juegos-status')return send(res,await juegosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
+    if(p.body.action==='cierre-status')return send(res,{status:200,ok:true,enabled:cierreEnabled(process.env,p.body.restaurantId)});   /* F24: docs/CERRAR-EL-TURNO.md */
     if(p.body.action==='costes-status')return send(res,{status:200,ok:true,enabled:costesEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
@@ -590,6 +592,11 @@ export async function kitchen(req,res){
       if(!agotar)return send(res,{status:404,ok:false,reason:'off'});
       const x=agotadoService({rpc:rpcFactory(),restaurantId:b.restaurantId});
       return send(res,b.action==='agotados'?await x.lista(user):await x.pon(user,{dishId:b.dishId,out:b.out,manana:b.manana}));
+    }
+    if(b.action==='cierre'||b.action==='cierre-cerrar'){   /* F24 */
+      if(!cierreEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
+      const c=cierreService({rpc:p.rpc,restaurantId:b.restaurantId,sites,ingest:()=>k.ingest()});
+      return send(res,b.action==='cierre'?await c.lee(user):await c.cierra(user,b.decisions));
     }
     if(b.action==='locations'){const l=await k.locations(user);return send(res,l.ok&&agotar?{...l,agotar:true}:l)}
     if(b.action==='team')return send(res,await k.team(user,{op:b.op,email:b.email,locationId:b.locationId,role:b.role,userId:b.userId}));

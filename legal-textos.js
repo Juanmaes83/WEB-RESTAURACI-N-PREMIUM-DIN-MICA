@@ -103,6 +103,7 @@ const GUARDA=[
   {n:['restaurant.fs01.*'],t:['Tus favoritos y lo que buscas en la tienda','Your favourites and shop searches'],d:SIEMPRE},
   {n:['restaurant.fs06.*','restaurant.fs07.*','restaurant.fs09.*'],t:['Cómo y dónde recoges, y el idioma de la tienda','How and where you pick up, and the shop language'],d:CIERRA},
   {n:['rs-track:*','rs-push:*'],t:['La llave para seguir tu pedido','The key to track your order'],d:SIEMPRE},
+  {n:['fs-cierre:*'],t:['Lo que el encargado decide al cerrar el turno','What the manager decides when closing the shift'],d:CIERRA},
   {n:['fs-cuenta:*'],t:['La cuenta que estás dividiendo y los nombres que pones','The bill you are splitting and the names you type'],d:CIERRA},
   {n:['fs-mesa:*','fs-mesa-pedidos:*'],t:['Lo que pides desde la mesa','What you order from the table'],d:SIEMPRE},
   {n:['food-studio.reserva.*','rubik.reservations.*','food-studio.entrada.*'],t:['Tu reserva y tu entrada','Your booking and ticket'],d:SIEMPRE},

@@ -493,6 +493,9 @@
     /* F3 · los envases para llevar: dormido salvo CAJA_TEST; sin él no se monta nada */
     import('./studio-envases.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {projectId:draft.id}); })
       .catch(() => { /* sin envases, el Studio funciona igual */ });
+    /* F24 · cerrar el turno: dueño y encargado. Dormido salvo CIERRE_TURNO_TEST; sin él no se monta nada */
+    if (!papel) import('./studio-cierre.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin cierre, el Studio funciona igual */ });
     /* F58 · lo que deja cada plato: solo para el dueño. Dormido salvo COSTES_TEST; sin él no se monta nada */
     if (!papel) import('./studio-costes.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
       .catch(() => { /* sin costes, el Studio funciona igual */ });

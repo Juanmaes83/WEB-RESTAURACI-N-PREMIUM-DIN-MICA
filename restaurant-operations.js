@@ -86,7 +86,9 @@
   const fmtDay=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
   /* copia de trabajo: dos cambios seguidos no se pisan aunque la configuración se aplique después */
   let working=null;
-  const conf=()=>working||normalize(get(KEY));
+  /* F24: lo marcado al cerrar el turno (también desde el móvil) cuenta aquí como hecho: {día:{tarea:nota}} */
+  let cierres={};
+  const conf=()=>{const c=working||normalize(get(KEY));for(const [d,m] of Object.entries(cierres))for(const [id,note] of Object.entries(m))if(!c.runs[runKey(d,'cierre')]?.[id])c.runs={...c.runs,[runKey(d,'cierre')]:{...c.runs[runKey(d,'cierre')],[id]:{at:d,note}}};return c};
   const save=c=>{working=prune(c,today());set(KEY,working)};
   let panel=null,navButton=null,shift='apertura',viewDate=null;   /* viewDate: completar el cierre de ayer desde el aviso */
   function render(){
@@ -169,5 +171,5 @@
     working=null;
     const a=document.activeElement;if(panel&&!panel.hidden&&!(a&&panel.contains(a)&&a.matches('input[type=text],input[type=date]')))render()})});
   const timer=setInterval(()=>{if(install())clearInterval(timer)},150);setTimeout(()=>clearInterval(timer),30000);
-  window.RestaurantOperations=Object.freeze({...api,open(){install();navButton?.click()},render});
+  window.RestaurantOperations=Object.freeze({...api,open(){install();navButton?.click()},render,cierres(x){cierres=x||{};if(panel&&!panel.hidden)render()}});
 })();
