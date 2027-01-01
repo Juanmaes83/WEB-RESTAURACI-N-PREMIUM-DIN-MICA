@@ -149,3 +149,17 @@ Una captura sale bien y puede estar mal: ábrela. Un móvil de verdad no lo sust
 3. Una prueba en rojo se arregla por su causa. No se salta ni se apaga.
 4. Dile a Juan, en frases cortas, qué cambia, qué debe mirar y **qué no se ha probado**.
 5. Se fusiona con todo en verde y con su sí. Después se comprueba que Producción sigue apagada.
+
+## 10. Cerrarla
+
+**Sin `docs/DOCUMENTO-UNICO.md` al día, el trabajo no está cerrado** (Juan, 1/1/2027, permanente). Vale para cada pieza subida, cada fusión y cada cambio de estado, y se hace en el mismo cierre. Se mira en GitHub, Vercel y Supabase, no de memoria:
+
+| Qué | Apartado |
+|---|---|
+| Cabeza de `main` y PR abiertas | 0.1 |
+| Qué sigue dormido | 0.2 y 0.5 |
+| SQL: candidato o aplicado | 0.3 y 0.12 |
+| Capturas, auditoría de Muse con su cabeza, y OK de Juan y para qué es | 0.12 |
+| Qué entró, y cómo quedó Producción | 11 |
+
+Tras fusionar, abre `/api/quotes` y `/api/kitchen` en Producción: que Vercel diga «lista» no basta. Lo que no se ha comprobado, se dice.
