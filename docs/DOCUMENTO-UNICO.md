@@ -48,7 +48,7 @@
 
 | Cuáles | Qué son | Qué toca |
 |---|---|---|
-| [#535](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/535) | Extras antes de venir (F42) | 287 de 288 en verde: falla la prueba de medidas en Safari. Arreglarla, auditoría de Muse y OK de Juan |
+| [#535](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/535) | Extras antes de venir (F42) | Falló en Safari: el desplegable del plazo medía menos de 44 px. Arreglado. Falta el verde de la cabeza nueva, la auditoría de Muse y el OK de Juan |
 | La de este cierre | Registro de #536 y #532, y repaso de Bodas | Auditoría de Muse y OK de Juan |
 | #504 | Los documentos de la web viva (C49), de Codex | **Superada, sin fusionar.** Su contenido ya está en `main`. Juan decide si se cierra |
 | #475, #476, #477 y #479 | Bodas, de Codex | **Superadas por la #487, sin fusionar.** Siguen abiertas. Juan decide si se cierran |
@@ -225,7 +225,7 @@ La cabeza, la auditoría y el OK valen para ese commit exacto. Si la cabeza camb
 | F24 · Cerrar el turno | `main`, dormida (#529) | Sí | `restaurant_shift_close.sql`, **sin aplicar** | No: anterior a la regla | Sí, `f2814ea8` | Aspecto y fusión. Falta SQL y encender |
 | F23 · Mesa al llegar | `main`, dormida (#531) | Sí | `restaurant_table_arrival.sql`, **sin aplicar** | No: anterior a la regla | Sí, `b3460c08` | Aspecto y fusión. Falta SQL y encender |
 | F39 · Ritmo de cocina | `main`, dormida (#532) | Sí, 271 | `restaurant_kitchen_pace.sql`, **sin aplicar** | No: anterior a la regla | Sí, `6677e0e4` | Aspecto y fusión. Falta SQL y encender |
-| F42 · Extras antes de venir | #535, borrador, `a0f67693` | **No:** 287 de 288. Falla la prueba de medidas en Safari | `restaurant_reservation_extras.sql`, **sin aplicar** | Sí, 12: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/extras-reserva/docs/capturas/extras-antes-de-venir/README.md) | Falta | Solo aspecto |
+| F42 · Extras antes de venir | #535, borrador, `68179740` | En marcha. La cabeza anterior falló en Safari | `restaurant_reservation_extras.sql`, **sin aplicar** | Sí, 12: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/extras-reserva/docs/capturas/extras-antes-de-venir/README.md) | Falta | Solo aspecto |
 | F63 · Vista desde la mesa | `studio/vista-mesa`, `b3442799`, sin PR | Sin pasar | No lleva | Irán con su PR | Falta | Solo aspecto |
 | F36 · Guía de servicio | `studio/guia-servicio`, `c31d07fe`, sin PR | Sin pasar | `restaurant_service_guide.sql`, **sin aplicar** | Irán con su PR | Falta | Solo aspecto |
 | F30 · Recuerdo de la degustación | `studio/recuerdo-degustacion`, `74ea1194`, sin PR | Sin pasar | No lleva | Irán con su PR | Falta | Solo aspecto |
@@ -447,7 +447,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | **F24** | Cierre de turno | Reservas y pedidos | Al cerrar no queda nada abierto sin decidir. **En `main` desde el 1/1/2027, dormida (`cierre-turno`, #529). Juan aprobó el aspecto y la fusión. Falta su OK expreso para aplicar el SQL y encender.** Ver [CERRAR-EL-TURNO](CERRAR-EL-TURNO.md) |
 | **F38** | Terraza y tiempo | Plano y reservas | Avisa si una reserva de terraza coincide con lluvia. Pide un servicio del tiempo |
 | **F39** | Ritmo de cocina | Pantalla de cocina y pedidos | Se ve cuándo sobra trabajo y se frena la entrada. **En `main` desde el 1/1/2027, dormida (`ritmo-cocina`, #532). Juan aprobó el aspecto y la fusión. Falta su OK expreso para aplicar el SQL y encender.** Ver [RITMO-DE-COCINA](RITMO-DE-COCINA.md) |
-| **F42** | Extras antes de venir | Reservas y carta | El cliente añade una tarta o un vino a su reserva, sin cobro real |
+| **F42** | Extras antes de venir | Reservas y carta | El cliente añade una tarta o un vino a su reserva, sin cobro real. **Construida, en la #535, dormida (`extras-reserva`). Juan aprobó el aspecto. Falta el verde, la auditoría de Muse y su OK para fusionar, aplicar el SQL y encender** |
 | **F60** | Dividir la cuenta y propina. Incluye B76. **En `main` desde el 1/1/2027, dormido** (`cuenta-clara`, #528, `docs/DIVIDIR-LA-CUENTA.md`): a partes iguales o cada uno lo suyo, en el móvil del cliente. Solo hace las cuentas: no cobra. Sin SQL. Falta el OK expreso de Juan para encender | C9 | Las partes suman el total al céntimo |
 | **F63** | Vista desde la mesa | «Tu local desde arriba» | El cliente ve lo que verá sentado, con fotos del local |
 | **F36** | Guía de servicio para el equipo | Studio del móvil y carta | Cada plato, con cómo se sirve y qué contar. Privada |
