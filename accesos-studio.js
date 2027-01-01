@@ -11,7 +11,7 @@
   const NEG=[
     ['negocio-hoy','Hoy','El resumen del día y de la semana.',['rs-summary-title']],
     ['negocio-pedidos','Pedidos y cobros','Lo que entra, cómo se cobra y tu TPV.',['rs-kitchen-title','rs-connect-title','rs-pos-title','te-t','tp-t']],
-    ['negocio-reservas','Reservas y espera','El libro del día, las reservas que llegan de la web y la lista de espera.',['rs-res-title','rs-web-title','rs-wait-title']],
+    ['negocio-reservas','Reservas y espera','El libro del día, las reservas que llegan de la web y la lista de espera.',['rs-res-title','rs-web-title','ext-s','rs-wait-title']],
     ['negocio-llegada','Mesa al llegar','Quién llega, qué mesa le toca y cuáles están libres ahora.',['lle-t']],
     ['negocio-mesa','Mesa y sala','El QR de cada mesa, los avisos, la pantalla del local y los juegos de la espera.',['rs-qr-title','rs-calls-title','sala-t']],
     ['negocio-clientes','Clientes y club','Quién viene, sus puntos y sus sellos.',['rs-customers-title','sl-t','sj-t']],

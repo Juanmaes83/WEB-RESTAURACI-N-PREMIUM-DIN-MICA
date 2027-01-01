@@ -40,6 +40,7 @@ import {insightsService,insightsEnabled} from './insights.mjs';
 import {costesService,costesEnabled} from './costes.mjs';
 import {cierreService,cierreEnabled} from './cierre.mjs';
 import {llegadaService,llegadaEnabled} from './llegada.mjs';
+import {extrasService,extrasEnabled} from './extras.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
@@ -308,6 +309,12 @@ export async function quotes(req,res){
     if(p.body.action==='reservaSlots')return send(res,await reservasPublicasService({rpc:p.rpc}).slots(p.body.restaurantId,p.body));
     if(p.body.action==='reservaBook')return send(res,await reservasPublicasService({rpc:p.rpc}).book(p.body.restaurantId,p.body));
     if(p.body.action==='reservaLookup')return send(res,await reservasPublicasService({rpc:p.rpc}).lookup(p.body.restaurantId,p.body));
+    /* F42 · extras antes de venir (1/1/2027): el cliente añade algo a su reserva; dormido salvo EXTRAS_RESERVA_TEST. No cobra. docs/EXTRAS-ANTES-DE-VENIR.md */
+    if(p.body.action==='extras-status')return send(res,{status:200,ok:true,enabled:extrasEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='extras'||p.body.action==='extras-guarda'){
+      if(!extrasEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
+      const x=extrasService({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()});return send(res,p.body.action==='extras'?await x.mira(p.body):await x.guarda(p.body));
+    }
     if(p.body.action==='wait')return send(res,await waitlistService({rpc:p.rpc}).join(p.body.restaurantId,p.body));
     if(p.body.action==='waitStatus')return send(res,await waitlistService({rpc:p.rpc}).status(String(p.body.ticket||'')));
     if(p.body.action==='waitAnswer')return send(res,await waitlistService({rpc:p.rpc}).answer(String(p.body.ticket||''),String(p.body.answer||'')));
@@ -601,6 +608,11 @@ export async function kitchen(req,res){
       if(!cierreEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
       const c=cierreService({rpc:p.rpc,restaurantId:b.restaurantId,sites,ingest:()=>k.ingest()});
       return send(res,b.action==='cierre'?await c.lee(user):await c.cierra(user,b.decisions));
+    }
+    if(b.action==='extras'||b.action==='extras-listo'||b.action==='extras-ajustes'){   /* F42 */
+      if(!extrasEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
+      const x=extrasService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory()});
+      return send(res,b.action==='extras'?await x.lee(user):b.action==='extras-listo'?await x.listo(user,b):await x.ajusta(user,b));
     }
     if(b.action==='llegada'||b.action==='llegada-sentar'||b.action==='llegada-libre'){   /* F23 */
       if(!llegadaEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});

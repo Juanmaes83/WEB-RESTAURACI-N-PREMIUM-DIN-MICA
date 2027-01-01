@@ -7,6 +7,7 @@
 import {createRequire} from 'node:module';
 import {moduleOn} from './encendido.mjs';
 import {clave,pedido} from '../commerce/llegada.mjs';
+import {conExtras} from './extras.mjs';
 const plano=createRequire(import.meta.url)('../class41-reservations-model.js');
 export const llegadaEnabled=(env=process.env,id)=>moduleOn('MESA_AL_LLEGAR_TEST',id,env);
 const off={status:503,ok:false,reason:'unavailable'};
@@ -30,7 +31,7 @@ export function llegadaService({rpc,restaurantId,sites=[],now=()=>Date.now()}){
   const aqui=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(now())).map(x=>[x.type,x.value]));return {day:`${p.year}-${p.month}-${p.day}`,time:`${p.hour}:${p.minute}`}};
   async function sala(){
     const a=await rpc('floor_now',{p_restaurant:restaurantId,p_tz:tz,p_now:ahora()}).catch(()=>null);if(!a)return null;
-    return {...mesas(a.plan,a.qr),day:a.day,tz,now:ahora(),aqui:aqui(),llegan:a.reserva.filter(r=>r.status!=='seated'),sentados:a.reserva.filter(r=>r.status==='seated'),espera:a.espera,avisos:a.aviso};
+    return {...mesas(a.plan,a.qr),day:a.day,tz,now:ahora(),aqui:aqui(),llegan:await conExtras(a.reserva.filter(r=>r.status!=='seated'),{rpc,restaurantId}),sentados:a.reserva.filter(r=>r.status==='seated'),espera:a.espera,avisos:a.aviso};
   }
   const con=async(r)=>{const s=await sala();return {...(s||{}),...r}};
   return {
