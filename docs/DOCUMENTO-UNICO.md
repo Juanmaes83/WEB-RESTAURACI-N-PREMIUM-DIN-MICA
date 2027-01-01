@@ -234,7 +234,7 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 | **F60** | Dividir la cuenta y propina. Incluye B76. **Construido y dormido el 1/1/2027** (`CUENTA_CLARA_TEST`, `docs/DIVIDIR-LA-CUENTA.md`): a partes iguales o cada uno lo suyo, en el móvil del cliente. Solo hace las cuentas: no cobra. Falta el sí de Juan a las imágenes | C9 | Las partes suman el total al céntimo |
 | **F63** | Vista desde la mesa | «Tu local desde arriba» y Reservas | El cliente ve lo que verá sentado, con fotos del local. **Construida el 1/1/2027, dormida (`vista-mesa`). Sin SQL. Juan aprobó el aspecto el 1/1/2027; faltan el verde completo, la auditoría de Muse y su OK expreso para fusionar y encender.** Ver [VISTA-DESDE-LA-MESA](VISTA-DESDE-LA-MESA.md) |
 | **F36** | Guía de servicio para el equipo | Studio del móvil y carta | Cada plato, con cómo se sirve y qué contar. Privada. **Construida el 1/1/2027, dormida (`guia-servicio`). Su SQL está por aplicar. Juan aprobó el aspecto el 1/1/2027; faltan el verde completo, la auditoría de Muse y su OK expreso para fusionar, aplicar el SQL y encender.** Ver [GUIA-DE-SERVICIO](GUIA-DE-SERVICIO.md) |
-| **F30** | Recuerdo de la degustación. Incluye B80 | Memory Maker y libro | El cliente se lleva lo que probó, con su permiso |
+| **F30** | Recuerdo de la degustación. Incluye B80 | Memory Maker y libro | El cliente se lleva lo que probó, con su permiso. **Construida el 1/1/2027, dormida (`recuerdo`). Sin SQL. Falta que Juan vea el aspecto, el verde completo, la auditoría de Muse y el OK expreso.** Ver [RECUERDO-DE-LA-DEGUSTACION](RECUERDO-DE-LA-DEGUSTACION.md) |
 | **C47** | Rondas de mesa. Incluye B75 | C9 y C31 | Dos rondas a la vez no se mezclan |
 | **M08** | Aviso al camarero que no dependa de mirar el panel | Mesa que pide ayuda | Suena en el móvil del equipo (J11) |
 
@@ -617,7 +617,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 | **B58** · Tarjeta de galería | **La tarjeta, en `main`** (#519, 1/1/2027). El límite de descarga por licencia, sin construir | Anunciar revelado y limitar descarga por licencia | Enlace viejo no abre álbum retirado |
 | **B59** · Rollo colectivo | **Hecho el orden por horas** (31/12, `studio/camara-fiesta`). **Y la descarga de una selección** (`studio/fotos-descarga`): lo retirado no entra, ni a mitad | Ordenar por hora y exportar selección | Retirada elimina foto del paquete |
 | **B66** · Cámara de la noche | **Hecho y dormido** (31/12, `studio/camara-fiesta`): sin ubicación y con retirada propia | Configurar desechable con retirada antes del revelado | Eliminar ubicación y retirar por recibo |
-| **B80** · Libro automático | Tiene base | Componer capítulos consentidos y revisar antes de entregar | Retirada ausente del archivo final |
+| **B80** · Libro automático | **Hecho para la degustación** (1/1/2027, F30, `studio/recuerdo-degustacion`), dormido. El de una celebración, sin construir | Componer capítulos consentidos y revisar antes de entregar | Retirada ausente del archivo final |
 | **B82** · Vídeo del día siguiente | Tiene base | Montar 30 s verticales subtitulados con aprobación | Retirar plano antes de renderizar |
 
 ### Juegos y votos

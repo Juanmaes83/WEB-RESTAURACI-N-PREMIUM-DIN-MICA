@@ -22,7 +22,13 @@ export const marco=c=>c.piezas.find(p=>p.tipo==='foto')||null;
 export function pinta(x,{formato:F,piezas},{marca,foto=null,recorte=null,escala=1}){
   x.save();x.setTransform(escala,0,0,escala,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';const sitio=piezas.find(p=>p.tipo==='foto'),t=foto&&sitio?trozo(foto,recorte,sitio.w,sitio.h):null;
   for(const p of piezas){
-    if(p.tipo==='caja'){x.fillStyle=p.color;x.fillRect(p.x,p.y,p.w,p.h)}
+    if(p.tipo==='caja'){if(p.sombra){x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=40*escala;x.shadowOffsetY=16*escala}x.fillStyle=p.color;x.fillRect(p.x,p.y,p.w,p.h);if(p.sombra)x.restore()}
+    /* una imagen que no es la foto de la persona: un plato, un papel. Cubre su sitio; con `redonda`, en círculo y con su borde */
+    else if(p.tipo==='imagen'){
+      const r=p.w/2,aro=q=>{x.beginPath();x.arc(p.x+r,p.y+r,q,0,Math.PI*2)};
+      if(p.redonda){x.save();if(p.sombra){x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=28*escala;x.shadowOffsetY=12*escala}x.fillStyle=p.color;aro(r);x.fill();x.restore()}
+      if(p.img){const b=p.borde||0,w=p.w-b*2,h=p.h-b*2,k=Math.max(w/p.img.width,h/p.img.height);x.save();if(p.redonda)aro(r-b);else{x.beginPath();x.rect(p.x,p.y,p.w,p.h)}x.clip();x.drawImage(p.img,p.x+p.w/2-p.img.width*k/2,p.y+p.h/2-p.img.height*k/2,p.img.width*k,p.img.height*k);x.restore()}
+    }
     else if(p.tipo==='foto'){
       if(t)x.drawImage(foto.lienzo,t.x,t.y,t.w,t.h,p.x,p.y,p.w,p.h);
       else{const g=x.createRadialGradient(p.x+p.w*.5,p.y+p.h*.42,20,p.x+p.w*.5,p.y+p.h*.42,Math.max(p.w,p.h)*.72);g.addColorStop(0,p.luz);g.addColorStop(1,p.sombra);x.fillStyle=g;x.fillRect(p.x,p.y,p.w,p.h)}

@@ -23,11 +23,11 @@ export async function exporta(composicion,recursos,nombre){
     return new File([sinDatos(new Uint8Array(await b.arrayBuffer()))],nombre,{type:'image/jpeg'});
   }finally{c.width=c.height=0}
 }
-export const puedeCompartir=f=>{try{return typeof navigator.share==='function'&&navigator.canShare?.({files:[f]})===true}catch{return false}};
+export const puedeCompartir=f=>{try{return typeof navigator.share==='function'&&navigator.canShare?.({files:[f].flat()})===true}catch{return false}};
 /* Hay que llamarla dentro del toque y con el archivo ya hecho: Safari no espera.
-   'hecho' solo quiere decir que el teléfono ha cogido el archivo. No sabemos si se ha publicado, y no se dice */
+   Vale para un archivo o para varios. 'hecho' solo quiere decir que el teléfono ha cogido el archivo. No sabemos si se ha publicado, y no se dice */
 export async function comparte(archivo,texto=''){
-  try{await navigator.share({files:[archivo],...(texto?{text:texto}:{})});return 'hecho'}catch(e){return e?.name==='AbortError'?'cancelado':'fallo'}
+  try{await navigator.share({files:[archivo].flat(),...(texto?{text:texto}:{})});return 'hecho'}catch(e){return e?.name==='AbortError'?'cancelado':'fallo'}
 }
 export function descarga(archivo){
   const u=URL.createObjectURL(archivo),a=document.createElement('a');a.href=u;a.download=archivo.name;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);

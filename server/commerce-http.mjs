@@ -42,6 +42,7 @@ import {cierreService,cierreEnabled} from './cierre.mjs';
 import {llegadaService,llegadaEnabled} from './llegada.mjs';
 import {extrasService,extrasEnabled} from './extras.mjs';
 import {guiaService,guiaEnabled} from './guia.mjs';
+import {recuerdo,recuerdoEnabled} from './recuerdo.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
@@ -231,7 +232,7 @@ export async function quotes(req,res){
     if(p.body.action==='cuenta-mesa')return send(res,await cuentaMesa({rpc:p.rpc,restaurantId:p.body.restaurantId,code:p.body.code,sign:signerFactory()}));
     if(p.body.action==='mesa-carta')return send(res,await mesaCarta({rpc:p.rpc,restaurantId:p.body.restaurantId,code:p.body.code,solo:p.body.solo===true,cobro:!stripeGate(),sign:signerFactory()}));
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
-    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok?{...r,...(sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{}),...(experienciasEnabled(process.env,p.body.restaurantId)?{experiencias:true}:{}),...(pedirMesaEnabled(process.env,p.body.restaurantId)?{pedir:true}:{}),...(cuentaClaraEnabled(process.env,p.body.restaurantId)?{cuenta:true}:{})}:r)}
+    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok?{...r,...(sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{}),...(experienciasEnabled(process.env,p.body.restaurantId)?{experiencias:true}:{}),...(pedirMesaEnabled(process.env,p.body.restaurantId)?{pedir:true}:{}),...(cuentaClaraEnabled(process.env,p.body.restaurantId)?{cuenta:true}:{}),...(recuerdoEnabled(process.env,p.body.restaurantId)?{recuerdo:true}:{})}:r)}
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='salaCarta')return send(res,salaEnabled(process.env,p.body.restaurantId)?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
@@ -271,6 +272,9 @@ export async function quotes(req,res){
     /* Carta Pop Art Viva (26/12): carta-pop.html, la pestaña del Studio y la carta pública; dormida salvo CARTA_POP_TEST, nunca en Producción */
     if(p.body.action==='carta-pop-status')return send(res,{status:200,ok:true,enabled:cartaPopEnabled(process.env,p.body.restaurantId)});
     /* Katana Viva (28/12): katana-viva.html, su pestaña del Studio y la web pública; dormida salvo KATANA_TEST, nunca en Producción */
+    /* F30 · el cliente se lleva lo que probó (1/1/2027). Solo lee la carta. Dormido salvo RECUERDO_TEST */
+    if(p.body.action==='recuerdo-status')return send(res,{status:200,ok:true,enabled:recuerdoEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='recuerdo')return send(res,await recuerdo({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     /* F36 · guía de servicio para el equipo (1/1/2027): privada, se lee en /api/kitchen con sesión. Dormida salvo GUIA_SERVICIO_TEST */
     if(p.body.action==='guia-status')return send(res,{status:200,ok:true,enabled:guiaEnabled(process.env,p.body.restaurantId)});
     /* F63 · vista desde la mesa (1/1/2027): las fotos que ya tienen las mesas, a pantalla completa. Dormida salvo VISTA_MESA_TEST */
