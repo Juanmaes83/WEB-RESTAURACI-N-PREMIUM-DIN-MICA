@@ -426,3 +426,5 @@ Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas
 - **#542: empieza ahora**, cabeza `9980a4c7`. Lleva dentro la #541 y el arreglo del desplegable de mesas, que en Safari medía menos de 44 px.
 - **Capturas de la #542:** el arreglo solo afecta a un desplegable transparente, colocado encima de lo que se ve. El aspecto no ha cambiado: las 11 valen. Su SQL sigue sin aplicar.
 - M08, MET Norway y los dos trabajos sin empezar, aparcados para Juan.
+
+**Nota de las 02:23 UTC.** #542, cabeza `9980a4c7`: un rojo, [casa-abierta (recorridos)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53234219905/job/164854228510). Causa: la prueba copiaba el último fotograma del vídeo antes de que estuviera pintado. Es de la prueba, no del producto. Arreglo hecho y comprobado tres veces en local. Se sube en un solo envío cuando acaben las demás comprobaciones, por si sale otro rojo. Sin anotaciones nuevas de Muse desde las 03:00 CET.
