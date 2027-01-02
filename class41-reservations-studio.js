@@ -326,15 +326,23 @@
     document.documentElement.dataset.reservationsStudio='ready';
     return true;
   }
-  let pending=0;
-  document.addEventListener('restaurant:config-applied',()=>{
+  /* repintar rehace los botones. Al ir de un campo a «Quitar», el cambio se guarda al pulsar: si se repinta antes de soltar, el botón
+     desaparece bajo el dedo y el toque se pierde. Con el dedo puesto se espera; y quien va con el teclado sigue en su botón */
+  let pending=0,pulsado=false,debe=false;
+  const suelta=()=>{if(pulsado)setTimeout(()=>{pulsado=false;if(debe)pide()},0)};
+  document.addEventListener('pointerdown',e=>{if(panel?.contains(e.target))pulsado=true},true);
+  document.addEventListener('pointerup',suelta,true);document.addEventListener('pointercancel',suelta,true);
+  const mismo=a=>{const k=a?.matches?.('button')&&panel?.contains(a)&&[...a.attributes].find(x=>x.name.startsWith('data-rvs-'));return k?`button[${k.name}="${CSS.escape(k.value)}"]`:null};
+  function pide(){
     cancelAnimationFrame(pending);
     pending=requestAnimationFrame(()=>{
-      const a=document.activeElement;
+      if(pulsado){debe=true;return}
+      debe=false;const a=document.activeElement;
       if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.rvsPath||a.dataset.rvsTableField||a.dataset.rvsZoneField||a.dataset.rvsFeatureField||a.dataset.rvsMini))return;
-      render();
+      const k=mismo(a);render();if(k&&!a.isConnected)panel.querySelector(k)?.focus({preventScroll:true});
     });
-  });
+  }
+  document.addEventListener('restaurant:config-applied',pide);
   const timer=setInterval(()=>{if(install()&&cfg()?.get)clearInterval(timer)},120);
   setTimeout(()=>clearInterval(timer),30000);
   window.RestaurantReservationsStudio=Object.freeze({open(){install();navButton?.click()},render});

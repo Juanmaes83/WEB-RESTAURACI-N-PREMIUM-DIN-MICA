@@ -60,7 +60,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,every=15000}){
   /* un pedido con cosas de los dos: cada parte, con lo suyo y su botón. La otra se ve en pequeño, para saber si hay que esperarla */
   const parteDe=(o,p)=>{
     const mia=!puesto||p.id===puesto,act=['accepted','preparing'].includes(o.status)&&mia;
-    const b=(t,to,c)=>{const x=h('button',{type:'button',class:c,'aria-label':`${t}: ${PUESTO[p.id].toLowerCase()} de ${o.ref}`},t);x.onclick=()=>part(o,p,to,x);return x};
+    const b=(t,to,c)=>{const x=h('button',{type:'button',class:c,'data-hace':`${o.id}:${p.id}:${to}`,'aria-label':`${t}: ${PUESTO[p.id].toLowerCase()} de ${o.ref}`},t);x.onclick=()=>part(o,p,to,x);return x};
     return h('div',{class:'rs-puesto'+(mia?'':' es-otra'),'data-puesto':p.id,'data-parte':p.status},
       h('div',{class:'rs-puesto__top'},h('strong',{},PUESTO[p.id]),h('span',{class:'rs-puesto__state'},PARTE[p.status])),
       mia?h('ul',{class:'rs-kitchen__lines'},(o.prep||[]).filter(x=>deBarra(x)===(p.id==='bar')).map(linea)):null,
@@ -73,14 +73,20 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,every=15000}){
     o.kitchenNote?h('p',{class:'rs-kitchen__note'},'Nota: '+o.kitchenNote):null,
     o.contact?.name?h('p',{class:'rs-kitchen__who'},o.contact.name+(o.contact.phone?' · '+o.contact.phone:'')+(o.totalMinor!=null?' · '+money(o.totalMinor,o.currency):'')):null,
     h('div',{class:'rs-kitchen__acts'},(NEXT[o.status]||[]).filter(t=>!o.puestos||!['preparing','ready'].includes(t)).filter(t=>t!=='out_for_delivery'||o.mode==='delivery').filter(t=>t!=='picked_up'||o.mode!=='delivery')
-      .map(t=>{const b=h('button',{type:'button',class:t==='cancelled'?'rs-bill__ghost':'rs-bill__cta'},o.mesa&&t==='picked_up'?'Servido en la mesa':ACTION[t]);b.onclick=()=>move(o,t,b);return b})));
+      .map(t=>{const b=h('button',{type:'button','data-hace':o.id+':'+t,class:t==='cancelled'?'rs-bill__ghost':'rs-bill__cta'},o.mesa&&t==='picked_up'?'Servido en la mesa':ACTION[t]);b.onclick=()=>move(o,t,b);return b})));
 
+  /* la bandeja se repinta sola cada pocos segundos. Con el dedo puesto en un botón se espera a que lo suelte: si no, el botón se borra debajo y «Aceptar»
+     no hace nada. Y quien va con el teclado, o está buscando un plato, sigue donde estaba */
+  let pulsado=false,debe=false;
+  box.addEventListener('pointerdown',()=>{pulsado=true},true);document.addEventListener('click',()=>{pulsado=false},true);
+  for(const x of ['pointerup','pointercancel'])document.addEventListener(x,()=>setTimeout(()=>{pulsado=false;if(debe)render()},0),true);
   function render(){
+    if(pulsado){debe=true;return}debe=false;const act=box.contains(document.activeElement)?document.activeElement:null,hace=act?.dataset.hace;
     const done=['picked_up','delivered','cancelled'];
     const shown=rows.filter(o=>filter==='all'||!done.includes(o.status)).filter(o=>!puesto||(o.prep||[]).some(mio));
     const pick=h('select',{'aria-label':'Sede'},sites.map(s=>h('option',{value:s.id,...(s.id===loc?{selected:''}:{})},s.name)));
     pick.onchange=()=>{loc=pick.value;load()};
-    const tabs=[['active','En curso'],['all','Todos']].map(([v,l])=>{const b=h('button',{type:'button',class:'rs-kitchen__tab','aria-pressed':String(filter===v)},l);b.onclick=()=>{filter=v;render()};return b});
+    const tabs=[['active','En curso'],['all','Todos']].map(([v,l])=>{const b=h('button',{type:'button',class:'rs-kitchen__tab','data-hace':'ver:'+v,'aria-pressed':String(filter===v)},l);b.onclick=()=>{filter=v;render()};return b});
     const sitios=puestos?h('div',{class:'rs-kitchen__bar rs-puestos__tabs',role:'group','aria-label':'Qué quieres ver'},[['','Todo'],['kitchen','Cocina'],['bar','Barra']].map(([v,l])=>{
       const n=rows.filter(o=>!done.includes(o.status)&&(o.puestos?o.puestos.some(p=>(!v||p.id===v)&&p.status!=='ready'):['pending','accepted','preparing'].includes(o.status)&&(!v||(o.prep||[]).some(p=>deBarra(p)===(v==='bar'))))).length;
       const b=h('button',{type:'button',class:'rs-kitchen__tab','aria-pressed':String(puesto===v),'data-ver':v||'todo'},l,n?h('span',{class:'rs-puestos__n'},String(n),h('span',{class:'rs-oculto'},n===1?' pedido por hacer':' pedidos por hacer')):null);b.onclick=()=>{setPuesto(v);box.querySelector(`[data-ver="${v||'todo'}"]`)?.focus()};return b})):null;
@@ -88,6 +94,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,every=15000}){
       h('div',{class:'rs-kitchen__bar'},sites.length>1?pick:h('span',{},sites[0]?.name||''),...tabs),...(sitios?[sitios]:[]),...(ritmo?[ritmo.box]:[]),...(agota?[agota]:[]),
       shown.length?h('ol',{class:'rs-kitchen__list'},shown.map(card)):h('p',{class:'rs-bill__lead'},'No hay pedidos '+(filter==='active'?'en curso':'')+(puesto==='bar'?' para la barra':puesto==='kitchen'?' para la cocina':'')+' ahora mismo.'),
       ...[reparto(),live].filter(Boolean));
+    if(act)(act.isConnected?act:hace&&box.querySelector(`[data-hace="${CSS.escape(hace)}"]`))?.focus?.({preventScroll:true});
   }
   /* el dueño dice qué categorías de su carta hace la barra. Solo en el Studio del ordenador, que es donde se guarda la web */
   function reparto(){

@@ -17,3 +17,7 @@ Se acaba el arroz a mitad del servicio. Cocina abre «¿Se ha acabado algo?», e
 ## Falta
 
 Probarlo en Producción con un pedido de prueba, desde un móvil de verdad.
+
+## Un toque que se perdía (2/1/2027)
+
+La bandeja se repinta sola cada pocos segundos. Si pasaba con el dedo puesto en un botón, el botón se borraba debajo y el toque se perdía: «Aceptar», «Listo» o «¿Se ha acabado algo?». Ahora espera a que se suelte, y quien busca un plato o va con el teclado no pierde su sitio. Lo prueba `tests/agotar-al-momento-e2e.mjs`. En el Studio pasaba lo mismo con «Quitar» en varios paneles: se arregla en `app-v4.js` y lo prueba `tests/studio-quitar-e2e.mjs`.

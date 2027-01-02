@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'mesa-pedir*'
+      - 'mesa-ronda*'
       - 'cuenta-mesa*'
       - 'mesa*.html'
       - 'espera.html'
@@ -47,7 +48,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {parte: cliente, pruebas: mesa-pedir-e2e cuenta-clara-e2e cierre-e2e llegada-e2e ritmo-e2e qr-plato-e2e sellos-e2e sala-e2e sumiller-e2e legal-e2e}
+          - {parte: cliente, pruebas: mesa-pedir-e2e ronda-e2e cuenta-clara-e2e cierre-e2e llegada-e2e terraza-e2e ritmo-e2e extras-e2e vista-mesa-e2e guia-e2e compras-e2e prevision-e2e higiene-e2e locales-e2e recuerdo-e2e qr-plato-e2e sellos-e2e sala-e2e sumiller-e2e legal-e2e}
           - {parte: eventos, pruebas: evento-e2e invitaciones-e2e invitaciones-familias-e2e programa-evento-e2e evento-mesas-e2e evento-papel-e2e evento-hoja-e2e evento-llegada-e2e camara-fiesta-e2e camara-fiesta-studio-e2e}
           - {parte: studio-menu, pruebas: studio-orden-e2e agotar-al-momento-e2e barra-cocina-e2e}
           - {parte: studio-letra, pruebas: studio-legible-e2e hoja-local-e2e marca-e2e}

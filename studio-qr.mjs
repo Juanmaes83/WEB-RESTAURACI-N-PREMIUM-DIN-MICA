@@ -123,7 +123,14 @@ export async function inboxMessages({token,projectId,fetchImpl=fetch}={}){
 export const FALTA=Object.freeze({publicar:'Publica tu web.','pago-online':'En «Salida del pedido», elige «Pago online con tarjeta».',local:'Pon la dirección y el horario de tu local.','varios-locales':'Tienes varios locales. De momento solo funciona con uno.',horario:'Pon el horario de tu local.',cuenta:'Conecta tu cuenta de cobro, en «Cobros».'});
 export async function pedirMesa({projectId,fetchImpl=fetch}={}){
   try{const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:projectId,action:'pedir-mesa-status'})});
-    const d=await r.json();return r.ok&&d.ok===true&&d.enabled===true&&Array.isArray(d.falta)?d.falta.filter(k=>k in FALTA):null}catch{return null}
+    const d=await r.json();return r.ok&&d.ok===true&&d.enabled===true&&Array.isArray(d.falta)?Object.assign(d.falta.filter(k=>k in FALTA),{rondas:d.rondas===true}):null}catch{return null}
+}
+/* C47 · rondas de mesa: el tope de la barra. Se guarda en la web, como el resto, y cuenta al publicar */
+function rondas(){
+  const C=window.RestaurantStudioConfig,v=C?.get?.('modules.barra.rondaMax'),now=Number.isInteger(v)&&v>=1&&v<=20?v:3,live=h('p',{class:'rs-bill__note',role:'status'},'Cuenta cuando publiques la web. Qué es de la barra se elige en «Bandeja de pedidos».');
+  const s=h('select',{'data-ronda-max':''},...[...new Set([1,2,3,4,5,6,8,10,now])].sort((a,b)=>a-b).map(n=>h('option',{value:String(n),...(n===now?{selected:''}:{})},String(n))));if(!C?.set||document.documentElement.dataset.studioMovil)s.disabled=true;
+  s.onchange=()=>{C.set('modules.barra.rondaMax',+s.value);live.textContent=`Máximo ${s.value} por persona en cada ronda. Cuenta al publicar.`};
+  return h('div',{'data-qr-rondas':''},h('h4',{},'Rondas de mesa'),h('p',{},'Uno abre la ronda, los demás añaden lo suyo desde su móvil y se paga de una vez. A cocina llega un solo pedido, con lo de cada persona.'),h('label',{},'Bebidas de barra por persona en cada ronda ',s),live);
 }
 function loadQr(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((ok,ko)=>{const s=document.createElement('script');s.src='./vendor/qrcode-generator.js';s.onload=()=>ok(window.qrcode);s.onerror=ko;document.head.append(s)})}
 function qrCanvas(qrcode,text,label,size=480){
@@ -248,7 +255,7 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
       h('label',{},'Todos los QR llevan a ',local),
       mesaFalta?h('div',{class:'rs-qr__pedir','data-qr-pedir':mesaFalta.length?'falta':'listo'},h('h4',{},'Pedir desde la mesa'),
         h('p',{},'Tu cliente elige, paga en su móvil y el pedido llega a cocina con el nombre de la mesa.'),
-        mesaFalta.length?[h('p',{},'Para encenderlo te falta:'),h('ul',{},mesaFalta.map(k=>h('li',{},FALTA[k])))]:h('p',{},h('strong',{},'Todo listo.'),' ','Elige «Pantalla de mesa» como destino de tus QR.')):null,
+        mesaFalta.length?[h('p',{},'Para encenderlo te falta:'),h('ul',{},mesaFalta.map(k=>h('li',{},FALTA[k])))]:h('p',{},h('strong',{},'Todo listo.'),' ','Elige «Pantalla de mesa» como destino de tus QR.'),mesaFalta.rondas?rondas():null):null,
       add,codes.length?list:h('p',{},'Aún no hay QR de mesa.'),
       sheet?h('p',{class:'rs-qr__sheet'},sheet,' ',sheetSlot):null,
       partial?h('p',{class:'rs-bill__note','data-qr-scans-partial':''},`Hay más de ${SCAN_LIMIT.toLocaleString('es-ES')} escaneos en 30 días: las cifras por mesa son mínimos.`):null,

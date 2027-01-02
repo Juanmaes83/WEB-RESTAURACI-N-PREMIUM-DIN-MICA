@@ -118,6 +118,20 @@ await ready();
   const left=(await cfg('.plan.features')).length;
   const still=await page.evaluate(()=>[...document.querySelectorAll('#reservations .rv-f text')].some(t=>t.textContent==='Cocina vista'));
   check('elementos · «Quitar» lo borra de la configuración y del plano',left===n&&!still,`${left}/${n}`);
+  /* escribir y pulsar «Quitar» sin salir antes del campo: el cambio se guarda al pulsar, y el botón tiene que seguir ahí al soltar */
+  const veces=[];
+  for(let k=0;k<3;k++){
+    await S('[data-rvs-feature-add]').click();await settle();
+    await S(`[data-rvs-feature-field="${n}:label"]`).click();await page.keyboard.type('Otra '+k);
+    const q=S(`[data-rvs-feature-remove="${n}"]`);await q.hover();await page.mouse.down();
+    await page.waitForFunction(([k,n])=>window.RestaurantStudioConfig.get(k+'.plan.features')[n]?.label,[KEY,n]);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));
+    await page.mouse.up();await settle();veces.push((await cfg('.plan.features')).length);
+  }
+  check('elementos · escribir y pulsar «Quitar» seguido: el toque nunca se pierde',veces.every(x=>x===n),veces.join(','));
+  await S('[data-rvs-feature-add]').click();await settle();
+  await S(`[data-rvs-feature-field="${n}:label"]`).fill('Con teclado');await S(`[data-rvs-feature-remove="${n}"]`).focus();await settle();
+  const sigue=await page.evaluate(()=>document.activeElement?.dataset?.rvsFeatureRemove||'');await page.keyboard.press('Enter');await settle();
+  check('elementos · con el teclado, «Quitar» no pierde el foco',sigue===String(n)&&(await cfg('.plan.features')).length===n,`foco ${sigue||'perdido'}`);
 }
 
 /* ------------------------------------------------------------------ 3 · preferencias por mesa */

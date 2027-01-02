@@ -8,6 +8,8 @@ on:
       - 'presets/MAREA-RESERVAS.json'
       - 'assets/reservations/**'
       - 'tests/class41-*.mjs'
+      - 'tests/studio-quitar-e2e.mjs'
+      - 'app-v4.js'
       - 'tests/record-reservations-video.mjs'
       - 'tests/support/local-resources.mjs'
       - 'tests/support/reservations-mock-server.mjs'
@@ -58,6 +60,9 @@ jobs:
         run: node tests/class41-reservations-studio-editors-e2e.mjs
       - name: Reservas · editores del Studio · con recursos locales
         run: node --import ./tests/support/local-resources.mjs tests/class41-reservations-studio-editors-e2e.mjs
+      - name: Studio · escribir y pulsar «Quitar» seguido, en todos los paneles con listas
+        run: |
+          node --import ./tests/support/local-resources.mjs tests/studio-quitar-e2e.mjs
       - name: Regresión · Muro de la carta (la rama sale de feature/muro-carta)
         run: node tests/class38-menu-wall-e2e.mjs
       - name: Regresión · Project State, ficha compartida y Preview real del Studio (con red)

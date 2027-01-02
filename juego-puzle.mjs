@@ -25,7 +25,7 @@ export async function play(box,{dishes,t,nameOf,calm,say,closed}){
   function place(){ /* tamaño del marco y reparto de las piezas sueltas */
     const W=lay.clientWidth,wide=W>640,H=wide?Math.min(560,Math.max(320,innerHeight-300)):0;S=wide?Math.min(H,W*.56):Math.min(W-16,Math.max(220,innerHeight*.37));board.style.width=board.style.height=S+'px';lay.style.height=(wide||done===N*N?S+16:S+16+S/N*(N>3?3.1:2.55))+'px';board.style.left=(wide?8:(W-S)/2)+'px';board.style.setProperty('--n',N);
     const w=cell(),bx=wide?8:(W-S)/2,by=8,X0=wide?S+w*.45:w*.1,X1=W-w*1.2,Y0=wide?w*.28:S+w*.36,Y1=lay.clientHeight-w*1.32;
-    pieces.forEach(p=>{p.hx=bx+p.c*w;p.hy=by+p.r*w;if(p.ok){p.x=p.hx;p.y=p.hy;p.a=0}else{p.x=X0+(X1-X0)*p.u;p.y=Y0+Math.max(0,Y1-Y0)*p.v}put(p)});
+    pieces.forEach(p=>{p.hx=bx+p.c*w;p.hy=by+p.r*w;if(p.ok){p.x=p.hx;p.y=p.hy;p.a=0}else if(p!==held){/* la que se lleva en la mano se queda donde está */p.x=X0+(X1-X0)*p.u;p.y=Y0+Math.max(0,Y1-Y0)*p.v}put(p)});
   }
   const ghost=()=>{board.dataset.r=cur[0];board.dataset.c=cur[1];board.style.setProperty('--r',cur[0]);board.style.setProperty('--c',cur[1])};
   function take(p,key){if(held)held.n.dataset.en='0';held=p;if(p){p.n.dataset.en='1';p.a=0;put(p);up1(p);if(key){p.n.focus();cur=[0,0];ghost();say(t('Pieza {n} cogida. Muévela con las flechas y suéltala con Intro.',{n:p.show}))}}board.dataset.apunta=p&&key?'1':'0'}
@@ -41,7 +41,7 @@ export async function play(box,{dishes,t,nameOf,calm,say,closed}){
     const up=()=>{if(!d)return;const m=d.moved;d=null;if(!m){take(held===p?null:p);if(held)say(t('Pieza {n}. Toca su hueco en el marco.',{n:p.show}));return}take(null);const w=cell();if(Math.hypot(p.x-p.hx,p.y-p.hy)<w*.34)fit(p);else{p.u=Math.min(1,Math.max(0,p.u))}};p.n.addEventListener('pointerup',up);p.n.addEventListener('pointercancel',()=>{d=null;take(null)});
     p.n.addEventListener('keydown',e=>{
       if(p.ok)return;const k=e.key;if(k==='Enter'||k===' '){e.preventDefault();if(held!==p)return take(p,true);if(cur[0]===p.r&&cur[1]===p.c)return fit(p);miss(p);return}
-      if(held===p&&k==='Escape'){e.preventDefault();e.stopPropagation();take(null);p.x=p.hx;place();say(t('Pieza {n} devuelta.',{n:p.show}));return}
+      if(held===p&&k==='Escape'){e.preventDefault();e.stopPropagation();take(null);place();say(t('Pieza {n} devuelta.',{n:p.show}));return}
       const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];if(!m||held!==p)return;e.preventDefault();cur=[Math.min(N-1,Math.max(0,cur[0]+m[0])),Math.min(N-1,Math.max(0,cur[1]+m[1]))];ghost();const w=cell();p.x=p.hx+(cur[1]-p.c)*w+w*.06;p.y=p.hy+(cur[0]-p.r)*w-w*.08;put(p);say(t('Fila {f}, columna {c}',{f:cur[0]+1,c:cur[1]+1}));
     });
   }

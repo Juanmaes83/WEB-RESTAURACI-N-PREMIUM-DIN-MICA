@@ -128,8 +128,15 @@
        Studio input, a programmatic set, an import or an undo. Runtime presets can
        then refresh from config without each inventing its own listener — and without
        polling, which is what a preset resorts to when there is no signal. */
-    try{document.dispatchEvent(new CustomEvent('restaurant:config-applied'))}catch(e){}
+    avisaCambio();
   }
+  /* Al ir de un campo a un botón del Studio, el campo suelta su cambio justo al pulsar. Si los paneles se repintan con el dedo puesto, el botón
+     se borra debajo y el toque se pierde. El aviso espera a que se suelte; lo que haga ese botón avisa ya sin esperar. */
+  let pulsado=false,debe=false;
+  function avisaCambio(){if(pulsado){debe=true;return}debe=false;try{document.dispatchEvent(new CustomEvent('restaurant:config-applied'))}catch(e){}}
+  document.addEventListener('pointerdown',e=>{pulsado=!!e.target.closest?.('#studio button')},true);
+  document.addEventListener('click',()=>{pulsado=false},true);
+  for(const x of ['pointerup','pointercancel','dragend'])document.addEventListener(x,()=>setTimeout(()=>{pulsado=false;if(debe)avisaCambio()},0),true);
   function renderBrand(){const src=resolveMedia('logo');$$('.brand-visual').forEach(el=>{el.innerHTML=src?`<img src="${src}" alt="${escapeHtml(config.brand.name)}">`:`<span class="brand-dot"></span><span>${escapeHtml(config.brand.name)}</span>`;const img=$('img',el);if(img)safeImage(img,config.brand.name)})}
 
   function buildOrbit(){const stage=$('#orbit-stage'),dishes=enabledDishes();if(!stage||!dishes.length)return;active=Math.min(active,dishes.length-1);stage.innerHTML='';dishes.forEach((dish,i)=>{const b=document.createElement('button');b.type='button';b.className='orbit-dish';b.dataset.id=dish.id;const img=document.createElement('img'),meta=config.seo?.media?.[dish.id]||{};img.src=resolveDishMedia(dish);img.alt=dish.name||'';img.decoding='async';img.loading='lazy';img.fetchPriority=i===active?'auto':'low';if(meta.width&&meta.height){img.width=Number(meta.width);img.height=Number(meta.height)};b.appendChild(img);safeImage(img,dish.name);b.onclick=()=>{if(i===active)openDetail();else goToIndex(i)};stage.appendChild(b)});renderOrbit();updateCopy(true)}

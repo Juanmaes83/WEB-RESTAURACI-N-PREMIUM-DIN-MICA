@@ -77,6 +77,10 @@
 #studio .rs-bill .rs-bill__ghost{padding:.55rem .9rem;border:1px solid #1d1b17;border-radius:.6rem;background:transparent;color:#1d1b17}
 #studio .rs-bill .rs-bill__ghost:hover{background:#1d1b17;color:#fffdf8}
 
+/* F54 · Tus locales (studio-locales.mjs), dentro del diálogo de inicio */
+#restaurant-cloud-dialog.con-locales{width:min(74rem,calc(100vw - 2rem))}
+#restaurant-cloud-dialog .loc-sitio{min-width:0;padding:clamp(14px,3vw,32px);background:#fffdf8}
+
 /* Lista de restaurantes (diálogo de inicio y selector) */
 .rs-proj-title{margin:.5rem 0 0;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 #restaurant-cloud-dialog a.rs-proj,.rs-proj{display:grid;gap:.2rem;padding:.65rem .75rem;text-decoration:none;color:inherit;border-radius:.5rem}
@@ -180,3 +184,5 @@ a.rs-bill__cta{display:inline-block;text-decoration:none;min-height:44px;box-siz
 #studio .rs-kitchen.rs-kitchen .rs-puesto .rs-kitchen__acts :is(.rs-bill__cta,.rs-bill__ghost){width:100%;margin:0}
 /* 31/12: la regla general de las secciones del Studio dejaba estas tarjetas sin margen a los lados y el texto tocaba el borde */
 #studio .rs-bill{padding:1rem}
+/* C47 · rondas de mesa: el ajuste se lee como el resto del panel */
+#studio .rs-bill [data-qr-rondas] label{font-size:1rem;letter-spacing:0;text-transform:none;color:inherit;margin:.6rem 0 .4rem}/* sin la forma del sistema: en Safari de Mac un desplegable no respeta el alto */#studio .rs-bill [data-qr-rondas] select{-webkit-appearance:none;appearance:none;font-size:1rem;min-height:44px;padding:0 34px 0 14px;border:1px solid #8d8678;border-radius:0;color:#171612;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23171612' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center/12px}#studio .rs-bill [data-qr-rondas] p{font-size:.95rem}
