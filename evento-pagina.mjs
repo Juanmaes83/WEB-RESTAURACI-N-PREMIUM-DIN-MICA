@@ -4,11 +4,13 @@
 import {awake,h} from './celebraciones-api.mjs';
 import {caminoDe} from './commerce/invitacion-guia.mjs';
 import {FONTS,contentFrom,dayText,extras,initials,inkOn,summary,tally} from './commerce/invitacion.mjs';
+import {cuentaAtras} from './commerce/programa-evento.mjs';
+import {diceCuenta,palabrasCuenta} from './invitacion-programa.mjs';
 import {byTable} from './commerce/evento-mesas.mjs';
 import {BATCH,MOST,alergias,arrivals,compare,enqueue,withQueue} from './commerce/evento.mjs';
 const I=window.RestaurantIdiomas,t=I.t,$=id=>document.getElementById(id),q=new URLSearchParams(location.search),UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,G='./assets/biblioteca/momentos-horas-grupos/',CAJON='fs-puerta:';
 I.add({'Ensayo · datos ficticios':'Rehearsal · made-up data','No disponible.':'Not available.','No hay conexión. Prueba otra vez.':'No connection. Try again.','Probar otra vez':'Try again','Este enlace ya no vale. Pide otro al restaurante.':'This link no longer works. Ask the restaurant for a new one.','Este evento ya ha pasado.':'This event is over.',
-  '{d}, a las {h}':'{d}, at {h}','Falta 1 día':'1 day to go','Faltan {n} días':'{n} days to go','Es hoy':'It’s today','Alergia: avisa a cocina':'Allergy: tell the kitchen','Imagen orientativa':'For illustration only',
+  '{d}, a las {h}':'{d}, at {h}',...palabrasCuenta,'Alergia: avisa a cocina':'Allergy: tell the kitchen','Imagen orientativa':'For illustration only',
   /* quien organiza */
   'Tu evento':'Your event','{n} personas vienen':'{n} people are coming','1 persona viene':'1 person is coming','Aún no ha contestado nadie':'Nobody has answered yet','Hay sitio para {n}.':'There is room for {n}.','Han contestado {y} que sí y {n} que no.':'{y} said yes and {n} said no.','Se puede contestar hasta el {d}.':'Answers accepted until {d}.','Ya no se puede contestar.':'Answers are closed.',
   'Invita a quien falta':'Invite whoever is missing','Mandar la invitación':'Send the invitation','Copiar el enlace':'Copy the link','Ver la invitación':'See the invitation','Copiado. Pégalo donde quieras.':'Copied. Paste it wherever you like.','Dinos si vienes:':'Tell us if you are coming:',
@@ -46,7 +48,7 @@ const cajon={lee(id){try{return JSON.parse(localStorage.getItem(CAJON+id))}catch
 })();
 /* el mismo vestido que la invitación */
 function viste(main,c,papel){const k=c.color||c.brand||'#5b2230';main.className=`inv e-${c.style} ${papel}`;main.style.setProperty('--marca',k);main.style.setProperty('--sobre-marca',inkOn(k));main.style.setProperty('--letra',`"${FONTS[c.font]}"`)}
-const cuando=(d,c)=>{const x=dayText(d.event,I.lang());return c.time?t('{d}, a las {h}',{d:x,h:c.time}):x},faltan=e=>{const n=dias(e,hoy());return n<0?'':n?t(n===1?'Falta 1 día':'Faltan {n} días',{n}):t('Es hoy')};
+const cuando=(d,c)=>{const x=dayText(d.event,I.lang());return c.time?t('{d}, a las {h}',{d:x,h:c.time}):x},faltan=(e,c)=>diceCuenta(cuentaAtras(c,e,Date.now()),t);
 const cada=(ms,fn)=>{setInterval(()=>{if(!document.hidden)fn()},ms);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fn()})};
 const cuentas=(replies,choose)=>[tally(replies,choose).map(x=>h('div',{class:'ev-platos'},h('h3',{},x.label),h('ul',{},x.options.map(o=>h('li',{class:o.n?'':'cero'},h('img',{src:'./'+(o.photo||'assets/biblioteca/momentos-volver/campana-plata.webp'),alt:'',class:o.photo?'':'campana'}),h('strong',{},String(o.n)),h('span',{},o.label))),x.none?h('li',{class:'falta'},h('span',{class:'hueco','aria-hidden':'true'}),h('strong',{},String(x.none)),h('span',{},t('Sin elegir'))):null))),h('p',{class:'cb-nota'},t('Imagen orientativa'))];
 const euros=n=>new Intl.NumberFormat(I.lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:'EUR'}).format(n/100);
@@ -78,7 +80,7 @@ function organiza({d,demo,call,fuera,invita,libro}){
     return parte('El presupuesto',h('div',{class:'ev-papelito'},h('b',{},x.menuName),h('p',{},t('{m} para {n} personas, en «{r}».',{m:euros(x.totalMinor),n:x.people,r:x.room})),h('p',{class:'ev-cmp '+k},t(k==='same'?'Coincide con la gente que viene.':k==='more'?'Vienen {n} más de las previstas. Habla con el restaurante.':'De momento faltan {n} para llegar a esa cifra.',{n:Math.abs(n-x.people)})),aviso?h('p',{class:'ev-cmp more'},aviso):null,h('p',{class:'cb-nota'},t('No reserva ni cobra nada.'))));
   }
   function draw(){
-    const c=d.invitation,s=summary(d.replies),a=arrivals(d.replies),f=faltan(d.event);document.title=c.title||t('Tu evento');viste(main,c,'ev-org');
+    const c=d.invitation,s=summary(d.replies),a=arrivals(d.replies),f=faltan(d.event,c);document.title=c.title||t('Tu evento');viste(main,c,'ev-org');
     const platos=c.choose.length&&s.yes?parte('Qué va a comer cada uno',cuentas(d.replies,c.choose)):null;
     main.replaceChildren(h('div',{class:'cb-bar'},h('span',{},demo?t('Ensayo · datos ficticios'):c.house),I.picker()),h('div',{class:'inv-dos'},
       h('header',{class:'ev-sala'},plano,h('div',{class:'ev-tarjeton'},h('p',{},cuando(d,c)),h('h1',{},c.title),h('p',{class:'ev-num'},s.people?[h('b',{},String(s.people)),h('span',{},t(s.people===1?'1 persona viene':'{n} personas vienen',{n:s.people}).replace(/^\d+\s/,''))]:h('span',{},t('Aún no ha contestado nadie'))),f?h('p',{class:'ev-faltan'},f):null)),

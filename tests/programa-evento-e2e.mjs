@@ -41,6 +41,21 @@ try{
       assert.match(await p.locator('.inv-horas em').textContent(),/actualizada/);
       await p.getByRole('button',{name:'EN',exact:true}).click();
       await current.filter({hasText:'Now'}).waitFor();
+      /* B05 · la cuenta atrás, vista desde Nueva York: manda la hora del lugar */
+      const cuenta=p.locator('.inv-faltan');
+      const dice=async(hora,es)=>{await p.clock.setFixedTime(new Date(hora));await cuenta.filter({hasText:es}).waitFor({timeout:5000})};
+      assert.equal(await p.locator('[data-hora-lugar]').textContent(),'The time shown is local to the party.');
+      await dice('2027-01-05T13:00:01Z',/^It has started$/);
+      await p.goto(url+'/invitacion.html?programa&abrir=no');await cuenta.filter({hasText:'It has started'}).waitFor();
+      await p.getByRole('button',{name:'ES',exact:true}).click();
+      await dice('2027-01-05T13:00:01Z',/^Ya ha empezado$/);await dice('2027-01-05T11:50:00Z',/^Empieza en 40 min$/);await dice('2027-01-05T09:30:00Z',/^Empieza en 3 h$/);
+      await p.fill('[name=name]','Sin perder');await dice('2027-01-05T09:10:00Z',/^Empieza en 3 h y 20 min$/);
+      assert.equal(await p.inputValue('[name=name]'),'Sin perder');
+      await cuenta.evaluate(el=>el.scrollIntoView({block:'center'}));await shot('cuenta-horas');
+      await dice('2027-01-04T22:59:59Z',/^Falta 1 día$/);await shot('cuenta-vispera');
+      await dice('2027-01-04T23:00:00Z',/^Empieza en 13 h y 30 min$/);
+      await p.clock.setFixedTime(new Date('2027-01-05T23:00:00Z'));await cuenta.waitFor({state:'hidden'});
+      await p.clock.setFixedTime(new Date('2027-01-05T13:00:00Z'));
       await p.goto(url+'/invitacion.html?programa&abrir=no&estado=cerrada');
       await current.waitFor();
       assert.equal(await p.locator('.inv-confirmar').count(),0);

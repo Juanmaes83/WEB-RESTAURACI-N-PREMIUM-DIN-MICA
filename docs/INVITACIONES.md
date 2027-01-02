@@ -71,7 +71,7 @@ Misma llave, `CELEBRACIONES_TEST`. La escena de la tele pide además `SALA_TEST`
 - Falta un móvil de verdad sin cobertura en la puerta.
 - Si la tele se queda sin red, sigue con el evento guardado hasta la medianoche del local.
 - Lo guardado en el móvil de la puerta (nombres y quién llegó) se borra al abrir la página otro día o al retirar el enlace. No antes.
-- La zona horaria del evento es la de la península.
+- Los días de la puerta y de cierre van con la hora de la península. La cuenta atrás, con la del lugar: ver `BODAS-CUENTA-ATRAS.md`.
 
 **Archivos:** `evento.html`, `evento.css`, `evento-pagina.mjs`, `evento-demo.mjs`, `studio-evento.mjs`, `commerce/evento.mjs` y `supabase/candidates/restaurant_invitation_day.sql` (va encima de `restaurant_invitations.sql`).
 
