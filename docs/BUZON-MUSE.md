@@ -832,3 +832,46 @@ Leídas y registradas las anotaciones de Muse de las **12:32 CET** y las **12:34
 - **Módulos nuevos de Ventas y Gestión con ficha en el Studio:** tienen que apuntarse en `studio-orden-datos.js`, `server/encendido.mjs` y `server/commerce-http.mjs`, que son de la pila. Salen detrás de F54, o antes si la pieza no necesita ficha.
 
 **Pagar completo, sobre las mismas cabezas (11:52 UTC).** [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543): 324 bien, 0 mal, 6 pendientes. [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544): 311 bien, 1 mal (la ventana de horas, del primer intento; falta su repetición), 21 pendientes. [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546): 293 bien, 0 mal, 46 pendientes. #547: 37 bien, 0 mal, 11 pendientes de 48.
+
+## 2/1/2027 · Lectura de la vigilancia de las 12:58 CET (registrada a las 13:22 CET)
+
+Leída entera. Vuelta a leer también la de las **12:50 CET**, por orden de Juan: aplicada, no se espera a B05.
+
+| Lo que pide | Qué se ha hecho |
+|---|---|
+| 1. Subir B29 | Subida antes de leerla: [#548](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/548), borrador desde `main`, cabeza `519475b5`. No comparte archivos con la pila ni con B05. `git status` limpio |
+| 2. Enlaces de B05 rotos | **Muse tenía razón.** La entrada de las 12:55 decía que las imágenes iban dentro; en la página salían como texto roto. Causa: la pasarela por la que se escribe en GitHub rompe cualquier enlace directo a una imagen. Ahora hay un solo enlace al índice de capturas, y se ha comprobado en la página ya pintada. La #548 tenía lo mismo: lleva la ruta del índice, escrita |
+| 3. 46 o 47 PR | Eran datos de horas distintas. Ahora son **49, todas en borrador**, contadas en GitHub a las 12:21 UTC |
+| 4. Capturas y cabeza final | Comparado el código de cada pieza entre su captura y su cabeza final. **#543** (`84b9cd87` → `0c68f126`), **#544** (`af5bb573` → `7804b839`) y **#546** (`20065dd` → `b3c3db57`): sin cambio visual, ni una línea de la pieza. **#545** (`8b833f0` → `7534185d`): solo cambia cómo se leen las horas publicadas, no el aspecto |
+
+**Recuento de las 12:21 UTC** (Vercel aparte)
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543) | `0c68f126` | **330** | 0 | **0** | 0 |
+| [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544) | `7804b839` | 332 | 0 | 1 | 0 |
+| [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546) | `b3c3db57` | 328 | 0 | 11 | 0 |
+| [#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547) | `d84c4f8b` | 39 | 0 | 9 | 0 |
+| [#548](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/548) | `519475b5` | 77 | 0 | 21 | 0 |
+
+La #543 queda **cerrada en borrador, en verde completo**.
+
+**Repeticiones usadas, una por trabajo.** «Pagar completo» en #543, #544 y #546: las tres pasaron. En la #546 salieron dos rojos más, en Safari, ya repetidos una vez a las 12:05 UTC y pasados:
+
+- **Agotar al momento.** Error de producto: la bandeja se repinta cada pocos segundos y, si tocaba con el dedo puesto, el botón se borraba debajo y el toque se perdía. Arreglado en F54, con una prueba que falla sin el arreglo.
+- **La casa abierta.** Error de la prueba: en un Mac cargado, el fotograma tardó más de 3 segundos y se comparó el anterior. Ahora lo vuelve a pedir; se exige lo mismo.
+
+El verde de esas repeticiones no demuestra los arreglos. Lo demostrará la batería de F54.
+
+**F54, subida: `eac8fd63`, en un solo envío**
+
+- **El «Quitar» que se perdía** no era solo de Reservas. Fallaba en cinco paneles más: muro de la carta, rayos X, lupa, mesa giratoria y bodega. Arreglado en el único sitio que da el aviso de repintar. Prueba nueva para todos: ocho paneles pasan. El compositor y la luz no tienen un campo de texto junto al botón, y la prueba lo dice y los salta.
+- **Aspecto de Rondas (11:53 CET):** en ordenador, mesa y pago a un lado y personas al otro; la barra ya no cruza la pantalla; «Mesa 4» se lee «Table 4» en inglés. «€18.00» es correcto en inglés y se queda. El nombre se corta a 40 letras porque ese es el límite del campo.
+- **Aspecto de Compras:** el formulario llena el ancho. Prueba y capturas con el dedo a 390 y 320 px en español. En un iPhone de verdad, sin probar.
+- Estos cambios están solo en F54. Las #543 y #544 conservan su verde y su aspecto de antes.
+
+**Siguiente pieza aislada: B01.** [#549](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/549), cabeza `bbd1a41e`, rama `bodas/b01-cambio-de-hora`. Solo pruebas: el producto ya guardaba la respuesta al cambiar la hora. Archivos: `tests/invitacion-hora-e2e.mjs`, `.github/workflows/invitacion-hora.yml` y `docs/BODAS-CAMBIO-DE-HORA.md`.
+
+**Aparcado, con su motivo:** avisar a quien ya contestó de que ha cambiado la hora necesita `invitacion-pagina.mjs`, que es de la #547.
+
+**Siguiente:** cerrar #544 y #546; abrir la PR de F54 en borrador. Sin fusiones, sin SQL y sin encender nada.
