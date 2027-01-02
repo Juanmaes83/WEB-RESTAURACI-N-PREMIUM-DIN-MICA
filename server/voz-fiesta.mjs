@@ -8,6 +8,8 @@ import {limpiarWav} from '../commerce/voz-fiesta.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/,PASS=/^[A-Za-z0-9_-]{32}$/,hash=x=>createHash('sha256').update(x).digest('hex');
 const fail=(status,reason)=>({status,ok:false,reason}),gone=()=>fail(403,'key'),COD={full:409,after:410,paused:409,many:429,expired:410};
 export async function voz({rpc,almacen},id,b){
+  /* B81 · las canciones que piden los invitados: la misma llave del local, sin archivos */
+  if(String(b.action).startsWith('vozCancion'))return (await import('./canciones.mjs')).canciones({rpc},id,b);
   const inv=String(b.invitation||''),v=String(b.voice||'');if(!UUID.test(inv)||!PASS.test(String(b.key||'')))return gone();
   const base={p_restaurant:id,p_id:inv},entrada=`${id}/${inv}/entrada/${v}.wav`,limpia=x=>`${id}/${inv}/${x}.wav`,mal=r=>fail(COD[r.error]||422,r.error);
   const cara=c=>{const {title,style,font,color,brand,look,photo,house}=contentFrom(c);return {title,style,font,color,brand,look,photo,house}};

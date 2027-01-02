@@ -163,6 +163,7 @@ El orden nuevo no toca ninguna.
 | Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `versiones-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html`, `qr-plato-ensayo.html` |
 | Catálogos de portadas y escenas | Su contenido está en Portadas de cine y en Escenas de tu casa | `heroes-wow.html`, `heroes-wow-lote2.html`, `heroes-wow-lote3.html`, `heroes-wow-lote4.html`, `heroes-wow-lote5.html`, `heroes-wow-lote6.html`, `momentos-antojo.html`, `momentos-cena.html`, `momentos-horas.html`, `momentos-mantel.html`, `momentos-oficio.html`, `momentos-vista.html`, `momentos-volver.html` |
 | Las de Food Studio | Herramientas comerciales y nuestras pruebas | `home-comercial.html`, `legal.html`, `visita.html`, `prepago.html`, `reservas.html` |
+| Las canciones de la fiesta (B81) | Un enlace del Studio, al poner la cámara de la fiesta | `canciones.html` (`VOZ_FIESTA_TEST`) |
 
 ## 4. Garantías
 
