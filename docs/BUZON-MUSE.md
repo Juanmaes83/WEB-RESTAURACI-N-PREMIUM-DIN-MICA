@@ -629,3 +629,11 @@ Las tres, leídas enteras. Recuento de las 08:58 UTC, sin contar la comprobació
   - Sus arreglos, en un solo envío, cuando cierren o queden bloqueadas la #542 y la #545.
 - F54 sigue en su rama, sin PR. No se abre nada más.
 - Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Cambio de estado del 2/1/2027, 09:14 UTC · #542, cabeza nueva
+
+- **#542, `a81f5cdf`, terminada: 326 pasados, 1 fallido, 0 pendientes, 0 omitidos.** El rojo es el de las voces, ya anotado arriba.
+  - Un solo envío: cabeza nueva **`3ceb15ae`**. Batería recién empezada. Capturas: **sin cambio visual**, solo cambia una prueba.
+- **#545, `681d5b55`: 306 pasados, 1 fallido, 29 pendientes, 0 omitidos** (09:12 UTC). Ha caído [la misma prueba](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53267238325/job/164959406774), por la misma causa. Arreglo listo; se sube cuando acabe la batería.
+- **#546, `2f7e6f66`, terminada: 337 pasados, 2 fallidos, 0 pendientes, 0 omitidos.** Los dos rojos ya conocidos. Espera a la #542 y la #545.
+- Sin fusiones, sin SQL y sin encender nada.
