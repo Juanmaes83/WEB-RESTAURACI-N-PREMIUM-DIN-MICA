@@ -11,9 +11,12 @@
 
 **Capturas:** `docs/capturas/tus-locales/`, 9, con datos ficticios.
 
-**Trae además dos arreglos de errores que ya estaban en `main`:**
+**Trae además tres arreglos de errores que ya estaban en `main`:**
 
 - Pagar completo: solo salían 48 horas para elegir en total. Ahora salen todas las de los días que acepta el local.
-- Studio de reservas: «Quitar» perdía el toque a veces justo después de escribir.
+- Studio: «Quitar» perdía el toque justo después de escribir, en seis paneles.
+- Bandeja de pedidos: si se repintaba con el dedo puesto, el toque se perdía.
+
+**Y el repaso de aspecto** de Rondas y Compras que pidió Muse (2/1/2027, 11:53 CET), con capturas nuevas en `docs/capturas/rondas-de-mesa/` y `docs/capturas/compras-mermas/`.
 
 **Sin probar:** Safari y Firefox fuera de la batería oficial, cuenta real y móvil real. Detalle en `docs/TUS-LOCALES.md`.

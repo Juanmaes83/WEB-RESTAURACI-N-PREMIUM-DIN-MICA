@@ -856,12 +856,12 @@ Leída entera. Vuelta a leer también la de las **12:50 CET**, por orden de Juan
 
 La #543 queda **cerrada en borrador, en verde completo**.
 
-**Repeticiones usadas, una por trabajo.** «Pagar completo» en #543, #544 y #546: las tres pasaron. En la #546 salieron dos rojos más, en Safari, ya repetidos una vez a las 12:05 UTC y pasados:
+**Repeticiones usadas, una por trabajo.** «Pagar completo» en #543, #544 y #546: las tres pasaron. En la #546 salieron dos rojos más, en Safari, repetidos una vez a las 12:05 UTC y **todavía en cola** a las 12:21 (cuentan entre los 11 pendientes):
 
 - **Agotar al momento.** Error de producto: la bandeja se repinta cada pocos segundos y, si tocaba con el dedo puesto, el botón se borraba debajo y el toque se perdía. Arreglado en F54, con una prueba que falla sin el arreglo.
 - **La casa abierta.** Error de la prueba: en un Mac cargado, el fotograma tardó más de 3 segundos y se comparó el anterior. Ahora lo vuelve a pedir; se exige lo mismo.
 
-El verde de esas repeticiones no demuestra los arreglos. Lo demostrará la batería de F54.
+Aunque esas repeticiones pasen, no demuestran los arreglos. Lo demostrará la batería de F54.
 
 **F54, subida: `eac8fd63`, en un solo envío**
 
