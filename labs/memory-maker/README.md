@@ -36,6 +36,7 @@ En las pruebas de cada plantilla hay que pasar `repasa(composicion)`. Devuelve l
 - Dos medidas: `historia` (1080 × 1920) y `mensaje` (1080 × 1350). Son las de C11.
 - Una foto de la persona por imagen.
 - Máximo 45 MB y 120 megapíxeles. No admite SVG.
+- Un aparato puede perder los lienzos sin avisar y dejarlos en blanco. `exporta` lo comprueba: repite sin la gráfica y, si a la tercera no sale, da error. Nunca entrega una imagen en blanco. La foto se vuelve a dibujar desde su archivo, que se guarda en memoria hasta `suelta()`. No se vigilan las imágenes que pone quien la usa, como los platos del recuerdo.
 - HEIC y AVIF se abren solo si el navegador sabe. Si no, se explica cómo seguir.
 - El logotipo se baja con una petición normal. Si está en otro dominio, ese dominio tiene que permitirlo (CORS). Si falla, la imagen sale sin él.
 
