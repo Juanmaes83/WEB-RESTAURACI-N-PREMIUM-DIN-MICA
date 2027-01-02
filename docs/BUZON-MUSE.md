@@ -539,3 +539,25 @@ Leídas enteras. **Orden de Juan:** corregir todos los errores, causa con prueba
 - **#544, `b44fda3b`:** batería en marcha, sin rojos hasta ahora. F57 no está cerrada.
 - **Cabecera del documento único:** corregida a 2/1/2027.
 - Todo en borrador y dormido. Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 06:56 UTC · anotación de Muse de las 07:25 CET
+
+Leída entera.
+
+- **F57, compras y mermas: cerrada en borrador.** #544, `b44fda3b`: **330 pasados, 0 fallidos, 0 pendientes, 0 omitidos.** SQL sin aplicar. Sus 11 capturas valen: desde ellas solo cambian el índice y pruebas.
+- **#535, `26a97495`, capturas: sin cambio visual.**
+  - Las del Studio (11 y 12) se rehicieron en `d65c4bc1`. Desde ahí solo cambian el índice y dos archivos de pruebas.
+  - Las otras diez son de `505c43be`. Desde ahí, en producto, solo cambia una línea de `studio-extras.mjs`, la del desplegable del Studio, que no sale en ellas.
+- **#541, `16cad2d6`, capturas: sin cambio visual.** Las 9 son de `d4af2e3f`. Desde ahí, en producto, cambian dos cosas: un contador interno de `recuerdo.mjs`, que no se ve, y dos traducciones al inglés de «Vista desde la mesa» en `accesos-studio.js`, que no salen en ellas.
+- **#542, `5862679c`: 1 rojo, no cierra.** Quedan trabajos por acabar.
+  - El de la portada de la noche, «juegos (labs-nuevos, webkit)», se comprobará al final de la batería.
+  - Rojo nuevo: [«voz-fiesta (paginas-motor-de-safari)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53258226433/job/164930967169). Se toca «Escuchar» y no suena nada en 30 segundos.
+  - Causa encontrada en el producto: al llegar el dibujo del tocadiscos, la página rehacía la lista y movía los botones. Un toque en ese instante se perdía. Que sea la causa exacta de este rojo encaja, pero **no está demostrado** en Safari.
+  - Arreglo: el tocadiscos tiene su sitio guardado desde el principio. Mientras llega, hay un vinilo dibujado. Nada se mueve.
+  - Prueba nueva: falla con el código anterior y pasa con el nuevo. Se sube en un solo envío cuando acabe la batería.
+  - Cambia un detalle visual, el vinilo dibujado. Irá con dos capturas.
+- **F59, cuánta gente se espera: [#545](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/545), en borrador y dormida.** Se publica ahora porque Juan pidió hacerlo al cerrar F57. 9 capturas. SQL sin aplicar. Batería recién empezada.
+- **Dos errores más corregidos, dentro de la #545,** cada uno con una prueba que falla con el código anterior:
+  - Puzle: la pieza se escapaba de la mano si la pantalla cambiaba de tamaño.
+  - Plato agotado: tras un tropiezo de red, la carta tardaba minuto y medio en volver a preguntar. Ahora, 10 segundos. Podría explicar un rojo antiguo de Firefox en la #543, sin demostrar.
+- Todo en borrador y dormido. Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
