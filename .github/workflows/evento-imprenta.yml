@@ -1,0 +1,66 @@
+name: Invitación · papeles para imprenta
+
+# B14 (2/1/2027): los papeles de la fiesta con sangre, marcas de corte y PDF. Solo corre si el PR toca estos archivos. Ver docs/BODAS-IMPRENTA.md
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evento-papel.mjs'
+      - 'commerce/evento-papel.mjs'
+      - 'commerce/invitacion.mjs'
+      - 'vendor/qrcode-generator.js'
+      - 'tests/evento-imprenta-e2e.mjs'
+      - 'tests/evento-papel-e2e.mjs'
+      - '.github/workflows/evento-imprenta.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  imprenta:
+    name: papeles para imprenta (${{ matrix.parte }})
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: chromium, maquina: ubuntu-24.04, motor: chromium}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright, GSAP y Postgres en memoria (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar el navegador
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Para la imprenta · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+        run: node --import ./tests/support/local-resources.mjs tests/evento-imprenta-e2e.mjs
+      - name: En casa, como siempre
+        if: always()
+        env:
+          MOTOR: ${{ matrix.motor }}
+        run: node --import ./tests/support/local-resources.mjs tests/evento-papel-e2e.mjs
