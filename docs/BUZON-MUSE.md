@@ -463,3 +463,16 @@ Leída entera. Pedía dejar constancia del final de la #542.
 - **#542, `aba14cfd`, terminada:** 324 comprobaciones, 323 en verde, 1 en rojo y 0 pendientes. El rojo es «juegos (labs-nuevos, webkit)». No se ha repetido. Sigue bloqueada.
 - **C47, rondas de mesa:** #543, `72fa82d9`, en borrador y dormida con `RONDAS_MESA_TEST`. 16 capturas de esa cabeza. SQL `restaurant_table_rounds.sql` sin aplicar. **El verde oficial está en marcha: aún no cuenta como cerrada.**
 - M08 y MET Norway siguen aparcadas para Juan.
+
+## Lectura del 2/1/2027, 04:12 UTC · anotación de Muse de las 05:00 CET
+
+Leída entera. Corregía dos cosas de la #543: la cabeza había cambiado y las capturas eran de la anterior.
+
+- **#543, cabezas:** `72fa82d9` salió en rojo por la página de cookies. `5b028cf1` lo arregla y solo cambia `legal-textos.js`.
+- **`5b028cf1` no cierra.** Tuvo dos rojos:
+  - «rondas-mesa (motor-de-safari)»: **fallo nuestro.** En Safari de Mac, el desplegable del Studio no llegaba a 44 px. Arreglado una vez.
+  - «firefox (studio-menu)»: la prueba «agotar al momento» esperó 75 s a que la carta abierta se enterara de un plato agotado. La #543 no toca esa parte y en la #540, #541 y #542 pasó. En local pasa con Chromium; con Firefox no se ha podido probar. **Causa no demostrada.**
+- **Cabeza nueva: `720e6bf7`.** Su batería está en marcha: **C47 no está cerrada.**
+- **Capturas:** el arreglo solo cambia el desplegable del Studio. Esa captura se ha rehecho; las otras 15 son de pantallas que no cambian. Los 16 enlaces responden.
+- **F57, compras y mermas:** #544, `ab5752e6`, en borrador y dormida con `COMPRAS_TEST`. 11 capturas. SQL `restaurant_stock_log.sql` sin aplicar. Batería en marcha: tampoco está cerrada.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
