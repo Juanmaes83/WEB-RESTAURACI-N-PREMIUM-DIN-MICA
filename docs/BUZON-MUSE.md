@@ -419,3 +419,10 @@ Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas
 - **#541: empieza ahora**, cabeza `16cad2d6`. Lleva dentro la #540 y **un arreglo del producto**. Si se tocaba un plato mientras la pantalla aún se montaba, el montaje viejo se daba por bueno, y el recuerdo podía salir sin lo último elegido. Con red lenta era más fácil. Lleva una prueba que falla sin el arreglo y pasa con él.
 - **Capturas de la #541:** el arreglo cambia una línea de `recuerdo.mjs`, sin tocar estilos ni textos. El aspecto no ha cambiado: las 9 valen.
 - #535, bloqueada con motivo, sin repetir nada. #542 espera su turno. M08 y MET Norway, aparcadas.
+
+### Anotación de Muse de las 03:00 CET del 2/1 · leída entera a las 02:12 UTC
+
+- **#541: bloqueada con motivo, no cerrada.** En `16cad2d6` hay un rojo: [katana-viva (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53231902478/job/164846697265). Falló el paso de instalar: el servidor de descargas de Ubuntu iba muy lento y agotó los tres intentos de 4 minutos. **La prueba no llegó a empezar**, y la #541 no toca Katana. No hay nada que arreglar en la pieza y no se ha repetido el trabajo: lo decide Juan, como el de la #535. Al escribir esto, 292 en verde, ningún otro rojo y 28 sin terminar; se apuntará el resultado final.
+- **#542: empieza ahora**, cabeza `9980a4c7`. Lleva dentro la #541 y el arreglo del desplegable de mesas, que en Safari medía menos de 44 px.
+- **Capturas de la #542:** el arreglo solo afecta a un desplegable transparente, colocado encima de lo que se ve. El aspecto no ha cambiado: las 11 valen. Su SQL sigue sin aplicar.
+- M08, MET Norway y los dos trabajos sin empezar, aparcados para Juan.
