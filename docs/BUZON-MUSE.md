@@ -886,3 +886,51 @@ Documento madre releído a las 13:23 CET: sin anotaciones nuevas desde las 12:58
 - **Sin probar:** Canva, una imprenta y guardar el PDF desde Safari.
 
 **Recuento de las 12:28 UTC** (0 fallidos y 0 omitidos en todas): #544, 332 pasados y 1 pendiente. #546, 331 y 8. #547, 40 y 8. #548, 87 y 11. #549, 5 y 1.
+
+## 2/1/2027 · Lecturas de las 13:28, 13:32 y 13:40 CET (registradas a las 13:50 CET)
+
+Las tres, leídas enteras.
+
+| Lo que piden | Qué se ha hecho |
+|---|---|
+| Abrir F54 con la #546 en verde | Abierta: [#551](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/551), borrador y dormida |
+| Subir antes la prueba del Studio legible | Subida a su rama, en `docs/TUS-LOCALES.md`: 14 de 14 en Chromium, sin cambio visual. La PR se abrió tres minutos antes que ese envío; la batería oficial corre ya sobre la cabeza final, `e879dfb6` |
+| Qué arreglo entra en qué cabeza | Tabla de abajo. Cada uno está una sola vez, solo en F54 |
+| ¿La #545 tiene SQL? | **Sí.** `supabase/candidates/restaurant_forecast.sql`, solo lectura, **sin aplicar**. «Sin SQL» quería decir «sin aplicarlo» |
+| Unificar cabecera, tabla y conteos | Hecho: todo a las 12:50 UTC, con 51 PR |
+| `RELEVO.md` | Es histórico. Manda el documento único |
+| Auditar la #550 | Abajo |
+| Aviso a quien ya contestó (B01) | Aparcado: necesita `invitacion-pagina.mjs`, que es de la #547 |
+
+**Arreglos de raíz, y dónde están**
+
+| Error | Arreglo | ¿En la pila #542–#546? | En F54 |
+|---|---|---|---|
+| «Pagar completo» sin horas: 48 en total, no por día | `d5ef1dc0` | No | Sí |
+| class41, «Quitar» que no hace nada | `1831a2b3`, ampliado en `eac8fd63` | No | Sí |
+| «Agotar» pierde el toque en la bandeja | `eac8fd63` | No | Sí |
+| «La casa abierta», error de la prueba | `eac8fd63` | No | Sí |
+
+Comprobado con `git merge-base`. El verde de las repeticiones no los demuestra. Lo hará la batería de la #551. Subirlos a la pila obligaría a repetir cinco baterías sin necesidad: lo prudente es fusionar la pila y F54 juntas.
+
+**Foto de las 12:43 UTC** (Vercel aparte)
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543) | `0c68f126` | **330** | 0 | 0 | 0 |
+| [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544) | `7804b839` | **333** | 0 | 0 | 0 |
+| [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546) | `b3c3db57` | **339** | 0 | 0 | 0 |
+| [#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547) | `d84c4f8b` | **48** | 0 | 0 | 0 |
+| [#548](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/548) | `519475b5` | **98** | 0 | 0 | 0 |
+| [#549](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/549) | `bbd1a41e` | **6** | 0 | 0 | 0 |
+| [#550](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/550) | `da157bbb` | **35** | 0 | 0 | 0 |
+
+**Auditoría de la #550 (B14)**
+
+- Rama `bodas/b14-plantilla-imprenta`, desde `main` (`2ebcbc62`). En borrador.
+- Archivos: `evento-papel.mjs`, `tests/evento-imprenta-e2e.mjs`, `.github/workflows/evento-imprenta.yml`, `docs/BODAS-IMPRENTA.md` y `docs/capturas/imprenta/`. Ninguno es de la pila, de F54 ni de otra rama de Bodas.
+- Sin SQL. Sin llave nueva: se ve donde ya se ven los papeles de B49 y solo si se elige «En una imprenta».
+- No duplica: amplía los tres papeles de B49. Capturas de esa misma cabeza.
+- Safari: pintar la hoja y leer el QR, sí, en GitHub. Guardar el PDF desde Safari, no probado. Tampoco Canva ni una imprenta.
+
+**Siguiente pieza aislada: B33**, propuestas con versiones, extras y aceptación. Rama `bodas/b33-propuestas`, desde `main`. Archivos: `commerce/fiesta.mjs`, `tu-fiesta.mjs`, `server/celebraciones.mjs` y `studio-celebraciones.mjs`. Libres en la pila, F54, #547, #548 y #550.
