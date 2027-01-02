@@ -14,6 +14,7 @@ import {EN as EN6,css as CSS6,camara} from './studio-camara.mjs';
 import {EN as EN7,css as CSS7,webEvento} from './studio-web-evento.mjs';
 import {EN as EN8,abre as abrePapel} from './evento-papel.mjs';
 import {cambios,dice as dicePapel,papelFrom,version} from './commerce/evento-papel.mjs';
+import {revisionFrom} from './commerce/evento-revision.mjs';
 import {templatesFrom} from './commerce/configurator.mjs';
 export {enabled};
 export const inviteUrl=(o,p,id)=>`${o}/invitacion.html?r=${encodeURIComponent(p)}&i=${encodeURIComponent(id)}`;
@@ -65,7 +66,7 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
     const check=horario(D,D.event);
     if(check.error)return mal(avisos[check.error],'event',null,check.error==='zona'?'[data-inv=zona]':'[data-momento="'+check.indice+'"] input');
     for(const [i,a] of elegir().entries()){const f=new Set(a.options.map(o=>o.label.trim().toLowerCase()));if(!a.label.trim())return mal('Cada apartado necesita un nombre y al menos dos platos.','platos',null,`[data-inv-aparte="${i}"]`);if(f.size<2)return mal('Cada apartado necesita un nombre y al menos dos platos.','platos',null,`[data-inv-platos="${i}"] input`);if(f.size>MAX_OPTIONS)return mal('Como mucho, {n} platos por apartado.','platos',{n:MAX_OPTIONS})}
-    const im=papelFrom(rows?.find(x=>x.id===D.id)?.content?.papel),content={...contentFrom({...D,choose:elegir()}),...(Object.keys(im).length?{papel:im}:{})};if(new Blob([JSON.stringify(content)]).size>15000)return tell('Es demasiado texto para una invitación. Acorta alguna frase o traducción.');
+    const ya=rows?.find(x=>x.id===D.id)?.content,im=papelFrom(ya?.papel),re=revisionFrom(ya?.revisado),content={...contentFrom({...D,choose:elegir()}),...(Object.keys(im).length?{papel:im}:{}),...(Object.keys(re).length?{revisado:re}:{})};if(new Blob([JSON.stringify(content)]).size>15000)return tell('Es demasiado texto para una invitación. Acorta alguna frase o traducción.');
     busy=true;tell('Guardando…');try{const s=await rpc('save',{p_id:D.id,p_content:content,p_event:D.event,p_closes:D.closes,p_capacity:cap?n:null});if(!s||s.error)throw 0;const id=s.id;borra();D=null;busy=false;fuera();say='Invitación guardada. Copia el enlace y compártelo.';await load();box.querySelector(`[data-inv-copia="${id}"]`)?.focus()}
     catch{busy=false;tell('No se pudo guardar. Lo que has escrito sigue aquí: prueba otra vez.')}
   }
