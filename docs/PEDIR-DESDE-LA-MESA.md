@@ -13,7 +13,7 @@ Juan decidió el 30/12: **lo que se pide desde la mesa se paga en el móvil al p
 3. Pone su nombre y paga con tarjeta en la página de Stripe.
 4. Sigue su pedido: «Te lo llevamos: Mesa 4». Puede pedir algo más cuando quiera.
 
-Cada persona de la mesa pide y paga lo suyo desde su móvil, las veces que quiera. Así salen gratis las rondas y dividir la cuenta.
+Cada persona de la mesa pide y paga lo suyo desde su móvil, las veces que quiera. Así salen gratis las rondas y dividir la cuenta. Para pedir juntos y pagar de una vez, ver `docs/RONDAS-DE-MESA.md` (C47).
 
 ## Qué ve el local
 

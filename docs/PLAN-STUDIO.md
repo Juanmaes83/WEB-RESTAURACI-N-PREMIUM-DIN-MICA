@@ -55,7 +55,7 @@ Pedidos, reservas y sala: lo de cada servicio. A todo el ancho. La vista previa 
 | Reservas · Terraza y tiempo | Terraza y tiempo | `negocio-terraza` | Las reservas de terraza con el tiempo de su hora, y pasarlas a una mesa libre de dentro. Dueño, encargado y atención. Dormida (`TERRAZA_TEST`) |
 | Reservas · «Plano y horarios» | Reservas | `reservations` | Zonas, mesas y tiempos |
 | Reservas · «La entrada» | Reservas, al final | `reservations, una parte` | La entrada de la reserva (`ENTRADA_CUERDA_TEST`) |
-| Sala | Mesa y sala | `negocio-mesa` | QR de cada mesa y sus avisos (`RESTAURANT_QR_TEST`); Pedir desde la mesa, si está listo (`PEDIR_MESA_TEST`); Dividir la cuenta, un botón en la pantalla de la mesa, sin nada que ajustar (`CUENTA_CLARA_TEST`); Pantalla del local y juegos para la espera (`SALA_TEST`) |
+| Sala | Mesa y sala | `negocio-mesa` | QR de cada mesa y sus avisos (`RESTAURANT_QR_TEST`); Pedir desde la mesa, si está listo (`PEDIR_MESA_TEST`); Rondas de mesa, con el máximo de bebidas de barra por persona (`RONDAS_MESA_TEST`); Dividir la cuenta, un botón en la pantalla de la mesa, sin nada que ajustar (`CUENTA_CLARA_TEST`); Pantalla del local y juegos para la espera (`SALA_TEST`) |
 | Fiestas | Fiestas | `negocio-fiestas` | Invitación en un enlace, libro de la celebración y presupuesto (`CELEBRACIONES_TEST`) |
 | Turnos y averías | Turnos | `operations` | — |
 | Turnos y averías · Cerrar el turno | Cerrar el turno | `negocio-turno` | Pedidos, reservas, avisos, espera y tareas que siguen abiertos, decididos de una vez. Dueño y encargado; también en el móvil (`CIERRE_TURNO_TEST`) |

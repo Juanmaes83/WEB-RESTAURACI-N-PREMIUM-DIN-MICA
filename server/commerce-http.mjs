@@ -11,6 +11,7 @@ import {reservasPublicasService,reservasPublicasEnabled} from './reservas-public
 import {siteService,storageSigner} from './site.mjs';
 import {qrService,qrEnabled} from './qr.mjs';
 import {tableService} from './table-calls.mjs';
+import {ronda} from './ronda.mjs';
 import {pedirMesaEnabled,pedirMesaStatus,mesaCarta,mesaDe} from './pedir-mesa.mjs';
 import {cuentaClaraEnabled,cuentaMesa} from './cuenta-mesa.mjs';
 import {pagoCompletoOn,pagoOpciones,clubDe,caducaEn} from './pago-completo.mjs';
@@ -232,6 +233,8 @@ export async function quotes(req,res){
     /* C9 · pedir desde la mesa y pagar en el móvil (30/12): dormido salvo PEDIR_MESA_TEST */
     if(p.body.action==='pedir-mesa-status')return send(res,await pedirMesaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,cobro:!stripeGate()}));
     if(p.body.action==='cuenta-mesa')return send(res,await cuentaMesa({rpc:p.rpc,restaurantId:p.body.restaurantId,code:p.body.code,sign:signerFactory()}));
+    /* C47 · rondas de mesa (2/1): dormido salvo RONDAS_MESA_TEST */
+    if(/^ronda-/.test(p.body.action))return send(res,await ronda({rpc:p.rpc,restaurantId:p.body.restaurantId,body:p.body,crea:b=>s.create(b)}));
     if(p.body.action==='mesa-carta')return send(res,await mesaCarta({rpc:p.rpc,restaurantId:p.body.restaurantId,code:p.body.code,solo:p.body.solo===true,cobro:!stripeGate(),sign:signerFactory()}));
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
     if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok?{...r,...(sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{}),...(experienciasEnabled(process.env,p.body.restaurantId)?{experiencias:true}:{}),...(pedirMesaEnabled(process.env,p.body.restaurantId)?{pedir:true}:{}),...(cuentaClaraEnabled(process.env,p.body.restaurantId)?{cuenta:true}:{}),...(recuerdoEnabled(process.env,p.body.restaurantId)?{recuerdo:true}:{})}:r)}

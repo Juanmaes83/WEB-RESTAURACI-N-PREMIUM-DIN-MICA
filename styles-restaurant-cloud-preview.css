@@ -180,3 +180,5 @@ a.rs-bill__cta{display:inline-block;text-decoration:none;min-height:44px;box-siz
 #studio .rs-kitchen.rs-kitchen .rs-puesto .rs-kitchen__acts :is(.rs-bill__cta,.rs-bill__ghost){width:100%;margin:0}
 /* 31/12: la regla general de las secciones del Studio dejaba estas tarjetas sin margen a los lados y el texto tocaba el borde */
 #studio .rs-bill{padding:1rem}
+/* C47 · rondas de mesa: el ajuste se lee como el resto del panel */
+#studio .rs-bill [data-qr-rondas] label{font-size:1rem;letter-spacing:0;text-transform:none;color:inherit;margin:.6rem 0 .4rem}#studio .rs-bill [data-qr-rondas] select{font-size:1rem;min-height:44px}#studio .rs-bill [data-qr-rondas] p{font-size:.95rem}
