@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Terraza y tiempo · ensayo</title>
+<link rel="stylesheet" href="./assets/fuentes/css/fiesta.css">
+<style>
+body{margin:0;background:#f3efe6;color:#1d1b17;font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif}main{box-sizing:border-box;max-width:1240px;margin:0 auto;padding:16px 16px 48px}
+.cs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:15px}.cs-bar .idiomas{margin:0}.cs-hoja{background:#fffdf8;border:1px solid #d6cfc1;padding:clamp(16px,4vw,40px)}
+@media(max-width:360px){main{padding:10px 8px 32px}.cs-hoja{padding:16px 12px}}
+</style>
+</head>
+<body>
+<!-- F38 · ensayo de «Terraza y tiempo» con datos FICTICIOS (1/1/2027). DORMIDO: solo si terraza-status responde encendido (TERRAZA_TEST).
+     El panel de verdad está en el Studio, en «El día a día · Reservas». Ver docs/TERRAZA-Y-TIEMPO.md -->
+<main id="cs" hidden><div class="cs-bar"><span id="cs-e"></span></div><section class="cs-hoja" id="cs-h" aria-labelledby="ter-t"></section></main><p id="gate" role="status" style="padding:24px;margin:0">…</p>
+<script src="./dos-idiomas.js"></script>
+<script type="module">
+const I=RestaurantIdiomas,t=I.t;I.add({'Esta página no está disponible.':'This page is not available.','Ensayo · datos ficticios':'Rehearsal · made-up data'});
+const g=document.getElementById('gate'),q=new URLSearchParams(location.search),on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:q.get('r')||'00000000-0000-4000-8000-000000000000',action:'terraza-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+if(!on){const s=()=>{g.textContent=t('Esta página no está disponible.')};s();I.onChange(s);document.documentElement.dataset.terraza='off'}
+else{
+  const [{mountTerraza},{demo}]=await Promise.all([import('./studio-terraza.mjs'),import('./terraza-demo.mjs')]),e=document.getElementById('cs-e'),s=()=>{e.textContent=t('Ensayo · datos ficticios')};
+  s();I.onChange(s);document.querySelector('.cs-bar').append(I.picker());g.hidden=true;document.getElementById('cs').hidden=false;
+  window.terraza=await mountTerraza(document.getElementById('cs-h'),demo(q));document.documentElement.dataset.terraza='awake';
+}
+</script>
+</body>
+</html>

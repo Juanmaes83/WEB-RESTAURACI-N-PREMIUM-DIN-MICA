@@ -40,11 +40,13 @@ export function mount(host,opciones={}){
   const alt=()=>t('Portada de ','Cover of ')+marca.nombre+': '+textos().titular+(E.quien?'. '+E.quien:'');
   /* un lienzo que se repinta como mucho una vez por fotograma */
   function vista(clase){
-    const c=n('canvas',{class:clase,role:'img'});let C=null,F=0,ancho=0;
+    const c=n('canvas',{class:clase,role:'img'});let C=null,F=0,ancho=0,R=0,veces=0;
+    /* cuando se queda quieto se mira si de verdad hay algo pintado: si el aparato ha perdido el lienzo o la foto, se rehacen */
+    const revisa=async()=>{const f=foto;if(!vivo||!C||veces>2)return;const bien=M.pintado(c);if(bien&&(!f||f.viva())){veces=0;return}veces++;await f?.asegura().catch(()=>{});if(!vivo||!C||foto!==f)return;if(!bien)c.width=0;v.ya()};
     const v={c,plano:()=>C,recompon(...a){C=portada(...a);v.pinta()},pinta(){if(F||!vivo)return;F=requestAnimationFrame(()=>{F=0;v.ya()})},
-      ya(){if(!C)return;const f=C.formato,w=Math.min(f.w,Math.round((c.clientWidth||320)*Math.min(3,devicePixelRatio||1)));if(!w)return;ancho=w;const h=Math.round(w*f.h/f.w);if(c.width!==w||c.height!==h){c.width=w;c.height=h}c.style.aspectRatio=f.w+' / '+f.h;M.pinta(c.getContext('2d',{alpha:false}),C,{marca,foto,recorte:E.recorte,escala:w/f.w});c.setAttribute('aria-label',alt())},
-      fin(){cancelAnimationFrame(F);c.width=c.height=0;C=null},ancho:()=>ancho};
-    return v;
+      ya(){if(!C)return;const f=C.formato,w=Math.min(f.w,Math.round((c.clientWidth||320)*Math.min(3,devicePixelRatio||1)));if(!w)return;ancho=w;const h=Math.round(w*f.h/f.w);if(c.width!==w||c.height!==h){c.width=w;c.height=h}c.style.aspectRatio=f.w+' / '+f.h;M.pinta(c.getContext('2d',{alpha:false}),C,{marca,foto,recorte:E.recorte,escala:w/f.w});c.setAttribute('aria-label',alt());clearTimeout(R);R=setTimeout(revisa,300)},
+      fin(){cancelAnimationFrame(F);clearTimeout(R);c.width=c.height=0;C=null},ancho:()=>ancho};
+    c.addEventListener('contextrestored',()=>{veces=0;v.pinta()});return v;
   }
   /* cada pantalla dice cómo se repinta y qué rehace si la letra o el logotipo llegan más tarde */
   let repinta=()=>{},refresca=()=>{};const avisaTam=()=>repinta();const ojo=new ResizeObserver(avisaTam);ojo.observe(app);

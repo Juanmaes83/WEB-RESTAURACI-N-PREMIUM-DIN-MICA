@@ -328,7 +328,7 @@
     const url=photos.get(t.id)||'';
     refs.photo.hidden=!url;
     if(url){const im=$('img',refs.photo);if(im.getAttribute('src')!==url)im.src=url;im.alt=`${L.photo}: ${t.name}`;
-      $('figcaption',refs.photo).textContent=[t.photoCaption||L.photo,t.photoDemo?'imagen de demostración':''].filter(Boolean).join(' · ')}
+      $('figcaption',refs.photo).textContent=[t.photoCaption||L.photo,t.photoDemo?'imagen de demostración':''].filter(Boolean).join(' · ');document.dispatchEvent(new Event('reservas:ficha'))}
     /* acciones según la fase */
     const A=[];const btn=(txt,act,cls='rv-btn')=>{const b=el('button',cls,txt);b.type='button';b.dataset.rvAct=act;b.disabled=pending;return b};
     const book=M().canBook(s,t);
@@ -667,6 +667,8 @@
 
   window.RestaurantReservations=Object.freeze({
     prefill,cancel:cancelRef,
+    /* F63 · las mesas con foto, para «Vista desde la mesa» */
+    vistas:()=>mounted?settings.tables.filter(t=>photos.get(t.id)).map(t=>({id:t.id,nombre:t.name,zonaId:t.zone,zona:zoneName(t.zone),plazas:M().seatsText(t),pie:t.photoCaption,nota:t.note,rasgos:prefText(t),demo:t.photoDemo,url:photos.get(t.id)})):[],
     refresh,open:o=>open(o||{}),close:()=>close(),
     select:id=>select(id,{say:true}),
     set:next=>mounted&&change(next),
