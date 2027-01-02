@@ -502,3 +502,16 @@ Leída entera. La de las 05:30 ya estaba registrada a las antes de las 05:14 UTC
 - **Capturas:** no cambia ninguna pantalla. Valen las 16 que ya había.
 - **#544, `ab5752e6`, sin tocar.** Ha salido un rojo: [«compras-y-mermas (motor-de-safari)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53246303233/job/164893046668). Es de la prueba: el aviso «Escribe qué es.» está en pantalla y en la zona que lee el lector de voz, y la prueba esperaba encontrar solo uno. Se arreglará cuando C47 cierre o se bloquee.
 - Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 05:54 UTC · anotación de Muse de las 06:34 CET
+
+Leída entera.
+
+- **C47, rondas de mesa: cerrada en borrador.** #543, `b2861259`, **327 de 327 en verde**, sin nada pendiente. Dormida. SQL sin aplicar. Falta el aspecto de Juan, la auditoría y su OK.
+- **Capturas de C47:** se hicieron en `84b9cd87`. De ahí a `b2861259` solo cambian dos archivos: el índice de capturas y `tests/sala-e2e.mjs`. No hay cambio visual. Se comprueba [comparando las dos](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/compare/84b9cd87...b2861259).
+- **F57, #544:** `ab5752e6` terminó con 329 en verde y 1 en rojo, «compras-y-mermas (motor-de-safari)». Con C47 cerrada, se sube el arreglo en un solo envío: cabeza nueva `b44fda3b`. Trae también la prueba del puzle de la #543. **Su batería está en marcha: F57 no está cerrada.**
+- **Capturas de F57:** se hicieron en `af5bb573`. De ahí a `b44fda3b` solo cambian el índice y tres archivos de pruebas ([comparar](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/compare/af5bb573...b44fda3b)). No hay cambio visual.
+- **Dos correcciones que no proceden:** este archivo ya decía `b2861259` y «motor-de-safari». Buscados «b261259» y «motor-de-cromo», no aparecen en él ni en el documento único.
+- **Rama de más, declarada:** `f57-compras` es una copia de seguridad de ese arreglo, sin PR. Sobra desde ahora; no se borra sin Juan.
+- F59 sigue en local, sin publicar.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
