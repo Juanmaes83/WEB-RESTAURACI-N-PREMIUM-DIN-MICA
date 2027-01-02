@@ -11,19 +11,21 @@
 <body>
 <!-- F4 · ensayo del sumiller con una bodega FICTICIA (lote F, 28/12/2026). DORMIDO: solo si el servidor responde encendido (SUMILLER_TEST, nunca en Producción).
      Es la página de verdad (sumiller.mjs) con un servidor de mentira que usa las mismas cuentas; abajo, un bodeguero de mentira marca vinos agotados.
-     ?vinos=3 (de 1 a 24) · ?color=1f6b4a · ?local=Nombre · ?sinprecio -->
+     ?vinos=3 (de 1 a 24) · ?color=1f6b4a · ?local=Nombre · ?sinprecio · ?pases (un vino para cada plato de un menú) -->
 <div id="app"></div><div class="bodeguero" id="bodeguero" hidden></div><p id="gate" role="status" style="padding:24px;margin:0">…</p>
 <script src="./dos-idiomas.js"></script>
 <script src="./class36-cellar-model.js"></script>
 <script type="module">
 import {list,budgets,find} from './commerce/sumiller.mjs';
+import {pases} from './commerce/sumiller-pases.mjs';
+import {PARTY_MENU} from './celebraciones-datos.mjs';
 const I=RestaurantIdiomas,g=document.getElementById('gate');
 I.add({'Esta página no está disponible.':'This page is not available.','Bodeguero de mentira: marca un vino como agotado mientras el cliente elige.':'Pretend cellar hand: mark a wine as sold out while the guest is choosing.','Cortar la conexión':'Cut the connection'});
 const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'sumiller'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
 if(!on){const s=()=>{g.textContent=I.t('Esta página no está disponible.')};s();I.onChange(s);document.documentElement.dataset.sumiller='off'}
 else{
   const q=new URLSearchParams(location.search),L=n=>`assets/biblioteca/bodega/botella-${n}.webp`;
-  const dishes=[{id:'gamba',name:'Gamba roja a la sal'},{id:'lubina',name:'Lubina a la brasa'},{id:'chuleta',name:'Chuleta de vaca madurada'},{id:'arroz',name:'Arroz del senyoret'},{id:'tomate',name:'Tomate de la huerta'},{id:'quesos',name:'Tabla de quesos'},{id:'tarta',name:'Tarta de queso al horno'}];
+  const dishes=[{id:'gamba',name:'Gamba roja a la sal'},{id:'lubina',name:'Lubina a la brasa'},{id:'chuleta',name:'Chuleta de vaca madurada'},{id:'arroz',name:'Arroz del senyoret'},{id:'tomate',name:'Tomate de la huerta'},{id:'quesos',name:'Tabla de quesos'},{id:'tarta',name:'Tarta de queso al horno'},{id:'limonada',name:'Limonada con hierbabuena',price:'4 €'},{id:'mosto',name:'Mosto de la casa',price:'3,50 €'}];
   const base=[
     {id:'albarino',name:'Punta Areal',type:'blanco',do:'Rías Baixas',vintage:'2024',grape:'Albariño',notes:'Salino y limón, muy fresco.',glass:'5 €',bottle:'24 €',dishes:['gamba','lubina'],reasons:{gamba:'la sal del vino y la de la gamba se dan la mano'}},
     {id:'crianza',name:'Viña Carrascal Crianza',type:'tinto',do:'Rioja',vintage:'2021',grape:'Tempranillo',notes:'Fruta negra y madera fina.',glass:'6 €',bottle:'28 €',dishes:['chuleta'],reasons:{}},
@@ -37,12 +39,14 @@ else{
     {id:'moscatel',name:'Moscatel de la Marina',type:'dulce',do:'Alicante',vintage:'2022',grape:'Moscatel',notes:'Miel, azahar y piel de naranja.',glass:'5 €',bottle:'22 €',dishes:['tarta'],reasons:{tarta:'dulce con dulce, y el azahar limpia el queso'}}];
   const n=Math.max(1,Math.min(24,+q.get('vinos')||base.length)),wines=Array.from({length:n},(_,i)=>i<base.length?base[i]:{...base[i%base.length],id:base[i%base.length].id+'-'+i,name:base[i%base.length].name+' '+['Reserva','Magnum','Selección'][Math.floor(i/base.length)-1]}).map(w=>q.has('sinprecio')?{...w,glass:'',bottle:''}:w);
   const off=new Set();let cut=false;const J=o=>new Response(JSON.stringify(o),{status:200,headers:{'Content-Type':'application/json'}});
-  const fake=async(u,o)=>{const b=JSON.parse(o.body);if(cut)throw new TypeError('sin red');const W=list(RestaurantCellarModel.normalize({enabled:true,wines},dishes),dishes,[...off].flatMap(id=>[`bodega:${id}:copa`,`bodega:${id}:botella`]));
-    return J({ok:true,enabled:true,name:q.get('local')||'Casa Aurora',accent:'#'+(/^[0-9a-f]{6}$/i.test(q.get('color')||'')?q.get('color'):'c9843a'),wines:W,budgets:budgets(W),...(b.answers?{result:find(W,b.answers)}:{})})};
+  /* B77 · los menús de grupo de «Tu fiesta», con lo que elegiría un dueño: limonada y mosto como bebidas sin alcohol */
+  const carta={modules:{configurator:{enabled:true,templates:PARTY_MENU},maridaje:{enabled:true,menus:{'menu-celebracion':{entrantes:{wine:'fino',sin:'limonada'},principal:{sin:'mosto'}}}}}};
+  const fake=async(u,o)=>{const b=JSON.parse(o.body);if(cut)throw new TypeError('sin red');const W=list(RestaurantCellarModel.normalize({enabled:true,wines},dishes),dishes,[...off].flatMap(id=>[`bodega:${id}:copa`,`bodega:${id}:botella`])),menus=pases(carta,W,{dishes,names:new Map(wines.map(w=>[w.id,w.name]))});
+    return J({ok:true,enabled:true,name:q.get('local')||'Casa Aurora',accent:'#'+(/^[0-9a-f]{6}$/i.test(q.get('color')||'')?q.get('color'):'c9843a'),wines:W,budgets:budgets(W),...(menus.length?{menus}:{}),...(b.answers?{result:find(W,b.answers)}:{})})};
   const box=document.getElementById('bodeguero'),kitchen=()=>box.replaceChildren(Object.assign(document.createElement('p'),{textContent:I.t('Bodeguero de mentira: marca un vino como agotado mientras el cliente elige.')}),Object.assign(document.createElement('div'),{}));
   const paint=()=>{kitchen();const d=box.lastChild,b=(txt,on,fn,k)=>{const x=Object.assign(document.createElement('button'),{type:'button',textContent:txt,onclick:()=>{fn();paint()}});x.setAttribute('aria-pressed',String(on));x.dataset.fuera=k;d.append(x)};for(const w of wines)b(w.name,off.has(w.id),()=>off.has(w.id)?off.delete(w.id):off.add(w.id),w.id);b(I.t('Cortar la conexión'),cut,()=>{cut=!cut},'red')};
   g.hidden=true;box.hidden=false;paint();I.onChange(paint);window.ensayo={off,red:v=>{cut=!v}};
-  const {start}=await import('./sumiller.mjs');window.sumiller=await start({fetchImpl:fake,loc:{search:'?r=00000000-0000-4000-8000-00000000f400',replace(){}}});document.documentElement.dataset.ensayo='1';
+  const {start}=await import('./sumiller.mjs');window.sumiller=await start({fetchImpl:fake,loc:{pathname:location.pathname,search:'?r=00000000-0000-4000-8000-00000000f400'+(q.has('pases')?'&pases='+encodeURIComponent(q.get('pases')):''),replace(){}}});document.documentElement.dataset.ensayo='1';
 }
 </script>
 </body>

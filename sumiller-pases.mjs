@@ -1,0 +1,40 @@
+/* B77 · Un vino para cada plato del menú: la vista (sumiller.html?r=<local>&pases=<menú>). Solo se descarga si el local la ha preparado.
+   Las cuentas, en commerce/sumiller-pases.mjs, y las hace el servidor: aquí no se calcula ni un vino. Se vuelve a mirar cada minuto y al volver a la pestaña:
+   lo que se acaba deja de verse. No pide, no cobra y no guarda. Ver docs/VINO-POR-PLATO.md */
+const I=window.RestaurantIdiomas,t=I.t;
+I.add({'Menús':'Menus','Platos':'Courses','Para {x}':'For {x}','¿Qué vas a tomar?':'What are you having?','Sin vino en este plato':'No wine with this course','Pregunta en la sala':'Ask the staff','Este plato no nos da pistas. En la sala te aconsejan.':'This dish gives us no clues. The staff will help you.','La casa propone este plato sin vino.':'The house suggests this course without wine.',
+  'Lo ha elegido la casa para este plato.':'The house chose it for this course.','Va bien con lo que se comparte: {x}.':'It goes well with the dishes you share: {x}.','Hoy no queda «{x}». En su lugar, este.':'“{x}” has run out today. Try this one instead.','Hoy no queda «{x}».':'“{x}” has run out today.','Sin alcohol: {x}':'Alcohol-free: {x}','Lo propone la casa para este plato.':'Suggested by the house for this course.','¿Sin alcohol? Pregunta en la sala qué va con este plato.':'Alcohol-free? Ask the staff what goes with this course.',
+  'Se ha acabado: {x}. Hemos cambiado la propuesta.':'{x} has run out. We have changed the suggestion.','Ahora mismo no podemos proponer vinos para este menú. En la sala te aconsejan.':'We cannot suggest wines for this menu right now. The staff will help you.','Elegir un solo vino':'Choose a single wine','Son los vinos de hoy. Para una fiesta con fecha, el restaurante te los confirma.':'These are today’s wines. For a party on a set date, the restaurant will confirm them.'});
+const CADA=60e3;
+export function pases({D,api,panel,shelf,name,mark,money,person,cual,atras,why,foods,h,repinta}){
+  let m=D.menus.find(x=>x.id===cual)||D.menus[0],abierto=m.steps[0].id,plato={},aviso='',sinred=false,cierra=false;
+  const op=s=>s.options[plato[m.id+'/'+s.id]]||s.options[0],vino=s=>D.wines.find(w=>w.id===op(s).wine?.id)||null,num=i=>h('span',{class:'sp-num','aria-hidden':'true'},String(i+1));
+  const motivo=(w,y)=>{if(y.by==='elige')return t('Lo ha elegido la casa para este plato.');if(y.by==='varios')return t('Va bien con lo que se comparte: {x}.',{x:y.dishes.join(', ')});if(y.by==='casa')return y.text?t('La casa lo recomienda con «{d}»: {w}',{d:y.dish,w:y.text}):t('La casa lo recomienda con «{d}».',{d:y.dish});const T=t(why[w.type]||'tintos');return t('Los {t} suelen ir bien con {f}.',{t:T,T:T[0].toUpperCase()+T.slice(1),f:t(foods[y.food])})};
+  /* la balda: el vino de este plato delante, con los de al lado. Tres como mucho: es lo que cabe cerca */
+  const balda=()=>{const i=m.steps.findIndex(s=>s.id===abierto),near=[...m.steps.keys()].sort((a,b)=>Math.abs(a-i)-Math.abs(b-i)),ids=[];for(const k of near){const w=vino(m.steps[k]);if(w&&!ids.includes(w.id)&&ids.length<3)ids.push(w.id)}const o=m.steps.map(s=>vino(s)?.id),f=i<0?null:vino(m.steps[i])?.id||null;shelf.show(D.wines,ids.sort((a,b)=>o.indexOf(a)-o.indexOf(b)),f||ids[0]||'-')};
+  function pase(s,i){
+    const w=vino(s),o=op(s),on=s.id===abierto,id='sp-'+s.id,precio=w?[w.glass&&t('Copa {p}',{p:money(w.glass)}),w.bottle&&t('Botella {p}',{p:money(w.bottle)})].filter(Boolean):[],varios=!s.shared&&s.options.length>1&&!s.no;
+    return h('li',{class:'sp-pase'+(on?' es':''),'data-plato':s.id,'data-vino':w?.id||''},h('button',{type:'button','data-abre':s.id,'aria-expanded':on?'true':'false','aria-controls':id,onclick:()=>{abierto=on?'':s.id;pinta();panel.querySelector(`[data-abre="${s.id}"]`)?.focus({preventScroll:true})}},num(i),h('span',{},h('span',{class:'sp-que'},s.shared||s.options.length===1&&o.label===s.label?s.label:`${s.label} · ${o.label}`),h('b',{},w?w.name:t(s.no?'Sin vino en este plato':'Pregunta en la sala'))),h('span',{class:'precio'},precio.map(p=>h('span',{},p)))),
+      h('div',{class:'sp-mas',id,hidden:!on},varios?h('p',{class:'sm-nota',id:id+'-q'},t('¿Qué vas a tomar?')):null,varios?h('div',{class:'sp-platos',role:'group','aria-labelledby':id+'-q'},s.options.map((x,k)=>h('button',{type:'button','data-opcion':k,'aria-pressed':x===o?'true':'false',onclick:()=>{plato[m.id+'/'+s.id]=k;pinta();panel.querySelector(`[data-plato="${s.id}"] [data-opcion="${k}"]`)?.focus({preventScroll:true})}},x.label))):null,
+        s.gone?h('p',{class:'sm-ojo','data-falta':''},t(w?'Hoy no queda «{x}». En su lugar, este.':'Hoy no queda «{x}».',{x:s.gone})):null,
+        w?h('p',{},[w.do,w.vintage,w.grape].filter(Boolean).join(' · ')||t(why[w.type]||'tintos')):null,w?.notes?h('p',{},w.notes):null,h('p',{},w?motivo(w,o.wine.why):t(s.no?'La casa propone este plato sin vino.':'Este plato no nos da pistas. En la sala te aconsejan.')),w&&!precio.length?h('p',{},t('Precio: pregunta al personal')):null,
+        s.sin?h('div',{class:'sp-sin','data-sin':''},h('span',{},t('Sin alcohol: {x}',{x:s.sin.name})),s.sin.price?h('span',{},money(s.sin.price)):null,h('small',{},t('Lo propone la casa para este plato.'))):h('p',{class:'sm-nota'},t('¿Sin alcohol? Pregunta en la sala qué va con este plato.'))));
+  }
+  function pinta(foco){
+    name.textContent=D.name||t('El sumiller');document.title=t('Un vino para cada plato');
+    panel.replaceChildren(h('h1',{tabindex:'-1'},t('Un vino para cada plato')),D.menus.length>1?h('div',{class:'sp-menus',role:'group','aria-label':t('Menús')},D.menus.map(x=>h('button',{type:'button','data-menu':x.id,'aria-pressed':x===m?'true':'false',onclick:()=>{m=x;abierto=m.steps[0].id;aviso='';pinta();panel.querySelector(`[data-menu="${x.id}"]`)?.focus({preventScroll:true})}},x.name))):h('p',{class:'sm-paso'},m.name),
+      h('div',{role:'status'},aviso?h('p',{class:'sm-ojo','data-agotado':''},t('Se ha acabado: {x}. Hemos cambiado la propuesta.',{x:aviso})):'',sinred?h('p',{class:'sm-ojo','data-sinred':''},t('Sin conexión: esto es lo que había en la carta hace un momento. Confírmalo con el personal.')):''),
+      h('ol',{class:'sp-lista','aria-label':t('Platos')},m.steps.map(pase)),h('p',{},t('Enséñale esta pantalla a quien te atiende. Aquí no se pide ni se paga nada.')),person(),h('div',{class:'sm-pie'},h('a',{class:'sm-b','data-tres':'',href:atras},t('Elegir un solo vino'))),h('p',{class:'sm-nota'},t('Son los vinos de hoy. Para una fiesta con fecha, el restaurante te los confirma.')),h('p',{class:'sm-nota'},t('Solo para mayores de 18 años. Si tienes alergias, pregunta al personal.')),h('p',{class:'sm-nota'},t('Las botellas y copas son imágenes orientativas.')));
+    balda();mark('pases');if(foco)panel.querySelector('h1').focus({preventScroll:true});
+  }
+  function cerrado(){panel.replaceChildren(h('h1',{tabindex:'-1'},t('Ahora mismo no podemos proponer vinos para este menú. En la sala te aconsejan.')),person(),h('div',{class:'sm-pie'},h('a',{class:'sm-b','data-tres':'',href:atras},t('Elegir un solo vino'))));shelf.show(D.wines,[]);mark('none')}
+  const todo=()=>cierra?cerrado():pinta();
+  async function mira(){
+    if(document.hidden)return;let d=null;try{d=await api({})}catch{}const antes=JSON.stringify([D.wines,D.menus,sinred,cierra]);
+    if(!d?.ok)sinred=true;else{sinred=false;const ids=new Set((d.wines||[]).map(w=>w.id)),fuera=cierra?[]:[...new Set(m.steps.map(vino).filter(w=>w&&!ids.has(w.id)).map(w=>w.name))],n=d.menus?.find(x=>x.id===m.id);D={...D,...d,menus:d.menus||[]};cierra=!n;if(n){m=n;if(abierto&&!m.steps.some(s=>s.id===abierto))abierto=m.steps[0].id}if(fuera.length)aviso=fuera.join(', ')}
+    /* solo se vuelve a pintar si algo ha cambiado: quien está leyendo no pierde el sitio ni el foco */
+    if(JSON.stringify([D.wines,D.menus,sinred,cierra])!==antes){const f=document.activeElement,k=f?.dataset?.abre;todo();if(k)panel.querySelector(`[data-abre="${k}"]`)?.focus({preventScroll:true})}
+  }
+  repinta(todo);document.addEventListener('visibilitychange',mira);setInterval(mira,CADA);pinta(true);
+  return {state:()=>({menu:m.id,abierto,sinred,cierra}),mira,missing:I.missing};
+}

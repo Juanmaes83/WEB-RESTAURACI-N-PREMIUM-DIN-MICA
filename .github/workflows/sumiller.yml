@@ -14,7 +14,9 @@ on:
       - 'class36-cellar-model.js'
       - 'class36-cellar-studio.js'
       - 'class32-order-model.js'
-      - 'commerce/sumiller.mjs'
+      - 'studio-maridaje.mjs'
+      - 'celebraciones-datos.mjs'
+      - 'commerce/sumiller*.mjs'
       - 'server/sumiller.mjs'
       - 'server/commerce-http.mjs'
       - 'assets/biblioteca/bodega/**'
@@ -45,6 +47,8 @@ jobs:
         include:
           - {parte: reglas-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: sumiller, pruebas: ''}
           - {parte: pagina-y-studio, maquina: ubuntu-24.04, motor: chromium, archivo: sumiller-e2e, pruebas: flujo agotado entradas pagina studio}
+          - {parte: vino-por-plato, maquina: ubuntu-24.04, motor: chromium, archivo: sumiller-e2e, pruebas: pases}
+          - {parte: vino-por-plato-safari, maquina: macos-15, motor: webkit, archivo: sumiller-e2e, pruebas: pases}
           - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: sumiller-e2e, pruebas: flujo agotado entradas pagina}
     name: sumiller (${{ matrix.parte }})
     steps:
