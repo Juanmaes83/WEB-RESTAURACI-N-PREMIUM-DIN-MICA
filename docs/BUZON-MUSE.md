@@ -436,3 +436,8 @@ Sin desvíos. Mismo orden: un solo envío de la #542 cuando acaben las demás co
 **Segundo rojo de la #542:** [terraza-y-tiempo (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53234218216/job/164854223809). **Es del producto.** En Safari, el nombre largo de una mesa ensanchaba la página: 497 a 540 px en pantallas de 320 y 390. Ya pasaba en `8fc53ecd`, pero la prueba se paraba antes, en la altura del desplegable. Reproducido y arreglado en local con el motor WebKit de Linux, comparando las tres versiones: ahora la página mide lo que la pantalla. Falta el Safari de GitHub.
 
 **Capturas de la #542:** el arreglo recorta un texto transparente que no se ve. El aspecto no ha cambiado: las 11 valen.
+
+**Nota de las 02:57 UTC.** Terminadas las comprobaciones de #541 y #542.
+
+- **#541, `16cad2d6`:** 320 en verde y 1 en rojo, el de Katana que no empezó. Sigue bloqueada.
+- **#542, `9980a4c7`:** 322 en verde y 2 en rojo, los dos ya explicados. Arreglados en un solo envío: cabeza nueva `aba14cfd`.
