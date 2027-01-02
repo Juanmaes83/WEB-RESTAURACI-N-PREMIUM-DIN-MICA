@@ -22,7 +22,7 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
-## 0. Estado vigente · 2/1/2027, 13:00 UTC
+## 0. Estado vigente · 2/1/2027, 14:03 UTC
 
 **Relevo retomado, 11:27 UTC.** Lo lleva la cuenta nueva. A las 11:46 UTC, todo el trabajo útil está en GitHub: la pila, F54 (`studio/tus-locales`, `1831a2b3`), la primera pieza de Bodas en su [borrador #547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547) (`d84c4f8b`) y las notas y guiones sueltos en la rama `respaldo/sesion-2-1-2027` (`05b72d35`, sin PR). Lo que no se sube y por qué, en el [buzón](BUZON-MUSE.md).
 
@@ -43,7 +43,7 @@
 | Cabeza de `main` | `2ebcbc62` | GitHub |
 | Última fusionada | [#532](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/532), ritmo de cocina (F39), 21:24 UTC | GitHub |
 | Producción | Sirve esa misma versión. `/api/quotes` y `/api/kitchen` responden y no hay errores en los últimos 10 minutos (21:25 UTC) | Vercel |
-| PR abiertas | **52, todas en borrador** (13:00 UTC), con la del registro de la noche | GitHub |
+| PR abiertas | **54, todas en borrador** (14:01 UTC), con la del registro de la noche | GitHub |
 | Módulos que se encienden por local | **85** | `FLAGS` en `server/encendido.mjs` |
 | Encendidos en «Casa Prueba M01» | **66** | `MODULES_BY_RESTAURANT` en Vercel, leída con el propio código |
 | Encendidos en otro local | **0** | La misma variable |
@@ -69,9 +69,10 @@
 - Dos correcciones de prueba se subieron a más de una rama con otro identificador (`7804b839` y `681d5b55`; `81def989` y `44589e8c`). Es el mismo cambio y ya está unido.
 - La última contra `main`: **0 conflictos**.
 - **Propuesta, sin hacer:** fusionarlas de la 1 a la 6, seguidas, o solo la 6, que las contiene todas. Nunca parar antes de la 6: se quedarían fuera los tres arreglos. Lo decide Juan tras la auditoría.
+- El arreglo de la prueba del brindis está en la #551 y, desde las 13:58 UTC, también en la #552, que sale de `main`. Es el mismo archivo: al juntarlas no choca.
 - El verde de la #544 y la #546 tras repetir no demuestra esos tres arreglos. Lo hace la batería de la #551.
 
-**Las 52 PR abiertas:**
+**Las 54 PR abiertas:**
 
 | Cuáles | Qué son | Qué toca |
 |---|---|---|
@@ -89,8 +90,9 @@
 | [#548](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/548) | Bodas: las hojas de las mesas, revisadas (B29). Sale de `main` | **Verde oficial completo: 98 de 98**, cabeza `519475b5` (12:43 UTC). Falta que Muse valide el aspecto y el visto bueno de Juan |
 | [#549](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/549) | Bodas: si cambia la hora, nadie pierde su respuesta (B01). Solo pruebas. Sale de `main` | **Verde oficial completo: 6 de 6**, cabeza `bbd1a41e` (12:43 UTC). Sin cambio visual |
 | [#550](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/550) | Bodas: los papeles de la fiesta, para una imprenta (B14). Sale de `main` | **Verde oficial completo: 35 de 35**, cabeza `da157bbb` (12:43 UTC). Aspecto aprobable según Muse; falta el visto bueno de Juan. Sin probar en una imprenta ni en Canva |
-| [#552](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/552) | Bodas: propuestas con extras, versiones y aceptación (B33). Sale de `main` | Cabeza `45f06eb7`. **Sin verde todavía:** batería en marcha (13:46 UTC), 98 comprobaciones. Dormida. **SQL candidato corregido y sin aplicar:** en una transacción, repetible y con marcha atrás. Aspecto aprobable según Muse; faltan auditoría del SQL y visto bueno de Juan |
+| [#552](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/552) | Bodas: propuestas con extras, versiones y aceptación (B33). Sale de `main` | Cabeza `bd47e508`. **Sin verde todavía:** batería en marcha (14:03 UTC), 98 comprobaciones. La anterior, `45f06eb7`, dio un rojo que no era suyo: la prueba del brindis, ya corregida. Dormida. **SQL candidato corregido y sin aplicar:** en una transacción, repetible y con marcha atrás. Aspecto aprobable según Muse; faltan auditoría del SQL y visto bueno de Juan |
 | [#553](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/553) | Bodas: un vino para cada plato del menú (B77). Sale de `main` | **Verde oficial completo: 77 de 77**, cabeza `37d674e9` (13:45 UTC). Dormida. Sin SQL. Faltan auditoría, aspecto y visto bueno de Juan |
+| [#554](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/554) | Bodas: los invitados piden canciones y nadie pierde su turno (B81). Sale de `main` | Cabeza `5acf3f63`. **Sin verde todavía:** batería en marcha (14:03 UTC). Dormida. SQL candidato `restaurant_party_songs.sql`, **sin aplicar**. Faltan auditoría, aspecto y visto bueno de Juan |
 | [#537](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/537) | Cierre de #536 y #532, y repaso de Bodas. 4 de 4 en verde, cabeza `bfb5cbd8` | Auditoría de Muse y OK de Juan |
 | Registro de la noche | Este documento y el buzón, al día con cada pieza. Lleva dentro la #537: si se fusiona esta, aquella sobra | Auditoría de Muse y OK de Juan |
 | #504 | Los documentos de la web viva (C49), de Codex | **Superada, sin fusionar.** Su contenido ya está en `main`. Juan decide si se cierra |
@@ -189,11 +191,11 @@ No es código. Lo lleva Juan (apartado 3): **nombre y dominio (V1), nueve datos 
 | F38 | Construida entera, en la #542 | Auditoría, OK, su SQL y las condiciones de MET Norway |
 | F63 | Construida entera, en la #538 | Auditoría y OK |
 | F30 | Construida entera, en la #541 | Auditoría y OK |
-| C47 | Construida en la #543, en borrador y dormida. Cabeza `0c68f126`: 322 pasados, 0 fallidos, 8 pendientes, 0 omitidos, de 330 (11:46 UTC) | El verde, la auditoría de Muse y su SQL. Juan dio el visto bueno el 2/1/2027 |
+| C47 | Construida en la #543, en borrador y dormida. Cabeza `0c68f126`: verde oficial completo, 330 de 330 (12:21 UTC) | La auditoría de Muse y su SQL. Juan dio el visto bueno el 2/1/2027 |
 | F57 | Construida en la #544, en borrador y dormida. Cabeza `7804b839`: verde oficial completo, 333 de 333 (12:33 UTC) | La auditoría de Muse y su SQL. Juan dio el visto bueno el 2/1/2027 |
 | F59 | Construida en la #545, en borrador y dormida | La auditoría de Muse y su SQL. Juan dio el visto bueno el 2/1/2027 |
 | F66 | Construida en la #546, en borrador y dormida. Cabeza `b3c3db57`: verde oficial completo, 339 de 339 (12:43 UTC) | La auditoría de Muse, su SQL y que la valide un técnico. Juan dio el visto bueno el 2/1/2027 |
-| F54 | La consola, construida, dormida (`LOCALES_TEST`) y **subida entera** a `studio/tus-locales`, cabeza `eac8fd63`, con [9 capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/tus-locales/docs/capturas/tus-locales/README.md). Lleva dentro la #546 y dos arreglos de producto. SQL `restaurant_venues.sql` sin aplicar. Sin PR y sin batería oficial | Abrir su PR cuando cierre la #546; verde oficial y auditoría de Muse. Juan dio el visto bueno el 2/1/2027 |
+| F54 | La consola, construida, dormida (`LOCALES_TEST`) y **subida entera** a `studio/tus-locales`, cabeza `00a21969`, con [9 capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/tus-locales/docs/capturas/tus-locales/README.md). Lleva dentro la #546 y tres arreglos de producto. SQL `restaurant_venues.sql` sin aplicar. En la [#551](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/551), en borrador; batería en marcha | El verde oficial y la auditoría de Muse. Juan dio el visto bueno el 2/1/2027 |
 | F46 | Enlaces para abrir WhatsApp | La conexión (J5) |
 | F47 y M11 | El informe del local | Ficha de Google y lista de locales |
 | M21 | Una rama de ensayo, sin fusionar | Traerla y ensayar la compra |
@@ -509,8 +511,8 @@ Encargo de Juan (31/12), con la auditoría de Codex ([#504](https://github.com/J
 |---|---|---|---|
 | **F58** | **En `main` y encendido en el local de prueba** (1/1/2027, #527, `COSTES_TEST`): coste a mano o por receta, lo que queda de cada precio y la despensa. Ver [`COSTE-POR-PLATO.md`](COSTE-POR-PLATO.md) | Carta | Su tabla está en Producción desde el 1/1/2027. Sin bebidas ni extras |
 | **F57** | Compras y mermas | F58 | Se apunta lo que entra y lo que se tira. **Construida en la #544, dormida (`COMPRAS_TEST`). SQL `restaurant_stock_log.sql` sin aplicar. Cabeza `7804b839`, verde completo, 333 de 333. Aspecto aprobado el 2/1/2027** |
-| **F59** | Previsión | Reservas, pedidos y resumen semanal | Dice cuánta gente se espera y con qué datos lo calcula. **Construida en la #545, dormida (`PREVISION_TEST`). SQL `restaurant_forecast.sql` sin aplicar. Falta el verde oficial** |
-| **F66** | Seguridad alimentaria | Studio del móvil | Registro de temperaturas y limpieza que se puede imprimir. Lo valida un técnico. **Construida en la #546, dormida (`HIGIENE_TEST`). SQL `restaurant_hygiene.sql` sin aplicar. Faltan el verde oficial y el técnico** |
+| **F59** | Previsión | Reservas, pedidos y resumen semanal | Dice cuánta gente se espera y con qué datos lo calcula. **Construida en la #545, dormida (`PREVISION_TEST`). SQL `restaurant_forecast.sql` sin aplicar. Verde oficial completo, 336 de 336, cabeza `7534185d`** |
+| **F66** | Seguridad alimentaria | Studio del móvil | Registro de temperaturas y limpieza que se puede imprimir. Lo valida un técnico. **Construida en la #546, dormida (`HIGIENE_TEST`). SQL `restaurant_hygiene.sql` sin aplicar. Verde oficial completo, 339 de 339, cabeza `b3c3db57`. Falta el técnico** |
 | **F67** | Sensores | F66 | Entra con datos simulados. El aparato, después |
 | **F68** | Turnos y fichajes | Equipo y permisos | Se ficha desde el móvil. La norma laboral, con la gestoría |
 | **F54** | Consola para varios locales | Cuentas y proyectos | Un dueño ve todos sus locales sin mezclar datos. **Construida en `studio/tus-locales`, dormida (`LOCALES_TEST`), [#551](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/551) en borrador. SQL `restaurant_venues.sql` sin aplicar** |
@@ -736,6 +738,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 2/1/2027 | B81, canciones de la fiesta, en la #554, en borrador y dormida. #552 pasa a `bd47e508` con la prueba del brindis corregida. Aclarado el conteo de F54: 58 pendientes, no omitidas | Sin cambios |
 | 2/1/2027 | Relevo de cuenta, por orden de Juan. F54 y dos arreglos de producto, subidos a `studio/tus-locales` (`1831a2b3`), sin PR. La cuenta anterior queda parada | Sin cambios |
 | 2/1/2027 | Error de producto en el Studio de reservas, ya en `main`: «Quitar» perdía el toque a veces justo después de escribir. Corregido en la rama de F54 | Sin cambios |
 | 2/1/2027 | Error de producto en pagar completo (C10, dormida): solo salían 48 horas para elegir en total. Corregido en la rama de F54 | Sin cambios |
@@ -868,7 +871,7 @@ Copiadas del plan `BODAS-86.md` (rama `docs/bodas-86`), que guarda además los p
 |---|---|---|
 | Hecha | Está en `main` y cubre lo principal de la idea. No quiere decir probada en un aparato de verdad | B02, B04, B08, B09, B10, B11, B15, B17, B18, B19, B21, B24, B27, B28, B30, B34, B35, B36, B37, B38, B39, B40, B42, B43, B44, B45, B46, B47, B48, B49, B52, B53, B59, B63, B65, B66 |
 | Casi | Está en `main` y le falta un trozo concreto, escrito en su fila | B01, B05, B06, B07, B20, B22, B29, B51, B54, B55, B58, B60, B76 |
-| Base por completar | Hay una pieza parecida que se puede reutilizar. La idea **no** está hecha | B12, B13, B14, B25, B33 (en la #552), B41, B50, B61, B62, B68, B69, B70, B72, B74, B75, B77 (en la #553), B78, B79, B80, B81, B82, B83, B84, B85 |
+| Base por completar | Hay una pieza parecida que se puede reutilizar. La idea **no** está hecha | B12, B13, B14, B25, B33 (en la #552), B41, B50, B61, B62, B68, B69, B70, B72, B74, B75, B77 (en la #553), B78, B79, B80, B81 (en la #554), B82, B83, B84, B85 |
 | Sin construir | No se ha encontrado nada de ella en el código | B03, B16, B23, B26, B31, B32, B56, B57, B64, B67, B71, B73, B86 |
 
 Se ha hecho leyendo y buscando en el código, no probando cada idea. «Qué hay que hacer» y «Hecha cuando» son las del plan original. Lo hecho va con los módulos de celebraciones, cámara, voz o web viva, encendidos solo en el local de prueba. La excepción es B76, apagada en todas partes.
@@ -879,7 +882,7 @@ No cuentan en el recuento de arriba. Ninguna está terminada.
 
 | Pieza | Estado | Qué hay hoy | Qué falta |
 |---|---|---|---|
-| Playlist (lista de canciones de la fiesta) | **Base por completar** | Cada invitado puede proponer una canción al responder (B10), y existe el tocadiscos | Juntarlas, ordenarlas, vetar y ponerlas. Cerca de B81. Derechos de la música |
+| Playlist (lista de canciones de la fiesta) | **Base por completar** | Cada invitado puede proponer una canción al responder (B10), y existe el tocadiscos | Juntarlas, ordenarlas, vetar y ponerlas. B81 (#554) recoge, ordena y veta las que se piden en la fiesta; falta juntar con ellas las de la confirmación. Derechos de la música |
 | Karaoke | **Sin construir** | Nada en el código | Todo: letras, turnos, pantalla y derechos |
 | Quiz audiovisual | **Sin construir** | Solo un cuestionario de texto en Acciones, apagado | Preguntas con foto, sonido o vídeo, en la tele y en el móvil. Distinto de B13 y B72 |
 | Unión de música y premios | **Sin construir** | Por separado: el tocadiscos, y los premios del club y de Acciones | Que una canción o un acierto dé un premio. Necesita Acciones, con su SQL y la gestoría |
@@ -1003,7 +1006,7 @@ No cuentan en el recuento de arriba. Ninguna está terminada.
 | **B77** · Sumiller | **Construida, en borrador** ([#553](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/553)), con verde oficial completo: un vino por plato y alternativa sin alcohol que elige el dueño. Sin SQL. Falta el enlace desde «Tu fiesta» y la invitación, cuando entren la #552 y la #547 | Maridar por pase y ofrecer alternativa sin alcohol | Agotado impide pedir |
 | **B78** · Etiqueta con historia | **Base por completar**. Existe el archivo de etiquetas. Falta unir QR y relato comprobado | Vincular QR, relato comprobado y archivo | Retirar relato corregido |
 | **B79** · Caja de medianoche | **Base por completar**. Hay existencias en Acciones. Falta la sorpresa con hora y caducidad | Disparar sorpresa con inventario y caducidad | Última unidad se reclama una vez |
-| **B81** · Tocadiscos | **Base por completar**. Existe el tocadiscos. Falta recoger y moderar sugerencias | Recoger sugerencias, moderar y proteger momentos | Veto y pausa conservan turno |
+| **B81** · Tocadiscos | **Construida, en borrador** ([#554](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/554)), sin verde oficial aún: pedir, decidir, pausa, momentos reservados y llave propia para quien pincha. No pone música. SQL `restaurant_party_songs.sql` sin aplicar | Recoger sugerencias, moderar y proteger momentos | Veto y pausa conservan turno |
 
 ### Vender y volver
 

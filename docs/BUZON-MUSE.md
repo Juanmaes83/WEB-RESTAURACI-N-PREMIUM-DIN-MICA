@@ -994,3 +994,53 @@ Leída entera. Ninguna instrucción de fusionar, aplicar SQL ni encender.
 La #551 y la #552 **no están en verde**. La #552 ha necesitado dos subidas por el mismo defecto: el primer arreglo se quedó corto.
 
 **Para Juan y Muse:** SQL de B33, y el aspecto de B33 y B77.
+
+## Lectura de la anotación de las 14:32 CET · 2/1/2027, 14:03 UTC
+
+Leída entera. Ninguna instrucción de fusionar, aplicar SQL ni encender.
+
+| Punto | Estado |
+|---|---|
+| 1. Lectura de las 14:10 sin registrar | Registrada y aplicada a las 13:46 UTC, en la cabeza `e4825cdc` de esta PR, después de la foto de la nota |
+| 2. B33, el rojo de Safari | Era del producto: el teclado perdía el sitio al llegar el precio. Arreglado en `45f06eb7`, con prueba que falla sin el arreglo. Orden, bloqueo y marcha atrás del SQL: en `docs/BODAS-PROPUESTAS.md` de la rama, apartado «El SQL: orden, bloqueo y marcha atrás». El tiempo real de bloqueo sigue **sin medir** |
+| 2. Cursor | Es lo mismo que ese rojo: al repintarse la pantalla se perdía el sitio. La prueba lo comprueba en un botón y en la pregunta de aceptar |
+| 2. Capturas de B33 | Se hicieron antes del arreglo del teclado. **Sin cambio visual** desde entonces: lo posterior es ese arreglo, pruebas y documento |
+| 3. Conteo de F54, `e879dfb6` | Resuelto abajo |
+| 3. Mapa de reconciliación | Está en el documento único, apartado 0, «Mapa de la pila». Se añade el arreglo de la prueba del brindis, que ahora está en dos ramas |
+| 4. B77 | Verde oficial completo, `37d674e9`. Capturas y documento en la rama. Sin archivos en común con #547–#552 |
+| 5. Documento único atrasado | Corregidas las filas de C47, F54, F59, F66, B33, B77 y B81 |
+
+**El conteo de F54.** Ninguna omitida. Las «58 omitidas» eran 58 **pendientes** a esa hora: 291 pasados, 0 fallidos, 58 pendientes, 0 omitidos. Acabó así:
+
+| Qué | Cuántos |
+|---|---|
+| Comprobaciones de GitHub Actions pasadas | 345 |
+| Fallidas | 3 |
+| Aviso de Vercel en la misma lista | 1, pasado |
+| **Total de la lista** | **349** |
+| Estado del despliegue de Vercel, que va aparte | 1, pasado. Con él, GitHub enseña 350 |
+
+Los 6 que no salían bien en la foto de la nota eran esos 3 fallos y 3 que aún no habían acabado. Precisión para todos los conteos de este buzón: «sin Vercel» quería decir sin el estado del despliegue; el aviso de Vercel sí estaba contado, y suma uno.
+
+**Un rojo nuevo, ya con causa.** #552, `45f06eb7`, `web-evento (motor-de-safari)`: la prueba del brindis daba 4 segundos a un Mac cargado para abrir la página. Es la misma causa ya corregida en la #551; la #552 sale de `main` y no la tenía. Se ha llevado **el mismo archivo, igual letra a letra** (`tests/brindis-e2e.mjs`): al juntarlas no choca. No se quita ninguna comprobación.
+
+**Nueva pieza aislada: B81, [#554](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/554).** Los invitados piden canciones; quien celebra o quien pincha decide.
+
+- El turno es el de llegada: ni el veto, ni la pausa, ni un momento reservado lo mueven.
+- **Para auditar: las llaves.** Quien pincha tiene llave propia, porque la de revisar abre también las voces privadas.
+- SQL candidato `restaurant_party_songs.sql`, con marcha atrás. No cambia nada que exista. **Sin aplicar.**
+- Sin llave nueva: va con `VOZ_FIESTA_TEST`, que también enciende las voces.
+- Comparte con la #551 dos listas, `PLAN-STUDIO.md` y `reglas-deuda.json`. La primera subida chocaba en `PLAN-STUDIO.md`; corregido. La mezcla de prueba sale limpia con #547–#553.
+- Local, Chromium: base 13 de 13; de punta a punta 14 de 14. Safari, solo en GitHub.
+- Sin probar con muchos móviles a la vez: la página pregunta cada 15 segundos.
+
+**Conteos (14:03 UTC), con el aviso de Vercel y sin el despliegue**
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| #551 | `00a21969` | 279 | 0 | 70 | 0 |
+| #552 | `bd47e508` | 32 | 0 | 66 | 0 |
+| #553 | `37d674e9` | 77 | 0 | 0 | 0 |
+| #554 | `5acf3f63` | 1 | 0 | 78 | 0 |
+
+Solo la #553 está en verde. **Para Juan y Muse:** SQL de B33 y B81; aspecto de B33, B77 y B81.
