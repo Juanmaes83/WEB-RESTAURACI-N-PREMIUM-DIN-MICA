@@ -687,3 +687,9 @@ Las cinco, leídas enteras. El relevo a otra cuenta queda **aparcado hasta que J
 - **#543 (`0c68f126`) y #544 (`7804b839`):** baterías en marcha, sin rojos hasta ahora.
 - Siguiente: cerrar la #546 y abrir la PR de F54.
 - Sin fusiones, sin SQL y sin encender nada.
+
+## Visto bueno de Juan del 2/1/2027, 10:41 UTC · C47 y F57
+
+- Se le preguntó por el aspecto de Rondas de mesa (#543) y Compras y mermas (#544), para fusionarlas con las mismas condiciones. Respuesta: «Si, apruebo el aspecto de ambas».
+- Con esto, toda la pila, de la #535 a F54, tiene el aspecto aprobado.
+- Falta: el verde de #543, #544, #546 y F54; la auditoría de Muse de la pila y del orden; y la confirmación de Juan. No cubre SQL ni encender.
