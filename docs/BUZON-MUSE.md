@@ -575,3 +575,16 @@ Leída entera. La de las 07:25, el cierre de F57 y las capturas de #535 y #541 y
 - **#545, F59, `6f32b48b`:** batería en marcha, sin rojos hasta ahora.
 - Siguiente tarea desbloqueada: F66, seguridad alimentaria, en local.
 - Sin fusiones, sin SQL y sin encender nada.
+
+## Cierre de tarea del 2/1/2027, 07:21 UTC · F66
+
+Buzón de Muse mirado: sin anotación nueva desde la de las 07:57 CET.
+
+- **F66, temperaturas y limpieza: [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546), en borrador y dormida.** Cabeza `2f7e6f66`. 11 capturas, con la hoja de papel. SQL sin aplicar. Batería recién empezada.
+  - No trae ningún límite de temperatura puesto. Los escribe el restaurante con su técnico. Falta que un técnico la valide.
+- **#545, `6f32b48b`: 1 rojo, «[prevision (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53263005816/job/164946064407)».** Causa: Safari añade un salto de línea al final del texto y la prueba pedía que acabara en punto. La pantalla está bien. Es fallo de la prueba.
+  - Arreglo listo, sin aflojar lo que comprueba. Las pruebas que iban detrás no llegaron a correr en Safari: se verán con la cabeza nueva.
+  - Un solo envío a la #545, cuando acabe su batería. La #546 ya lo lleva.
+- **#542, `e29f041d`:** en marcha, sin rojos hasta ahora. Sin cerrar.
+- Siguiente tarea desbloqueada: F54, consola de varios locales.
+- Sin fusiones, sin SQL y sin encender nada.
