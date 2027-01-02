@@ -1,0 +1,4 @@
+# une.sh <pr> "<título corto>" : fusiona solo si TODO está en verde y la rama está limpia
+R=repos/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA; read sha ref ok <<<$(gh api $R/pulls/$1 --jq '[.head.sha,.head.ref,.mergeable]|@tsv'); bad=$(gh api "$R/commits/$sha/check-runs?per_page=100" --jq '[.check_runs[]|select(.conclusion!="success" and .conclusion!="skipped" and .conclusion!="neutral")]|length'); n=$(gh api "$R/commits/$sha/check-runs?per_page=100" --jq '.total_count')
+[ "$bad" = 0 ] && [ "$n" -gt 5 ] && [ "$ok" = true ] || { echo "NO: malas=$bad total=$n limpia=$ok"; exit 1; }
+gh api -X POST $R/pulls/$1/ccr/ready_for_review >/dev/null 2>&1; gh api -X PUT $R/pulls/$1/merge -f merge_method=merge -f sha=$sha -f commit_title="Merge pull request #$1 from Juanmaes83/$ref" -f commit_message="$2. OK visual de Juan del 28/12; sin esperar a Muse, por decisión suya. $n de $n en verde." --jq '[.merged,.sha]|@tsv'

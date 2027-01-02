@@ -1,0 +1,7 @@
+import {abre,F,fin} from './base.mjs';
+const p=await abre({w:1440,h:900});await p.evaluate(()=>RestaurantStudioOrden.va('redes'));await p.waitForSelector('#studio .prs table');const q=k=>p.locator(`#studio .prs [data-prs="${k}"]`).first();
+console.log(await p.evaluate(()=>{const c=RestaurantStudioConfig.snapshot();return [JSON.stringify(c.dishes[0]).slice(0,500),JSON.stringify(c.i18n?.es?.dishes?.[c.dishes[0].id]||null)]}));
+/* tres publicaciones para la foto de la sección, hechas con la propia herramienta */
+const r=await p.evaluate(async()=>{const out=[];for(const [src,ti,li,f,o] of [['assets/biblioteca/carnes/rabo-toro.webp','Hoy, rabo de toro','','retrato',{}],['assets/biblioteca/postres/tarta-queso.webp','Tarta de queso','Solo este finde','vertical',{sitio:'arriba'}],['assets/biblioteca/pescados/merluza-verde.webp','Merluza del día','','cuadrado',{fondo:'clara'}]]){const b=await (await fetch(src)).blob(),m=await PublicarRedes.prepara(new File([b],'a.webp',{type:'image/webp'})),x=await PublicarRedes.haz(PublicarRedes.nueva({...m,titular:ti,linea:li,...o}),f,{marca:{nombre:'Casa',color:'#7a2e1d'}});out.push([...new Uint8Array(await x.blob.arrayBuffer())])}return out});
+const fs=await import('node:fs');r.forEach((b,i)=>fs.writeFileSync(F+`p${i}.jpg`,Buffer.from(b)));
+await q('ver-semana').click();await p.waitForTimeout(300);await p.screenshot({path:F+'sem.png'});console.log(p.bad);await fin();

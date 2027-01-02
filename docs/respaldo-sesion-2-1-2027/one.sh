@@ -1,0 +1,1 @@
+k=$(echo "$1"|tr ' ' '_'); timeout 420 node --import ./tests/support/local-resources.mjs tests/${1%% *}.mjs $(echo "$1 " | cut -d' ' -f2-) > /tmp/claude-0/s/483935404854/scratchpad/int/$k.log 2>&1; echo "rc=$?" >> /tmp/claude-0/s/483935404854/scratchpad/int/$k.log

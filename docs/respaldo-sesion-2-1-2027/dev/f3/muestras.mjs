@@ -1,0 +1,6 @@
+import {createRequire} from 'node:module';import fs from 'node:fs';const pw=createRequire('/tmp/claude-0/s/483935404854/scratchpad/tools-wt/')('playwright');
+const b=await pw.chromium.launch({args:['--host-resolver-rules=MAP * 127.0.0.1']});const p=await b.newPage({viewport:{width:1440,height:900}});await p.route('**/api/quotes',r=>{const a=(r.request().postDataJSON()||{}).action||'';r.fulfill({json:a==='studio-orden-status'?{ok:true,enabled:true,menu:'zonas'}:a==='studio-legible-status'?{ok:true,enabled:false}:{ok:true,enabled:/-status$/.test(a),services:[]}})});
+await p.goto('http://pr.test:4600/');await p.waitForTimeout(2500);await p.evaluate(()=>document.querySelector('.studio-open').click());await p.waitForTimeout(6500);
+const ids=await p.evaluate(()=>RestaurantStudioOrden.state().hay);for(const id of ids){await p.evaluate(s=>RestaurantStudioOrden.va(s),id);await p.waitForTimeout(250)}
+/* ficheros de estilo o de código que NO son del Studio y que visten algo dentro de él, por prefijo de clase */
+console.log(await p.evaluate(()=>{const g={};for(const e of document.querySelectorAll('#studio-scroll *'))for(const c of e.classList){const k=c.split('-')[0];(g[k]??=[0,e.closest('.studio-panel')?.dataset.panel,c])[0]++}return Object.entries(g).map(([k,v])=>k+':'+v.join('/')).join('  ')}));process.exit(0)

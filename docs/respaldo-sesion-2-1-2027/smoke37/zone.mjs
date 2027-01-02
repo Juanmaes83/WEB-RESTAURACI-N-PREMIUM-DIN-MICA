@@ -1,0 +1,14 @@
+import {chromium} from 'playwright';
+import {startServer} from '/tmp/claude-0/s/483935404854/scratchpad/lupa-wt/tests/static-server.mjs';
+const srv=await startServer(0);const b=await chromium.launch();const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+await p.goto(srv.url+'/',{waitUntil:'load'});await p.waitForFunction(()=>window.RestaurantStudioConfig?.get);
+await p.evaluate(()=>window.RestaurantStudioConfig.set('modules.loupe.enabled',true));
+await p.click('.studio-open');await p.waitForFunction(()=>document.documentElement.dataset.loupeStudio==='ready',null,{timeout:20000});
+await p.click('#studio .studio-nav [data-panel="loupe"]');await sleep(600);
+await p.locator('#studio details[data-lps-item="gamba-roja"] summary').click();await sleep(500);
+await p.locator('#studio [data-lps-zone="0:1"]').scrollIntoViewIfNeeded();await sleep(300);
+await p.screenshot({path:'zone.png',clip:{x:880,y:0,width:560,height:900}});
+await p.locator('#studio .lps-panel').evaluate(e=>e.scrollIntoView());await sleep(300);
+await p.screenshot({path:'top.png',clip:{x:880,y:0,width:560,height:900}});
+await b.close();process.exit(0);

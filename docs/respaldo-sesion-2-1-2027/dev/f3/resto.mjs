@@ -1,0 +1,3 @@
+import fs from 'node:fs';const pre=process.argv[2],lim=+process.argv[3]||60,R={};for(const f of fs.readdirSync('.').filter(f=>f.startsWith('m-'+pre+'-')))Object.assign(R,JSON.parse(fs.readFileSync(f)));
+for(const q of ['min','low','btn','corta','pisa','campo']){const G={};for(const [k,o] of Object.entries(R))for(const x of o[q]){const g=x.replace(/«[^»]*»/,'').replace(/^\d+x\d+ .*? (?=[\w#.-]+>)/,m=>m.split(' ')[0]+' ').replace(/^(\d\.\d)\d/,'$1');(G[g]??=[0,new Set(),x])[0]++;G[g][1].add(k)}
+console.log('\n== '+q);Object.entries(G).sort((a,b)=>b[1][0]-a[1][0]).slice(0,lim).forEach(([g,[n,s,x]])=>console.log(n,[...s].slice(0,4).join(','),'|',x.slice(0,210)))}

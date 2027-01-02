@@ -1,0 +1,7 @@
+import {chromium} from 'playwright';import {server} from '/tmp/claude-0/s/483935404854/scratchpad/codex-wt/labs/oraculo/tests/server.mjs';
+const b=await chromium.launch(),B=await server();
+const p=await b.newPage({viewport:{width:320,height:640}});await p.goto(B.url);await p.locator('h1').waitFor();
+await p.evaluate(async()=>{const h=document.querySelector('#lab');h.replaceChildren();const {dishes}=await import('/labs/chef-mentalista/menu.mjs');const {mountOracle}=await import('/labs/oraculo/oracle.mjs');window.mk=()=>{h.replaceChildren();window.c=mountOracle(h,{modo:'menu',menu:dishes,grupos:[0,1,2].map(i=>({es:'G'+i,en:'G'+i,items:dishes.slice(4*i,4*i+4)}))})}});
+let bad=0;const N=14;const st={};
+for(let n=0;n<N;n++){const oc=await p.evaluate(()=>{mk();return [...document.querySelectorAll('*')].find(e=>e.shadowRoot).shadowRoot.querySelector('section').hidden});st['oculta al montar '+oc]=(st['oculta al montar '+oc]||0)+1;if(process.env.VER)await p.locator('[data-key=pick]').first().waitFor();for(let i=0;i<3;i++){const k=p.locator('[data-key=pick]').nth(i);await k.press('Enter');const a=await p.locator('[data-key=pick][aria-pressed=true]').count();await p.waitForTimeout(300);const c=await p.locator('[data-key=pick][aria-pressed=true]').count();if(a!==1||c!==1){bad++;st['montón '+i+' justo '+a+' luego '+c]=(st['montón '+i+' justo '+a+' luego '+c]||0)+1;break}await p.locator('[data-key=reveal]').click();}}
+console.log('fallos',bad,'de',N,st);await b.close();process.exit()

@@ -1,0 +1,3 @@
+import {createRequire} from 'node:module';import {readFileSync} from 'node:fs';const d0=process.argv[2];const {list,budgets,find,FOODS,BODIES}=await import(d0+'/commerce/sumiller.mjs');const cellar=createRequire(d0+'/x.js')('./class36-cellar-model.js');
+const d=JSON.parse(readFileSync(d0+'/presets/demo/DEMO-BODEGA.json'));const w=list(cellar.normalize(d.config.modules.cellar,d.config.dishes),d.config.dishes),b=budgets(w);let t=0,e=0,t2=0,e2=0;
+for(const f of FOODS)for(const c of BODIES){t2++;if(!find(w,{food:f,body:c}).wines.length)e2++;for(const p of [...b.caps,'copa','sin']){t++;if(!find(w,{food:f,body:c,budget:p}).wines.length)e++}}console.log('con dos respuestas, vacías',e2,'de',t2,'· con tres',e,'de',t);

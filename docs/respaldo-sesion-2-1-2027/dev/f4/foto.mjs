@@ -1,0 +1,3 @@
+import {createRequire} from 'node:module';import {readFileSync,writeFileSync} from 'node:fs';
+const T='/tmp/claude-0/s/483935404854/scratchpad/pal-wt/tests/',s=readFileSync(T+'studio-palabras-e2e.mjs','utf8'),i=s.indexOf("for(const [w,h] of [[1440,900]");
+writeFileSync(T+'zz-f.mjs',s.slice(0,i)+`const F='/tmp/claude-0/s/483935404854/scratchpad/dev/f4/fotos/';const k=process.argv[2],o={a:{palabras:false},b:{},c:{ingles:true}}[k],p=await abre(o);for(const id of ['contacto','google']){await p.evaluate(i=>RestaurantStudioOrden.va(i),id);await quieto(p);await p.waitForTimeout(400);await p.screenshot({path:F+k+'-'+id+'.png'})}process.exit(0);`);

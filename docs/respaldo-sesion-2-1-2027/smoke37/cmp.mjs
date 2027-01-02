@@ -1,0 +1,13 @@
+import {chromium} from 'playwright';
+import {startServer} from '/tmp/claude-0/s/483935404854/scratchpad/lupa-wt/tests/static-server.mjs';
+const srv=await startServer(0);const b=await chromium.launch();const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+await p.goto(srv.url+'/',{waitUntil:'load'});await p.waitForFunction(()=>window.RestaurantStudioConfig?.get);
+await p.evaluate(()=>{window.RestaurantStudioConfig.set('modules.loupe.enabled',true);window.RestaurantStudioConfig.set('modules.anatomy.enabled',true)});
+await p.click('.studio-open');await p.waitForFunction(()=>document.documentElement.dataset.loupeStudio==='ready',null,{timeout:20000});
+await p.click('#studio .studio-nav [data-panel="anatomy"]');await sleep(800);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('#studio .anatomy-panel button')].slice(0,8).map(b=>{const c=getComputedStyle(b);return b.textContent.trim().slice(0,22)+' | '+c.fontSize+' '+c.padding+' '+c.borderRadius+' '+c.backgroundColor+' '+c.border})));
+await p.screenshot({path:'ana.png'});
+await p.click('#studio .studio-nav [data-panel="loupe"]');await sleep(800);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('#studio .lps-panel button')].slice(0,12).map(b=>{const c=getComputedStyle(b);return b.className+':'+b.textContent.trim().slice(0,22)+' | '+c.fontSize+' '+c.padding+' '+c.borderRadius+' '+c.backgroundColor+' '+c.border})));
+await b.close();srv.close?.();process.exit(0);

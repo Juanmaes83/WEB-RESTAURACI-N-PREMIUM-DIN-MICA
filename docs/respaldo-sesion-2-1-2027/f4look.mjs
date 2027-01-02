@@ -1,0 +1,6 @@
+import {createRequire} from 'node:module';import {startServer} from '/tmp/claude-0/s/483935404854/scratchpad/f4-wt/tests/static-server.mjs';
+const pw=createRequire('/tmp/claude-0/s/483935404854/scratchpad/f4-wt/tests/x')('playwright');const {url,server}=await startServer(0),B=url.replace(/\/$/,'');const br=await pw.chromium.launch();
+for(const [k,w,h] of [['m',390,844],['d',1280,800]]){const c=await br.newContext({viewport:{width:w,height:h},deviceScaleFactor:k==='m'?2:1}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log('con',m.text()));await p.route('**/api/quotes',r=>r.fulfill({json:{ok:true,enabled:true}}));await p.goto(B+'/sumiller-ensayo.html');await p.waitForSelector('[data-ensayo]');
+ const s=n=>p.waitForSelector('.sm-escena[data-quieto="1"]').then(()=>p.waitForTimeout(150)).then(()=>p.screenshot({path:`/tmp/claude-0/s/483935404854/scratchpad/f4shots/${k}-${n}.png`}));
+ await s('1');await p.click('[data-op=pescado]');await p.waitForTimeout(100);await s('2');await p.click('[data-op=ligero]');await p.waitForTimeout(100);await s('3');await p.click('[data-op=sin]');await p.waitForSelector('[data-sumiller=result]');await p.waitForTimeout(100);await s('4');await c.close()}
+await br.close();server.close();process.exit(0)

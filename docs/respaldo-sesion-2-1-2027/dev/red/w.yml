@@ -1,0 +1,90 @@
+name: Publicar en redes
+
+# El Studio por zonas (C22, 29/12): que no se pierda, no se rompa y no se repita nada. Dormido con STUDIO_ORDEN_TEST.
+# Corre con cualquier cambio en el Studio: si alguien añade una pestaña y no la coloca, aquí se ve.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '*studio*.js'
+      - '*studio*.mjs'
+      - 'accesos-*.js'
+      - 'dos-idiomas.js'
+      - 'app-v4.js'
+      - 'index.html'
+      - 'class4-runtime-guard.js'
+      - 'server/encendido.mjs'
+      - 'server/commerce-http.mjs'
+      - 'assets/platform/studio-orden/**'
+      - 'docs/STUDIO-CENSO-29-12.json'
+      - 'tests/studio-orden-e2e.mjs'
+      - '.github/workflows/studio-orden.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  orden:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: contrato-e-igual, maquina: ubuntu-24.04, motor: chromium, pruebas: contrato igual}
+          - {parte: menu, maquina: ubuntu-24.04, motor: chromium, pruebas: menu}
+          - {parte: movil, maquina: ubuntu-24.04, motor: chromium, pruebas: movil}
+          - {parte: safari-igual-y-movil, maquina: macos-15, motor: webkit, pruebas: contrato igual movil}
+          - {parte: safari-menu, maquina: macos-15, motor: webkit, pruebas: menu}
+    name: studio por zonas (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install ${{ matrix.motor }}
+          # en Chromium las bibliotecas ya vienen en la máquina: si la réplica de Ubuntu va lenta (29/12), no se espera
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Studio por zonas · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/studio-orden
+        run: node --import ./tests/support/local-resources.mjs tests/studio-orden-e2e.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-orden-${{ matrix.parte }}
+          path: tests/screenshots/studio-orden/
+          retention-days: 7

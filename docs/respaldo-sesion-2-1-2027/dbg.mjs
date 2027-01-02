@@ -1,0 +1,3 @@
+import {abreBase,MESA,R} from '/tmp/claude-0/s/483935404854/scratchpad/rec-wt/tests/support/mesa-base.mjs';import {quotesService} from '/tmp/claude-0/s/483935404854/scratchpad/rec-wt/server/quotes.mjs';import {mesaDe} from '/tmp/claude-0/s/483935404854/scratchpad/rec-wt/server/pedir-mesa.mjs';
+const B=await abreBase();const s=quotesService({rpc:B.rpc,restaurantId:R,mesaDe:mesaDe({rpc:B.rpc,restaurantId:R})});const c=await s.create({mesa:MESA,lines:[{id:'arroz',qty:1}],contact:{name:'a'}});
+try{console.log(await s.confirm(c.quote.id,{accept:c.quote.digest}))}catch(e){console.log(e)}process.exit()

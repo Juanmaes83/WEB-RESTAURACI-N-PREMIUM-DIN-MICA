@@ -1,0 +1,5 @@
+import {createRequire} from 'node:module';import {startServer} from '../sel-wt/tests/static-server.mjs';
+const pw=createRequire('/tmp/claude-0/s/483935404854/scratchpad/sel-wt/tests/x.mjs')('playwright');const {url,server}=await startServer(0),B=url.replace(/\/$/,''),br=await pw.chromium.launch();
+const go=async(q,w,h,f,lang)=>{const c=await br.newContext({viewport:{width:w,height:h},deviceScaleFactor:1.5}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log('C',m.text().slice(0,150)));await p.route('**/api/**',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,enabled:true})}));await p.goto(B+'/sellos-ensayo.html'+q);await p.waitForSelector('html[data-sellos=awake]');if(lang)await p.click('[data-idioma=en]');await p.waitForTimeout(700);await p.screenshot({path:'/tmp/claude-0/s/483935404854/scratchpad/dev/'+f,fullPage:true});return p};
+await go('?sellos=6',390,844,'sel-390.png');const p=await go('?sellos=5&meta=5&local=Asador%20La%20Alquer%C3%ADa%20de%20San%20Telmo&color=ffd27a',320,700,'sel-320.png',1);
+await br.close();server.close();

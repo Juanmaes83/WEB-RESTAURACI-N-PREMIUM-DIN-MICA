@@ -1,0 +1,12 @@
+import {chromium} from 'playwright';
+import {startServer} from '/tmp/claude-0/s/483935404854/scratchpad/lupa-wt/tests/static-server.mjs';
+const W='/tmp/claude-0/s/483935404854/scratchpad/lupa-wt';
+const srv=await startServer(0);const b=await chromium.launch();const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+await p.goto(srv.url+'/',{waitUntil:'load'});await p.waitForFunction(()=>window.RestaurantStudioConfig?.get);
+await p.locator('#import-config').setInputFiles(W+'/presets/MAREA-LOUPE.json');
+await p.waitForFunction(()=>window.RestaurantLoupe?.state().mounted&&window.RestaurantLoupe.state().photo,null,{timeout:20000});
+await p.evaluate(()=>{const s=document.querySelector('#loupe');scrollTo({top:scrollY+s.getBoundingClientRect().top,behavior:'instant'})});await sleep(1500);
+await p.locator('#loupe .lp-tab[data-lp-item="arroz-vieiras"]').click();await sleep(1500);
+console.log(JSON.stringify(await p.evaluate(()=>{const s=window.RestaurantLoupe.state();return {a:s.active,dish:s.dish,rows:s.rows,dishId:s.dishId,btn:document.querySelector('#loupe [data-lp-dish]').outerHTML}})));
+await b.close();process.exit(0);

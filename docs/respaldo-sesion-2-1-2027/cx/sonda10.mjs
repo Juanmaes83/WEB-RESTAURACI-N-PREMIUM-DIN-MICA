@@ -1,0 +1,22 @@
+import {createRequire} from 'node:module';import {pathToFileURL} from 'node:url';
+const {chromium}=createRequire(process.cwd()+'/x.js')('playwright');
+const W=process.cwd();
+const lab=await (await import(pathToFileURL(W+'/labs/recuerdos-sonoros/tests/server.mjs'))).server();
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});p.setDefaultTimeout(5000);
+const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto(lab.url);await p.locator('h1').waitFor();
+const r=await p.evaluate(async()=>{
+ const out={};const {mount}=await import('/labs/recuerdos-sonoros/index.mjs');const {dishes}=await import('/labs/chef-mentalista/menu.mjs');
+ const mk=o=>{const h=document.createElement('div');document.body.append(h);let ev=[];const mem=dishes.slice(0,3).map((d,i)=>({...d,restaurantId:'A',consent:true,place:'Sevilla',capturedAt:'2026-03-0'+(3-i)+'T18:00:00Z',track:'terraza',dishId:d.id}));
+  const c=mount(h,{brand:'X',menu:dishes,actions:[{id:'ver',es:'Ver',en:'See'}],onAction:e=>ev.push(e),memories:mem,restaurantId:'A',...o});return{h,c,ev,mem,root:h.firstElementChild.shadowRoot}};
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ let a=mk({});await wait(600);
+ const btn=(a,t)=>[...a.root.querySelectorAll('button')].find(x=>x.textContent===t);
+ out.botones=[...a.root.querySelectorAll('button')].map(x=>x.textContent);
+ btn(a,'Ver')?.click();await wait(50);out.accion=a.ev;
+ btn(a,'Otro recuerdo').click();await wait(300);out.segundo=a.root.querySelector('figcaption').textContent;
+ btn(a,'Escuchar').click();await wait(500);out.suena=!a.root.querySelector('audio').paused;
+ a.c.remove(a.mem[2].id);await wait(200);out.trasBorrarOtro=[a.root.querySelector('figcaption').textContent,!a.root.querySelector('audio').paused];
+ a.c();out.cerrado=a.h.children.length;
+ return out});
+console.log(JSON.stringify(r),err);await b.close();lab.close();process.exit(0);

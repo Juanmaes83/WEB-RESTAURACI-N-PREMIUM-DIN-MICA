@@ -1,0 +1,3 @@
+import {execFileSync} from 'node:child_process';import {readFileSync} from 'node:fs';import {revisa} from '../../reg-wt/tests/support/reglas.mjs';import * as E from '../../reg-wt/server/encendido.mjs';
+const A=new Map(execFileSync('git',['ls-files','-z'],{encoding:'utf8',maxBuffer:1e8}).split('\0').filter(Boolean).map(f=>[f,/\.(m?js|cjs|css|html|md|json|ya?ml|sql|py|txt|sh|ts)$/.test(f)?readFileSync(f,'utf8'):'']));
+console.time('t');const T=revisa(A,E);console.timeEnd('t');for(const [k,o] of Object.entries(T)){const e=Object.entries(o);console.log(k,e.length,e.reduce((a,x)=>a+x[1],0),'·',e.sort((a,b)=>b[1]-a[1]).slice(0,k==='vigilada'?2:9).map(x=>x.join(':')).join(' '))}

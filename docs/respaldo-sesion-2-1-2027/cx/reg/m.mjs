@@ -1,0 +1,3 @@
+import {chromium} from 'playwright';import {server} from '/tmp/claude-0/s/483935404854/scratchpad/exp-wt/labs/campanas-eventos/tests/server.mjs';
+const lab=await server(),b=await chromium.launch();for(const [w,h] of [[320,640],[390,844],[1200,844]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.goto(lab.url);await p.locator('h1').waitFor();for(const f of ['','*{font-family:"DejaVu Sans"!important}']){if(f)await p.addStyleTag({content:f});await p.waitForTimeout(400);console.log(w,h,!!f,await p.evaluate(()=>[document.querySelector('[data-key=menu]').getBoundingClientRect().bottom,...[...document.querySelectorAll('article>*,article header>*')].map(x=>x.tagName+Math.round(x.getBoundingClientRect().height))].join(' ')))}}
+await b.close();lab.close();

@@ -1,0 +1,8 @@
+import {createRequire} from 'node:module';import {startServer} from '/tmp/claude-0/s/483935404854/scratchpad/jue-wt/tests/static-server.mjs';
+const pw=createRequire('/tmp/claude-0/s/483935404854/scratchpad/jue-wt/tests/x.mjs')('playwright');const {url,server}=await startServer(0);const b=await pw.chromium.launch(),p=await b.newPage({viewport:{width:1500,height:900}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(url+'/zz-dib.html');await p.evaluate(async()=>{const D=await import('./juegos-dibujo.mjs');await D.letters();const pr=[{id:'p1',chance:20,left:2},{id:'p2',chance:10,left:1},{id:'p3',chance:3,left:4}];
+ const w=D.create(a,'ruleta',{accent:'#8a2433',prizes:()=>pr});await w.show('p1',{calm:true});window.at=w.at();
+ const s=D.create(document.getElementById('b'),'rasca',{accent:'#8a2433',brand:'Casa Aurora',words:r=>({title:'Rasca y gana',cover:'Rasca aquí',top:'Te ha tocado',main:'Un postre de la casa',foot:'Válido hasta el 28 de enero'})});s.show('p1');window.s=s;
+ D.create(c,'sorteo',{accent:'#8a2433',brand:'Casa Aurora',words:r=>({title:'Sorteo del 5 de enero',foot:'Una papeleta por persona. Es gratis.'})}).show('K7QM42XB')});
+console.log(await p.evaluate('at'));const r=await p.locator('#b canvas').boundingBox();const P=(x,y)=>[r.x+x*r.width,r.y+y*r.height];await p.mouse.move(...P(.2,.45));await p.mouse.down();for(const [x,y] of [[.45,.42],[.3,.55],[.55,.5],[.42,.65]])await p.mouse.move(...P(x,y),{steps:12});await p.mouse.up();
+await p.screenshot({path:'/tmp/claude-0/s/483935404854/scratchpad/dev/c6/dib.png'});await b.close();server.close();process.exit(0)

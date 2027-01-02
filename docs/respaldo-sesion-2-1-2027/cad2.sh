@@ -1,0 +1,4 @@
+. /tmp/claude-0/s/483935404854/scratchpad/cadena.sh x; REPO=/home/user/WEB-RESTAURACI-N-PREMIUM-DIN-MICA
+cierra(){ for f in $(git diff --name-only --diff-filter=U); do case $f in *.js|*.mjs|*.css) ambos $f;; *) echo "OJO $f"; return 1;; esac; done; fin || return 1; $G commit -q -m "Trae main y las piezas anteriores ya revisadas$(cat $S/msg.txt)"; git log --oneline -1; }
+cd $S/e-wt; cierra || exit 1; prev=escaparates/lote-e-sala
+for x in "escaparates/lote-f1-tu-semana f1-wt" "escaparates/lote-f2-carne f2-wt" "escaparates/lote-f3-caja f3-wt" "escaparates/lote-f4-sumiller f4-wt" "escaparates/lote-f5-rueda f5-wt"; do set -- $x; echo "== $1"; cd $REPO; git fetch -q origin $1; [ -d $S/$2 ] || git worktree add -q -B $1 $S/$2 FETCH_HEAD; cd $S/$2; [ -z "$(git status -s -uno)" ] || { echo "sucio"; git status -s -uno; git checkout -q -- tests; }; $G merge -q --no-ff --no-commit $prev >/dev/null 2>&1 || fix; cierra || { echo PARO; exit 1; }; prev=$1; done

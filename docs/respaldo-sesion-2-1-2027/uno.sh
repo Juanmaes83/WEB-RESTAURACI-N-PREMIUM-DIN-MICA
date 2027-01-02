@@ -1,0 +1,2 @@
+# uno.sh <carpeta> <rama base> : trae una base local a la rama de esa carpeta, resolviendo lo mecánico
+. /tmp/claude-0/s/483935404854/scratchpad/cadena.sh x; cd $S/$1; $G merge -q --no-ff --no-commit $2 >/dev/null 2>&1 || fix; for f in $(git diff --name-only --diff-filter=U); do case $f in *.js|*.mjs|*.css) ambos $f;; *) echo "OJO $f"; exit 1;; esac; done; fin || exit 1; $G commit -q -m "Trae main y las piezas anteriores ya revisadas$(cat $S/msg.txt)"; git log --oneline -1
