@@ -22,7 +22,7 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
-## 0. Estado vigente · 2/1/2027, 02:57 UTC
+## 0. Estado vigente · 2/1/2027, 03:26 UTC
 
 **Caída resuelta.** Al entrar #529 y #531, la API de Producción dio error 500 unos 2 minutos y medio (20:02 a 20:05 UTC). Se volvió a la versión de #528 y se arregló con [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533). Producción va otra vez con `main` y Vercel vuelve a publicar solo cada fusión. Tras cada fusión hay que abrir `/api/quotes` y `/api/kitchen`: que Vercel diga «lista» no basta. Módulos, encendidos, migraciones y candidatos, vueltos a contar en este cierre. Los avisos del asesor y las pruebas son de las 17:02.
 
@@ -52,7 +52,7 @@
 | [#538](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/538) | Vista desde la mesa (F63). Lleva dentro la #535 | **Verde oficial completo: 309 de 309**, cabeza `0fe1c263`. Auditoría de Muse y OK de Juan |
 | [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540) | Guía de servicio (F36). Lleva dentro las anteriores de la cola | **Verde oficial completo: 315 de 315**, cabeza `3e67645c`. Auditoría de Muse y OK de Juan |
 | [#541](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/541) | Recuerdo de la degustación (F30). Lleva dentro las anteriores de la cola | **Bloqueada por GitHub, no por el código.** Un trabajo de Katana en Safari no pudo instalar lo que necesita y no llegó a empezar. Falta el permiso de Juan para repetir solo ese trabajo, la auditoría de Muse y el OK de Juan |
-| [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542) | Terraza y tiempo (F38). Lleva dentro las anteriores de la cola | Verde oficial, auditoría de Muse y OK de Juan |
+| [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542) | Terraza y tiempo (F38). Lleva dentro las anteriores de la cola | **Bloqueada.** Un trabajo de juegos en Safari falló, en una pieza que la #542 no toca. Falta el permiso de Juan para repetir solo ese trabajo, la auditoría de Muse y el OK de Juan |
 | [#537](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/537) | Cierre de #536 y #532, y repaso de Bodas. 4 de 4 en verde, cabeza `bfb5cbd8` | Auditoría de Muse y OK de Juan |
 | Registro de la noche | Este documento y el buzón, al día con cada pieza. Lleva dentro la #537: si se fusiona esta, aquella sobra | Auditoría de Muse y OK de Juan |
 | #504 | Los documentos de la web viva (C49), de Codex | **Superada, sin fusionar.** Su contenido ya está en `main`. Juan decide si se cierra |
@@ -234,7 +234,7 @@ La cabeza, la auditoría y el OK valen para ese commit exacto. Si la cabeza camb
 | F63 · Vista desde la mesa | [#538](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/538), borrador, `0fe1c263` | Sí, 309 de 309 | No lleva | Sí, 12: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/vista-mesa/docs/capturas/vista-desde-la-mesa/README.md) | Falta | Solo aspecto. Después ha cambiado la pantalla de «la foto no llega» |
 | F36 · Guía de servicio | [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540), borrador, `3e67645c` | Sí, 315 de 315 | `restaurant_service_guide.sql`, **sin aplicar** | Sí, 14: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/guia-servicio/docs/capturas/guia-de-servicio/README.md) | Falta | Solo aspecto |
 | F30 · Recuerdo de la degustación | [#541](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/541), borrador, `16cad2d6` | **Falta un trabajo**: «katana-viva (motor-de-safari)» no llegó a empezar, por una descarga lenta en GitHub. Las otras 320, en verde. Esa misma prueba pasa en la #542, pero la #541 **no está cerrada** | No lleva | Sí, 9: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/recuerdo-degustacion/docs/capturas/recuerdo-de-la-degustacion/README.md) | Falta | Solo aspecto. Después ha cambiado el margen de dos avisos |
-| F38 · Terraza y tiempo | [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542), borrador, `aba14cfd` | En marcha. La cabeza anterior, 322 en verde y 2 en rojo: una prueba de vídeo, y en Safari un nombre largo que ensanchaba la página. Arreglados | `restaurant_terrace.sql`, **sin aplicar**. Corregido el 1/1 | Sí, 11: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/terraza-tiempo/docs/capturas/terraza-y-tiempo/README.md) | Falta | Solo aspecto. Falta que acepte las condiciones de MET Norway |
+| F38 · Terraza y tiempo | [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542), borrador, `aba14cfd` | **Bloqueada con motivo**: «juegos (labs-nuevos, webkit)» falló. En Safari un lienzo de la portada de la noche salió en blanco; la causa no está demostrada. La cabeza anterior, 322 en verde y 2 en rojo: una prueba de vídeo, y en Safari un nombre largo que ensanchaba la página. Arreglados | `restaurant_terrace.sql`, **sin aplicar**. Corregido el 1/1 | Sí, 11: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/terraza-tiempo/docs/capturas/terraza-y-tiempo/README.md) | Falta | Solo aspecto. Falta que acepte las condiciones de MET Norway |
 
 Se fusionan en este orden, de F42 a F38: cada rama lleva dentro las anteriores.
 
@@ -693,6 +693,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 2/1/2027 | #542, Terraza, bloqueada en `aba14cfd` por un fallo de la portada de la noche en Safari. Sigue C47, rondas de mesa | Sin cambios |
 | 2/1/2027 | #541, Recuerdo, parada en `16cad2d6`: GitHub no pudo instalar lo necesario para un trabajo de Katana. Se sigue con la #542, `9980a4c7` | Sin cambios |
 | 2/1/2027 | #540, Guía de servicio, lista para auditar: 315 de 315 en verde en `3e67645c`. Borrador, dormida y con su SQL sin aplicar. Se pasa a la #541, `16cad2d6`, con un fallo del producto arreglado | Sin cambios |
 | 2/1/2027 | #538, Vista desde la mesa, lista para auditar: 309 de 309 en verde en `0fe1c263`. Borrador y dormida. La #535 sigue bloqueada. Se pasa a la #540, `3e67645c` | Sin cambios |

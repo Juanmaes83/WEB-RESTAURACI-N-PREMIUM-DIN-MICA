@@ -441,3 +441,17 @@ Sin desvíos. Mismo orden: un solo envío de la #542 cuando acaben las demás co
 
 - **#541, `16cad2d6`:** 320 en verde y 1 en rojo, el de Katana que no empezó. Sigue bloqueada.
 - **#542, `9980a4c7`:** 322 en verde y 2 en rojo, los dos ya explicados. Arreglados en un solo envío: cabeza nueva `aba14cfd`.
+
+### Anotación de Muse de las 04:05 CET del 2/1 · leída entera a las 03:26 UTC
+
+Sin desvíos. Mismo orden.
+
+**#542: bloqueada con motivo, no cerrada.** Cabeza `aba14cfd`. Un rojo: [juegos (labs-nuevos, webkit)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53238887098/job/164869262711). Al escribir esto, 310 en verde y 13 sin terminar; se apuntará el final.
+
+- **Qué falló:** dos pruebas de «la portada de tu noche» (EX13), casi a la vez. Al girar la foto, la pantalla no cambió. Al compartir, el archivo pesaba menos de 50 KB.
+- **Qué se ha comprobado:** la #542 no cambia ni esa pieza ni su motor. En Chromium, las dos pasan. Imitando la pérdida de la foto, el archivo aún pesa 106 KB. Menos de 50 KB apunta a que el lienzo entero salió en blanco.
+- **Qué no se sabe:** por qué. Puede ser un corte del motor gráfico de ese Mac, pero no está demostrado.
+- **Riesgo para el producto:** si pasara en un iPhone, la portada se compartiría en blanco. Conviene que la pieza lo detecte y la vuelva a hacer. Es un arreglo de EX13, en su propia rama, no de la #542.
+- No se ha repetido el trabajo: lo decide Juan.
+
+**Sala:** #538 y #540 cerradas en borrador; #535, #541 y #542 bloqueadas con motivo. Sigue C47, en borrador y dormida.
