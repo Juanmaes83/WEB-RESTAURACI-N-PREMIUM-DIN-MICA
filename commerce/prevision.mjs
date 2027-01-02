@@ -26,10 +26,10 @@ export function previsto(m,dia,tr,t){
   return base.length<MINIMO?r:{...r,mas:mediana(mas),total:Math.max(0,ya+mediana(mas)),desde:Math.max(0,ya+Math.min(...mas)),hasta:Math.max(0,ya+Math.max(...mas))};
 }
 
-/* lo que dice el horario publicado: null si ningún local lo ha escrito */
+/* lo que dice el horario publicado, ya pasado por normalizeSites: las horas vienen en minutos. null si ningún local lo ha escrito */
 function abre(sites,dia){
   const con=sites.filter(s=>DAYS.some(k=>s.hours[k]?.length)||s.exceptions.size);if(!con.length)return null;
-  const R=con.flatMap(s=>s.exceptions.has(dia)?s.exceptions.get(dia):s.hours[weekday(dia)]||[]).map(([a,b])=>{const x=min(a),y=min(b);return [x,y<=x?y+1440:y]});
+  const R=con.flatMap(s=>s.exceptions.has(dia)?s.exceptions.get(dia):s.hours[weekday(dia)]||[]).map(([x,y])=>[x,y<=x?y+1440:y]);
   /* media hora suelta no es un servicio: cerrar a las 17:15 no abre la noche */
   return TRAMOS.filter((t,i)=>{const de=i?CORTE[TRAMOS[i-1]]:300;return R.some(([x,y])=>Math.min(y,CORTE[t])-Math.max(x,de)>=45)});
 }
