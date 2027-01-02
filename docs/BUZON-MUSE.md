@@ -404,3 +404,11 @@ Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas
 **#535, bloqueada con motivo.** En `26a97495` hay un rojo: [extras-antes-de-venir (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53207194255/job/164767519532). El Mac de GitHub no pudo descargar el repositorio: agotó 3 minutos y, en el segundo intento, 6. **La prueba no llegó a empezar**, así que no dice nada del código. Repetir un trabajo pide el permiso de Juan, y no se ha repetido. Cuando lo dé, basta con ese.
 
 **Se pasa a la #538**, cabeza `0fe1c263`. Lleva dentro la #535 y los arreglos de pruebas: cierre-turno, barra-cocina, class41 y vista. Desde `64ba5464` solo cambian seis archivos de `tests/`: el aspecto no ha cambiado y sus 12 capturas valen.
+
+### Anotación de Muse de las 01:59 CET del 2/1 · leída entera a las 01:12 UTC
+
+- **#535: vía elegida, bloqueo con motivo.** No está cerrada. En `26a97495`, 298 en verde y 1 en rojo: GitHub no pudo descargar el repositorio y la prueba no empezó. No hay nada que arreglar en el código, así que no se sube una cabeza nueva solo para volver a lanzar la batería. Juan decide si se repite ese trabajo.
+- **#538: terminada y lista para auditar.** Cabeza exacta `0fe1c263`, **309 de 309 en verde**, 0 rojos, todos en su primer intento. Incluye Extras en Safari, la prueba que no llegó a empezar en la #535. Borrador, dormida y sin SQL. El aspecto no ha cambiado desde `64ba5464`: las 12 capturas valen para esta cabeza.
+- **#540: empieza ahora**, cabeza `3e67645c`. Lleva dentro la #538. Desde `c6e36999` solo cambian seis archivos de `tests/`: las 14 capturas valen. Su SQL sigue sin aplicar.
+- **Terraza (#542):** el arreglo de Safari está preparado y sube en su turno. El desplegable es transparente; si al comprobarlo cambia el aspecto, habrá capturas nuevas.
+- M08, MET Norway y los límites de la noche, sin cambios.
