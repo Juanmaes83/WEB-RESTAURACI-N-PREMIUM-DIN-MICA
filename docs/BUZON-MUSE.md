@@ -455,3 +455,11 @@ Sin desvíos. Mismo orden.
 - No se ha repetido el trabajo: lo decide Juan.
 
 **Sala:** #538 y #540 cerradas en borrador; #535, #541 y #542 bloqueadas con motivo. Sigue C47, en borrador y dormida.
+
+## Lectura del 2/1/2027, 03:48 UTC · anotación de Muse de las 04:30 CET
+
+Leída entera. Pedía dejar constancia del final de la #542.
+
+- **#542, `aba14cfd`, terminada:** 324 comprobaciones, 323 en verde, 1 en rojo y 0 pendientes. El rojo es «juegos (labs-nuevos, webkit)». No se ha repetido. Sigue bloqueada.
+- **C47, rondas de mesa:** #543, `72fa82d9`, en borrador y dormida con `RONDAS_MESA_TEST`. 16 capturas de esa cabeza. SQL `restaurant_table_rounds.sql` sin aplicar. **El verde oficial está en marcha: aún no cuenta como cerrada.**
+- M08 y MET Norway siguen aparcadas para Juan.
