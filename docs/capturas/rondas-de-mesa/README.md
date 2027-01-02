@@ -15,8 +15,10 @@ Datos ficticios. Móvil a 390 y 320 px, ordenador a 1280 px y el Studio.
 | Sacar a alguien, con confirmación | [8-sacar.jpg](https://raw.githubusercontent.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/84b9cd87f0a44c96784311a0d51bc8875338f3a7/docs/capturas/rondas-de-mesa/8-sacar.jpg) |
 | Doce personas y un nombre larguísimo, a 320 px | [10-12-personas-320.jpg](https://raw.githubusercontent.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/84b9cd87f0a44c96784311a0d51bc8875338f3a7/docs/capturas/rondas-de-mesa/10-12-personas-320.jpg) |
 | Lo mismo, a 390 px | [10-12-personas-390.jpg](https://raw.githubusercontent.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/84b9cd87f0a44c96784311a0d51bc8875338f3a7/docs/capturas/rondas-de-mesa/10-12-personas-390.jpg) |
-| Seis personas, en ordenador | [10-6-personas-1280.jpg](https://raw.githubusercontent.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/84b9cd87f0a44c96784311a0d51bc8875338f3a7/docs/capturas/rondas-de-mesa/10-6-personas-1280.jpg) |
+| Seis personas, en ordenador | [10-6-personas-1280.jpg](10-6-personas-1280.jpg) |
 | La carta con la ronda abierta, a 320 px | [11-carta-320.jpg](https://raw.githubusercontent.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/84b9cd87f0a44c96784311a0d51bc8875338f3a7/docs/capturas/rondas-de-mesa/11-carta-320.jpg) |
-| La carta con la ronda abierta, en ordenador | [11-carta-1280.jpg](https://raw.githubusercontent.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/84b9cd87f0a44c96784311a0d51bc8875338f3a7/docs/capturas/rondas-de-mesa/11-carta-1280.jpg) |
-| En inglés | [12-en-ingles.jpg](https://raw.githubusercontent.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/84b9cd87f0a44c96784311a0d51bc8875338f3a7/docs/capturas/rondas-de-mesa/12-en-ingles.jpg) |
+| La carta con la ronda abierta, en ordenador | [11-carta-1280.jpg](11-carta-1280.jpg) |
+| En inglés | [12-en-ingles.jpg](12-en-ingles.jpg) |
 | Studio · QR de mesa: el ajuste de la barra | [13-studio.jpg](https://raw.githubusercontent.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/84b9cd87f0a44c96784311a0d51bc8875338f3a7/docs/capturas/rondas-de-mesa/13-studio.jpg) |
+
+Las dos de ordenador y la de inglés son de la rama `studio/tus-locales` (2/1/2027).

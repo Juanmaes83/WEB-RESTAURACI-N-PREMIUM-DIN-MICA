@@ -53,3 +53,5 @@ Quien no es el dueño puede escribir lo que pone el albarán, pero no recibe nin
 - `tests/compras-pg.mjs`: cuentas, base en memoria, permisos, envíos repetidos y despensa.
 - `tests/compras-e2e.mjs`: de 320 a 1280 px, español e inglés, letra ancha, teclado y el Studio.
 - `tests/studio-movil-e2e.mjs`: cocina la usa desde el móvil; atención no la ve.
+
+Repaso del 2/1/2027, en la rama de «Tus locales»: el formulario llena el ancho en el ordenador. Probado también con el dedo, a 390 y 320 px en español. En un iPhone de verdad, sin probar.

@@ -38,7 +38,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   const post=async(path,b,headers={})=>{const x=await fetchImpl(path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({restaurantId:r,...b})});return {...await x.json().catch(()=>({})),status:x.status}};
   let R=null,D=null,bolsa={},nombre='',enviado='',avisos=[],pagando=false;
   const guarda=()=>pon(ses,K,{bolsa,nombre,enviado}),loadBolsa=()=>{const g=lee(ses,K,{})||{};bolsa=g.bolsa||{};nombre=String(g.nombre||'').slice(0,60);enviado=String(g.enviado||'')};
-  const euros=m=>(m/100).toLocaleString(I.lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:D?.currency||'EUR'}),en=i=>I.lang()==='en'&&i.en||{},nom=i=>en(i).name||i.name,mesa=()=>D?.label||t('tu mesa');
+  const euros=m=>(m/100).toLocaleString(I.lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:D?.currency||'EUR'}),en=i=>I.lang()==='en'&&i.en||{},nom=i=>en(i).name||i.name,mesa=()=>{const l=D?.label;return !l?t('tu mesa'):I.lang()==='en'?l.replace(/^mesa(?= ?\d)/i,'Table'):l};/* solo «Mesa 4»; un nombre propio («La de la ventana») se queda como lo ha escrito el local */
   const sigue=ref=>`/seguimiento.html?r=${encodeURIComponent(r)}&pedido=${encodeURIComponent(ref)}`,mios=()=>lee(loca,KP,[]).filter(x=>x&&x.code===code&&Date.now()-x.at<DIA);
   const cab=(...n)=>h('div',{class:'mp-cab'},...n,I.picker());
   const live=h('p',{class:'mp-vivo',role:'status'});live.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0';

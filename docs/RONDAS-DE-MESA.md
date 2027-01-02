@@ -59,3 +59,11 @@ Sin funciones nuevas de Vercel. El cobro es el de «Pedir desde la mesa».
 - La nota con nombres está en español.
 - Las alergias se dicen al camarero.
 - **Sin comprobar:** móviles de verdad, un pago real y varios móviles en la red de un local.
+
+## Repaso de aspecto (2/1/2027, en la rama de «Tus locales»)
+
+- En ordenador, la mesa y el pago van a un lado y lo de cada persona al otro. Antes era una columna estrecha en el centro.
+- En ordenador, la barra «Ver la ronda» flota y no cruza toda la pantalla.
+- En inglés, «Mesa 4» se lee «Table 4». Un nombre propio de mesa se queda como lo escribió el local.
+- «€18.00» en inglés es correcto: el símbolo va delante y el decimal con punto. No se cambia.
+- El nombre admite 40 letras y el campo no deja escribir más. El nombre cortado de la captura es el de la prueba, que lo intenta con más.

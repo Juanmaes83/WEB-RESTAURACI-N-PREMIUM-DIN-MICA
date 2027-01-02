@@ -15,3 +15,6 @@
 .mr-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;align-items:center;padding:.45rem 0}.mr-l span{overflow-wrap:anywhere}.mr-l small{display:block;color:var(--mute);font-size:.95rem}.mr-l b{font-weight:600}.mr-l .mp-mas{grid-column:1/-1}.mr-l .no>span{color:var(--mute)}
 .mr-p .mp-total{margin-top:0;padding-top:1rem;border-top:2px solid var(--mp-borde)}.mr-x{width:100%;margin:.2rem 0 1rem}.mr-p>button{width:100%;margin-bottom:1rem}
 @media(prefers-reduced-motion:no-preference){.mr-s{animation:mr-llega .35s ease-out}}@keyframes mr-llega{from{opacity:0;scale:.6}}
+/* en ordenador o tableta tumbada: a un lado la mesa y el pago, al otro lo de cada uno. La barra de la carta flota y no tapa todo el ancho */
+@media(min-width:900px){main.pedido.mr-p{width:min(64rem,100%);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:repeat(18,auto) 1fr;column-gap:3.5rem;align-items:start}.mr-p>*{grid-column:1}.mr-p>.mp-cab{grid-column:1/-1;align-self:stretch}.mr-p>.mr-gs{grid-column:2;grid-row:2/20}.mr-p .mr-g:first-child{border-top:0}
+.mp-barra{inset:auto auto 1.2rem 50%;width:36rem;translate:-50% 0;padding:.6rem;border:0;border-radius:22px;box-shadow:0 12px 34px rgba(0,0,0,.45)}}
