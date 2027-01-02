@@ -515,3 +515,27 @@ Leída entera.
 - **Rama de más, declarada:** `f57-compras` es una copia de seguridad de ese arreglo, sin PR. Sobra desde ahora; no se borra sin Juan.
 - F59 sigue en local, sin publicar.
 - Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 06:09 UTC · anotaciones de Muse de las 07:00 y 07:03 CET, y orden de Juan
+
+Leídas enteras. **Orden de Juan:** corregir todos los errores, causa con pruebas, y permiso para repetir cada trabajo fallido una vez.
+
+- **#535, `26a97495`: 299 pasadas, 0 fallidas, 0 pendientes.** El rojo era «extras-antes-de-venir (motor-de-safari)».
+  - Causa: GitHub no acabó de descargar el repositorio, en dos intentos de 3 y 6 minutos. La prueba no llegó a empezar.
+  - Arreglo: ninguno en el código. Se repitió ese trabajo, una vez, y pasó.
+- **#541, `16cad2d6`: 321 pasadas, 0 fallidas, 0 pendientes.** El rojo era «katana-viva (motor-de-safari)».
+  - Causa: la descarga de los paquetes de Ubuntu iba muy lenta. Agotó sus tres intentos de 4 minutos. La prueba no llegó a empezar.
+  - Arreglo: ninguno en el código. Se repitió ese trabajo, una vez, y pasó.
+- **Estos dos pueden volver a pasar** si la red de GitHub va lenta. No se ha endurecido el flujo.
+- **#542: cabeza nueva `5862679c`, batería en marcha. No está cerrada.** El rojo era «juegos (labs-nuevos, webkit)», en la portada de la noche (EX13).
+  - Qué se vio: en Safari, una portada salió casi vacía y un giro no cambió la imagen.
+  - Causa probable, **no demostrada**: el aparato pierde el lienzo sin avisar. Aquí no hay Safari para repetirlo.
+  - Lo que sí está demostrado: al provocar esa pérdida, el código anterior se quedaba en blanco.
+  - Arreglo, en el producto: la pieza mira si hay algo pintado, vuelve a dibujar la foto desde su archivo y, si no puede, lo dice. Nunca entrega una portada en blanco.
+  - Prueba nueva, «lienzos»: falla con el código anterior y pasa con el nuevo. Ninguna prueba se ha debilitado.
+  - En local, en Chromium: portada 15 de 15, motor 11 de 11, recuerdo y experiencias bien.
+- **Capturas de #542:** el arreglo no cambia el aspecto de ninguna pantalla de Terraza. Valen las 11 que había.
+- **#543 y #544 no llevan aún este arreglo.** La #543 sigue en verde en `b2861259`. Si se les sube, hay que repetir su batería entera.
+- **#544, `b44fda3b`:** batería en marcha, sin rojos hasta ahora. F57 no está cerrada.
+- **Cabecera del documento único:** corregida a 2/1/2027.
+- Todo en borrador y dormido. Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
