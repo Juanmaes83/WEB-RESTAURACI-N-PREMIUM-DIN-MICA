@@ -704,3 +704,13 @@ Las cinco, leídas enteras. El relevo a otra cuenta queda **aparcado hasta que J
 - **#543 y #544:** no se cambia su cabeza. Se repite una vez el trabajo fallido, fuera de esa hora. El verde que salga vale para el resto; **el error solo queda corregido al llegar F54**, que va arriba en la pila.
 - La #542 y la #545 tienen el mismo código. Su verde es real, pero pasaron a otra hora.
 - Sin fusiones, sin SQL y sin encender nada.
+
+## Otro rojo del 2/1/2027, 10:59 UTC · Studio de reservas, en la #544
+
+- **Rojo:** [«class41»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53285193988/job/165016839983) en la #544, `7804b839`. «Quitar» no borró un elemento del plano.
+- **Causa: un error de producto, ya en `main`.** Al escribir un rótulo y pulsar «Quitar», el cambio se guarda al pulsar y el panel se repinta. Si se repinta antes de soltar, el botón desaparece bajo el dedo y el toque se pierde. Repetido aquí: 1 de 4 veces.
+- **Arreglo, en la rama de F54, sin subir:** con el dedo puesto no se repinta; se espera a que suelte. Quien va con el teclado tampoco pierde su botón.
+  - Dos pruebas nuevas: fallan con el código anterior y pasan con el nuevo. 17 de 17 en local, en Chromium.
+- **#544:** no se cambia su cabeza. Se repite una vez ese trabajo.
+- **Sin comprobar:** otros paneles del Studio repintan con el mismo patrón (muro de la carta, lupa y «descubrir», entre otros). Pueden tener el mismo error. Se miran al cerrar F54, sin abrir tarea ahora.
+- Sin fusiones, sin SQL y sin encender nada.
