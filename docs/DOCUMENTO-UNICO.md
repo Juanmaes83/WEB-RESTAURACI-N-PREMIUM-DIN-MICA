@@ -22,7 +22,7 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
-## 0. Estado vigente · 2/1/2027, 01:12 UTC
+## 0. Estado vigente · 2/1/2027, 01:50 UTC
 
 **Caída resuelta.** Al entrar #529 y #531, la API de Producción dio error 500 unos 2 minutos y medio (20:02 a 20:05 UTC). Se volvió a la versión de #528 y se arregló con [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533). Producción va otra vez con `main` y Vercel vuelve a publicar solo cada fusión. Tras cada fusión hay que abrir `/api/quotes` y `/api/kitchen`: que Vercel diga «lista» no basta. Módulos, encendidos, migraciones y candidatos, vueltos a contar en este cierre. Los avisos del asesor y las pruebas son de las 17:02.
 
@@ -50,7 +50,7 @@
 |---|---|---|
 | [#535](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/535) | Extras antes de venir (F42) | **Bloqueada por GitHub, no por el código.** Un trabajo de Safari no pudo descargar el repositorio y su prueba no llegó a empezar. Falta el permiso de Juan para repetir solo ese trabajo, la auditoría de Muse y el OK de Juan |
 | [#538](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/538) | Vista desde la mesa (F63). Lleva dentro la #535 | **Verde oficial completo: 309 de 309**, cabeza `0fe1c263`. Auditoría de Muse y OK de Juan |
-| [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540) | Guía de servicio (F36). Lleva dentro las anteriores de la cola | Verde oficial, auditoría de Muse y OK de Juan |
+| [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540) | Guía de servicio (F36). Lleva dentro las anteriores de la cola | **Verde oficial completo: 315 de 315**, cabeza `3e67645c`. Auditoría de Muse y OK de Juan |
 | [#541](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/541) | Recuerdo de la degustación (F30). Lleva dentro las anteriores de la cola | Verde oficial, auditoría de Muse y OK de Juan |
 | [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542) | Terraza y tiempo (F38). Lleva dentro las anteriores de la cola | Verde oficial, auditoría de Muse y OK de Juan |
 | [#537](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/537) | Cierre de #536 y #532, y repaso de Bodas. 4 de 4 en verde, cabeza `bfb5cbd8` | Auditoría de Muse y OK de Juan |
@@ -232,8 +232,8 @@ La cabeza, la auditoría y el OK valen para ese commit exacto. Si la cabeza camb
 | F39 · Ritmo de cocina | `main`, dormida (#532) | Sí, 271 | `restaurant_kitchen_pace.sql`, **sin aplicar** | Sí, 10, hechas después: [capturas](capturas/ritmo-de-cocina/README.md) | Sí, `6677e0e4` | Aspecto y fusión. Falta SQL y encender |
 | F42 · Extras antes de venir | #535, borrador, `26a97495` | **Falta un trabajo**: «extras-antes-de-venir (motor-de-safari)» no llegó a empezar, por un fallo de descarga en GitHub. 298 en verde y ningún otro rojo. Esa misma prueba pasa en la #538, pero la #535 **no está cerrada** | `restaurant_reservation_extras.sql`, **sin aplicar** | Sí, 12: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/extras-reserva/docs/capturas/extras-antes-de-venir/README.md) | Falta | Solo aspecto |
 | F63 · Vista desde la mesa | [#538](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/538), borrador, `0fe1c263` | Sí, 309 de 309 | No lleva | Sí, 12: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/vista-mesa/docs/capturas/vista-desde-la-mesa/README.md) | Falta | Solo aspecto. Después ha cambiado la pantalla de «la foto no llega» |
-| F36 · Guía de servicio | [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540), borrador, `3e67645c` | En marcha. La cabeza anterior, 299 en verde y 2 en rojo, los dos de pruebas | `restaurant_service_guide.sql`, **sin aplicar** | Sí, 14: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/guia-servicio/docs/capturas/guia-de-servicio/README.md) | Falta | Solo aspecto |
-| F30 · Recuerdo de la degustación | [#541](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/541), borrador, `e28ce4a4` | En marcha | No lleva | Sí, 9: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/recuerdo-degustacion/docs/capturas/recuerdo-de-la-degustacion/README.md) | Falta | Solo aspecto. Después ha cambiado el margen de dos avisos |
+| F36 · Guía de servicio | [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540), borrador, `3e67645c` | Sí, 315 de 315 | `restaurant_service_guide.sql`, **sin aplicar** | Sí, 14: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/guia-servicio/docs/capturas/guia-de-servicio/README.md) | Falta | Solo aspecto |
+| F30 · Recuerdo de la degustación | [#541](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/541), borrador, `16cad2d6` | En marcha. La cabeza anterior, 303 en verde y 4 en rojo, los cuatro de pruebas | No lleva | Sí, 9: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/recuerdo-degustacion/docs/capturas/recuerdo-de-la-degustacion/README.md) | Falta | Solo aspecto. Después ha cambiado el margen de dos avisos |
 | F38 · Terraza y tiempo | [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542), borrador, `8fc53ecd` | En marcha | `restaurant_terrace.sql`, **sin aplicar**. Corregido el 1/1 | Sí, 11: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/terraza-tiempo/docs/capturas/terraza-y-tiempo/README.md) | Falta | Solo aspecto. Falta que acepte las condiciones de MET Norway |
 
 Se fusionan en este orden, de F42 a F38: cada rama lleva dentro las anteriores.
@@ -693,6 +693,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 2/1/2027 | #540, Guía de servicio, lista para auditar: 315 de 315 en verde en `3e67645c`. Borrador, dormida y con su SQL sin aplicar. Se pasa a la #541, `16cad2d6`, con un fallo del producto arreglado | Sin cambios |
 | 2/1/2027 | #538, Vista desde la mesa, lista para auditar: 309 de 309 en verde en `0fe1c263`. Borrador y dormida. La #535 sigue bloqueada. Se pasa a la #540, `3e67645c` | Sin cambios |
 | 2/1/2027 | #535, Extras, parada en `26a97495`: un Mac de GitHub no pudo descargar el repositorio. Se sigue con la #538, `0fe1c263`, que vuelve a probar Extras en Safari | Sin cambios |
 | 1/1/2027 | Auditoría de Muse de las 22:56 CET, leída y aplicada: Sala se cierra de una en una, y queda apuntado qué autorizó cada fusión de #523 a #534. **#523 a #527 no tienen auditoría de Muse registrada.** Detalle en [BUZON-MUSE](BUZON-MUSE.md) | Sin cambios |

@@ -412,3 +412,10 @@ Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas
 - **#540: empieza ahora**, cabeza `3e67645c`. Lleva dentro la #538. Desde `c6e36999` solo cambian seis archivos de `tests/`: las 14 capturas valen. Su SQL sigue sin aplicar.
 - **Terraza (#542):** el arreglo de Safari está preparado y sube en su turno. El desplegable es transparente; si al comprobarlo cambia el aspecto, habrá capturas nuevas.
 - M08, MET Norway y los límites de la noche, sin cambios.
+
+### Anotación de Muse de las 02:33 CET del 2/1 · leída entera a las 01:50 UTC
+
+- **#540: terminada y lista para auditar.** Cabeza exacta `3e67645c`, **315 de 315 en verde**, 0 rojos, sin repetir ningún trabajo. Borrador, dormida y con `restaurant_service_guide.sql` sin aplicar. **Capturas de esta cabeza:** desde `c6e36999` solo cambian seis archivos de `tests/`, el aspecto no ha cambiado y las 14 valen para `3e67645c`.
+- **#541: empieza ahora**, cabeza `16cad2d6`. Lleva dentro la #540 y **un arreglo del producto**. Si se tocaba un plato mientras la pantalla aún se montaba, el montaje viejo se daba por bueno, y el recuerdo podía salir sin lo último elegido. Con red lenta era más fácil. Lleva una prueba que falla sin el arreglo y pasa con él.
+- **Capturas de la #541:** el arreglo cambia una línea de `recuerdo.mjs`, sin tocar estilos ni textos. El aspecto no ha cambiado: las 9 valen.
+- #535, bloqueada con motivo, sin repetir nada. #542 espera su turno. M08 y MET Norway, aparcadas.
