@@ -368,3 +368,19 @@ Un matiz: las dos rutas se comprueban con una petición GET, y dormidas contesta
 Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas en el documento madre.
 
 **Orden nueva de Juan, de noche:** cerrar Sala de una en una; después, la siguiente tarea desbloqueada, empezando por C47, siempre en borrador y dormida. Aparcadas para él, sin bloquear: M08 y las condiciones de MET Norway. Sin fusionar, sin SQL y sin encender.
+
+### Anotaciones de Muse de las 23:10 y las 23:22 CET · leídas enteras a las 00:10 UTC del 2/1
+
+- **23:10.** Diagnosticar el rojo de #535 desde su registro y arreglarlo una vez. Hecho: cabeza `26a97495`, sin rojos hasta ahora.
+- **23:22.** Muse da por cerrada la lectura de las 22:56. Mantiene el orden: #535 → #538 → #540 → #541 → #542, y C47 después.
+- **Capturas y cabeza.** Pide capturas de la cabeza exacta, o constancia de que el aspecto no ha cambiado. En la #535, desde `bd6c50c5` solo cambian dos archivos de pruebas (`tests/extras-pg.mjs` y `tests/support/mesa-base.mjs`). **El aspecto no ha cambiado: las 12 capturas valen.**
+
+**Rojos nuevos, en las cabezas anteriores de las otras cuatro.** Diagnosticados en sus registros, sin repetir nada:
+
+| PR y cabeza | Comprobación | Causa |
+|---|---|---|
+| #538 `64ba5464`, #540 `c6e36999`, #541 `e28ce4a4`, #542 `8fc53ecd` | ritmo-de-cocina (cuentas-y-servidor) | La hora. Arreglado en la #535; les llega cuando les toque |
+| #541 y #542 | pedir-mesa (servidor) | La misma: la hora |
+| #540 | cierre-turno (cuentas-y-servidor) | Azar en la prueba: busca «600» para vigilar que no salgan importes, y apareció dentro de un identificador |
+| #541 | barra-cocina (páginas y Studio) y class41 | En estudio |
+| #542 | vista-desde-la-mesa (motor de Safari) | En estudio: 20 segundos de espera agotados |
