@@ -1,0 +1,95 @@
+name: Las canciones que piden los invitados
+
+# B81 (2/1/2027): canciones.html, dormida con La voz de la fiesta (VOZ_FIESTA_TEST). Canciones y artistas inventados.
+# Ver docs/CANCIONES-DE-LA-FIESTA.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'canciones*'
+      - 'commerce/canciones.mjs'
+      - 'server/canciones.mjs'
+      - 'server/voz-fiesta.mjs'
+      - 'voz.css'
+      - 'voz-disco.mjs'
+      - 'tocadiscos.js'
+      - 'tocadiscos.css'
+      - 'camara.css'
+      - 'celebraciones.css'
+      - 'celebraciones-api.mjs'
+      - 'studio-camara.mjs'
+      - 'commerce/invitacion.mjs'
+      - 'supabase/candidates/restaurant_party_camera.sql'
+      - 'supabase/candidates/restaurant_party_songs*.sql'
+      - 'tests/canciones*.mjs'
+      - 'tests/support/**'
+      - '.github/workflows/canciones-fiesta.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  canciones:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: base-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: canciones, playwright: 1.55.0}
+          - {parte: paginas, maquina: ubuntu-24.04, motor: chromium, archivo: canciones-e2e, playwright: 1.55.0}
+          - {parte: paginas-motor-de-safari, maquina: macos-15, motor: webkit, archivo: canciones-e2e, playwright: 1.55.0}
+    name: canciones-fiesta (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        if: matrix.archivo != 'canciones'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-${{ matrix.playwright }}-${{ matrix.motor }}
+      - name: Instalar Playwright, GSAP y Postgres en memoria (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@${{ matrix.playwright }} gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar el navegador
+        if: matrix.archivo != 'canciones'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
+          npx playwright install ${{ matrix.motor }}
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Las canciones · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/canciones
+        run: node --import ./tests/support/local-resources.mjs tests/${{ matrix.archivo }}.mjs
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canciones-${{ matrix.parte }}
+          path: tests/screenshots/canciones/
+          retention-days: 7
