@@ -875,3 +875,14 @@ Aunque esas repeticiones pasen, no demuestran los arreglos. Lo demostrará la ba
 **Aparcado, con su motivo:** avisar a quien ya contestó de que ha cambiado la hora necesita `invitacion-pagina.mjs`, que es de la #547.
 
 **Siguiente:** cerrar #544 y #546; abrir la PR de F54 en borrador. Sin fusiones, sin SQL y sin encender nada.
+
+## 2/1/2027 · Nueva pieza aislada: B14 (13:28 CET)
+
+Documento madre releído a las 13:23 CET: sin anotaciones nuevas desde las 12:58.
+
+- **B14, papeles de la fiesta para una imprenta.** [#550](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/550), borrador desde `main`, cabeza `da157bbb`, rama `bodas/b14-plantilla-imprenta`. Archivos: `evento-papel.mjs`, su prueba, su batería y su documento. Ninguno es de la pila ni de otra rama de Bodas.
+- Capturas de esa misma cabeza en `docs/capturas/imprenta/`, en su rama.
+- **Un fallo que los números no vieron:** en la tarjeta de mano, la versión se montaba sobre la frase. Se vio al mirar el PDF. Arreglado, y la prueba ya lo comprueba.
+- **Sin probar:** Canva, una imprenta y guardar el PDF desde Safari.
+
+**Recuento de las 12:28 UTC** (0 fallidos y 0 omitidos en todas): #544, 332 pasados y 1 pendiente. #546, 331 y 8. #547, 40 y 8. #548, 87 y 11. #549, 5 y 1.

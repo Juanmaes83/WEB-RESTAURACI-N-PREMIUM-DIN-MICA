@@ -43,7 +43,7 @@
 | Cabeza de `main` | `2ebcbc62` | GitHub |
 | Última fusionada | [#532](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/532), ritmo de cocina (F39), 21:24 UTC | GitHub |
 | Producción | Sirve esa misma versión. `/api/quotes` y `/api/kitchen` responden y no hay errores en los últimos 10 minutos (21:25 UTC) | Vercel |
-| PR abiertas | **49, todas en borrador** (12:21 UTC), con la del registro de la noche | GitHub |
+| PR abiertas | **50, todas en borrador** (12:28 UTC), con la del registro de la noche | GitHub |
 | Módulos que se encienden por local | **85** | `FLAGS` en `server/encendido.mjs` |
 | Encendidos en «Casa Prueba M01» | **66** | `MODULES_BY_RESTAURANT` en Vercel, leída con el propio código |
 | Encendidos en otro local | **0** | La misma variable |
@@ -52,7 +52,7 @@
 | Base de Producción | 34 migraciones y 74 tablas, todas con seguridad por filas. 0 errores del asesor | Supabase |
 | Pedir y pagar | Solo el local de prueba, con Stripe de prueba | Registros anteriores; hoy no se ha hecho ningún pago |
 
-**Las 49 PR abiertas:**
+**Las 50 PR abiertas:**
 
 | Cuáles | Qué son | Qué toca |
 |---|---|---|
@@ -68,6 +68,7 @@
 | [#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547) | Bodas: la cuenta atrás, a la hora del lugar (B05). Sale de `main` | Cabeza `d84c4f8b`: 39 pasados, 0 fallidos, 9 pendientes, 0 omitidos, de 48 (12:21 UTC). Aspecto aprobable según Muse; falta el visto bueno de Juan |
 | [#548](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/548) | Bodas: las hojas de las mesas, revisadas (B29). Sale de `main` | Cabeza `519475b5`: 77 pasados, 0 fallidos, 21 pendientes, 0 omitidos, de 98 (12:21 UTC). Visto bueno de Juan, sin pedir |
 | [#549](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/549) | Bodas: si cambia la hora, nadie pierde su respuesta (B01). Solo pruebas. Sale de `main` | Cabeza `bbd1a41e`: recién abierta. Sin cambio visual |
+| [#550](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/550) | Bodas: los papeles de la fiesta, para una imprenta (B14). Sale de `main` | Cabeza `da157bbb`: recién abierta. Visto bueno de Juan, sin pedir |
 | [#537](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/537) | Cierre de #536 y #532, y repaso de Bodas. 4 de 4 en verde, cabeza `bfb5cbd8` | Auditoría de Muse y OK de Juan |
 | Registro de la noche | Este documento y el buzón, al día con cada pieza. Lleva dentro la #537: si se fusiona esta, aquella sobra | Auditoría de Muse y OK de Juan |
 | #504 | Los documentos de la web viva (C49), de Codex | **Superada, sin fusionar.** Su contenido ya está en `main`. Juan decide si se cierra |
@@ -885,7 +886,7 @@ No cuentan en el recuento de arriba. Ninguna está terminada.
 | **B07** · Cómo llegar | **Casi**. Dirección escrita, mapa y copiar (`invitacion-guia.mjs`). Falta esconder la dirección hasta tener permiso, fuera de «reserva la fecha» | Mostrar uno o dos trayectos y acceso alternativo | Sin coordenadas hay texto, sin permiso no hay dirección en JSON |
 | **B08** · Vestimenta | **Hecha**. En `main` (#502) | Aplicar paleta, terreno y tarjeta descargable | Sin fotos conservar texto, impedir uso sin licencia |
 | **B13** · Quiz de acceso | **Base por completar**. Hay cuestionario en Acciones (`commerce/acciones-juego.mjs`), apagado. Falta llevarlo a la puerta de la invitación | Preguntas opcionales con entrada directa | Fallar o saltar abre RSVP |
-| **B14** · Plantilla Canva | **Base por completar**. Los papeles de B49 se imprimen. Falta la plantilla para editar fuera y la guía de imprenta | Entregar plantilla duplicable y guía de imprenta | Probar copia manual y lectura del PDF |
+| **B14** · Plantilla Canva | **Hecha, en borrador** ([#550](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/550)): PDF con sangre, marcas de corte y guía. Sin probar en Canva ni en una imprenta. Antes: Los papeles de B49 se imprimen. Falta la plantilla para editar fuera y la guía de imprenta | Entregar plantilla duplicable y guía de imprenta | Probar copia manual y lectura del PDF |
 | **B15** · Estilos | **Hecha**. Cinco estilos, seis letras y seis aperturas en el taller de la invitación (`studio-invitacion-taller.mjs`) | Previsualizar y aplicar tipografía, portada y apertura | Cambiar dos veces conserva fecha y respuestas |
 | **B34** · Telón | **Hecha**. En `main` (1/1/2027, #521), aprobado por Juan. Del color de la fiesta; se abre con un toque y sin movimiento se entra directo | Variante opcional y saltable de apertura | Al fallar textura mostrar contenido |
 | **B35** · RSVP con sellos | **Hecha**. En `main` (1/1/2027, #522), aprobado por Juan. Encima de «Enviar», un lacre por paso; lleva a lo que falta y no bloquea. Quien no viene, dos y ninguna pregunta más | Marcar pasos completos sin alterar confirmación | Rechazo digno y cero preguntas opcionales |
