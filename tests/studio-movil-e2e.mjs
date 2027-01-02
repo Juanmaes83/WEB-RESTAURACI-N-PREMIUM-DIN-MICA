@@ -30,7 +30,7 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mo
   await page.route('**/api/**',async r=>{
     const q=r.request(),p=new URL(q.url()).pathname;if(net.down)return r.abort();if(p.endsWith('restaurant-preview-config'))return json(r,200,{url:SB,key:'publica'});
     const b=q.postDataJSON()||{};net.calls.push(b.action);
-    if(p.endsWith('/quotes'))return json(r,200,{ok:true,enabled:/^(movil|qr)-status$/.test(b.action)?enabled:(b.action==='cierre-status'&&!!net.cierre)||(b.action==='llegada-status'&&!!net.llegada)||(b.action==='terraza-status'&&!!net.terraza)||(b.action==='extras-status'&&!!net.extras)||(b.action==='guia-status'&&!!net.guia)||(b.action==='compras-status'&&!!net.compras)});
+    if(p.endsWith('/quotes'))return json(r,200,{ok:true,enabled:/^(movil|qr)-status$/.test(b.action)?enabled:(b.action==='cierre-status'&&!!net.cierre)||(b.action==='llegada-status'&&!!net.llegada)||(b.action==='terraza-status'&&!!net.terraza)||(b.action==='extras-status'&&!!net.extras)||(b.action==='guia-status'&&!!net.guia)||(b.action==='compras-status'&&!!net.compras)||(b.action==='prevision-status'&&!!net.prevision)});
     if(b.action?.startsWith('movil-')){
       const a=q.headers().authorization||'';if(net.revoked||!a)return json(r,401,{ok:false,reason:'session'});const id=JSON.parse(Buffer.from(a.split('.')[1],'base64url')).sub;
       const s=B.service(b.restaurantId,{sign:async l=>Object.fromEntries(l.map(k=>[k,SB+'/fotos/'+k])),signUpload:async k=>SB+'/subir/'+k,...mods}),x=await s.handle({id},a,b);
@@ -39,6 +39,7 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mo
     if(b.action==='list')return json(r,200,{ok:true,rows:[{id:'o1',ref:'P-0001',status:'pending',version:1,mode:'pickup',promisedAt:new Date().toISOString(),prep:[{qty:2,name:'Croquetas de jamón'}],kitchenNote:'Sin prisa'}],lastSeq:1});
     if(b.action==='agotados'||b.action==='agotar'){const w=(net.agota??=new Map([['gamb','hay'],['croq','hay'],['viejo','carta']]));if(b.action==='agotar')w.set(b.dishId,b.out?'ya':'hay');return json(r,200,{ok:true,locales:1,platos:[...w].map(([id,estado])=>({id,name:{gamb:'Gambas al ajillo',croq:'Croquetas de jamón',viejo:'Chuletón'}[id],category:'Carta',estado}))})}
     if(/^compras/.test(b.action||'')&&net.compras)return json(r,200,await net.compras(b));
+    if(b.action==='prevision'&&net.prevision)return json(r,200,await net.prevision(b));
     if(/^guia/.test(b.action||'')&&net.guia)return json(r,200,await net.guia(b));
     if(/^extras/.test(b.action||'')&&net.extras)return json(r,200,await net.extras(b));
     if(/^terraza/.test(b.action||'')&&net.terraza)return json(r,200,await net.terraza(b));
@@ -138,6 +139,9 @@ const PARTS={
       const m=await open({who:'manager'});m.net.cierre=demoCall(new URLSearchParams());await m.go('servicio');await m.page.getByText('Cerrar el turno').first().click();await m.page.locator('.cie-sala').first().waitFor();await m.page.locator('[data-k="aviso:a1:hecho"]').click();assert.equal(await m.page.locator('.cie-casa polygon.ya').count(),1);assert.ok(await m.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await m.page.evaluate(()=>scrollTo(0,0));await m.shot('40-cierre');
       const pie=await m.page.evaluate(()=>{const b=document.querySelector('.cie-b').getBoundingClientRect(),x=document.elementFromPoint(b.left+b.width-40,b.bottom-20);return !!x?.closest('.cie-b')});assert.ok(pie,'la barra de cerrar no queda tapada');await m.end();
       const c=await open({who:'kitchen'});c.net.cierre=demoCall(new URLSearchParams());await c.go('servicio');await c.page.waitForTimeout(300);assert.equal(await c.page.getByText('Cerrar el turno').count(),0);await c.end()});
+    await ok('cuánta gente se espera · cocina y atención lo ven en Servicio; apagada no sale',async()=>{
+      const {demoCall}=await import('../prevision-demo.mjs');assert.equal(await page.getByText('Cuánta gente se espera').count(),0);
+      for(const who of ['kitchen','attention']){const m=await open({who});m.net.prevision=demoCall(new URLSearchParams('hoy=2027-01-07'));await m.go('servicio');await m.page.getByText('Cuánta gente se espera').first().click();await m.page.locator('.prv [data-k="2027-01-09"]').click();await m.page.getByText('Sábado 9, unas').waitFor();await m.end()}});
     await ok('compras y mermas · cocina apunta lo que se tira sin ver euros; atención no la tiene; apagada no sale',async()=>{
       const {demoCall}=await import('../compras-demo.mjs');assert.equal(await page.getByText('Compras y mermas').count(),0);
       const m=await open({who:'kitchen'});m.net.compras=demoCall(new URLSearchParams('caso=cocina'));await m.go('servicio');await m.page.getByText('Compras y mermas').first().click();await m.page.locator('.cmp [data-k=out]').click();await m.page.locator('.cmp [data-k=nombre]').fill('Lubina');await m.page.locator('.cmp [data-k=cantidad]').fill('0,5');await m.page.locator('.cmp [data-k="motivo:roto"]').check();await m.page.locator('.cmp [data-k=guarda]').click();await m.page.getByText('Apuntado: Lubina, 0,5 kilos.').waitFor();assert.doesNotMatch(await m.page.locator('.cmp').innerText(),/\d\s*€/);assert.ok(await m.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await m.shot('44-compras');await m.end();
