@@ -38,6 +38,7 @@ La de quien pincha existe porque la de revisar abre las voces privadas: no se le
 - No se guarda quién pide, solo la huella de su móvil. El límite es por móvil, no por persona.
 - Se pide hasta el día de después. A los noventa días la lista deja de verse, y se borra al usarse otra fiesta del mismo local.
 - La página mira si hay novedades cada 15 segundos (invitado) u 8 (quien pincha), solo si está a la vista. Con muchos móviles abiertos son muchas consultas: conviene medirlo antes de abrirlo a una boda grande.
+- **La canción que cada uno escribe al confirmar que viene no entra sola en esta lista.** Sigue donde estaba, en la invitación. Juntarlas es otro paso: allí va con el nombre, y aquí no se guarda ninguno.
 - No se ha probado con una fiesta de verdad ni con la base compartida.
 - No se ha tocado la cámara, las voces ni la invitación. El enlace desde la página del evento queda para cuando se junten las otras PR.
 
