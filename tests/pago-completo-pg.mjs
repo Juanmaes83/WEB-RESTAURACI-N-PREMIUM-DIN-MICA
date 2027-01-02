@@ -2,7 +2,7 @@
    node --import ./tests/support/local-resources.mjs tests/pago-completo-pg.mjs — datos inventados, sin red ni cobros */
 import assert from 'node:assert/strict';
 import {MESA} from './support/mesa-base.mjs';
-import {abrePago,local,R,SOCIA} from './support/pago-base.mjs';
+import {abrePago,local,R,SOCIA,SIEMPRE} from './support/pago-base.mjs';
 import {moduleOn} from '../server/encendido.mjs';
 import {freeSlots,normalizeSite} from '../commerce/locations.mjs';
 import {breakdown,maxPointBlocks,withPoints} from '../commerce/promotions.mjs';
@@ -24,13 +24,20 @@ await B.candidata();
 
 await ok('opciones: local, tarifa y horas libres en orden; no salen los códigos postales ni datos de nadie',async()=>{
   const r=await q('pago-opciones'),s=r.sites[0];assert.equal(s.delivery.feeMinor,250);assert.equal(s.address,'Calle Mayor, 1');assert.equal(s.pickup,true);
-  assert.ok(s.slots.length>10&&s.slots.length<=48);const t=s.slots.map(x=>Date.parse(x.start));assert.ok(t.every((x,i)=>!i||x>t[i-1]));assert.ok(t[0]>=Date.now()+20*60000-1000);assert.match(s.slots[0].time,/^\d\d:\d\d$/);
+  assert.ok(s.slots.length>10);assert.ok(new Set(s.slots.map(x=>x.day)).size<=2,'hoy y mañana, lo que acepta el local');const t=s.slots.map(x=>Date.parse(x.start));assert.ok(t.every((x,i)=>!i||x>t[i-1]));assert.ok(t[0]>=Date.now()+20*60000-1000);assert.match(s.slots[0].time,/^\d\d:\d\d$/);
   assert.equal(JSON.stringify(r).includes('03001'),false);assert.deepEqual(r.club,{session:false,balance:null,redeem:{points:100,valueMinor:500}})});
 await ok('horas: la llena no sale, el tope de días se respeta y con el local cerrado no hay ninguna',()=>{
   const s=normalizeSite(local({hours:Object.fromEntries(['mon','tue','wed','thu','fri','sat','sun'].map(d=>[d,[['13:00','15:00']]])),prepMinutes:0,preorderDays:0})).site,now=Date.parse('2026-12-16T13:05:00+01:00');
   const h=b=>freeSlots(s,now,b).map(x=>x.localTime);assert.deepEqual(h(),['13:15','13:30','13:45','14:00','14:15','14:30','14:45']);
   assert.deepEqual(h({booked:new Map([['2026-12-16T12:30:00.000Z',1]])}).slice(0,3),['13:15','13:45','14:00']);assert.equal(freeSlots({...s,preorderDays:1},now).length,15);
   assert.deepEqual(freeSlots(s,Date.parse('2026-12-16T22:00:00+01:00')),[])});
+await ok('salen todas las horas de todos los días que acepta el local, también con franjas de 5 minutos',()=>{
+  const s=(o={})=>normalizeSite(local({hours:Object.fromEntries(['mon','tue','wed','thu','fri','sat','sun'].map(d=>[d,[['12:00','16:00'],['20:00','23:30']]])),prepMinutes:0,...o})).site,now=Date.parse('2026-12-16T10:00:00+01:00');
+  const por=(o,t=now)=>{const d={};for(const x of freeSlots(s(o),t))(d[x.serviceDay]??=[]).push(x.localTime);return d};
+  const a=por({slotMinutes:5,preorderDays:0})['2026-12-16'];assert.deepEqual([a.length,a[0],a.at(-1)],[90,'12:00','23:25'],'a mediodía se puede pedir para la cena');
+  const b=por({slotMinutes:15,preorderDays:7});assert.deepEqual(Object.values(b).map(x=>x.length+' '+x.at(-1)),Array(8).fill('30 23:15'),'ocho días enteros');
+  /* a cualquier hora del día, el último día sale entero */
+  for(let h=0;h<24;h++)assert.equal(Object.values(por({hours:SIEMPRE,preorderDays:1},Date.parse('2026-12-16T00:45:00+01:00')+h*36e5)).at(-1).length,96,'a las '+h)});
 
 await ok('la hora elegida se respeta hasta el pedido; una de otro día no permitido o ya llena se cambia por la primera libre',async()=>{
   const hs=(await q('pago-opciones')).sites[0].slots,r=await crea({slot:hs[5].start});assert.equal(r.quote.slot,hs[5].start);

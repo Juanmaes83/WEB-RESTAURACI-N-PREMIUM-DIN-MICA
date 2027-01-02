@@ -146,8 +146,9 @@ export function nextSlot(site,now,{booked=new Map(),horizonDays=7,lastServiceDay
 /* último día de servicio que se puede pedir ahora */
 export const lastDay=(site,now)=>addDays(serviceDay(site,now),site.preorderDays);
 export const withinDays=(site,instant,now)=>{const s=openService(site,instant);return s!==null&&s<=lastDay(site,now)};
-/* C10 · las horas libres que se pueden elegir ahora, en orden y con tope */
-export function freeSlots(site,now,{booked=new Map(),max=48}={}){
+/* C10 · las horas libres que se pueden elegir ahora, en orden. El límite son los días que acepta el local; el tope (8 días de 24 h, cada 5 min) solo protege.
+   Con un tope de 48 en total, a mediodía no salía la cena si las franjas eran cortas */
+export function freeSlots(site,now,{booked=new Map(),max=2304}={}){
   if(enPausa(site,now))return [];
   const out=[],limit=lastDay(site,now);let s=nextSlot(site,now,{booked,lastServiceDay:limit});
   while(s&&out.length<max){out.push(s);s=nextSlot({...site,prepMinutes:0},Date.parse(s.start)+60000,{booked,lastServiceDay:limit})}
