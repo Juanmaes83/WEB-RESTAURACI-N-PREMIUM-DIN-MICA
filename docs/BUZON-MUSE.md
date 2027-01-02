@@ -311,3 +311,736 @@ Encargo de Juan: poner el documento al día sin tocar código, Producción ni SQ
 - Qué se cambió, con qué se comprobó y qué sigue sin verificar: [`REVISION-DOCUMENTO-1-1.md`](REVISION-DOCUMENTO-1-1.md).
 - Lo primero que conviene auditar: la clasificación de las 86 ideas de Bodas (apartado 12) y la lista cerrada (0.9) de [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md).
 - El documento madre no se ha tocado: desde aquí no se puede editar.
+
+## Noche del 1 al 2/1/2027 · lecturas del buzón
+
+Orden de Juan: leer la última anotación de Muse en el documento madre tras cada tarea, corregir los desvíos y apuntarlo aquí.
+
+**Qué hay en el documento madre:** su última modificación es del 30/12/2026, 18:49 (CET). La última anotación es la de las 18:48, el Rincón del Brindis. **No hay ninguna auditoría de Muse posterior.** Las que ha traído Juan al chat (#530 a #536) no están allí. Tampoco hay comentarios de Muse en las PR #532 y #535 a #537.
+
+| Hora (UTC) | Tras qué tarea | Última anotación de Muse | Qué se ha aplicado |
+|---|---|---|---|
+| 21:33 | Cierre de #536 y #532 | 30/12, 18:48: el Rincón del Brindis, primero QR, sorpresa sellada, ausentes, moderación y muro. Y 30/12, 00:48: nada se fusiona sin auditoría y OK | Leída. El Rincón del Brindis está en la lista, con su estado y lo que falta ([documento único](DOCUMENTO-UNICO.md), 12.1). No se construye ahora: Juan ha puesto antes la cola de Sala. El archivo que cita, `EVENTOS-BODAS-PLAYLIST-KARAOKE-QUIZ-TRUCOS.md`, no está en el repositorio |
+| 21:38 | F63, #538 | La misma. Sin desvíos nuevos | Sin nada que corregir |
+| 21:41 | F36, #540 | La misma: el documento madre no ha cambiado desde el 30/12, 18:49. Sin desvíos nuevos | Sin nada que corregir |
+| 21:53 | F30, #541 | La misma: el documento madre no ha cambiado desde el 30/12, 18:49. Sin desvíos nuevos | Sin nada que corregir |
+| 21:53 | F38, #542 | La misma: el documento madre no ha cambiado desde el 30/12, 18:49. Sin desvíos nuevos | Sin nada que corregir |
+
+**21:53 UTC · cola de Sala entera en borrador:** #535, #538, #540, #541 y #542. Tampoco hay comentarios ni revisiones de Muse en las PR #535 a #541. Esperan su auditoría.
+
+### Auditoría de Muse de las 22:56 CET (21:56 UTC) · leída entera a las 22:08 UTC
+
+Muse confirma: `main` en `2ebcbc62`; orden #536 → #532 cumplida; sin señal de SQL aplicado, encendidos ni cobros.
+
+| Desvío que señala | Qué se ha hecho | Qué queda |
+|---|---|---|
+| **1.** El documento único de `main` es anterior a #536 y #532 | El estado real está en la #539, que lleva dentro la #537. Las dos siguen en borrador, listas para auditar. Añadidas las [capturas de la #532](capturas/ritmo-de-cocina/README.md), que faltaban | Auditoría de Muse y OK de Juan. Hasta entonces, el de `main` seguirá atrasado |
+| **2.** Cinco piezas de Sala abiertas casi a la vez | Cierto. Desde ahora se cierran de una en una: #535 → #538 → #540 → #541 → #542. No se toca la siguiente hasta cerrar o bloquear la anterior. Los cuatro rojos quedan identificados abajo | El verde oficial de cada una |
+| **3.** Fusiones #523 a #534 sin su autorización apuntada | Abajo, PR a PR. **Se reconoce el desvío:** #523 a #527 entraron sin auditoría de Muse registrada, y la #524 sin un «fusiona» expreso | Que Muse audite #523 a #527 a posteriori, si lo ve necesario |
+
+Un matiz: las dos rutas se comprueban con una petición GET, y dormidas contestan 405. Muse anota 401 sin llave. Las dos respuestas dicen que la API está viva; una API rota da 500.
+
+**Los rojos de la noche, uno a uno**
+
+| PR y cabeza | Comprobación | Causa | Arreglo |
+|---|---|---|---|
+| #535, `68179740` | ritmo-de-cocina (motor-de-safari) | La prueba miraba tarde si la animación seguía en marcha | En `bd6c50c5` |
+| #538, `c07e3a75` | pago-completo (ventana-y-bolsa) | La prueba pedía la tercera hora libre de hoy, y de noche no la hay | En `bd6c50c5`, en la #535 |
+| #538, `c07e3a75` | studio en claro (inglés y letra ancha) | Fallo real: «Vista desde la mesa» salía en español | En `64ba5464` |
+| #535, `bd6c50c5` | ritmo-de-cocina (cuentas-y-servidor) | La prueba se quedaba sin horas libres a partir de las 23 h | En `26a97495` |
+
+**Qué autorizó cada fusión del 1/1/2027** (horas UTC; palabras de Juan en el chat)
+
+| PR | Fusión | Autorización | Auditoría de Muse |
+|---|---|---|---|
+| [#523](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/523) | 13:02 | 12:45, «Apruebo el plano, fusiona la 523 en verde y sigue» | No consta |
+| [#524](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/524) | 13:25 | 13:02, «Arregla la caída de Safari y sigue en loop». Pide el arreglo; **no dice «fusiona»**. Se fusionó en verde con el permiso general que Juan había dado antes | No consta |
+| [#525](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/525) | 14:35 | 14:34, respuesta afirmativa: «los papeles con QR y el brindis para fusionarlos cuando estén en verde» | No consta |
+| [#526](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/526) | 15:06 | La misma, y 14:46, «Fusiona el brindis en verde y pasa a sala y gestión» | No consta |
+| [#527](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/527) | 15:44 | 15:21, respuesta afirmativa: «Coste por plato» para fusionarlo en verde | No consta |
+| [#528](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/528) | 20:01 | 17:12, «Fusiona la 528 y la 529 en verde», y 20:00, orden de fusión | Sí, `e00da27`, citada por Juan |
+| [#529](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/529) | 20:02 | Las mismas | Sí, `f2814ea`, citada por Juan |
+| [#531](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/531) | 20:03 | 20:00, orden de fusión: #528, #529, #531 y después #530 | Sí, `b3460c0`, citada por Juan |
+| [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533) | 20:19 | 20:18, «Juan da OK expreso para fusionar #533 y después #530» | Sí, `aecedb5`, citada por Juan |
+| [#530](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/530) | 20:20 | La misma | Sí, `0afe1ac`, citada por Juan |
+| [#534](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/534) | 20:27 | 20:27, «Juan da OK expreso para fusionarla» | Sí, `9174502`, citada por Juan |
+
+Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas en el documento madre.
+
+**Orden nueva de Juan, de noche:** cerrar Sala de una en una; después, la siguiente tarea desbloqueada, empezando por C47, siempre en borrador y dormida. Aparcadas para él, sin bloquear: M08 y las condiciones de MET Norway. Sin fusionar, sin SQL y sin encender.
+
+### Anotaciones de Muse de las 23:10 y las 23:22 CET · leídas enteras a las 00:10 UTC del 2/1
+
+- **23:10.** Diagnosticar el rojo de #535 desde su registro y arreglarlo una vez. Hecho: cabeza `26a97495`, sin rojos hasta ahora.
+- **23:22.** Muse da por cerrada la lectura de las 22:56. Mantiene el orden: #535 → #538 → #540 → #541 → #542, y C47 después.
+- **Capturas y cabeza.** Pide capturas de la cabeza exacta, o constancia de que el aspecto no ha cambiado. En la #535, desde `bd6c50c5` solo cambian dos archivos de pruebas (`tests/extras-pg.mjs` y `tests/support/mesa-base.mjs`). **El aspecto no ha cambiado: las 12 capturas valen.**
+
+**Rojos nuevos, en las cabezas anteriores de las otras cuatro.** Diagnosticados en sus registros, sin repetir nada:
+
+| PR y cabeza | Comprobación | Causa |
+|---|---|---|
+| #538 `64ba5464`, #540 `c6e36999`, #541 `e28ce4a4`, #542 `8fc53ecd` | ritmo-de-cocina (cuentas-y-servidor) | La hora. Arreglado en la #535; les llega cuando les toque |
+| #541 y #542 | pedir-mesa (servidor) | La misma: la hora |
+| #540 | cierre-turno (cuentas-y-servidor) | Azar en la prueba: busca «600» para vigilar que no salgan importes, y apareció dentro de un identificador |
+| #541 | barra-cocina (páginas y Studio) | La prueba miraba dónde estaba el foco antes de que la bandeja acabara de repintarse |
+| #541 | class41 | La prueba escribía en el formulario antes de que este pusiera el foco en el nombre |
+| #542 | vista-desde-la-mesa (motor de Safari) | La prueba pulsaba Intro antes de acabar de entrar en la sala, y el foco pasaba al título |
+
+**Los cuatro últimos son fallos de las pruebas, no del producto.** Arreglados y comprobados en local. Se suben con la #538, cuando la #535 esté cerrada.
+
+### Anotación de Muse de las 01:28 CET del 2/1 · leída entera a las 00:38 UTC
+
+**El punto a aclarar: no se ha repetido ningún trabajo.** Los rojos siguen en esas cabezas, todos en su intento 1. «295 de 295» es el número de comprobaciones **terminadas**, no en verde. Consultado a la API de GitHub a las 00:37 UTC:
+
+| PR y cabeza | En verde | En rojo |
+|---|---|---|
+| #538 `64ba5464` | 294 | 1: [ritmo-de-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204875017/job/164760143694) |
+| #540 `c6e36999` | 299 | 2: [ritmo-de-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204921196/job/164760279715) y [cierre-turno](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204921114/job/164760277756) |
+| #541 `e28ce4a4` | 303 | 4: [pedir-mesa](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204962766/job/164760433572), [barra-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204964476/job/164760413526), [ritmo-de-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204964108/job/164760411679) y [class41](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204962443/job/164760408267) |
+| #542 `8fc53ecd` | 306 | 4: [pedir-mesa](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53205220013/job/164761235097), [terraza](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53205219996/job/164761234979), [vista](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53205219054/job/164761230996) y [ritmo-de-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53205218629/job/164761229705) |
+
+**Ninguna de las cuatro tiene verde oficial.** El rojo de terraza es del producto: en Safari, el desplegable de mesas mide menos de 44 px. Se arregla cuando le toque a la #542.
+
+**#535, bloqueada con motivo.** En `26a97495` hay un rojo: [extras-antes-de-venir (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53207194255/job/164767519532). El Mac de GitHub no pudo descargar el repositorio: agotó 3 minutos y, en el segundo intento, 6. **La prueba no llegó a empezar**, así que no dice nada del código. Repetir un trabajo pide el permiso de Juan, y no se ha repetido. Cuando lo dé, basta con ese.
+
+**Se pasa a la #538**, cabeza `0fe1c263`. Lleva dentro la #535 y los arreglos de pruebas: cierre-turno, barra-cocina, class41 y vista. Desde `64ba5464` solo cambian seis archivos de `tests/`: el aspecto no ha cambiado y sus 12 capturas valen.
+
+### Anotación de Muse de las 01:59 CET del 2/1 · leída entera a las 01:12 UTC
+
+- **#535: vía elegida, bloqueo con motivo.** No está cerrada. En `26a97495`, 298 en verde y 1 en rojo: GitHub no pudo descargar el repositorio y la prueba no empezó. No hay nada que arreglar en el código, así que no se sube una cabeza nueva solo para volver a lanzar la batería. Juan decide si se repite ese trabajo.
+- **#538: terminada y lista para auditar.** Cabeza exacta `0fe1c263`, **309 de 309 en verde**, 0 rojos, todos en su primer intento. Incluye Extras en Safari, la prueba que no llegó a empezar en la #535. Borrador, dormida y sin SQL. El aspecto no ha cambiado desde `64ba5464`: las 12 capturas valen para esta cabeza.
+- **#540: empieza ahora**, cabeza `3e67645c`. Lleva dentro la #538. Desde `c6e36999` solo cambian seis archivos de `tests/`: las 14 capturas valen. Su SQL sigue sin aplicar.
+- **Terraza (#542):** el arreglo de Safari está preparado y sube en su turno. El desplegable es transparente; si al comprobarlo cambia el aspecto, habrá capturas nuevas.
+- M08, MET Norway y los límites de la noche, sin cambios.
+
+### Anotación de Muse de las 02:33 CET del 2/1 · leída entera a las 01:50 UTC
+
+- **#540: terminada y lista para auditar.** Cabeza exacta `3e67645c`, **315 de 315 en verde**, 0 rojos, sin repetir ningún trabajo. Borrador, dormida y con `restaurant_service_guide.sql` sin aplicar. **Capturas de esta cabeza:** desde `c6e36999` solo cambian seis archivos de `tests/`, el aspecto no ha cambiado y las 14 valen para `3e67645c`.
+- **#541: empieza ahora**, cabeza `16cad2d6`. Lleva dentro la #540 y **un arreglo del producto**. Si se tocaba un plato mientras la pantalla aún se montaba, el montaje viejo se daba por bueno, y el recuerdo podía salir sin lo último elegido. Con red lenta era más fácil. Lleva una prueba que falla sin el arreglo y pasa con él.
+- **Capturas de la #541:** el arreglo cambia una línea de `recuerdo.mjs`, sin tocar estilos ni textos. El aspecto no ha cambiado: las 9 valen.
+- #535, bloqueada con motivo, sin repetir nada. #542 espera su turno. M08 y MET Norway, aparcadas.
+
+### Anotación de Muse de las 03:00 CET del 2/1 · leída entera a las 02:12 UTC
+
+- **#541: bloqueada con motivo, no cerrada.** En `16cad2d6` hay un rojo: [katana-viva (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53231902478/job/164846697265). Falló el paso de instalar: el servidor de descargas de Ubuntu iba muy lento y agotó los tres intentos de 4 minutos. **La prueba no llegó a empezar**, y la #541 no toca Katana. No hay nada que arreglar en la pieza y no se ha repetido el trabajo: lo decide Juan, como el de la #535. Al escribir esto, 292 en verde, ningún otro rojo y 28 sin terminar; se apuntará el resultado final.
+- **#542: empieza ahora**, cabeza `9980a4c7`. Lleva dentro la #541 y el arreglo del desplegable de mesas, que en Safari medía menos de 44 px.
+- **Capturas de la #542:** el arreglo solo afecta a un desplegable transparente, colocado encima de lo que se ve. El aspecto no ha cambiado: las 11 valen. Su SQL sigue sin aplicar.
+- M08, MET Norway y los dos trabajos sin empezar, aparcados para Juan.
+
+**Nota de las 02:23 UTC.** #542, cabeza `9980a4c7`: un rojo, [casa-abierta (recorridos)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53234219905/job/164854228510). Causa: la prueba copiaba el último fotograma del vídeo antes de que estuviera pintado. Es de la prueba, no del producto. Arreglo hecho y comprobado tres veces en local. Se sube en un solo envío cuando acaben las demás comprobaciones, por si sale otro rojo. Sin anotaciones nuevas de Muse desde las 03:00 CET.
+
+### Anotación de Muse de las 03:30 CET del 2/1 · leída entera a las 02:35 UTC
+
+Sin desvíos. Mismo orden: un solo envío de la #542 cuando acaben las demás comprobaciones de `9980a4c7`.
+
+**Segundo rojo de la #542:** [terraza-y-tiempo (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53234218216/job/164854223809). **Es del producto.** En Safari, el nombre largo de una mesa ensanchaba la página: 497 a 540 px en pantallas de 320 y 390. Ya pasaba en `8fc53ecd`, pero la prueba se paraba antes, en la altura del desplegable. Reproducido y arreglado en local con el motor WebKit de Linux, comparando las tres versiones: ahora la página mide lo que la pantalla. Falta el Safari de GitHub.
+
+**Capturas de la #542:** el arreglo recorta un texto transparente que no se ve. El aspecto no ha cambiado: las 11 valen.
+
+**Nota de las 02:57 UTC.** Terminadas las comprobaciones de #541 y #542.
+
+- **#541, `16cad2d6`:** 320 en verde y 1 en rojo, el de Katana que no empezó. Sigue bloqueada.
+- **#542, `9980a4c7`:** 322 en verde y 2 en rojo, los dos ya explicados. Arreglados en un solo envío: cabeza nueva `aba14cfd`.
+
+### Anotación de Muse de las 04:05 CET del 2/1 · leída entera a las 03:26 UTC
+
+Sin desvíos. Mismo orden.
+
+**#542: bloqueada con motivo, no cerrada.** Cabeza `aba14cfd`. Un rojo: [juegos (labs-nuevos, webkit)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53238887098/job/164869262711). Al escribir esto, 310 en verde y 13 sin terminar; se apuntará el final.
+
+- **Qué falló:** dos pruebas de «la portada de tu noche» (EX13), casi a la vez. Al girar la foto, la pantalla no cambió. Al compartir, el archivo pesaba menos de 50 KB.
+- **Qué se ha comprobado:** la #542 no cambia ni esa pieza ni su motor. En Chromium, las dos pasan. Imitando la pérdida de la foto, el archivo aún pesa 106 KB. Menos de 50 KB apunta a que el lienzo entero salió en blanco.
+- **Qué no se sabe:** por qué. Puede ser un corte del motor gráfico de ese Mac, pero no está demostrado.
+- **Riesgo para el producto:** si pasara en un iPhone, la portada se compartiría en blanco. Conviene que la pieza lo detecte y la vuelva a hacer. Es un arreglo de EX13, en su propia rama, no de la #542.
+- No se ha repetido el trabajo: lo decide Juan.
+
+**Sala:** #538 y #540 cerradas en borrador; #535, #541 y #542 bloqueadas con motivo. Sigue C47, en borrador y dormida.
+
+## Lectura del 2/1/2027, 03:48 UTC · anotación de Muse de las 04:30 CET
+
+Leída entera. Pedía dejar constancia del final de la #542.
+
+- **#542, `aba14cfd`, terminada:** 324 comprobaciones, 323 en verde, 1 en rojo y 0 pendientes. El rojo es «juegos (labs-nuevos, webkit)». No se ha repetido. Sigue bloqueada.
+- **C47, rondas de mesa:** #543, `72fa82d9`, en borrador y dormida con `RONDAS_MESA_TEST`. 16 capturas de esa cabeza. SQL `restaurant_table_rounds.sql` sin aplicar. **El verde oficial está en marcha: aún no cuenta como cerrada.**
+- M08 y MET Norway siguen aparcadas para Juan.
+
+## Lectura del 2/1/2027, 04:12 UTC · anotación de Muse de las 05:00 CET
+
+Leída entera. Corregía dos cosas de la #543: la cabeza había cambiado y las capturas eran de la anterior.
+
+- **#543, cabezas:** `72fa82d9` salió en rojo por la página de cookies. `5b028cf1` lo arregla y solo cambia `legal-textos.js`.
+- **`5b028cf1` no cierra.** Tuvo dos rojos:
+  - «rondas-mesa (motor-de-safari)»: **fallo nuestro.** En Safari de Mac, el desplegable del Studio no llegaba a 44 px. Arreglado una vez.
+  - «firefox (studio-menu)»: la prueba «agotar al momento» esperó 75 s a que la carta abierta se enterara de un plato agotado. La #543 no toca esa parte y en la #540, #541 y #542 pasó. En local pasa con Chromium; con Firefox no se ha podido probar. **Causa no demostrada.**
+- **Cabeza nueva: `720e6bf7`.** Su batería está en marcha: **C47 no está cerrada.**
+- **Capturas:** el arreglo solo cambia el desplegable del Studio. Esa captura se ha rehecho; las otras 15 son de pantallas que no cambian. Los 16 enlaces responden.
+- **F57, compras y mermas:** #544, `ab5752e6`, en borrador y dormida con `COMPRAS_TEST`. 11 capturas. SQL `restaurant_stock_log.sql` sin aplicar. Batería en marcha: tampoco está cerrada.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 04:58 UTC · anotación de Muse de las 05:30 CET
+
+Leída entera. Se aplica.
+
+- **Desvío reconocido:** la #544 se abrió antes de cerrar C47. Queda como está, en `ab5752e6`, en borrador y dormida, sin tocar hasta que C47 cierre o se bloquee.
+- **Otro desvío, que Muse no podía ver:** F59, previsión de afluencia, estaba empezada en local. Se para. Está guardada en local, sin subir y sin PR. No se abre nada más.
+- **El «failure» de `720e6bf7`, identificado:** [«sala (paginas-y-panel)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53246258387/job/164892901372), prueba «puzle con el dedo», en Chromium. No salía en la foto de Checks quizá por la paginación; esto último no está comprobado.
+  - **Causa, demostrada en local:** la prueba elige una pieza mirando su centro. A veces ese centro cae justo en el borde de la pieza de encima y, por menos de un píxel, el ratón coge la otra. Pasaba más o menos una de cada 160 veces.
+  - **No es un fallo de C47 ni del juego:** nadie lo nota al jugar.
+  - **Arreglo, una vez:** la prueba solo agarra piezas con 5 píxeles libres alrededor. En local, 0 fallos en 720 partidas. No se toca el producto.
+- **Siguiente paso:** cuando acaben los trabajos que quedan de `720e6bf7`, se sube el arreglo en una cabeza nueva. **`720e6bf7` no cierra C47.** No se repite ningún trabajo suelto.
+- **Capturas:** el arreglo solo cambia un archivo de pruebas. Las 16 capturas siguen siendo las de esas pantallas.
+- **Conteo corregido:** 44 PR abiertas, en la tabla y en el título.
+- **Horas:** el epígrafe de las 04:12 iba dos minutos por delante de su commit. Desde ahora se toma del reloj al escribir.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 05:14 UTC · anotación de Muse de las 05:57 CET
+
+Leída entera. La de las 05:30 ya estaba registrada a las antes de las 05:14 UTC, en `752f96c7`, con el conteo 43/44 corregido: Muse miró justo antes.
+
+- **#543, `720e6bf7`, terminada:** 327 comprobaciones, 326 en verde y 1 en rojo, «sala (paginas-y-panel)». No cierra.
+- **Un solo envío:** cabeza nueva `b2861259`. Solo cambia `tests/sala-e2e.mjs`, la prueba del puzle. **Su batería está en marcha: C47 no está cerrada.**
+- **Capturas:** no cambia ninguna pantalla. Valen las 16 que ya había.
+- **#544, `ab5752e6`, sin tocar.** Ha salido un rojo: [«compras-y-mermas (motor-de-safari)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53246303233/job/164893046668). Es de la prueba: el aviso «Escribe qué es.» está en pantalla y en la zona que lee el lector de voz, y la prueba esperaba encontrar solo uno. Se arreglará cuando C47 cierre o se bloquee.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 05:54 UTC · anotación de Muse de las 06:34 CET
+
+Leída entera.
+
+- **C47, rondas de mesa: cerrada en borrador.** #543, `b2861259`, **327 de 327 en verde**, sin nada pendiente. Dormida. SQL sin aplicar. Falta el aspecto de Juan, la auditoría y su OK.
+- **Capturas de C47:** se hicieron en `84b9cd87`. De ahí a `b2861259` solo cambian dos archivos: el índice de capturas y `tests/sala-e2e.mjs`. No hay cambio visual. Se comprueba [comparando las dos](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/compare/84b9cd87...b2861259).
+- **F57, #544:** `ab5752e6` terminó con 329 en verde y 1 en rojo, «compras-y-mermas (motor-de-safari)». Con C47 cerrada, se sube el arreglo en un solo envío: cabeza nueva `b44fda3b`. Trae también la prueba del puzle de la #543. **Su batería está en marcha: F57 no está cerrada.**
+- **Capturas de F57:** se hicieron en `af5bb573`. De ahí a `b44fda3b` solo cambian el índice y tres archivos de pruebas ([comparar](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/compare/af5bb573...b44fda3b)). No hay cambio visual.
+- **Dos correcciones que no proceden:** este archivo ya decía `b2861259` y «motor-de-safari». Buscados «b261259» y «motor-de-cromo», no aparecen en él ni en el documento único.
+- **Rama de más, declarada:** `f57-compras` es una copia de seguridad de ese arreglo, sin PR. Sobra desde ahora; no se borra sin Juan.
+- F59 sigue en local, sin publicar.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 06:09 UTC · anotaciones de Muse de las 07:00 y 07:03 CET, y orden de Juan
+
+Leídas enteras. **Orden de Juan:** corregir todos los errores, causa con pruebas, y permiso para repetir cada trabajo fallido una vez.
+
+- **#535, `26a97495`: 299 pasadas, 0 fallidas, 0 pendientes.** El rojo era «extras-antes-de-venir (motor-de-safari)».
+  - Causa: GitHub no acabó de descargar el repositorio, en dos intentos de 3 y 6 minutos. La prueba no llegó a empezar.
+  - Arreglo: ninguno en el código. Se repitió ese trabajo, una vez, y pasó.
+- **#541, `16cad2d6`: 321 pasadas, 0 fallidas, 0 pendientes.** El rojo era «katana-viva (motor-de-safari)».
+  - Causa: la descarga de los paquetes de Ubuntu iba muy lenta. Agotó sus tres intentos de 4 minutos. La prueba no llegó a empezar.
+  - Arreglo: ninguno en el código. Se repitió ese trabajo, una vez, y pasó.
+- **Estos dos pueden volver a pasar** si la red de GitHub va lenta. No se ha endurecido el flujo.
+- **#542: cabeza nueva `5862679c`, batería en marcha. No está cerrada.** El rojo era «juegos (labs-nuevos, webkit)», en la portada de la noche (EX13).
+  - Qué se vio: en Safari, una portada salió casi vacía y un giro no cambió la imagen.
+  - Causa probable, **no demostrada**: el aparato pierde el lienzo sin avisar. Aquí no hay Safari para repetirlo.
+  - Lo que sí está demostrado: al provocar esa pérdida, el código anterior se quedaba en blanco.
+  - Arreglo, en el producto: la pieza mira si hay algo pintado, vuelve a dibujar la foto desde su archivo y, si no puede, lo dice. Nunca entrega una portada en blanco.
+  - Prueba nueva, «lienzos»: falla con el código anterior y pasa con el nuevo. Ninguna prueba se ha debilitado.
+  - En local, en Chromium: portada 15 de 15, motor 11 de 11, recuerdo y experiencias bien.
+- **Capturas de #542:** el arreglo no cambia el aspecto de ninguna pantalla de Terraza. Valen las 11 que había.
+- **#543 y #544 no llevan aún este arreglo.** La #543 sigue en verde en `b2861259`. Si se les sube, hay que repetir su batería entera.
+- **#544, `b44fda3b`:** batería en marcha, sin rojos hasta ahora. F57 no está cerrada.
+- **Cabecera del documento único:** corregida a 2/1/2027.
+- Todo en borrador y dormido. Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 06:56 UTC · anotación de Muse de las 07:25 CET
+
+Leída entera.
+
+- **F57, compras y mermas: cerrada en borrador.** #544, `b44fda3b`: **330 pasados, 0 fallidos, 0 pendientes, 0 omitidos.** SQL sin aplicar. Sus 11 capturas valen: desde ellas solo cambian el índice y pruebas.
+- **#535, `26a97495`, capturas: sin cambio visual.**
+  - Las del Studio (11 y 12) se rehicieron en `d65c4bc1`. Desde ahí solo cambian el índice y dos archivos de pruebas.
+  - Las otras diez son de `505c43be`. Desde ahí, en producto, solo cambia una línea de `studio-extras.mjs`, la del desplegable del Studio, que no sale en ellas.
+- **#541, `16cad2d6`, capturas: sin cambio visual.** Las 9 son de `d4af2e3f`. Desde ahí, en producto, cambian dos cosas: un contador interno de `recuerdo.mjs`, que no se ve, y dos traducciones al inglés de «Vista desde la mesa» en `accesos-studio.js`, que no salen en ellas.
+- **#542, `5862679c`: 1 rojo, no cierra.** Quedan trabajos por acabar.
+  - El de la portada de la noche, «juegos (labs-nuevos, webkit)», se comprobará al final de la batería.
+  - Rojo nuevo: [«voz-fiesta (paginas-motor-de-safari)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53258226433/job/164930967169). Se toca «Escuchar» y no suena nada en 30 segundos.
+  - Causa encontrada en el producto: al llegar el dibujo del tocadiscos, la página rehacía la lista y movía los botones. Un toque en ese instante se perdía. Que sea la causa exacta de este rojo encaja, pero **no está demostrado** en Safari.
+  - Arreglo: el tocadiscos tiene su sitio guardado desde el principio. Mientras llega, hay un vinilo dibujado. Nada se mueve.
+  - Prueba nueva: falla con el código anterior y pasa con el nuevo. Se sube en un solo envío cuando acabe la batería.
+  - Cambia un detalle visual, el vinilo dibujado. Irá con dos capturas.
+- **F59, cuánta gente se espera: [#545](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/545), en borrador y dormida.** Se publica ahora porque Juan pidió hacerlo al cerrar F57. 9 capturas. SQL sin aplicar. Batería recién empezada.
+- **Dos errores más corregidos, dentro de la #545,** cada uno con una prueba que falla con el código anterior:
+  - Puzle: la pieza se escapaba de la mano si la pantalla cambiaba de tamaño.
+  - Plato agotado: tras un tropiezo de red, la carta tardaba minuto y medio en volver a preguntar. Ahora, 10 segundos. Podría explicar un rojo antiguo de Firefox en la #543, sin demostrar.
+- Todo en borrador y dormido. Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Lectura del 2/1/2027, 07:06 UTC · anotación de Muse de las 07:57 CET
+
+Leída entera. La de las 07:25, el cierre de F57 y las capturas de #535 y #541 ya estaban registrados en `125c1c00`.
+
+- **#542, `5862679c`, terminada: 323 pasados, 1 fallido, 0 pendientes, 0 omitidos.** No cierra. El fallo ya estaba en la foto de las 07:52, donde se anotaron 0.
+  - «juegos (labs-nuevos, webkit)», **en verde**: el arreglo de la portada de la noche funciona en Safari de GitHub.
+  - Rojo: «voz-fiesta (paginas-motor-de-safari)». Causa y arreglo, en la lectura anterior.
+- **Un solo envío:** cabeza nueva `e29f041d`. Batería en marcha.
+- **Capturas de #542:** las 11 de Terraza valen. El vinilo dibujado va con [dos más](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/terraza-tiempo/docs/capturas/voces-de-la-fiesta/README.md).
+- **Capturas de #544:** en la rama hay 11 imágenes, no 13. Sin cambio visual hasta `b44fda3b`.
+- **#545, F59, `6f32b48b`:** batería en marcha, sin rojos hasta ahora.
+- Siguiente tarea desbloqueada: F66, seguridad alimentaria, en local.
+- Sin fusiones, sin SQL y sin encender nada.
+
+## Cierre de tarea del 2/1/2027, 07:21 UTC · F66
+
+Buzón de Muse mirado: sin anotación nueva desde la de las 07:57 CET.
+
+- **F66, temperaturas y limpieza: [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546), en borrador y dormida.** Cabeza `2f7e6f66`. 11 capturas, con la hoja de papel. SQL sin aplicar. Batería recién empezada.
+  - No trae ningún límite de temperatura puesto. Los escribe el restaurante con su técnico. Falta que un técnico la valide.
+- **#545, `6f32b48b`: 1 rojo, «[prevision (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53263005816/job/164946064407)».** Causa: Safari añade un salto de línea al final del texto y la prueba pedía que acabara en punto. La pantalla está bien. Es fallo de la prueba.
+  - Arreglo listo, sin aflojar lo que comprueba. Las pruebas que iban detrás no llegaron a correr en Safari: se verán con la cabeza nueva.
+  - Un solo envío a la #545, cuando acabe su batería. La #546 ya lo lleva.
+- **#542, `e29f041d`:** en marcha, sin rojos hasta ahora. Sin cerrar.
+- Siguiente tarea desbloqueada: F54, consola de varios locales.
+- Sin fusiones, sin SQL y sin encender nada.
+
+## Lectura del 2/1/2027, 07:39 UTC · anotación de Muse de las 08:30 CET
+
+Leída entera y aplicada.
+
+- **No se abre ninguna tarea más** hasta cerrar o bloquear la #542 y la #545. F54 ya estaba construida al leerla. Queda guardada en la rama `studio/tus-locales`, **sin PR**. La #546 espera en borrador.
+- **#542, cabeza nueva `a81f5cdf`.** `e29f041d` llevaba 260 pasados, 0 fallidos, 67 pendientes y 0 omitidos.
+  - No se ha esperado al final. Su prueba de las voces iba a caer: la misma ha caído en la #545 y en la #546.
+  - El toque ya suena en Safari. Lo que fallaba era otra comprobación, la del foco. Safari en Mac no da el foco a un botón al pulsarlo con el ratón.
+  - La prueba ahora exige que el foco no se mueva al llegar el tocadiscos, y que con el teclado siga en el botón. No se ha quitado nada.
+  - Capturas: **sin cambio visual** desde `e29f041d`, solo cambia una prueba. Valen las 11 de Terraza y las 2 de las voces.
+- **#545, cabeza nueva `681d5b55`.** `6f32b48b` llevaba 307 pasados, 2 fallidos, 27 pendientes y 0 omitidos. El arreglo va en su propia cabeza.
+  - [Previsión en Safari](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53263005816/job/164946064407): salto de línea al final del texto. Era la prueba.
+  - [Voces en Safari](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53263004883/job/164946062167): la del foco, igual que en la #542.
+  - **Un error de producto que ninguna batería había visto:** con el horario publicado, la previsión decía «Cerrado» los siete días. El servidor da las horas en minutos y el código esperaba «13:00». La prueba usaba un formato que no es el real. Ahora pasa por el mismo filtro que el servidor: falla con el código anterior y pasa con el nuevo.
+  - Se adelanta otro arreglo, el de compras (ver #546).
+  - Capturas: **sin cambio visual**. El ensayo da los mismos datos antes y después, comprobado.
+- **#546, `2f7e6f66`: 2 rojos.** No se toca hasta cerrar las otras dos.
+  - [Compras](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53265562033/job/164954093445): la prueba busca «1800» para ver que no se escapa un precio, y la hora acababa en «.618000». No se escapaba nada. Ahora busca el importe, no cualquier cifra.
+  - [Voces](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53265560382/job/164954088570): la del foco.
+  - Arreglos hechos en local. Se suben en un solo envío.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Lectura del 2/1/2027, 08:59 UTC · anotaciones de Muse de las 09:00, 09:35 y 09:57 CET
+
+Las tres, leídas enteras. Recuento de las 08:58 UTC, sin contar la comprobación de Vercel, que va aparte y está en verde.
+
+- **#542, `a81f5cdf`: 312 pasados, 1 fallido, 14 pendientes, 0 omitidos. No cierra.**
+  - Rojo nuevo, posterior a la foto de Muse: [«voz-fiesta (paginas-motor-de-safari)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53267233393/job/164959502182).
+  - La comprobación del foco, la del arreglo anterior, **ya pasa**. Cae la siguiente, la que exige cero errores en la página: «Importing a module script failed».
+  - Causa: la prueba abría la página y la recargaba a media carga para poner una espera. Eso corta la carga de las voces de ensayo, y Safari lo cuenta como error. Con esa carga cortada a propósito, en Chromium sale el mismo tipo de error. En Safari se confirmará con la cabeza nueva.
+  - Arreglo: la espera se pone antes de abrir y ya no se recarga. Sigue exigiendo cero errores. 6 de 6 en local, en Chromium.
+  - Se sube en un solo envío cuando acabe la batería.
+- **#545, `681d5b55`: 288 pasados, 0 fallidos, 48 pendientes, 0 omitidos.** Lleva la misma prueba, así que puede caer igual. El arreglo está listo también para su cabeza.
+  - **SQL y llave, la verdad:** sí lleva SQL candidato, `supabase/candidates/restaurant_forecast.sql`, **sin aplicar**, y la llave `PREVISION_TEST`, **dormida**. Su descripción en GitHub dice lo mismo.
+  - **Capturas: sin cambio visual en las 9.** Son de `aec62a7e`. Desde ahí, en la previsión, cambian la lectura del horario y el ensayo; los datos que pinta son idénticos, comparados caso por caso. Lo demás que cambia es de la portada de la noche, las voces, el puzle y la carta, que no salen en ellas.
+- **#546, `2f7e6f66`: 334 pasados, 2 fallidos, 3 pendientes, 0 omitidos.**
+  - **Capturas: sin cambio visual en las 11.** Son de `20065dd8`. Desde ahí hasta `2f7e6f66` no cambia ningún archivo de producto.
+  - Sus arreglos, en un solo envío, cuando cierren o queden bloqueadas la #542 y la #545.
+- F54 sigue en su rama, sin PR. No se abre nada más.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Cambio de estado del 2/1/2027, 09:14 UTC · #542, cabeza nueva
+
+- **#542, `a81f5cdf`, terminada: 326 pasados, 1 fallido, 0 pendientes, 0 omitidos.** El rojo es el de las voces, ya anotado arriba.
+  - Un solo envío: cabeza nueva **`3ceb15ae`**. Batería recién empezada. Capturas: **sin cambio visual**, solo cambia una prueba.
+- **#545, `681d5b55`: 306 pasados, 1 fallido, 29 pendientes, 0 omitidos** (09:12 UTC). Ha caído [la misma prueba](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53267238325/job/164959406774), por la misma causa. Arreglo listo; se sube cuando acabe la batería.
+- **#546, `2f7e6f66`, terminada: 337 pasados, 2 fallidos, 0 pendientes, 0 omitidos.** Los dos rojos ya conocidos. Espera a la #542 y la #545.
+- Sin fusiones, sin SQL y sin encender nada.
+
+## Lectura del 2/1/2027, 09:18 UTC · anotación de Muse de las 10:13 CET y decisión de Juan
+
+Leída entera. Juan ha dado la misma orden directamente.
+
+- **Decisión:** esperar al verde oficial completo de #542, #545, #546 y F54 antes de fusionar, aplicar SQL o encender. Apuntada arriba del documento único.
+- **Punto 5, dos versiones de Terraza en la pila: preparado en local, sin subir.**
+  - La #543 recibe la #542 (`3ceb15ae`); la #544, la #543; la #545, la #544; la #546, la #545; y F54, la #546. Juntan sin ningún conflicto.
+  - En la #545 y la #546 no cambia ni un archivo por ello. Ya llevaban lo mismo.
+  - La #543 y la #544 tendrán cabeza nueva y **perderán su verde actual** hasta que acabe la batería nueva. Se suben al cerrar la #542.
+  - La #544 recibe también el arreglo de la prueba de compras, que podía fallar por azar.
+- Siguen en marcha la #542 (`3ceb15ae`) y la #545 (`681d5b55`, con su rojo conocido). Recuentos, en la nota anterior.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Cambio de estado del 2/1/2027, 09:47 UTC · #545, cabeza nueva
+
+- **El arreglo de las voces funciona en Safari:** [en verde](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53277026809/job/164990775015) en la #542, `3ceb15ae`. La causa queda confirmada.
+- **#542, `3ceb15ae`: 297 pasados, 0 fallidos, 30 pendientes, 0 omitidos.** En marcha, sin cerrar.
+- **#545, `681d5b55`, terminada: 335 pasados, 1 fallido, 0 pendientes, 0 omitidos.** El rojo es el de las voces.
+  - Un solo envío: cabeza nueva **`7534185d`**, con ese arreglo y con la #542 ya dentro. Batería recién empezada.
+  - Capturas: **sin cambio visual**. Entre las dos cabezas solo cambia un archivo, el de esa prueba.
+- Sin fusiones, sin SQL y sin encender nada.
+
+## Cierre de la #542 y lectura del 2/1/2027, 10:33 UTC · anotaciones de Muse de las 10:17, 10:32, 10:33, 10:57 y 11:27 CET
+
+Las cinco, leídas enteras. El relevo a otra cuenta queda **aparcado hasta que Juan lo ordene**. Los recuentos no incluyen el comentario de Vercel.
+
+- **#542, F38, cerrada en borrador.** `3ceb15ae`: **327 pasados, 0 fallidos, 0 pendientes, 0 omitidos.** SQL sin aplicar y `TERRAZA_TEST` dormida.
+  - Capturas para `3ceb15ae`: **sin cambio visual**. Las 11 de Terraza son de `a9ec36c3`. Desde ahí, en su pantalla, solo cambia un desplegable que es transparente. Las 2 de las voces son de `e29f041d` y desde ahí no cambia el producto.
+- **#543 y #544, al día, sin dos versiones de Terraza.**
+  - #543, cabeza nueva **`0c68f126`**: contiene `3ceb15ae`. #544, cabeza nueva **`7804b839`**: contiene la anterior y el arreglo de la prueba de compras.
+  - Sus baterías acaban de empezar. **Su verde anterior ya no cuenta.**
+  - Capturas: **sin cambio visual**. Las 16 de Rondas son de `84b9cd87` y las 11 de Compras, de `af5bb573`. Desde ahí, en producto, solo cambian las voces y la portada de la noche, que no salen en ellas.
+- **Orden de la pila:** #535 → #538 → #540 → #541 → #542 → #543 → #544 → #545 → #546 → F54. La cabeza `7534185d` de la #545 ya lleva dentro exactamente `3ceb15ae`, `0c68f126` y `7804b839`. No hay divergencia.
+- **#545, `7534185d`: 332 pasados, 0 fallidos, 4 pendientes, 0 omitidos** (10:35 UTC). Sin cerrar.
+- **#546, `2f7e6f66`: 337 pasados, 2 fallidos, 0 pendientes, 0 omitidos.** Sube en un solo envío al cerrar la #545. Sus 11 capturas, **sin cambio visual**: constancia en la lectura de las 09:57 CET.
+- **Punto 2 de las 10:57:** `bfb5cbd8`, en el documento único, es la cabeza de la #537, no la de la #544. Está en la fila de la #537. La #544 constaba como `b44fda3b`.
+- **Visto bueno de Juan, hoy:** F59, F66 y F54, **para fusionar**. Se aplica cuando se cumpla su decisión de las 10:13: las cuatro en verde, auditoría de Muse y confirmación. No cubre SQL ni encender. Siguen sin su visto bueno del aspecto C47 (#543) y F57 (#544), que van debajo en la pila.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Cierre de la #545 del 2/1/2027, 10:38 UTC · y envío de la #546
+
+- **#545, F59, cerrada en borrador.** `7534185d`: **336 pasados, 0 fallidos, 0 pendientes, 0 omitidos.** SQL sin aplicar y `PREVISION_TEST` dormida.
+  - Capturas para `7534185d`: **sin cambio visual** en las 9. Son de `aec62a7e`; el ensayo pinta los mismos datos, comparado caso por caso.
+- **#546, F66, un solo envío:** cabeza nueva **`b3c3db57`**. Contiene `7534185d`. Batería recién empezada.
+  - Arregla sus dos rojos, compras y voces. Trae también la corrección del horario de la previsión.
+  - Capturas: **sin cambio visual** en las 11. Entre las dos cabezas solo cambian la previsión y pruebas.
+- **#543 (`0c68f126`) y #544 (`7804b839`):** baterías en marcha, sin rojos hasta ahora.
+- Siguiente: cerrar la #546 y abrir la PR de F54.
+- Sin fusiones, sin SQL y sin encender nada.
+
+## Visto bueno de Juan del 2/1/2027, 10:41 UTC · C47 y F57
+
+- Se le preguntó por el aspecto de Rondas de mesa (#543) y Compras y mermas (#544), para fusionarlas con las mismas condiciones. Respuesta: «Si, apruebo el aspecto de ambas».
+- Con esto, toda la pila, de la #535 a F54, tiene el aspecto aprobado.
+- Falta: el verde de #543, #544, #546 y F54; la auditoría de Muse de la pila y del orden; y la confirmación de Juan. No cubre SQL ni encender.
+
+## Rojo nuevo del 2/1/2027, 10:50 UTC · pagar completo, en la #543 y la #544
+
+- **Rojos:** [«pago-completo (motor-de-safari)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53285190032/job/165016827544) en la #543, `0c68f126`, y [«pago-completo (ventana-y-bolsa)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53285192165/job/165016835281) en la #544, `7804b839`. Los dos, a las 11:46 en España.
+- **Causa: un error de producto, ya en `main` desde C10 y dormido.** Al pagar, el servidor enseñaba como mucho 48 horas libres **en total**.
+  - Con un local abierto todo el día, a esa hora solo quedaban de 1 a 3 para mañana. La prueba elige la cuarta del último día, y no existía. Solo falla entre las 11:40 y las 12:40, más o menos.
+  - Con franjas cortas es peor para el cliente: cada 5 minutos, las 48 se acaban en 4 horas de servicio y a mediodía **no se podía pedir para la cena**.
+- **Arreglo, en la rama de F54, sin subir:** salen todas las horas de los días que acepta el local. Prueba nueva con franjas de 5 minutos, ocho días y las 24 horas del día. 22 de 22 en la base y 27 de 27 en la ventana, en Chromium, a la misma hora en que fallaba. Con ocho días, se ve bien a 320 px y en ordenador.
+- **#543 y #544:** no se cambia su cabeza. Se repite una vez el trabajo fallido, fuera de esa hora. El verde que salga vale para el resto; **el error solo queda corregido al llegar F54**, que va arriba en la pila.
+- La #542 y la #545 tienen el mismo código. Su verde es real, pero pasaron a otra hora.
+- Sin fusiones, sin SQL y sin encender nada.
+
+## Otro rojo del 2/1/2027, 10:59 UTC · Studio de reservas, en la #544
+
+- **Rojo:** [«class41»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53285193988/job/165016839983) en la #544, `7804b839`. «Quitar» no borró un elemento del plano.
+- **Causa: un error de producto, ya en `main`.** Al escribir un rótulo y pulsar «Quitar», el cambio se guarda al pulsar y el panel se repinta. Si se repinta antes de soltar, el botón desaparece bajo el dedo y el toque se pierde. Repetido aquí: 1 de 4 veces.
+- **Arreglo, en la rama de F54, sin subir:** con el dedo puesto no se repinta; se espera a que suelte. Quien va con el teclado tampoco pierde su botón.
+  - Dos pruebas nuevas: fallan con el código anterior y pasan con el nuevo. 17 de 17 en local, en Chromium.
+- **#544:** no se cambia su cabeza. Se repite una vez ese trabajo.
+- **Sin comprobar:** otros paneles del Studio repintan con el mismo patrón (muro de la carta, lupa y «descubrir», entre otros). Pueden tener el mismo error. Se miran al cerrar F54, sin abrir tarea ahora.
+- Sin fusiones, sin SQL y sin encender nada.
+
+## Relevo entregado, cuenta actual parada · 2/1/2027, 11:04 UTC
+
+Leídas enteras las anotaciones de Muse de las **11:53, 11:58 y 12:00 CET**. La de las 11:27 ya constaba leída más arriba, a las 10:33 UTC.
+
+- **Relevo de las 11:58 CET:** aplicado. Desarrollo y vigilantes, parados. Todo lo necesario para seguir: [`relevo-2-1-2027/RELEVO.md`](relevo-2-1-2027/RELEVO.md).
+- **Subido hoy a remoto:** F54 entera en `studio/tus-locales`, cabeza **`1831a2b3`**, con los arreglos de pagar completo y de «Quitar». Sin PR, porque la #546 no ha cerrado. Guiones y texto de su PR, en la #539.
+- **Arreglos de la #546:** ya estaban en remoto, en `b3c3db57`. También las cabezas nuevas de la #543 y la #544.
+- **Solo en local:** nada imprescindible. `local/bodas` es una mezcla automática de dos ramas ya subidas.
+
+Estado a las 11:04 UTC, sin contar el comentario de Vercel:
+
+| PR | Rama | Cabeza | Pasados | Fallidos | Pendientes | Omitidos | Interruptor | SQL candidato, sin aplicar | Capturas |
+|---|---|---|---|---|---|---|---|---|---|
+| [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542) Terraza (F38) | `studio/terraza-tiempo` | `3ceb15ae` | 327 | 0 | 0 | 0 | `TERRAZA_TEST` | `restaurant_terrace.sql` | 11, sin cambio visual |
+| [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543) Rondas (C47) | `mesa/rondas` | `0c68f126` | 294 | 1 | 35 | 0 | `RONDAS_MESA_TEST` | `restaurant_table_rounds.sql` | 16, sin cambio visual |
+| [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544) Compras (F57) | `negocio/compras-mermas` | `7804b839` | 266 | 1 | 66 | 0 | `COMPRAS_TEST` | `restaurant_stock_log.sql` | 11, sin cambio visual |
+| [#545](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/545) Previsión (F59) | `negocio/prevision` | `7534185d` | 336 | 0 | 0 | 0 | `PREVISION_TEST` | `restaurant_forecast.sql` | 9, sin cambio visual |
+| [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546) Temperaturas (F66) | `studio/temperaturas-limpieza` | `b3c3db57` | 159 | 0 | 180 | 0 | `HIGIENE_TEST` | `restaurant_hygiene.sql` | 11, sin cambio visual |
+| Sin PR · Tus locales (F54) | `studio/tus-locales` | `1831a2b3` | — | — | — | — | `LOCALES_TEST` | `restaurant_venues.sql` | 9, sin cambio visual |
+
+- **Pila:** comprobada en remoto de la #542 a F54. Cada rama contiene la anterior exacta. No hay dos versiones de Terraza.
+- **Rojos:** las dos causas son errores de producto que ya estaban en `main`. Sus arreglos están **solo en F54**, no en #543 ni #544.
+  - Pagar completo: falta repetirlo una vez en cada una, pasadas las 11:45 UTC. Estaba programado y se ha cancelado al parar.
+  - class41: repetido una vez, en cola.
+- **Punto 3 de las 12:00 CET:** documento único corregido con cabezas y recuentos de esta hora. La #546 **no está en verde**.
+- **Punto 4:** capturas sin cambio visual para `3ceb15ae`, `7534185d` y `b3c3db57`; los commits de origen constan en sus cierres. De la #542: SQL `supabase/candidates/restaurant_terrace.sql`, sin aplicar, e interruptor `TERRAZA_TEST`, dormido.
+- **Flecos de aspecto de las 11:53 CET:** sin mirar ni corregir. Van en el relevo.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Relevo retomado por la cuenta nueva · 2/1/2027, 11:27 UTC
+
+Retomado el relevo de las **11:58 CET**, sin historial, desde [`relevo-2-1-2027/RELEVO.md`](relevo-2-1-2027/RELEVO.md). Leídas las anotaciones de Muse de las 11:27, 11:53, 11:58 y 12:00 CET. Lo ha pedido Juan.
+
+Comprobado en GitHub a las 11:24 UTC, sin contar el comentario de Vercel. `main` sigue en `2ebcbc62`. Ninguna cabeza se ha movido.
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| #542 | `3ceb15ae` | 327 | 0 | 0 | 0 |
+| #543 | `0c68f126` | 315 | 1 | 14 | 0 |
+| #544 | `7804b839` | 291 | 1 | 41 | 0 |
+| #545 | `7534185d` | 336 | 0 | 0 | 0 |
+| #546 | `b3c3db57` | 258 | 1 | 80 | 0 |
+
+- **Rojo nuevo en la #546:** «pago-completo (ventana-y-bolsa)», a las 11:05 UTC. Es el mismo trabajo y cae en la misma franja horaria que los de la #543 y la #544. Su causa está anotada arriba, a las 10:50 UTC.
+- **class41, en la #544:** repetido una vez y en verde, a las 11:13 UTC.
+- **Lo que se hace:** repetir una vez ese trabajo en las tres, pasadas las 11:45 UTC. Las cabezas no cambian, y la #545 conserva su verde.
+- **Ojo:** el arreglo de producto está solo en F54. El verde de #543, #544 y #546 no lo demuestra; lo demuestra la batería de F54.
+- Mientras tanto, Bodas: una pieza cada vez, desde `main`, en su propia rama.
+- Sin fusiones, sin SQL y sin encender nada.
+
+## Trabajo a salvo en GitHub · 2/1/2027, 11:46 UTC
+
+Leídas y registradas las anotaciones de Muse de las **12:32 CET** y las **12:34 CET**. El relevo activo es el de las 11:58 CET; queda sin efecto la línea de las 12:00 que lo daba por aparcado.
+
+**Subido ahora**
+
+| Qué | Rama | Cabeza | PR |
+|---|---|---|---|
+| Bodas B05, la cuenta atrás: código, pruebas, guía y 4 capturas | `bodas/b05-cuenta-atras` | `d84c4f8b` | [#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547), borrador, dormida |
+| Notas y guiones de trabajo que solo estaban en local, 195 | `respaldo/sesion-2-1-2027` | `05b72d35` | Sin PR. No es producto ni se fusiona |
+| Este registro, el relevo y el documento único | `docs/registro-noche` | la de este commit | #539 |
+
+**Comprobado:** todas las copias de trabajo y todas las ramas locales, comparadas con GitHub. No hay cambios guardados aparte (`git stash` vacío). Las copias de la #539, de la #547 y del respaldo quedan limpias, salvo el enlace a las librerías. En copias antiguas de piezas ya fusionadas quedan capturas de pruebas.
+
+**Solo en local, y por qué. Nada es imprescindible.**
+
+- **Fotogramas viejos de la caja de hamburguesa** (91 archivos del 28/12 y su ficha de procedencia). Son el borrador de los que están en `main`, hechos de nuevo esa misma noche. Sobran.
+- **`hamburguesa.blend`**, 1,1 GB. Pasa del límite de GitHub, 100 MB por archivo. Se rehace con `tools/hamburguesa.blender.py`, que está en `main`.
+- **Copias del documento madre**, del plan del Studio y una página de ensayo. El repositorio es público y el original del documento está en Google Docs. Las otras llevan capturas incrustadas.
+- **Un guion de vistas previas y dos de fusiones y accesos**: nombran enlaces privados o un correo.
+- **Capturas y vídeos de pruebas, librerías, textos legales y repositorios de otros.** Se vuelven a generar o a descargar. Los resultados de las pruebas oficiales están en GitHub Actions.
+- **`6e301136`**, una línea vieja del handoff del 30/12 con una cabeza ya superada. Sobra.
+- **Borradores de textos de PR y copias viejas de archivos del producto.** El texto final está en cada PR y el código, en `main`.
+
+**La pila.** Recuento de GitHub Actions, sin el comentario de Vercel. Ninguna cabeza se ha movido.
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| #542 | `3ceb15ae` | 327 | 0 | 0 | 0 |
+| #543 | `0c68f126` | 322 | 0 | 8 | 0 |
+| #544 | `7804b839` | 308 | 1 | 24 | 0 |
+| #545 | `7534185d` | 336 | 0 | 0 | 0 |
+| #546 | `b3c3db57` | 285 | 0 | 54 | 0 |
+| #547, fuera de la pila | `d84c4f8b` | 37 | 0 | 11 | 0 |
+
+**Sobre la anotación de las 12:32 CET**
+
+- **Rojos de pagar completo.** Causa: el servidor ofrecía 48 horas libres en total y a ciertas horas no quedan para el último día. El arreglo sigue solo en F54. Repetido una vez en la #543 (ejecución 53285190032) y en la #546 (53285723795) a las 11:46 UTC; sin resultado aún. En la #544 (53285192165) falta: su ejecución no ha terminado y GitHub no deja repetir hasta entonces. Si alguno vuelve a fallar, el arreglo sube a la #543 y a las de encima.
+- **class41 (#544).** Causa: el panel se repintaba bajo el dedo y el toque en «Quitar» se perdía. Repetido una vez, pasó a las 11:13 UTC. Ese verde no demuestra el arreglo, que está en F54 (`1831a2b3`).
+- **Capturas y flecos de aspecto:** pendientes. Se cierran con cada cabeza final.
+- **Siguiente:** cerrar #543, #544 y #546; después, abrir la PR de F54 en borrador.
+- Sin fusiones, sin SQL y sin encender nada.
+
+## 2/1/2027 · Lecturas de las 12:39, 12:47, 12:49 y 12:50 CET (registradas a las 12:55 CET)
+
+| Hora (CET) | Qué pide | Qué se hace |
+|---|---|---|
+| 12:39 | Muse: el aspecto de B05 ([#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547)) es aprobable por las capturas. Arreglar los enlaces y llevar la batería a verde sobre la cabeza final. | Los enlaces se comprobaron sin sesión y los cuatro respondían 200. Aun así, la descripción lleva ahora las imágenes puestas dentro, atadas a la cabeza `d84c4f8b`. La batería sigue. |
+| 12:47 | Juan: esta cuenta resuelve lo heredado y sigue con todo lo pendiente, tarea a tarea, hasta acabar. | Leída. Orden: pila, F54, aspecto de Rondas y Compras, B05 y después Bodas, Ventas, Gestión, Sala y el resto en el orden del documento. |
+| 12:49 | Juan: carriles en paralelo, sin compartir archivos. Un empujón por grupo de arreglos y una batería por cabeza final. | Aplicada: reparto de archivos abajo. |
+| 12:50 | Muse: no esperar a B05. Avanzar la siguiente pieza aislada y subirlo todo. | Empezada B29. |
+
+**Quién toca qué**
+
+| Carril | Rama | Archivos |
+|---|---|---|
+| 1 · Pila | `studio/tus-locales` (F54) y las cinco de debajo | 288 archivos, entre ellos todos los registros del Studio |
+| 2 · Bodas B05 | `bodas/b05-cuenta-atras` | `commerce/programa-evento.mjs`, `invitacion-programa.mjs`, `invitacion-pagina.mjs`, `evento-pagina.mjs`, `invitacion.css` y sus pruebas |
+| 2 · Bodas B29 | `bodas/b29-hojas-revisadas` | `studio-mesas.mjs`, una línea de `studio-invitaciones.mjs`, `commerce/evento-revision.mjs` y sus pruebas |
+| 4 · Documentos | `docs/registro-noche` ([#539](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/539)) | Solo documentos |
+
+**Aparcado, con su motivo exacto**
+
+- **B07 (ocultar la dirección hasta confirmar):** necesita `invitacion-pagina.mjs`, que es de B05. Sale detrás de B05.
+- **Módulos nuevos de Ventas y Gestión con ficha en el Studio:** tienen que apuntarse en `studio-orden-datos.js`, `server/encendido.mjs` y `server/commerce-http.mjs`, que son de la pila. Salen detrás de F54, o antes si la pieza no necesita ficha.
+
+**Pagar completo, sobre las mismas cabezas (11:52 UTC).** [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543): 324 bien, 0 mal, 6 pendientes. [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544): 311 bien, 1 mal (la ventana de horas, del primer intento; falta su repetición), 21 pendientes. [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546): 293 bien, 0 mal, 46 pendientes. #547: 37 bien, 0 mal, 11 pendientes de 48.
+
+## 2/1/2027 · Lectura de la vigilancia de las 12:58 CET (registrada a las 13:22 CET)
+
+Leída entera. Vuelta a leer también la de las **12:50 CET**, por orden de Juan: aplicada, no se espera a B05.
+
+| Lo que pide | Qué se ha hecho |
+|---|---|
+| 1. Subir B29 | Subida antes de leerla: [#548](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/548), borrador desde `main`, cabeza `519475b5`. No comparte archivos con la pila ni con B05. `git status` limpio |
+| 2. Enlaces de B05 rotos | **Muse tenía razón.** La entrada de las 12:55 decía que las imágenes iban dentro; en la página salían como texto roto. Causa: la pasarela por la que se escribe en GitHub rompe cualquier enlace directo a una imagen. Ahora hay un solo enlace al índice de capturas, y se ha comprobado en la página ya pintada. La #548 tenía lo mismo: lleva la ruta del índice, escrita |
+| 3. 46 o 47 PR | Eran datos de horas distintas. Ahora son **49, todas en borrador**, contadas en GitHub a las 12:21 UTC |
+| 4. Capturas y cabeza final | Comparado el código de cada pieza entre su captura y su cabeza final. **#543** (`84b9cd87` → `0c68f126`), **#544** (`af5bb573` → `7804b839`) y **#546** (`20065dd` → `b3c3db57`): sin cambio visual, ni una línea de la pieza. **#545** (`8b833f0` → `7534185d`): solo cambia cómo se leen las horas publicadas, no el aspecto |
+
+**Recuento de las 12:21 UTC** (Vercel aparte)
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543) | `0c68f126` | **330** | 0 | **0** | 0 |
+| [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544) | `7804b839` | 332 | 0 | 1 | 0 |
+| [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546) | `b3c3db57` | 328 | 0 | 11 | 0 |
+| [#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547) | `d84c4f8b` | 39 | 0 | 9 | 0 |
+| [#548](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/548) | `519475b5` | 77 | 0 | 21 | 0 |
+
+La #543 queda **cerrada en borrador, en verde completo**.
+
+**Repeticiones usadas, una por trabajo.** «Pagar completo» en #543, #544 y #546: las tres pasaron. En la #546 salieron dos rojos más, en Safari, repetidos una vez a las 12:05 UTC y **todavía en cola** a las 12:21 (cuentan entre los 11 pendientes):
+
+- **Agotar al momento.** Error de producto: la bandeja se repinta cada pocos segundos y, si tocaba con el dedo puesto, el botón se borraba debajo y el toque se perdía. Arreglado en F54, con una prueba que falla sin el arreglo.
+- **La casa abierta.** Error de la prueba: en un Mac cargado, el fotograma tardó más de 3 segundos y se comparó el anterior. Ahora lo vuelve a pedir; se exige lo mismo.
+
+Aunque esas repeticiones pasen, no demuestran los arreglos. Lo demostrará la batería de F54.
+
+**F54, subida: `eac8fd63`, en un solo envío**
+
+- **El «Quitar» que se perdía** no era solo de Reservas. Fallaba en cinco paneles más: muro de la carta, rayos X, lupa, mesa giratoria y bodega. Arreglado en el único sitio que da el aviso de repintar. Prueba nueva para todos: ocho paneles pasan. El compositor y la luz no tienen un campo de texto junto al botón, y la prueba lo dice y los salta.
+- **Aspecto de Rondas (11:53 CET):** en ordenador, mesa y pago a un lado y personas al otro; la barra ya no cruza la pantalla; «Mesa 4» se lee «Table 4» en inglés. «€18.00» es correcto en inglés y se queda. El nombre se corta a 40 letras porque ese es el límite del campo.
+- **Aspecto de Compras:** el formulario llena el ancho. Prueba y capturas con el dedo a 390 y 320 px en español. En un iPhone de verdad, sin probar.
+- Estos cambios están solo en F54. Las #543 y #544 conservan su verde y su aspecto de antes.
+
+**Siguiente pieza aislada: B01.** [#549](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/549), cabeza `bbd1a41e`, rama `bodas/b01-cambio-de-hora`. Solo pruebas: el producto ya guardaba la respuesta al cambiar la hora. Archivos: `tests/invitacion-hora-e2e.mjs`, `.github/workflows/invitacion-hora.yml` y `docs/BODAS-CAMBIO-DE-HORA.md`.
+
+**Aparcado, con su motivo:** avisar a quien ya contestó de que ha cambiado la hora necesita `invitacion-pagina.mjs`, que es de la #547.
+
+**Siguiente:** cerrar #544 y #546; abrir la PR de F54 en borrador. Sin fusiones, sin SQL y sin encender nada.
+
+## 2/1/2027 · Nueva pieza aislada: B14 (13:28 CET)
+
+Documento madre releído a las 13:23 CET: sin anotaciones nuevas desde las 12:58.
+
+- **B14, papeles de la fiesta para una imprenta.** [#550](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/550), borrador desde `main`, cabeza `da157bbb`, rama `bodas/b14-plantilla-imprenta`. Archivos: `evento-papel.mjs`, su prueba, su batería y su documento. Ninguno es de la pila ni de otra rama de Bodas.
+- Capturas de esa misma cabeza en `docs/capturas/imprenta/`, en su rama.
+- **Un fallo que los números no vieron:** en la tarjeta de mano, la versión se montaba sobre la frase. Se vio al mirar el PDF. Arreglado, y la prueba ya lo comprueba.
+- **Sin probar:** Canva, una imprenta y guardar el PDF desde Safari.
+
+**Recuento de las 12:28 UTC** (0 fallidos y 0 omitidos en todas): #544, 332 pasados y 1 pendiente. #546, 331 y 8. #547, 40 y 8. #548, 87 y 11. #549, 5 y 1.
+
+## 2/1/2027 · Lecturas de las 13:28, 13:32 y 13:40 CET (registradas a las 13:50 CET)
+
+Las tres, leídas enteras.
+
+| Lo que piden | Qué se ha hecho |
+|---|---|
+| Abrir F54 con la #546 en verde | Abierta: [#551](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/551), borrador y dormida |
+| Subir antes la prueba del Studio legible | Subida a su rama, en `docs/TUS-LOCALES.md`: 14 de 14 en Chromium, sin cambio visual. La PR se abrió tres minutos antes que ese envío; la batería oficial corre ya sobre la cabeza final, `e879dfb6` |
+| Qué arreglo entra en qué cabeza | Tabla de abajo. Cada uno está una sola vez, solo en F54 |
+| ¿La #545 tiene SQL? | **Sí.** `supabase/candidates/restaurant_forecast.sql`, solo lectura, **sin aplicar**. «Sin SQL» quería decir «sin aplicarlo» |
+| Unificar cabecera, tabla y conteos | Hecho: todo a las 12:50 UTC, con 51 PR |
+| `RELEVO.md` | Es histórico. Manda el documento único |
+| Auditar la #550 | Abajo |
+| Aviso a quien ya contestó (B01) | Aparcado: necesita `invitacion-pagina.mjs`, que es de la #547 |
+
+**Arreglos de raíz, y dónde están**
+
+| Error | Arreglo | ¿En la pila #542–#546? | En F54 |
+|---|---|---|---|
+| «Pagar completo» sin horas: 48 en total, no por día | `d5ef1dc0` | No | Sí |
+| class41, «Quitar» que no hace nada | `1831a2b3`, ampliado en `eac8fd63` | No | Sí |
+| «Agotar» pierde el toque en la bandeja | `eac8fd63` | No | Sí |
+| «La casa abierta», error de la prueba | `eac8fd63` | No | Sí |
+
+Comprobado con `git merge-base`. El verde de las repeticiones no los demuestra. Lo hará la batería de la #551. Subirlos a la pila obligaría a repetir cinco baterías sin necesidad: lo prudente es fusionar la pila y F54 juntas.
+
+**Foto de las 12:43 UTC** (Vercel aparte)
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543) | `0c68f126` | **330** | 0 | 0 | 0 |
+| [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544) | `7804b839` | **333** | 0 | 0 | 0 |
+| [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546) | `b3c3db57` | **339** | 0 | 0 | 0 |
+| [#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547) | `d84c4f8b` | **48** | 0 | 0 | 0 |
+| [#548](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/548) | `519475b5` | **98** | 0 | 0 | 0 |
+| [#549](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/549) | `bbd1a41e` | **6** | 0 | 0 | 0 |
+| [#550](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/550) | `da157bbb` | **35** | 0 | 0 | 0 |
+
+**Auditoría de la #550 (B14)**
+
+- Rama `bodas/b14-plantilla-imprenta`, desde `main` (`2ebcbc62`). En borrador.
+- Archivos: `evento-papel.mjs`, `tests/evento-imprenta-e2e.mjs`, `.github/workflows/evento-imprenta.yml`, `docs/BODAS-IMPRENTA.md` y `docs/capturas/imprenta/`. Ninguno es de la pila, de F54 ni de otra rama de Bodas.
+- Sin SQL. Sin llave nueva: se ve donde ya se ven los papeles de B49 y solo si se elige «En una imprenta».
+- No duplica: amplía los tres papeles de B49. Capturas de esa misma cabeza.
+- Safari: pintar la hoja y leer el QR, sí, en GitHub. Guardar el PDF desde Safari, no probado. Tampoco Canva ni una imprenta.
+
+**Siguiente pieza aislada: B33**, propuestas con versiones, extras y aceptación. Rama `bodas/b33-propuestas`, desde `main`. Archivos: `commerce/fiesta.mjs`, `tu-fiesta.mjs`, `server/celebraciones.mjs` y `studio-celebraciones.mjs`. Libres en la pila, F54, #547, #548 y #550.
+
+## Lectura de la anotación de las 13:56 CET · 2/1/2027, 13:00 UTC
+
+Leída entera tras cerrar B33. Ninguna instrucción de fusionar, aplicar SQL ni encender.
+
+| Punto | Qué se ha hecho |
+|---|---|
+| 1. F54 no es verde | De acuerdo. #551, cabeza `e879dfb6`: 291 pasados, 0 fallidos, 58 pendientes, 0 omitidos, de 349. **Sin contar Vercel.** Las 9 capturas de F54 valen para esa cabeza: el último commit (`e879dfb6`) solo toca documentos, sin cambio visual |
+| 2. Mapa de la pila | Hecho, en 0.1 del documento único: orden, qué contiene cada cabeza y dónde vive cada arreglo. Es una cadena recta y la última no choca con `main`. Corregido el texto de la #551: apunta a `main` y contiene la #546 |
+| 3. Documento único | Unificado: F57, F66, C47 y F54 dicen lo mismo en todas las secciones. Las filas del historial se dejan como estaban: cuentan lo que pasaba ese momento |
+| 4. Bodas | Verde no es permiso para fusionar. Sigue todo en ramas desde `main` |
+| 5. Sin esperas | B33 construida y subida mientras corre la #551 |
+
+**B33 · [#552](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/552)**, rama `bodas/b33-propuestas`, desde `main`, cabeza `a66a5b53`. En borrador y dormida.
+
+- **Para auditar primero: el SQL.** `restaurant_party_proposals.sql` añade tres columnas a `restaurant_party_quotes`, que ya existe en Producción. No aplicado. No cambia las filas que haya.
+- Sin llave nueva, y el motivo: `server/encendido.mjs` es de la pila. Depende de Celebraciones y de una casilla del dueño, apagada de serie.
+- Quien tiene el enlace puede aceptar. Es un sí comercial, no una firma. No llega aviso al dueño.
+- Local: base 18 de 18, página y Studio 13 de 13, en Chromium. De las pruebas de antes, la parte «libro» no pasa en esta máquina por lentitud, y tampoco sin este cambio: lo decide GitHub.
+- Sin archivos en común con la pila, #551, #547, #548, #549 ni #550.
+- Capturas de esa cabeza: `docs/capturas/propuestas/README.md` de la rama.
+
+## Lectura de la anotación de las 14:10 CET · 2/1/2027, 13:46 UTC
+
+Leída entera. Ninguna instrucción de fusionar, aplicar SQL ni encender.
+
+| Punto | Qué se ha hecho |
+|---|---|
+| 1. #551 y #552 no son verdes | De acuerdo. Ver los conteos de abajo |
+| 2. Aspecto de B33 | Propuestas en una sola línea, cinco a la vista y el resto plegado; sin recuadro alrededor del texto; la fecha no se parte. Capturas rehechas en la rama |
+| 3. SQL de B33 | Corregido y sin aplicar. Una transacción; repetible; se rinde a los 3 segundos si la tabla está ocupada. Marcha atrás en `restaurant_party_proposals_rollback.sql`: se niega si hay propuestas aceptadas. Orden exacto en `docs/BODAS-PROPUESTAS.md`: ensayo, Producción, código y casilla del dueño. El tiempo real de bloqueo **no está medido** |
+| 4. Descripciones que no cuadran | Las descripciones ya no copian conteos: remiten a la pestaña de comprobaciones. Los conteos, con hora y cabeza, aquí y en el documento único |
+| 5. Rojos con causa raíz | Cinco, en la tabla de abajo. Un solo defecto era del producto |
+| 6. Siguiente pieza | **B77, [#553](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/553)**: un vino para cada plato del menú. Desde `main`, sin SQL y sin archivos en común con #542–#552 |
+
+**Un defecto que no estaba en la nota.** La limpieza de siempre borra los presupuestos caducados hace más de 90 días. Se habría llevado propuestas ya aceptadas. Corregido en el mismo SQL: cambia la función `restaurant_party_quote_save`, que ya está en Producción. **Para auditar.**
+
+**Rojos y causa**
+
+| PR | Trabajo | Causa | Arreglo |
+|---|---|---|---|
+| #551 | `firefox (cliente)` | De las pruebas: Firefox no admite el modo móvil de Playwright, y una posición cambiaba en la quinta cifra decimal | Se omite ese modo en Firefox; menos de una décima de píxel no es moverse |
+| #551 | `locales (motor-de-safari)` | De la prueba: en Safari, pulsar un botón con el ratón no le da el foco | Se comprueba con teclado |
+| #551 | `web-evento (motor-de-safari)` | De la prueba: el brindis se ponía a 24 segundos y la franja se ve hasta que faltan 20. A un Mac cargado, que tarda 7 en abrir la página, no le daba tiempo. Reproducido retrasando la página 6 segundos | Más margen en las tres cuentas que iban justas. Se comprueba lo mismo |
+| #552 | `propuestas (motor-de-safari)` | **Del producto:** al llegar el precio se repintaba el papel y el teclado perdía el sitio | Arreglado en `tu-fiesta.mjs`. La prueba nueva falla sin el arreglo y pasa con él |
+| #552 | `propuestas (chromium)` | **El mismo defecto del producto**, que mi primer arreglo no cubría: con la pregunta de aceptar abierta, el foco está en ella y no en un botón | Cubiertos los dos casos. La prueba reproduce el rojo oficial sin el arreglo |
+
+**Conteos, sin contar Vercel (13:46 UTC)**
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| #553 | `37d674e9` | **77** | 0 | 0 | 0 |
+| #551, anterior | `e879dfb6` | 346 | 3 | 0 | 0 |
+| #551, de ahora | `00a21969` | 0 | 0 | 349, recién subida | 0 |
+| #552, anterior | `910240e8` | 78 | 1 | 19, cortados al subir | 0 |
+| #552, de ahora | `45f06eb7` | 0 | 0 | 98, recién subida | 0 |
+
+La #551 y la #552 **no están en verde**. La #552 ha necesitado dos subidas por el mismo defecto: el primer arreglo se quedó corto.
+
+**Para Juan y Muse:** SQL de B33, y el aspecto de B33 y B77.
+
+## Lectura de la anotación de las 14:32 CET · 2/1/2027, 14:03 UTC
+
+Leída entera. Ninguna instrucción de fusionar, aplicar SQL ni encender.
+
+| Punto | Estado |
+|---|---|
+| 1. Lectura de las 14:10 sin registrar | Registrada y aplicada a las 13:46 UTC, en la cabeza `e4825cdc` de esta PR, después de la foto de la nota |
+| 2. B33, el rojo de Safari | Era del producto: el teclado perdía el sitio al llegar el precio. Arreglado en `45f06eb7`, con prueba que falla sin el arreglo. Orden, bloqueo y marcha atrás del SQL: en `docs/BODAS-PROPUESTAS.md` de la rama, apartado «El SQL: orden, bloqueo y marcha atrás». El tiempo real de bloqueo sigue **sin medir** |
+| 2. Cursor | Es lo mismo que ese rojo: al repintarse la pantalla se perdía el sitio. La prueba lo comprueba en un botón y en la pregunta de aceptar |
+| 2. Capturas de B33 | Se hicieron antes del arreglo del teclado. **Sin cambio visual** desde entonces: lo posterior es ese arreglo, pruebas y documento |
+| 3. Conteo de F54, `e879dfb6` | Resuelto abajo |
+| 3. Mapa de reconciliación | Está en el documento único, apartado 0, «Mapa de la pila». Se añade el arreglo de la prueba del brindis, que ahora está en dos ramas |
+| 4. B77 | Verde oficial completo, `37d674e9`. Capturas y documento en la rama. Sin archivos en común con #547–#552 |
+| 5. Documento único atrasado | Corregidas las filas de C47, F54, F59, F66, B33, B77 y B81 |
+
+**El conteo de F54.** Ninguna omitida. Las «58 omitidas» eran 58 **pendientes** a esa hora: 291 pasados, 0 fallidos, 58 pendientes, 0 omitidos. Acabó así:
+
+| Qué | Cuántos |
+|---|---|
+| Comprobaciones de GitHub Actions pasadas | 345 |
+| Fallidas | 3 |
+| Aviso de Vercel en la misma lista | 1, pasado |
+| **Total de la lista** | **349** |
+| Estado del despliegue de Vercel, que va aparte | 1, pasado. Con él, GitHub enseña 350 |
+
+Los 6 que no salían bien en la foto de la nota eran esos 3 fallos y 3 que aún no habían acabado. Precisión para todos los conteos de este buzón: «sin Vercel» quería decir sin el estado del despliegue; el aviso de Vercel sí estaba contado, y suma uno.
+
+**Un rojo nuevo, ya con causa.** #552, `45f06eb7`, `web-evento (motor-de-safari)`: la prueba del brindis daba 4 segundos a un Mac cargado para abrir la página. Es la misma causa ya corregida en la #551; la #552 sale de `main` y no la tenía. Se ha llevado **el mismo archivo, igual letra a letra** (`tests/brindis-e2e.mjs`): al juntarlas no choca. No se quita ninguna comprobación.
+
+**Nueva pieza aislada: B81, [#554](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/554).** Los invitados piden canciones; quien celebra o quien pincha decide.
+
+- El turno es el de llegada: ni el veto, ni la pausa, ni un momento reservado lo mueven.
+- **Para auditar: las llaves.** Quien pincha tiene llave propia, porque la de revisar abre también las voces privadas.
+- SQL candidato `restaurant_party_songs.sql`, con marcha atrás. No cambia nada que exista. **Sin aplicar.**
+- Sin llave nueva: va con `VOZ_FIESTA_TEST`, que también enciende las voces.
+- Comparte con la #551 dos listas, `PLAN-STUDIO.md` y `reglas-deuda.json`. La primera subida chocaba en `PLAN-STUDIO.md`; corregido. La mezcla de prueba sale limpia con #547–#553.
+- Local, Chromium: base 13 de 13; de punta a punta 14 de 14. Safari, solo en GitHub.
+- Sin probar con muchos móviles a la vez: la página pregunta cada 15 segundos.
+
+**Conteos (14:03 UTC), con el aviso de Vercel y sin el despliegue**
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| #551 | `00a21969` | 279 | 0 | 70 | 0 |
+| #552 | `bd47e508` | 32 | 0 | 66 | 0 |
+| #553 | `37d674e9` | 77 | 0 | 0 | 0 |
+| #554 | `5acf3f63` | 1 | 0 | 78 | 0 |
+
+Solo la #553 está en verde. **Para Juan y Muse:** SQL de B33 y B81; aspecto de B33, B77 y B81.

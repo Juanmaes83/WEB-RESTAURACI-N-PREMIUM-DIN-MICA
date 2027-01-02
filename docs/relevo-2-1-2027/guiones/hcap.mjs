@@ -1,0 +1,8 @@
+const d=k=>`.hig [data-k="${k}"]`,R='/higiene-ensayo.html?hoy=2027-01-02',pc={w:1280,h:900,full:true},m={w:390,full:true};
+const fuera=async p=>{await p.click(d('mpescados'));await p.fill(d('valor'),'7,4');await p.locator('.hig-av').waitFor()};
+export const lista=[
+['01-ordenador',R,pc],['02-ordenador-mes-anterior',R,pc,async p=>{await p.click(d('antes'));await p.waitForTimeout(200);await p.click(d('2026-12-29'))}],['03-ordenador-la-lista',R,pc,async p=>{await p.click(d('lista'));await p.click(d('cpescados'))}],
+['04-movil',R,m],['05-movil-fuera-de-limite',R,{w:390,h:1000},async p=>{await fuera(p);await p.locator('.hig-f').evaluate(x=>x.scrollIntoView())}],['06-movil-sigue-fuera',R+'&caso=mal',m],['07-movil-tachar',R,{w:390},async p=>{await p.locator('.hig-r button').first().click();await p.locator('.hig-h').evaluate(x=>x.scrollIntoView())}],
+['08-movil-no-se-ha-guardado',R+'&guarda=falla',{w:390},async p=>{await p.click(d('mpescados'));await p.fill(d('valor'),'1,9');await p.click(d('guarda'));await p.locator('.hig-f').evaluate(x=>x.scrollIntoView())}],['09-movil-local-nuevo',R+'&caso=vacia',m],['10-movil-320-ingles',R,{w:320,full:true},async p=>{await p.click('[data-idioma=en]')}],
+['11-papel-del-mes',R,{w:794,h:1123,full:true},async p=>{await p.evaluate(()=>{window.print=()=>{}});await p.click(d('antes'));await p.waitForTimeout(200);await p.click(d('imprime'));await p.emulateMedia({media:'print'});await p.addStyleTag({content:'#hig-papel{padding:12mm;box-sizing:border-box}'})}]];
+if(process.env.SOLO)lista.splice(0,lista.length,...lista.filter(x=>x[0].startsWith(process.env.SOLO)));

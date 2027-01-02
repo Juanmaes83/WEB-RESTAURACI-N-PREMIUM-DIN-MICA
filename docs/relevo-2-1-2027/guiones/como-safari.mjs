@@ -1,0 +1,2 @@
+import * as pw from '/home/user/c48/node_modules/playwright/index.mjs';
+const l=pw.chromium.launch.bind(pw.chromium);pw.chromium.launch=async o=>{const b=await l(o),c=b.newContext.bind(b);b.newContext=async x=>{const k=await c(x);await k.addInitScript(()=>addEventListener('mousedown',e=>{if(e.target.closest?.('button,summary,a,label,input[type=radio],input[type=checkbox]')){e.preventDefault();document.activeElement?.blur?.()}},true));return k};return b};
