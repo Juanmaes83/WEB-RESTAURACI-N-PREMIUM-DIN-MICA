@@ -45,6 +45,13 @@ export function pinta(x,{formato:F,piezas},{marca,foto=null,recorte=null,escala=
   x.restore();
 }
 
+/* ¿Hay algo pintado? Si el aparato pierde el motor gráfico, el lienzo se queda de un solo color y sin dar error.
+   Una composición nuestra siempre lleva texto o foto: nunca es lisa. Se mira en una copia pequeña que no usa la gráfica */
+export function pintado(c){
+  if(!c.width||!c.height)return false;const m=Object.assign(document.createElement('canvas'),{width:48,height:48}),x=m.getContext('2d',{willReadFrequently:true});
+  try{x.drawImage(c,0,0,48,48);const p=x.getImageData(0,0,48,48).data;for(let i=4;i<p.length;i++)if(Math.abs(p[i]-p[i%4])>3)return true;return false}finally{m.width=m.height=0}
+}
+
 /* ───────── ayudas para escribir plantillas ───────── */
 export const texto=(mide,s,letra,x,y,color,mas={})=>({tipo:'texto',s,letra,x,y,color,...mide(s,letra),...mas});
 /* unas líneas con la misma letra, de arriba abajo. y = dónde empieza la tinta de la primera */
