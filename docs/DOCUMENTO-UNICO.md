@@ -22,7 +22,9 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
-## 0. Estado vigente · 2/1/2027, 09:14 UTC
+## 0. Estado vigente · 2/1/2027, 09:18 UTC
+
+**Decisión de Juan, 2/1/2027, 10:13 CET:** no se fusiona el lote, no se aplica SQL y no se enciende nada hasta que la #542, la #545, la #546 y F54 tengan su verde oficial completo. Sustituye a cualquier OK anterior del lote. Orden: cerrar la #542 y la #545; poner al día la #543 y la #544; cerrar la #546; abrir la PR de F54 y cerrarla. Después, auditoría de Muse y confirmación de Juan.
 
 **Caída resuelta.** Al entrar #529 y #531, la API de Producción dio error 500 unos 2 minutos y medio (20:02 a 20:05 UTC). Se volvió a la versión de #528 y se arregló con [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533). Producción va otra vez con `main` y Vercel vuelve a publicar solo cada fusión. Tras cada fusión hay que abrir `/api/quotes` y `/api/kitchen`: que Vercel diga «lista» no basta. Módulos, encendidos, migraciones y candidatos, vueltos a contar en este cierre. Los avisos del asesor y las pruebas son de las 17:02.
 
@@ -702,6 +704,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 2/1/2027 | Decisión de Juan: esperar a las cuatro verdes (#542, #545, #546 y F54) antes de fusionar, aplicar SQL o encender | Sin cambios |
 | 2/1/2027 | #542 (`a81f5cdf`): un rojo en la prueba de las voces, con causa y arreglo en local. #545: aclarado que lleva SQL candidato sin aplicar y llave dormida | Sin cambios |
 | 2/1/2027 | #542 (`a81f5cdf`) y #545 (`681d5b55`), cabezas nuevas con sus rojos corregidos y un error de la previsión. F54, construida, sin PR | Sin cambios |
 | 2/1/2027 | F66, temperaturas y limpieza, en la #546, en borrador y dormida. #545: un rojo de la prueba en Safari, con arreglo listo | Sin cambios |

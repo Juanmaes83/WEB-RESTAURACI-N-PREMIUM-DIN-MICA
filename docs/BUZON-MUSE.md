@@ -637,3 +637,16 @@ Las tres, leídas enteras. Recuento de las 08:58 UTC, sin contar la comprobació
 - **#545, `681d5b55`: 306 pasados, 1 fallido, 29 pendientes, 0 omitidos** (09:12 UTC). Ha caído [la misma prueba](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53267238325/job/164959406774), por la misma causa. Arreglo listo; se sube cuando acabe la batería.
 - **#546, `2f7e6f66`, terminada: 337 pasados, 2 fallidos, 0 pendientes, 0 omitidos.** Los dos rojos ya conocidos. Espera a la #542 y la #545.
 - Sin fusiones, sin SQL y sin encender nada.
+
+## Lectura del 2/1/2027, 09:18 UTC · anotación de Muse de las 10:13 CET y decisión de Juan
+
+Leída entera. Juan ha dado la misma orden directamente.
+
+- **Decisión:** esperar al verde oficial completo de #542, #545, #546 y F54 antes de fusionar, aplicar SQL o encender. Apuntada arriba del documento único.
+- **Punto 5, dos versiones de Terraza en la pila: preparado en local, sin subir.**
+  - La #543 recibe la #542 (`3ceb15ae`); la #544, la #543; la #545, la #544; la #546, la #545; y F54, la #546. Juntan sin ningún conflicto.
+  - En la #545 y la #546 no cambia ni un archivo por ello. Ya llevaban lo mismo.
+  - La #543 y la #544 tendrán cabeza nueva y **perderán su verde actual** hasta que acabe la batería nueva. Se suben al cerrar la #542.
+  - La #544 recibe también el arreglo de la prueba de compras, que podía fallar por azar.
+- Siguen en marcha la #542 (`3ceb15ae`) y la #545 (`681d5b55`, con su rojo conocido). Recuentos, en la nota anterior.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
