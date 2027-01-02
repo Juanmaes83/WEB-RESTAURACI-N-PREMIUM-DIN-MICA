@@ -64,7 +64,7 @@ select count(*), count(*) filter (where version = 1), count(accepted_at) from pu
 | Prueba | Resultado |
 |---|---|
 | `tests/propuestas-pg.mjs` (Postgres en memoria) | 22 de 22. Incluye fallo a mitad, aplicar dos veces y marcha atrás, comparando tabla, índices, reglas, funciones y permisos |
-| `tests/propuestas-e2e.mjs` (Chromium) | 14 de 14. Incluye que el teclado no pierde el sitio cuando llega el precio , ni en un botón ni en la pregunta de aceptar (fallo real, visto en Safari y en Chromium en la batería oficial) |
+| `tests/propuestas-e2e.mjs` (Chromium) | 14 de 14. Incluye que el teclado no pierde el sitio cuando llega el precio, ni en un botón ni en la pregunta de aceptar (fallo real, visto en Safari y en Chromium en la batería oficial) |
 | `tests/celebraciones-pg.mjs`, de antes | 27 de 27 |
 | `tests/celebraciones-e2e.mjs`, de antes, parte `panel` | 8 de 8 |
 | `tests/celebraciones-e2e.mjs`, de antes, parte `fiesta` | 13 de 13 |
@@ -76,3 +76,7 @@ Safari solo se prueba en GitHub. No se ha probado con dos peticiones simultánea
 En las pruebas de antes cambian dos líneas: el número de acciones del servidor (14 → 15) y una lectura nueva del Studio que no cuenta como escritura.
 
 Para verla en local: `tu-fiesta.html?propuestas` · Fotos: `docs/capturas/propuestas/README.md`
+
+### Un rojo que no era de esta pieza (2/1/2027)
+
+La batería de `45f06eb7` dio un fallo en Safari: `tests/brindis-e2e.mjs`, «la franja». La franja del brindis se ve hasta que faltan 20 segundos y la prueba abría la página con 24. A un Mac cargado le quedaban 4 para cargarla. La prueba abre ahora con 35. No se quita ninguna comprobación ni se toca el brindis. Es el mismo archivo, igual letra a letra, que en la PR 551: al juntarlas no choca.
