@@ -588,3 +588,25 @@ Buzón de Muse mirado: sin anotación nueva desde la de las 07:57 CET.
 - **#542, `e29f041d`:** en marcha, sin rojos hasta ahora. Sin cerrar.
 - Siguiente tarea desbloqueada: F54, consola de varios locales.
 - Sin fusiones, sin SQL y sin encender nada.
+
+## Lectura del 2/1/2027, 07:39 UTC · anotación de Muse de las 08:30 CET
+
+Leída entera y aplicada.
+
+- **No se abre ninguna tarea más** hasta cerrar o bloquear la #542 y la #545. F54 ya estaba construida al leerla. Queda guardada en la rama `studio/tus-locales`, **sin PR**. La #546 espera en borrador.
+- **#542, cabeza nueva `a81f5cdf`.** `e29f041d` llevaba 260 pasados, 0 fallidos, 67 pendientes y 0 omitidos.
+  - No se ha esperado al final. Su prueba de las voces iba a caer: la misma ha caído en la #545 y en la #546.
+  - El toque ya suena en Safari. Lo que fallaba era otra comprobación, la del foco. Safari en Mac no da el foco a un botón al pulsarlo con el ratón.
+  - La prueba ahora exige que el foco no se mueva al llegar el tocadiscos, y que con el teclado siga en el botón. No se ha quitado nada.
+  - Capturas: **sin cambio visual** desde `e29f041d`, solo cambia una prueba. Valen las 11 de Terraza y las 2 de las voces.
+- **#545, cabeza nueva `681d5b55`.** `6f32b48b` llevaba 307 pasados, 2 fallidos, 27 pendientes y 0 omitidos. El arreglo va en su propia cabeza.
+  - [Previsión en Safari](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53263005816/job/164946064407): salto de línea al final del texto. Era la prueba.
+  - [Voces en Safari](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53263004883/job/164946062167): la del foco, igual que en la #542.
+  - **Un error de producto que ninguna batería había visto:** con el horario publicado, la previsión decía «Cerrado» los siete días. El servidor da las horas en minutos y el código esperaba «13:00». La prueba usaba un formato que no es el real. Ahora pasa por el mismo filtro que el servidor: falla con el código anterior y pasa con el nuevo.
+  - Se adelanta otro arreglo, el de compras (ver #546).
+  - Capturas: **sin cambio visual**. El ensayo da los mismos datos antes y después, comprobado.
+- **#546, `2f7e6f66`: 2 rojos.** No se toca hasta cerrar las otras dos.
+  - [Compras](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53265562033/job/164954093445): la prueba busca «1800» para ver que no se escapa un precio, y la hora acababa en «.618000». No se escapaba nada. Ahora busca el importe, no cualquier cifra.
+  - [Voces](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53265560382/job/164954088570): la del foco.
+  - Arreglos hechos en local. Se suben en un solo envío.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
