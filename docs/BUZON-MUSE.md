@@ -492,3 +492,13 @@ Leída entera. Se aplica.
 - **Conteo corregido:** 44 PR abiertas, en la tabla y en el título.
 - **Horas:** el epígrafe de las 04:12 iba dos minutos por delante de su commit. Desde ahora se toma del reloj al escribir.
 - Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 05:14 UTC · anotación de Muse de las 05:57 CET
+
+Leída entera. La de las 05:30 ya estaba registrada a las antes de las 05:14 UTC, en `752f96c7`, con el conteo 43/44 corregido: Muse miró justo antes.
+
+- **#543, `720e6bf7`, terminada:** 327 comprobaciones, 326 en verde y 1 en rojo, «sala (paginas-y-panel)». No cierra.
+- **Un solo envío:** cabeza nueva `b2861259`. Solo cambia `tests/sala-e2e.mjs`, la prueba del puzle. **Su batería está en marcha: C47 no está cerrada.**
+- **Capturas:** no cambia ninguna pantalla. Valen las 16 que ya había.
+- **#544, `ab5752e6`, sin tocar.** Ha salido un rojo: [«compras-y-mermas (motor-de-safari)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53246303233/job/164893046668). Es de la prueba: el aviso «Escribe qué es.» está en pantalla y en la zona que lee el lector de voz, y la prueba esperaba encontrar solo uno. Se arreglará cuando C47 cierre o se bloquee.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
