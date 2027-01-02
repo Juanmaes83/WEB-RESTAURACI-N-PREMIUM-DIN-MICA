@@ -39,7 +39,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   /* ── cómo queda ── */
   const ve=h('div',{class:'rc-ve'}),pie=h('div',{class:'rc-pie'});let P=[];
   const fecha=()=>{const [a,m,d]=S.fecha.split('-').map(Number);return d?new Date(a,m-1,d).toLocaleDateString(en()?'en-GB':'es-ES',{day:'numeric',month:'long',year:'numeric'}):''};
-  function cambia(){hechos=null;aviso='';clearTimeout(reloj);root.dataset.estado='cambiando';pintaPie();reloj=setTimeout(monta,180)}
+  function cambia(){turno++;/* lo que se esté montando ya es viejo */hechos=null;aviso='';clearTimeout(reloj);root.dataset.estado='cambiando';pintaPie();reloj=setTimeout(monta,180)}
   async function monta(){
     const mio=++turno,L=D.platos.filter(p=>sel.has(p.id));await Promise.all(L.filter(p=>!fotos.has(p.id)).map(async p=>fotos.set(p.id,await imagen(p.foto))));F??=await fondos();if(mio!==turno)return;
     P=L.length?paginas({titulo:t('Lo que probamos'),orientativas:t('Fotos orientativas de la carta.'),nombre:M.limpia(S.nombre,40),frase:M.limpia(S.frase,160),fecha:fecha(),foto,platos:L.map(p=>({name:de(p,'name'),short:de(p,'short'),img:fotos.get(p.id),orienta:p.orienta}))},{marca,fondos:F}):[];
