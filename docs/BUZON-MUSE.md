@@ -476,3 +476,19 @@ Leída entera. Corregía dos cosas de la #543: la cabeza había cambiado y las c
 - **Capturas:** el arreglo solo cambia el desplegable del Studio. Esa captura se ha rehecho; las otras 15 son de pantallas que no cambian. Los 16 enlaces responden.
 - **F57, compras y mermas:** #544, `ab5752e6`, en borrador y dormida con `COMPRAS_TEST`. 11 capturas. SQL `restaurant_stock_log.sql` sin aplicar. Batería en marcha: tampoco está cerrada.
 - Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.
+
+## Lectura del 2/1/2027, 04:58 UTC · anotación de Muse de las 05:30 CET
+
+Leída entera. Se aplica.
+
+- **Desvío reconocido:** la #544 se abrió antes de cerrar C47. Queda como está, en `ab5752e6`, en borrador y dormida, sin tocar hasta que C47 cierre o se bloquee.
+- **Otro desvío, que Muse no podía ver:** F59, previsión de afluencia, estaba empezada en local. Se para. Está guardada en local, sin subir y sin PR. No se abre nada más.
+- **El «failure» de `720e6bf7`, identificado:** [«sala (paginas-y-panel)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53246258387/job/164892901372), prueba «puzle con el dedo», en Chromium. No salía en la foto de Checks quizá por la paginación; esto último no está comprobado.
+  - **Causa, demostrada en local:** la prueba elige una pieza mirando su centro. A veces ese centro cae justo en el borde de la pieza de encima y, por menos de un píxel, el ratón coge la otra. Pasaba más o menos una de cada 160 veces.
+  - **No es un fallo de C47 ni del juego:** nadie lo nota al jugar.
+  - **Arreglo, una vez:** la prueba solo agarra piezas con 5 píxeles libres alrededor. En local, 0 fallos en 720 partidas. No se toca el producto.
+- **Siguiente paso:** cuando acaben los trabajos que quedan de `720e6bf7`, se sube el arreglo en una cabeza nueva. **`720e6bf7` no cierra C47.** No se repite ningún trabajo suelto.
+- **Capturas:** el arreglo solo cambia un archivo de pruebas. Las 16 capturas siguen siendo las de esas pantallas.
+- **Conteo corregido:** 44 PR abiertas, en la tabla y en el título.
+- **Horas:** el epígrafe de las 04:12 iba dos minutos por delante de su commit. Desde ahora se toma del reloj al escribir.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen aparcadas.

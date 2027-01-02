@@ -22,7 +22,7 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
-## 0. Estado vigente · 2/1/2027, 04:12 UTC
+## 0. Estado vigente · 2/1/2027, 04:58 UTC
 
 **Caída resuelta.** Al entrar #529 y #531, la API de Producción dio error 500 unos 2 minutos y medio (20:02 a 20:05 UTC). Se volvió a la versión de #528 y se arregló con [#533](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/533). Producción va otra vez con `main` y Vercel vuelve a publicar solo cada fusión. Tras cada fusión hay que abrir `/api/quotes` y `/api/kitchen`: que Vercel diga «lista» no basta. Módulos, encendidos, migraciones y candidatos, vueltos a contar en este cierre. Los avisos del asesor y las pruebas son de las 17:02.
 
@@ -35,7 +35,7 @@
 | Cabeza de `main` | `2ebcbc62` | GitHub |
 | Última fusionada | [#532](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/532), ritmo de cocina (F39), 21:24 UTC | GitHub |
 | Producción | Sirve esa misma versión. `/api/quotes` y `/api/kitchen` responden y no hay errores en los últimos 10 minutos (21:25 UTC) | Vercel |
-| PR abiertas | **43, todas en borrador**, con la del registro de la noche | GitHub |
+| PR abiertas | **44, todas en borrador**, con la del registro de la noche | GitHub |
 | Módulos que se encienden por local | **85** | `FLAGS` en `server/encendido.mjs` |
 | Encendidos en «Casa Prueba M01» | **66** | `MODULES_BY_RESTAURANT` en Vercel, leída con el propio código |
 | Encendidos en otro local | **0** | La misma variable |
@@ -237,7 +237,7 @@ La cabeza, la auditoría y el OK valen para ese commit exacto. Si la cabeza camb
 | F36 · Guía de servicio | [#540](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/540), borrador, `3e67645c` | Sí, 315 de 315 | `restaurant_service_guide.sql`, **sin aplicar** | Sí, 14: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/guia-servicio/docs/capturas/guia-de-servicio/README.md) | Falta | Solo aspecto |
 | F30 · Recuerdo de la degustación | [#541](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/541), borrador, `16cad2d6` | **Falta un trabajo**: «katana-viva (motor-de-safari)» no llegó a empezar, por una descarga lenta en GitHub. Las otras 320, en verde. Esa misma prueba pasa en la #542, pero la #541 **no está cerrada** | No lleva | Sí, 9: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/recuerdo-degustacion/docs/capturas/recuerdo-de-la-degustacion/README.md) | Falta | Solo aspecto. Después ha cambiado el margen de dos avisos |
 | F38 · Terraza y tiempo | [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542), borrador, `aba14cfd` | **Bloqueada con motivo**: 323 en verde y 1 en rojo de 324, sin pendientes. «juegos (labs-nuevos, webkit)» falló. En Safari un lienzo de la portada de la noche salió en blanco; la causa no está demostrada. La cabeza anterior, 322 en verde y 2 en rojo: una prueba de vídeo, y en Safari un nombre largo que ensanchaba la página. Arreglados | `restaurant_terrace.sql`, **sin aplicar**. Corregido el 1/1 | Sí, 11: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/terraza-tiempo/docs/capturas/terraza-y-tiempo/README.md) | Falta | Solo aspecto. Falta que acepte las condiciones de MET Norway |
-| C47 · Rondas de mesa | [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543), borrador, `720e6bf7` | En marcha. Las dos cabezas anteriores salieron en rojo: la página de cookies (`72fa82d9`) y el alto de un desplegable en Safari de Mac (`5b028cf1`), las dos arregladas. En `5b028cf1` falló además «firefox (studio-menu)», en una prueba de agotados que esta pieza no toca; causa no demostrada | `restaurant_table_rounds.sql`, **sin aplicar** | Sí, 16; la del Studio, rehecha: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/mesa/rondas/docs/capturas/rondas-de-mesa/README.md) | Falta | Falta el aspecto y el OK |
+| C47 · Rondas de mesa | [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543), borrador, `720e6bf7` | En marcha. Las dos cabezas anteriores salieron en rojo: la página de cookies (`72fa82d9`) y el alto de un desplegable en Safari de Mac (`5b028cf1`), las dos arregladas. En `5b028cf1` falló además «firefox (studio-menu)», en una prueba de agotados que esta pieza no toca; causa no demostrada. En `720e6bf7` hay un rojo, [«sala (paginas-y-panel)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53246258387/job/164892901372): la prueba del puzle cogía por medio píxel la pieza de encima. Es un fallo de la prueba, no del juego. Tiene arreglo y se sube en una cabeza nueva, una sola vez | `restaurant_table_rounds.sql`, **sin aplicar** | Sí, 16; la del Studio, rehecha: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/mesa/rondas/docs/capturas/rondas-de-mesa/README.md) | Falta | Falta el aspecto y el OK |
 | F57 · Compras y mermas | [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544), borrador, `ab5752e6` | En marcha | `restaurant_stock_log.sql`, **sin aplicar** | Sí, 11: [capturas](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/negocio/compras-mermas/docs/capturas/compras-mermas/README.md) | Falta | Falta el aspecto y el OK |
 
 Se fusionan en este orden, de F42 a F38: cada rama lleva dentro las anteriores.
@@ -697,6 +697,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 2/1/2027 | C47 (#543): identificado el rojo de `720e6bf7`. F57 (#544) queda quieta hasta cerrar o bloquear C47 | Sin cambios |
 | 2/1/2027 | F57, compras y mermas, en la #544, en borrador y dormida. C47 (#543) pasa a `720e6bf7` tras arreglar dos rojos propios. Ninguna de las dos está cerrada | Sin cambios |
 | 2/1/2027 | C47, rondas de mesa, en la #543, en borrador y dormida. La #542 terminó: 323 en verde y 1 en rojo, el ya apuntado | Sin cambios |
 | 2/1/2027 | #542, Terraza, bloqueada en `aba14cfd` por un fallo de la portada de la noche en Safari. Sigue C47, rondas de mesa | Sin cambios |
