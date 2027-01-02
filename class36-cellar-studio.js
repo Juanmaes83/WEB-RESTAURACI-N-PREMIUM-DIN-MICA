@@ -238,6 +238,8 @@
     panel.append(intro,g,el('h4','','La escena'),scene,el('h4','','Los vinos'),wines,note,st);
     document.querySelector('#studio-scroll')?.append(panel);
     render();
+    /* B77 · un vino para cada plato de los menús: solo si hay menús de grupo y el sumiller está encendido. Si no, ni se pregunta ni se descarga */
+    if(get('modules.configurator')?.templates?.length)fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'sumiller'})}).then(r=>r.json()).then(d=>d?.ok&&d.enabled===true?import(new URL('studio-maridaje.mjs',document.baseURI).href).then(m=>m.mount(panel,{get,set,cellar:norm})):null).catch(()=>{});
   }
 
   function install(){

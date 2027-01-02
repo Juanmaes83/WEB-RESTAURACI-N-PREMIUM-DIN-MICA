@@ -14,7 +14,7 @@ const ASK={food:'¿Qué vas a comer?',body:'¿Cómo te gusta el vino?',budget:'�
 const h=(tag,a={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(a)){if(v==null||v===false)continue;if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}n.append(...kids.flat().filter(x=>x!=null&&x!==false));return n};
 
 /* ---------- la bodega: la foto de la pared (1600 × 893, balda a 0,742) y las botellas de verdad de la carta ---------- */
-function cellar(host){
+export function cellar(host){
   const W=1600,H=893,LEDGE=.742*H,calm=matchMedia('(prefers-reduced-motion: reduce)'),world=h('div',{class:'sm-mundo'},h('img',{class:'pared',src:LIB+'bodega/pared-bodega.webp',alt:''})),stage=h('div',{class:'sm-escena','aria-hidden':'true'},world),cup=h('div',{class:'sm-copa fuera'},h('img',{alt:''})),nodes=new Map();
   world.append(cup);host.append(stage);let S={wines:[],keep:[],front:null},timer=0;
   const bottle=w=>{const im=h('img',{alt:'',decoding:'async',draggable:'false'}),lib=`${LIB}bodega/botella-${BOT[w.type]||'tinto'}.webp`;im.onerror=()=>{im.onerror=null;im.src=lib};im.onload=()=>lay();im.src=w.image||lib;const n=h('div',{class:'sm-bot','data-vino':w.id},im);world.append(n);return n};
@@ -67,6 +67,8 @@ export async function start({root=document.getElementById('app'),loc=location,fe
   const scene=h('div',{class:'sm-izq'}),panel=h('main',{class:'sm-panel'}),name=h('p',{class:'sm-local'},D.name||t('El sumiller')),bar=h('header',{class:'sm-barra'},name,I.picker()),say=h('p',{class:'sm-quedan',role:'status'});
   if(D.accent)html.style.setProperty('--marca',D.accent);
   root.replaceChildren(h('div',{class:'sm'},scene,panel));scene.append(bar);const shelf=cellar(scene);
+  /* B77 · un vino para cada plato del menú: otra vista con la misma balda. Solo si el local lo ha preparado */
+  if(q.has('pases')&&D.menus?.length){const m=await import('./sumiller-pases.mjs');return m.pases({D,api,panel,shelf,name,mark,money,person,cual:q.get('pases'),atras:`${loc.pathname||''}?${[...q].filter(([k])=>k!=='pases').map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')}`,why:TYPE,foods:FOODS2,h,repinta:f=>{redraw=f}})}
   const left=()=>D.wines.filter(w=>fits(w,a)),label=(k,v)=>k==='food'?t(FOOD[v]):k==='body'?t(BODY[v][0]):v==='copa'?t('Por copas'):v==='sin'?t('Sin tope'):t('Hasta {p} la botella',{p:money(v)});
   /* cada paso queda en el historial del navegador: «Atrás» devuelve la pregunta anterior con lo que ya habías contestado */
   const save=push=>{const s={sumiller:{a,step,depth}};/* Safari corta a los 100 cambios en 30 segundos: sin sitio en el historial se sigue igual, solo que «Atrás» salta ese paso */try{push?hist.pushState(s,''):hist.replaceState(s,'');return true}catch{return false}};
@@ -80,7 +82,7 @@ export async function start({root=document.getElementById('app'),loc=location,fe
   function ask(focus){
     mark('question');const all=steps(),i=all.indexOf(step),op=(v,b,small)=>h('button',{type:'button',class:'sm-op','data-op':String(v),'aria-pressed':a[step]===v?'true':'false',onclick:()=>answer(step,v)},h('b',{},b),small&&h('small',{},small));
     const cups=D.wines.map(w=>w.glass).filter(Boolean),ops=step==='food'?Object.keys(FOOD).map(k=>op(k,t(FOOD[k]))):step==='body'?Object.entries(BODY).map(([k,[n,s]])=>op(k,t(n),s&&t(s))):[...D.budgets.caps.map(c=>op(c,label('budget',c))),D.budgets.glass&&op('copa',t('Por copas'),t('Desde {p} la copa',{p:money(Math.min(...cups))})),op('sin',t('Sin tope'))];
-    const keep=left();panel.replaceChildren(h('div',{class:'sm-cab'},h('p',{class:'sm-paso'},t('Pregunta {i} de {n}',{i:i+1,n:all.length})),say),h('h1',{tabindex:'-1'},t(ASK[step])),h('div',{class:'sm-ops'+(step==='food'?' dos':''),role:'group','aria-label':t(ASK[step])},ops),h('div',{class:'sm-pie'},depth>0?h('button',{type:'button',class:'sm-b','data-atras':'',onclick:()=>hist.back()},t('Atrás')):null,home()));
+    const keep=left();panel.replaceChildren(h('div',{class:'sm-cab'},h('p',{class:'sm-paso'},t('Pregunta {i} de {n}',{i:i+1,n:all.length})),say),h('h1',{tabindex:'-1'},t(ASK[step])),h('div',{class:'sm-ops'+(step==='food'?' dos':''),role:'group','aria-label':t(ASK[step])},ops),step==='food'&&D.menus?.length?h('a',{class:'sm-menu','data-pases':'',href:`?${q.toString()}&pases=${encodeURIComponent(D.menus[0].id)}`},h('b',{},t('¿Vais a tomar un menú?')),h('span',{},t('Un vino para cada plato'))):'',h('div',{class:'sm-pie'},depth>0?h('button',{type:'button',class:'sm-b','data-atras':'',onclick:()=>hist.back()},t('Atrás')):null,home()));
     /* la balda nunca se queda vacía: si nada encaja del todo, lo más cercano */
     count(keep.length);shelf.show(D.wines,keep.length?keep.map(w=>w.id):closest(D.wines,a).map(o=>o.w.id));redraw=()=>{name.textContent=D.name||t('El sumiller');ask(false)};top(focus);
   }
