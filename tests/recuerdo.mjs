@@ -1,0 +1,10 @@
+/* F30 · recuerdo de la degustación: las rutas de verdad.  node --import ./tests/support/local-resources.mjs tests/recuerdo.mjs — datos ficticios */
+import assert from 'node:assert/strict';import {abreBase,MESA} from './support/mesa-base.mjs';import {reparte} from '../recuerdo-dibujo.mjs';import {EN} from '../recuerdo-en.mjs';import {readFile} from 'node:fs/promises';
+let n=0;const ok=async(t,f)=>{await f();n++;console.log('PASS',t)};
+await ok('los platos se reparten sin perder ni repetir ninguno, y nunca más de cuatro por página',()=>{for(let k=0;k<=12;k++){const L=[...Array(k).keys()],P=reparte(L);assert.deepEqual(P.flat(),L);assert.ok(P.every(p=>p.length<=4&&(k<5||p.length>1)),String(k))}});
+const B=await abreBase();
+await ok('apagado: ni la carta ni el botón de la mesa',async()=>{assert.equal((await B.q('recuerdo-status')).enabled,false);assert.equal((await B.q('recuerdo')).status,404);assert.equal('recuerdo' in await B.q('table',{code:MESA}),false)});
+process.env.RECUERDO_TEST='1';
+await ok('encendido: los platos publicados, sin precio, sin alérgenos y sin nada de dentro; la mesa enseña el botón',async()=>{await B.publica({dishes:{arroz:{allergens:'Crustáceos',pairing:'Albariño'},tarta:{enabled:false}}});const r=await B.q('recuerdo');assert.equal(r.ok,true);const a=r.platos.find(p=>p.id==='arroz');assert.deepEqual(Object.keys(a).sort(),['en','foto','id','name','orienta','sec','short']);assert.equal(a.orienta,true);assert.equal(a.en.name,'Seafood rice');assert.equal(r.platos.some(p=>p.id==='tarta'),false);assert.equal(r.marca.name,'Casa Ficticia');assert.doesNotMatch(JSON.stringify(r),/€|Crust|Albari/);assert.equal((await B.q('table',{code:MESA})).recuerdo,true)});
+await ok('cada frase de la página está en inglés',async()=>{const s=await readFile(new URL('../recuerdo.mjs',import.meta.url),'utf8');for(const m of s.matchAll(/\bt\('([^']+)'/g))assert.ok(EN[m[1]],m[1]);for(const m of s.matchAll(/(?:aviso=|nota\(|:|\|\|)'([A-ZÁÉÍÓÚ][^']{12,})'/g))assert.ok(EN[m[1]],m[1])});
+console.log(`PASS recuerdo · ${n}/${n}`);process.exit(0);

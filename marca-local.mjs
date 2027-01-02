@@ -28,6 +28,7 @@ const OWN={
   cuenta:`body{align-content:start}button,.btn{${BTN}}button.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}button.danger{background:transparent;color:var(--bad);border-color:var(--bad)}[data-allergens=ask],.was{color:var(--warn)}`,
   seguimiento:`body{align-content:start}button{${BTN}}.honest{border-left-color:var(--warn)}ol.steps li::before{border-color:var(--mk-edge)}ol.steps li.done::before{background:var(--mk-btn);border-color:var(--mk-btn-edge)}`,
   'mesa-pedir':`.mp-si{background:var(--mk-btn);color:var(--mk-on);border-color:var(--mk-btn-edge)}`,
+  recuerdo:`.rc-g button[aria-pressed=true] .rc-p{outline-color:var(--mk-btn-edge)}`,
   'cuenta-mesa':`.cc-op:has(:checked),.cc-q[aria-pressed=true]{background:var(--mk-btn);color:var(--mk-on);border-color:var(--mk-btn-edge)}`,
   mesa:`.call{background:var(--mk-btn);color:var(--mk-on);border:1px solid var(--mk-btn-edge)}.menu{border-color:var(--mk-edge)}.live{color:var(--bad)}#marca-cab{width:min(28rem,100%)}`,
   sumiller:`.sm-op[aria-pressed=true],.sm-b.lleno{background:var(--mk-btn);color:var(--mk-on)!important;border-color:var(--mk-btn-edge)}.sm-op[aria-pressed=true] small{color:inherit}.sm-quedan{color:var(--mk-texto)}.sm :focus-visible,.sm-aviso :focus-visible{outline-color:var(--mk-focus)}.sm-op,.sm-vino,.sm-resp button{background:var(--mk-field)}.sm-op,.sm-b,.sm-resp button{border-color:var(--mk-edge)}`,

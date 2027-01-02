@@ -129,6 +129,8 @@ const list=(page,id)=>page.locator(`#reservations .rv-ltable[data-rv-table="${id
 const act=(page,a)=>page.locator(`#reservations [data-rv-act="${a}"]`);
 const agree=s=>s.planSelected.join()===s.selected&&s.listSelected.join()===s.selected&&s.card===s.selected;
 async function fillForm(page,{name='Ana Prueba',email='ana@example.com'}={}){
+  /* el formulario se lleva el foco al nombre un momento después de abrirse: escribir antes mezcla los dos campos */
+  await page.waitForFunction(()=>document.activeElement?.matches('#reservations .rv-form input'),null,{timeout:5000}).catch(()=>{});
   await page.fill('#reservations .rv-form input[name="name"]',name);
   await page.fill('#reservations .rv-form input[name="email"]',email);
   await page.locator('#reservations .rv-submit').click();

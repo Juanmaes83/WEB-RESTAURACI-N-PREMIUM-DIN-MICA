@@ -4,6 +4,7 @@
    · Los precios los da el servidor (mesa-carta) y los vuelve a calcular al pagar. Si cambian, se enseña el nuevo total antes de cobrar.
    · Se pide solo el nombre, para saber a quién llevárselo. Lo elegido se guarda en esta pestaña hasta que el pago se confirma.
    · C46: un plato con tamaños se elige en una hoja; los extras son opcionales. Cada elección es su propia línea.
+   · C47: con RONDAS_MESA_TEST, la mesa puede pedir junta en una ronda (mesa-ronda.mjs). Sin ella, nada cambia aquí.
    · El pago es el mismo de la bolsa: pagar() de online-checkout.mjs. Ver docs/PEDIR-DESDE-LA-MESA.md */
 import {pagar} from './online-checkout.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,CODE=/^[0-9a-f]{16}$/,TOPE=20,DIA=6*3600e3;
@@ -35,14 +36,14 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   if(!UUID.test(r)||!CODE.test(code)){root.replaceChildren(h('h1',{},t('Pide desde la mesa')),h('p',{},t('Este código de mesa no es válido. Pide ayuda al personal.')));doc.documentElement.dataset.pedir='mal';return null}
   const K='fs-mesa:'+r+':'+code,KP='fs-mesa-pedidos:'+r,lee=(s,k,d)=>{try{return JSON.parse(s().getItem(k))??d}catch{return d}},pon=(s,k,v)=>{try{s().setItem(k,JSON.stringify(v))}catch{}},ses=()=>sessionStorage,loca=()=>localStorage;
   const post=async(path,b,headers={})=>{const x=await fetchImpl(path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({restaurantId:r,...b})});return {...await x.json().catch(()=>({})),status:x.status}};
-  let D=null,bolsa={},nombre='',enviado='',avisos=[],pagando=false;
+  let R=null,D=null,bolsa={},nombre='',enviado='',avisos=[],pagando=false;
   const guarda=()=>pon(ses,K,{bolsa,nombre,enviado}),loadBolsa=()=>{const g=lee(ses,K,{})||{};bolsa=g.bolsa||{};nombre=String(g.nombre||'').slice(0,60);enviado=String(g.enviado||'')};
   const euros=m=>(m/100).toLocaleString(I.lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:D?.currency||'EUR'}),en=i=>I.lang()==='en'&&i.en||{},nom=i=>en(i).name||i.name,mesa=()=>D?.label||t('tu mesa');
   const sigue=ref=>`/seguimiento.html?r=${encodeURIComponent(r)}&pedido=${encodeURIComponent(ref)}`,mios=()=>lee(loca,KP,[]).filter(x=>x&&x.code===code&&Date.now()-x.at<DIA);
   const cab=(...n)=>h('div',{class:'mp-cab'},...n,I.picker());
   const live=h('p',{class:'mp-vivo',role:'status'});live.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0';
 
-  const cambia=(k,d)=>{const v=Math.max(0,Math.min(TOPE,(bolsa[k]||0)+d));if(v)bolsa[k]=v;else delete bolsa[k];guarda();live.textContent=t('{n} en tu pedido',{n:suma(bolsa,D.items).n})};
+  const cambia=(k,d)=>{if(R?.quieta()){R.avisaQuieta();return}const v=Math.max(0,Math.min(TOPE,(bolsa[k]||0)+d));if(v)bolsa[k]=v;else delete bolsa[k];guarda();live.textContent=t('{n} en tu pedido',{n:suma(bolsa,D.items).n});R?.cambia(k)};
   function cuantos(k,n,vuelve){
     const c=bolsa[k]||0,g=h('div',{class:'mp-mas',role:'group','aria-label':n}),mueve=(d,quien)=>{cambia(k,d);vuelve(quien)};
     if(!c){const b=h('button',{type:'button','data-mas':k,'aria-label':t('Añadir: {n}',{n})},t('Añadir'));b.onclick=()=>mueve(1,'mas');b.style.width='auto';b.style.padding='.5rem 1.2rem';b.style.fontSize='1rem';g.append(b);return g}
@@ -64,7 +65,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   }
   const foco=(quien,id)=>{const f=k=>root.querySelector(`[data-${k}="${CSS.escape(id)}"]:not([disabled])`);(f(quien)||f('mas')||f('menos')||f('elige')||root.querySelector('h1'))?.focus({preventScroll:true})};
   function barra(){
-    root.querySelector('.mp-barra')?.remove();const s=suma(bolsa,D.items);if(!s.n||!D.abierto)return;
+    root.querySelector('.mp-barra')?.remove();const junta=R?.barra();if(junta){root.append(h('div',{class:'mp-barra'},junta));return}const s=suma(bolsa,D.items);if(!s.n||!D.abierto)return;
     root.append(h('div',{class:'mp-barra'},h('a',{class:'mp-b mp-si',href:'#pedido'},h('span',{},t('Ver mi pedido ({n})',{n:s.n})),h('span',{},euros(s.total)))));
   }
   const lineas=i=>D.abierto&&i.estado!=='agotado'?Object.keys(bolsa).map(k=>linea(k,D.items)).filter(l=>l?.i===i&&l.elegido):[];
@@ -80,14 +81,17 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   function carta(){
     root.className='';const secs=D.secciones.map(s=>({s,L:D.items.filter(i=>i.sec===s.id)})),lab=x=>(I.lang()==='en'&&x.L.find(i=>i.en?.sec)?.en.sec)||x.s.label;
     root.replaceChildren(cab(h('a',{class:'mp-atras',href:`/mesa.html?r=${encodeURIComponent(r)}&c=${code}`},t('Volver a {m}',{m:mesa()}))),h('h1',{tabIndex:-1},t('Pide desde la mesa')),
-      h('p',{},t('Elige, paga aquí y te lo llevamos: {m}.',{m:mesa()})),...avisos.map(a=>h('p',{class:'mp-aviso',role:'status'},...a())),...pedidos(),...(D.abierto?[]:[h('p',{class:'mp-aviso'},D.vuelve?t('La cocina va llena y ahora no entran más pedidos. Prueba otra vez a las {h} o llama al camarero.',{h:D.vuelve}):t('El local está cerrado ahora. Puedes mirar la carta, pero no pedir.'))]),
+      h('p',{},t('Elige, paga aquí y te lo llevamos: {m}.',{m:mesa()})),...avisos.map(a=>h('p',{class:'mp-aviso',role:'status'},...a())),...pedidos(),...(R?[R.tarjeta()]:[]),...(D.abierto?[]:[h('p',{class:'mp-aviso'},D.vuelve?t('La cocina va llena y ahora no entran más pedidos. Prueba otra vez a las {h} o llama al camarero.',{h:D.vuelve}):t('El local está cerrado ahora. Puedes mirar la carta, pero no pedir.'))]),
       h('p',{class:'mp-nota'},t('¿Alergias? Díselo al camarero antes de pedir.')),
       ...(secs.length>1?[h('nav',{class:'mp-idx','aria-label':t('Partes de la carta')},...secs.map((x,n)=>{const a=h('a',{class:'mp-b',href:'#s'+n},lab(x));a.onclick=e=>{e.preventDefault();const z=root.querySelector('#s'+n);z.scrollIntoView();z.querySelector('h2').focus({preventScroll:true})};return a}))]:[]),
       ...secs.map((x,n)=>h('section',{id:'s'+n},h('h2',{tabIndex:-1},lab(x)),h('ul',{class:'mp-lista'},...x.L.map(plato)))),live);
     barra();
   }
+  /* al banco: se apunta el pedido para reconocerlo a la vuelta */
+  const sale=p=>{enviado=p.ref;guarda();pon(loca,KP,[...lee(loca,KP,[]).filter(x=>x&&Date.now()-x.at<DIA&&x.ref!==p.ref),{ref:p.ref,code,label:D.label,at:Date.now(),l:I.lang()}].slice(-12));assign(p.url)};
   function pedido(){
     root.className='pedido';const L=D.items.flatMap(i=>Object.keys(bolsa).map(k=>linea(k,D.items)).filter(l=>l?.i===i)),s=suma(bolsa,D.items),atras=h('a',{class:'mp-atras',href:'#'},t('Seguir eligiendo'));atras.onclick=e=>{e.preventDefault();if(history.state?.mp)history.back();else{history.replaceState(null,'',loc.pathname+loc.search);pinta(true)}};
+    if(R?.mia())return R.pantalla(atras);
     if(!L.length){root.replaceChildren(cab(atras),h('h1',{tabIndex:-1},t('Tu pedido')),h('p',{},t('Aún no has elegido nada.')),live);return}
     const i=h('input',{type:'text',id:'mp-nombre',autocomplete:'given-name',maxLength:60,value:nombre,'aria-describedby':'mp-n mp-mal'}),mal=h('p',{class:'mp-mal',id:'mp-mal',role:'alert'}),b=h('button',{class:'mp-si mp-pagar',type:'submit'},t('Pagar {p}',{p:euros(s.total)}));
     i.oninput=()=>{nombre=i.value;i.removeAttribute('aria-invalid');mal.textContent='';guarda()};
@@ -102,8 +106,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
         const total=z.quote.breakdown?.totalMinor;
         if(total!==s.total){if(!await trae())return;return fin('Ha cambiado algo: ahora son {p}. Míralo y vuelve a pulsar «Pagar».',{p:euros(total)})}
         const p=await pagar({post,quote:z.quote,contact});
-        enviado=p.ref;guarda();pon(loca,KP,[...lee(loca,KP,[]).filter(x=>x&&Date.now()-x.at<DIA&&x.ref!==p.ref),{ref:p.ref,code,label:D.label,at:Date.now(),l:I.lang()}].slice(-12));
-        assign(p.url);
+        sale(p);
       }catch(x){fin(x.d?'No se pudo abrir el pago. No se ha cobrado nada. Vuelve a intentarlo.':'Sin conexión. Vuelve a intentarlo.')}};
     root.replaceChildren(cab(atras),h('h1',{tabIndex:-1},t('Tu pedido')),h('p',{},t('Para {m}',{m:mesa()})),
       h('ul',{class:'mp-lineas'},...L.map(x=>h('li',{},h('div',{},h('h3',{},nom(x.i)),x.elegido?h('p',{class:'mp-nota'},x.elegido):null),h('b',{},euros(x.unit*bolsa[x.k])),cuantos(x.k,nom(x.i)+(x.elegido?', '+x.elegido:''),quien=>{pedido();foco(quien,x.k)})))),h('p',{class:'mp-total'},h('span',{},t('Total')),h('span',{'data-total':''},euros(s.total))),f,live);
@@ -117,7 +120,11 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
     if(!d.ok){pagando=false;if(d.status===404&&d.reason!=='mesa'){assign(`/?restaurantSite=${encodeURIComponent(r)}&carta=lectura`);return false}
       aviso(d.status===404?'Esta mesa no está activa. Pide ayuda al personal.':'Sin conexión. Vuelve a intentarlo.',d.status!==404);return false}
     if(d.listo!==true){pagando=false;aviso('Desde aquí no se puede pedir ahora mismo. Llama al camarero.');return false}
-    D=d;ultimo=null;bolsa=limpia(bolsa,D.items);guarda();return true;
+    D=d;ultimo=null;bolsa=limpia(bolsa,D.items);guarda();
+    if(!d.rondas)R=null;else if(R)await R.refresca();
+    else R=await import('./mesa-ronda.mjs').then(m=>m.crea({h,t,I,root,code,post,parte:parteClave,clave,limpia,euros,nom,mesa,cab,live,cuantos,foco,pinta,barra,trae,enRonda:()=>loc.hash==='#pedido',
+      get D(){return D},get bolsa(){return bolsa},set bolsa(v){bolsa=v;guarda()},get nombre(){return nombre},set nombre(v){nombre=String(v).slice(0,60);guarda()},paga:async quote=>sale(await pagar({post,quote,contact:quote.contact}))})).catch(()=>null);
+    return true;
   }
   /* al volver del pago: si se cobró, la bolsa se vacía; si no, lo elegido sigue ahí */
   async function vuelta(){

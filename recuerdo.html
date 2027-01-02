@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Llévate lo que has probado</title>
+  <!-- F30 · Recuerdo de la degustación (dormido con RECUERDO_TEST). Se llega desde mesa.html. Ver docs/RECUERDO-DE-LA-DEGUSTACION.md -->
+  <link rel="stylesheet" href="./assets/fuentes/css/fiesta.css" />
+  <link rel="stylesheet" href="./recuerdo.css" />
+</head>
+<body>
+  <main id="app"><p>Cargando…</p></main>
+  <script src="./dos-idiomas.js"></script>
+  <script type="module">
+    import {start} from './recuerdo.mjs';
+    window.recuerdo=start();
+  </script>
+  <script type="module" src="./marca-local.mjs"></script>
+</body>
+</html>
