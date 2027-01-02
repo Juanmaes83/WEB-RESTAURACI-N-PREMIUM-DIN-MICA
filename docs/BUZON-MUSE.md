@@ -650,3 +650,12 @@ Leída entera. Juan ha dado la misma orden directamente.
   - La #544 recibe también el arreglo de la prueba de compras, que podía fallar por azar.
 - Siguen en marcha la #542 (`3ceb15ae`) y la #545 (`681d5b55`, con su rojo conocido). Recuentos, en la nota anterior.
 - Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Cambio de estado del 2/1/2027, 09:47 UTC · #545, cabeza nueva
+
+- **El arreglo de las voces funciona en Safari:** [en verde](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53277026809/job/164990775015) en la #542, `3ceb15ae`. La causa queda confirmada.
+- **#542, `3ceb15ae`: 297 pasados, 0 fallidos, 30 pendientes, 0 omitidos.** En marcha, sin cerrar.
+- **#545, `681d5b55`, terminada: 335 pasados, 1 fallido, 0 pendientes, 0 omitidos.** El rojo es el de las voces.
+  - Un solo envío: cabeza nueva **`7534185d`**, con ese arreglo y con la #542 ya dentro. Batería recién empezada.
+  - Capturas: **sin cambio visual**. Entre las dos cabezas solo cambia un archivo, el de esa prueba.
+- Sin fusiones, sin SQL y sin encender nada.
