@@ -676,3 +676,14 @@ Las cinco, leídas enteras. El relevo a otra cuenta queda **aparcado hasta que J
 - **Punto 2 de las 10:57:** `bfb5cbd8`, en el documento único, es la cabeza de la #537, no la de la #544. Está en la fila de la #537. La #544 constaba como `b44fda3b`.
 - **Visto bueno de Juan, hoy:** F59, F66 y F54, **para fusionar**. Se aplica cuando se cumpla su decisión de las 10:13: las cuatro en verde, auditoría de Muse y confirmación. No cubre SQL ni encender. Siguen sin su visto bueno del aspecto C47 (#543) y F57 (#544), que van debajo en la pila.
 - Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Cierre de la #545 del 2/1/2027, 10:38 UTC · y envío de la #546
+
+- **#545, F59, cerrada en borrador.** `7534185d`: **336 pasados, 0 fallidos, 0 pendientes, 0 omitidos.** SQL sin aplicar y `PREVISION_TEST` dormida.
+  - Capturas para `7534185d`: **sin cambio visual** en las 9. Son de `aec62a7e`; el ensayo pinta los mismos datos, comparado caso por caso.
+- **#546, F66, un solo envío:** cabeza nueva **`b3c3db57`**. Contiene `7534185d`. Batería recién empezada.
+  - Arregla sus dos rojos, compras y voces. Trae también la corrección del horario de la previsión.
+  - Capturas: **sin cambio visual** en las 11. Entre las dos cabezas solo cambian la previsión y pruebas.
+- **#543 (`0c68f126`) y #544 (`7804b839`):** baterías en marcha, sin rojos hasta ahora.
+- Siguiente: cerrar la #546 y abrir la PR de F54.
+- Sin fusiones, sin SQL y sin encender nada.
