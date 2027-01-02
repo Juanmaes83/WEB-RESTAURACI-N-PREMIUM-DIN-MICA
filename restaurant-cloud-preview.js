@@ -204,7 +204,13 @@
     const {loadRestaurants, restaurantRow} = await import('./studio-restaurants.mjs');
     const projects = await loadRestaurants(request, table, endpoint.equipo);
     const controls = dialog.querySelector('#restaurant-cloud-projects');
-    controls.replaceChildren();
+    /* F54 · con dos locales o más, cómo está cada uno. Si falla o no está, la lista de siempre sigue igual */
+    let calle = '';
+    if (projects.length > 1) await import('./studio-locales.mjs').then(({junto}) => junto((sitio, donde) => {
+      dialog.classList.add('con-locales');
+      if (donde === 'antes') calle = sitio; else controls.append(sitio);
+    }, {token, ids:projects.map(project => project.id), abrir:id => nav({restaurant:id})})).catch(() => {});
+    controls.replaceChildren(calle);
     if (projects.length) controls.append(Object.assign(document.createElement('p'), {className:'rs-proj-title', textContent:'Tus restaurantes'}));
     for (const project of projects) controls.append(restaurantRow(project, {href:nav({restaurant:project.id})}));
     controls.append(

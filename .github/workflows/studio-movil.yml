@@ -47,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [servidor, 'dormida entrar roles', 'carta conexion conflicto', 'fotos publicar sesion', 'web ajustes servicio', 'marca ingles', agotar, medidas]
+        parte: [servidor, 'dormida entrar roles', 'carta conexion conflicto', 'fotos publicar sesion', 'web ajustes servicio', 'marca ingles locales', agotar, medidas]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

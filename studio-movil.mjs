@@ -312,7 +312,9 @@ async function choose(){
   main.replaceChildren(h('p',{class:'sm-lead',role:'status'},'Buscando tus locales…'));
   const r=await guarded(()=>api('movil-locales',{},null));if(!r?.ok){main.replaceChildren(h('h2',{},'No se han podido leer tus locales'),btn('Volver a intentarlo',choose,'go'));return}
   places=r.places.length;const one=UUID.test(wanted)?wanted:places===1?r.places[0].id:'';if(one)return enter(one);
-  main.replaceChildren(h('h2',{},places?'¿Qué local quieres abrir?':'Tu cuenta no tiene ningún local'),places?rows(r.places.map(p=>row(p.name,null,()=>enter(p.id),'›'))):h('p',{},'Pide al dueño que te dé acceso con tu correo, o crea el tuyo desde el ordenador.'),places?'':btn('Entrar con otra cuenta',()=>leave('local')));root.dataset.studioMovil='elige';
+  /* F54 · con dos locales o más, cómo está cada uno, encima de la lista. Si falla o no está, la lista de siempre sigue igual */
+  let calle='';if(places>1)await import('./studio-locales.mjs').then(m=>m.junto((sitio,donde)=>{if(donde==='antes')calle=sitio;else if(root.dataset.studioMovil==='elige')main.append(sitio)},{token,ids:r.places.map(p=>p.id),abrir:id=>()=>enter(id)})).catch(()=>{});
+  main.replaceChildren(calle,h('h2',{},places?'¿Qué local quieres abrir?':'Tu cuenta no tiene ningún local'),places?rows(r.places.map(p=>row(p.name,null,()=>enter(p.id),'›'))):h('p',{},'Pide al dueño que te dé acceso con tu correo, o crea el tuyo desde el ordenador.'),places?'':btn('Entrar con otra cuenta',()=>leave('local')));root.dataset.studioMovil='elige';
 }
 function login(){
   const e=h('input',{type:'email',name:'email',autocomplete:'username',inputmode:'email',required:true}),p=h('input',{type:'password',name:'password',autocomplete:'current-password',required:true}),b=h('button',{type:'submit',class:'sm-btn go'},'Entrar'),bad=h('p',{class:'sm-bad',role:'alert',hidden:true});

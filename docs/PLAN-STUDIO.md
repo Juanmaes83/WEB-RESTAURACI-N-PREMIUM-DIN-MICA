@@ -157,14 +157,14 @@ Publicar, copias, equipo y plan.
 | Lo próximo | Servicios | `services` | — |
 | Herramientas comerciales | Herramientas comerciales | `sales-tools` | — |
 
-### Las 54 páginas
+### Las 55 páginas
 
 El orden nuevo no toca ninguna.
 
 | Grupo | Desde dónde se abren | Páginas |
 |---|---|---|
 | Las que ve tu cliente | Tu web, un QR o un mensaje | `index.html`, `reservar.html`, `espera.html`, `cuenta.html`, `q.html`, `mesa.html`, `mesa-pedir.html`, `cuenta-mesa.html`, `opinion.html`, `sumiller.html`, `tu-fiesta.html`, `configurador.html`, `seguimiento.html`, `mientras-esperas.html`, `libro.html`, `invitacion.html`, `evento.html`, `camara.html`, `voz.html`, `accion.html`, `experiencias.html`, `noches.html`, `plato.html` |
-| Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html`, `costes-ensayo.html`, `compras-ensayo.html`, `prevision-ensayo.html`, `higiene-ensayo.html`, `cierre-ensayo.html`, `llegada-ensayo.html`, `terraza-ensayo.html`, `ritmo-ensayo.html`, `extras-ensayo.html`, `guia-ensayo.html` |
+| Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html`, `costes-ensayo.html`, `compras-ensayo.html`, `prevision-ensayo.html`, `higiene-ensayo.html`, `locales-ensayo.html`, `cierre-ensayo.html`, `llegada-ensayo.html`, `terraza-ensayo.html`, `ritmo-ensayo.html`, `extras-ensayo.html`, `guia-ensayo.html` |
 | El recuerdo de lo que han probado | La página del QR de la mesa | `recuerdo.html`; muestra: `recuerdo-ensayo.html` (`RECUERDO_TEST`) |
 | Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `versiones-ensayo.html`, `vista-mesa-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html`, `qr-plato-ensayo.html` |
 | Catálogos de portadas y escenas | Su contenido está en Portadas de cine y en Escenas de tu casa | `heroes-wow.html`, `heroes-wow-lote2.html`, `heroes-wow-lote3.html`, `heroes-wow-lote4.html`, `heroes-wow-lote5.html`, `heroes-wow-lote6.html`, `momentos-antojo.html`, `momentos-cena.html`, `momentos-horas.html`, `momentos-mantel.html`, `momentos-oficio.html`, `momentos-vista.html`, `momentos-volver.html` |
@@ -188,7 +188,7 @@ Contado el 29/12 abriendo el Studio sección por sección: 2.575 botones, 2.556 
 | El censo, antes y después | Que falte un botón, una casilla o un ajuste, o que una sección salga dos veces |
 | Las 119 pruebas que ya usan el menú (99 en GitHub, 20 a mano) | Que falle una que hoy pasa. No se retocan para que pasen |
 | Los trabajos de verdad, con el menú de hoy y con el nuevo | Que uno no se termine o deje un dato distinto |
-| Las 54 páginas, antes y después | Un error nuevo o un enlace roto |
+| Las 55 páginas, antes y después | Un error nuevo o un enlace roto |
 | Direcciones directas: `?herramientas=1`, `?review=…`, `?tienda=…`, `?cloud=1` | Que alguna no llegue a su sitio |
 | Móvil, teclado, español e inglés, Chromium y motor de Safari | Menos de 44 px, algo cortado o sin traducir |
 

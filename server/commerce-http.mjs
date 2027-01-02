@@ -45,6 +45,7 @@ import {extrasService,extrasEnabled} from './extras.mjs';
 import {guiaService,guiaEnabled} from './guia.mjs';
 import {comprasService,comprasEnabled} from './compras.mjs';
 import {previsionService,previsionEnabled} from './prevision.mjs';
+import {localesService,localesEnabled} from './locales.mjs';
 import {higieneService,higieneEnabled} from './higiene.mjs';
 import {recuerdo,recuerdoEnabled} from './recuerdo.mjs';
 import {terrazaService,terrazaEnabled} from './terraza.mjs';
@@ -286,6 +287,8 @@ export async function quotes(req,res){
     /* F36 · guía de servicio para el equipo (1/1/2027): privada, se lee en /api/kitchen con sesión. Dormida salvo GUIA_SERVICIO_TEST */
     /* F66 · temperaturas y limpieza (2/1/2027): en /api/kitchen, con sesión. Dormida salvo HIGIENE_TEST */
     if(p.body.action==='higiene-status')return send(res,{status:200,ok:true,enabled:higieneEnabled(process.env,p.body.restaurantId)});
+    /* F54 · tus locales (2/1/2027): se leen en /api/kitchen, con sesión. Dormida salvo LOCALES_TEST */
+    if(p.body.action==='locales-status')return send(res,{status:200,ok:true,enabled:localesEnabled(process.env,p.body.restaurantId)});
     /* F59 · previsión (2/1/2027): se lee en /api/kitchen, con sesión. Dormida salvo PREVISION_TEST */
     if(p.body.action==='prevision-status')return send(res,{status:200,ok:true,enabled:previsionEnabled(process.env,p.body.restaurantId)});
     /* F57 · compras y mermas (2/1/2027): se apuntan en /api/kitchen, con sesión. Dormida salvo COMPRAS_TEST */
@@ -572,6 +575,9 @@ export async function kitchen(req,res){
       const z=pizarraService({rpc:p.rpc,restaurantId:p.body.restaurantId});
       return send(res,p.body.action==='pizarra-leer'?await z.read(user):await z.save(user,p.body));
     }
+    /* F54 · tus locales: salen de la cuenta, no de lo que pida la página. Cada uno, solo si la tiene encendida */
+    if(p.body.action==='locales'&&!localesEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
+    if(p.body.action==='locales')return send(res,await localesService({rpc:p.rpc,awake:id=>localesEnabled(process.env,id)}).lee(user));
     /* Studio móvil (27/12): el equipo edita el mismo borrador desde el teléfono. Dormido salvo STUDIO_MOVIL_TEST, nunca en Producción */
     if(String(p.body.action||'').startsWith('movil-')){
       if(!movilEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'movil'});

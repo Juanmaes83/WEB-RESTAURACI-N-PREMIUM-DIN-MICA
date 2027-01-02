@@ -1,6 +1,6 @@
 /* Studio móvil · la pantalla, con el servicio y la base de verdad en memoria y personas FICTICIAS.
      node tests/studio-movil-e2e.mjs                todas las partes (MOTOR=webkit para Safari)
-     node tests/studio-movil-e2e.mjs conexion       una o varias: dormida | entrar | carta | conexion | conflicto | fotos | publicar | roles | sesion | web | ajustes | servicio | marca | ingles | medidas
+     node tests/studio-movil-e2e.mjs conexion       una o varias: dormida | entrar | carta | locales | conexion | conflicto | fotos | publicar | roles | sesion | web | ajustes | servicio | marca | ingles | medidas
    Capturas en tests/screenshots/studio-movil/. Es un navegador de ordenador con tamaño de móvil: no sustituye a un móvil real. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -30,7 +30,7 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mo
   await page.route('**/api/**',async r=>{
     const q=r.request(),p=new URL(q.url()).pathname;if(net.down)return r.abort();if(p.endsWith('restaurant-preview-config'))return json(r,200,{url:SB,key:'publica'});
     const b=q.postDataJSON()||{};net.calls.push(b.action);
-    if(p.endsWith('/quotes'))return json(r,200,{ok:true,enabled:/^(movil|qr)-status$/.test(b.action)?enabled:(b.action==='cierre-status'&&!!net.cierre)||(b.action==='llegada-status'&&!!net.llegada)||(b.action==='terraza-status'&&!!net.terraza)||(b.action==='extras-status'&&!!net.extras)||(b.action==='guia-status'&&!!net.guia)||(b.action==='compras-status'&&!!net.compras)||(b.action==='higiene-status'&&!!net.higiene)||(b.action==='prevision-status'&&!!net.prevision)});
+    if(p.endsWith('/quotes'))return json(r,200,{ok:true,enabled:/^(movil|qr)-status$/.test(b.action)?enabled:(b.action==='cierre-status'&&!!net.cierre)||(b.action==='llegada-status'&&!!net.llegada)||(b.action==='terraza-status'&&!!net.terraza)||(b.action==='extras-status'&&!!net.extras)||(b.action==='guia-status'&&!!net.guia)||(b.action==='compras-status'&&!!net.compras)||(b.action==='higiene-status'&&!!net.higiene)||(b.action==='locales-status'&&!!net.locales)||(b.action==='prevision-status'&&!!net.prevision)});
     if(b.action?.startsWith('movil-')){
       const a=q.headers().authorization||'';if(net.revoked||!a)return json(r,401,{ok:false,reason:'session'});const id=JSON.parse(Buffer.from(a.split('.')[1],'base64url')).sub;
       const s=B.service(b.restaurantId,{sign:async l=>Object.fromEntries(l.map(k=>[k,SB+'/fotos/'+k])),signUpload:async k=>SB+'/subir/'+k,...mods}),x=await s.handle({id},a,b);
@@ -40,6 +40,7 @@ async function open({who='owner',w=390,h=844,enabled=true,enter=true,B,shared,mo
     if(b.action==='agotados'||b.action==='agotar'){const w=(net.agota??=new Map([['gamb','hay'],['croq','hay'],['viejo','carta']]));if(b.action==='agotar')w.set(b.dishId,b.out?'ya':'hay');return json(r,200,{ok:true,locales:1,platos:[...w].map(([id,estado])=>({id,name:{gamb:'Gambas al ajillo',croq:'Croquetas de jamón',viejo:'Chuletón'}[id],category:'Carta',estado}))})}
     if(/^compras/.test(b.action||'')&&net.compras)return json(r,200,await net.compras(b));
     if(/^higiene/.test(b.action||'')&&net.higiene)return json(r,200,await net.higiene(b));
+    if(b.action==='locales'&&net.locales)return json(r,200,await net.locales(b));
     if(b.action==='prevision'&&net.prevision)return json(r,200,await net.prevision(b));
     if(/^guia/.test(b.action||'')&&net.guia)return json(r,200,await net.guia(b));
     if(/^extras/.test(b.action||'')&&net.extras)return json(r,200,await net.extras(b));
@@ -65,6 +66,13 @@ const PARTS={
     await ok('entrar · con la buena abre su único local; nada de la contraseña se guarda',async()=>{await page.getByLabel('Contraseña').fill(PASS);await page.getByRole('button',{name:'Entrar'}).click();await page.getByRole('heading',{name:'Hoy',exact:true}).waitFor();assert.equal(await page.locator('#local').innerText(),'Casa Prueba');assert.ok(!(await page.evaluate(()=>JSON.stringify({...localStorage,...sessionStorage}))).includes('ficticia-1'))});
     await o.shot('02-hoy');await o.end();
     const c=await open({who:'nuevo',enter:false});await ok('entrar · quien no es del equipo no ve ningún local, ni con el enlace',async()=>{for(const q of ['','?local='+R1]){await c.page.goto(BASE+'/studio-movil.html'+q);if(await c.page.getByLabel('Correo').isVisible().catch(()=>false)||!q){await c.page.getByLabel('Correo').fill('nuevo@example.invalid');await c.page.getByLabel('Contraseña').fill(PASS);await c.page.getByRole('button',{name:'Entrar'}).click()}await c.page.getByText(q?'no tiene acceso a este local':'no tiene ningún local').waitFor()}});await c.end();
+  },
+  async locales(){
+    const {demoCall,IDS}=await import('../locales-demo.mjs'),B=await base(),OTRO='33333333-3333-4333-8333-333333333333';await B.admin(`insert into public.restaurant_projects(id,owner_id,name,snapshot) select $1,owner_id,'Casa Segunda',snapshot from public.restaurant_projects where id=$2`,[OTRO,R1]);
+    const entra=async(locales,w=390)=>{const o=await open({B,w,enter:false});o.net.locales=locales;await o.page.getByLabel('Correo').fill('owner@example.invalid');await o.page.getByLabel('Contraseña').fill(PASS);await o.page.getByRole('button',{name:'Entrar'}).click();await o.page.waitForFunction(()=>document.documentElement.dataset.studioMovil==='elige');return o},dos=async()=>{const r=await demoCall(new URLSearchParams('caso=dos&ahora=2027-01-02T13:10Z'))();for(const l of r.locales)l.id=l.id===IDS[0]?R1:OTRO;return r};
+    await ok('locales · con dos, cómo está cada uno encima de la lista; se abre el que se toca',async()=>{for(const w of [390,320]){const o=await entra(dos,w),{page}=o;assert.equal(await page.locator('.loc-l').count(),2);assert.equal(await page.locator('.sm-row').count(),2,'la lista de siempre sigue');assert.deepEqual(await page.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,[...document.querySelectorAll('.loc :is(a,button)')].filter(x=>x.getBoundingClientRect().height<43.5).length]),[0,0]);await o.shot('locales-'+w,true);
+      await page.getByRole('button',{name:'Abrir Casa Ficticia · Centro'}).click();await page.waitForFunction(()=>document.documentElement.dataset.studioMovil==='lista');assert.equal(await page.locator('#local').innerText(),'Casa Segunda');assert.equal(await page.locator('.loc').count(),0);await o.end()}});
+    await ok('locales · apagada, la lista de siempre',async()=>{const o=await entra(null);assert.equal(await o.page.locator('.loc').count(),0);assert.equal(await o.page.locator('.sm-row').count(),2);assert.equal(o.net.calls.includes('locales'),false);await o.end()});
   },
   async carta(){
     const o=await open(),{page}=o;await o.go('carta');await o.shot('03-carta');

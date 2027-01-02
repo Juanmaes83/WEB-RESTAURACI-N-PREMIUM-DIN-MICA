@@ -77,6 +77,10 @@
 #studio .rs-bill .rs-bill__ghost{padding:.55rem .9rem;border:1px solid #1d1b17;border-radius:.6rem;background:transparent;color:#1d1b17}
 #studio .rs-bill .rs-bill__ghost:hover{background:#1d1b17;color:#fffdf8}
 
+/* F54 · Tus locales (studio-locales.mjs), dentro del diálogo de inicio */
+#restaurant-cloud-dialog.con-locales{width:min(74rem,calc(100vw - 2rem))}
+#restaurant-cloud-dialog .loc-sitio{min-width:0;padding:clamp(14px,3vw,32px);background:#fffdf8}
+
 /* Lista de restaurantes (diálogo de inicio y selector) */
 .rs-proj-title{margin:.5rem 0 0;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 #restaurant-cloud-dialog a.rs-proj,.rs-proj{display:grid;gap:.2rem;padding:.65rem .75rem;text-decoration:none;color:inherit;border-radius:.5rem}
