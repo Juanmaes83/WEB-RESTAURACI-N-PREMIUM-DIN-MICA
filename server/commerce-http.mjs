@@ -43,6 +43,7 @@ import {cierreService,cierreEnabled} from './cierre.mjs';
 import {llegadaService,llegadaEnabled} from './llegada.mjs';
 import {extrasService,extrasEnabled} from './extras.mjs';
 import {guiaService,guiaEnabled} from './guia.mjs';
+import {comprasService,comprasEnabled} from './compras.mjs';
 import {recuerdo,recuerdoEnabled} from './recuerdo.mjs';
 import {terrazaService,terrazaEnabled} from './terraza.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
@@ -281,6 +282,8 @@ export async function quotes(req,res){
     if(p.body.action==='recuerdo-status')return send(res,{status:200,ok:true,enabled:recuerdoEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='recuerdo')return send(res,await recuerdo({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     /* F36 · guía de servicio para el equipo (1/1/2027): privada, se lee en /api/kitchen con sesión. Dormida salvo GUIA_SERVICIO_TEST */
+    /* F57 · compras y mermas (2/1/2027): se apuntan en /api/kitchen, con sesión. Dormida salvo COMPRAS_TEST */
+    if(p.body.action==='compras-status')return send(res,{status:200,ok:true,enabled:comprasEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='guia-status')return send(res,{status:200,ok:true,enabled:guiaEnabled(process.env,p.body.restaurantId)});
     /* F63 · vista desde la mesa (1/1/2027): las fotos que ya tienen las mesas, a pantalla completa. Dormida salvo VISTA_MESA_TEST */
     if(p.body.action==='vista-mesa-status')return send(res,{status:200,ok:true,enabled:moduleOn('VISTA_MESA_TEST',p.body.restaurantId,process.env)});
@@ -622,6 +625,10 @@ export async function kitchen(req,res){
       if(!cierreEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
       const c=cierreService({rpc:p.rpc,restaurantId:b.restaurantId,sites,ingest:()=>k.ingest()});
       return send(res,b.action==='cierre'?await c.lee(user):await c.cierra(user,b.decisions));
+    }
+    if(['compras','compras-apunta','compras-quita','compras-precio'].includes(b.action)){   /* F57 */
+      if(!comprasEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
+      const c=comprasService({rpc:p.rpc,restaurantId:b.restaurantId,sites});return send(res,b.action==='compras'?await c.lee(user):b.action==='compras-apunta'?await c.apunta(user,b):b.action==='compras-quita'?await c.quita(user,b):await c.precio(user,b));
     }
     if(b.action==='guia'||b.action==='guia-guarda'){   /* F36 */
       if(!guiaEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});

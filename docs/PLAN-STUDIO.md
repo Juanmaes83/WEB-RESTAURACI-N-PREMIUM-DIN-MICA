@@ -90,6 +90,7 @@ Platos, precios, vinos y bebidas.
 | Vinos | Bodega | `cellar` | La pared, las baldas y los vinos; El sumiller (`SUMILLER_TEST`); Tu bodega desde el móvil (`BODEGA_MOVIL_TEST`) |
 | Platos y precios · Lo que cuenta tu equipo | Guía de servicio | `negocio-guia` | Cómo se sirve cada plato, qué contar y el repaso de antes del turno. Privada: dueño, encargado y editor escriben; cocina y atención leen, en el móvil (`GUIA_SERVICIO_TEST`) |
 | Platos y precios · Lo que te deja | Costes | `negocio-costes` | Coste, receta y margen de cada plato, y la despensa. Solo el dueño (`COSTES_TEST`) |
+| Platos y precios · Lo que entra y se tira | Compras y mermas | `negocio-compras` | La compra que llega, lo que se tira y por qué, por semanas. Apuntan dueño, encargado y cocina; los euros, solo el dueño (`COMPRAS_TEST`) |
 | Envases para llevar | Envases | `negocio-envases` | Tipo, color y logotipo del envase (`CAJA_TEST`) |
 
 ### Mi web
@@ -161,7 +162,7 @@ El orden nuevo no toca ninguna.
 | Grupo | Desde dónde se abren | Páginas |
 |---|---|---|
 | Las que ve tu cliente | Tu web, un QR o un mensaje | `index.html`, `reservar.html`, `espera.html`, `cuenta.html`, `q.html`, `mesa.html`, `mesa-pedir.html`, `cuenta-mesa.html`, `opinion.html`, `sumiller.html`, `tu-fiesta.html`, `configurador.html`, `seguimiento.html`, `mientras-esperas.html`, `libro.html`, `invitacion.html`, `evento.html`, `camara.html`, `voz.html`, `accion.html`, `experiencias.html`, `noches.html`, `plato.html` |
-| Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html`, `costes-ensayo.html`, `cierre-ensayo.html`, `llegada-ensayo.html`, `terraza-ensayo.html`, `ritmo-ensayo.html`, `extras-ensayo.html`, `guia-ensayo.html` |
+| Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html`, `costes-ensayo.html`, `compras-ensayo.html`, `cierre-ensayo.html`, `llegada-ensayo.html`, `terraza-ensayo.html`, `ritmo-ensayo.html`, `extras-ensayo.html`, `guia-ensayo.html` |
 | El recuerdo de lo que han probado | La página del QR de la mesa | `recuerdo.html`; muestra: `recuerdo-ensayo.html` (`RECUERDO_TEST`) |
 | Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `versiones-ensayo.html`, `vista-mesa-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html`, `qr-plato-ensayo.html` |
 | Catálogos de portadas y escenas | Su contenido está en Portadas de cine y en Escenas de tu casa | `heroes-wow.html`, `heroes-wow-lote2.html`, `heroes-wow-lote3.html`, `heroes-wow-lote4.html`, `heroes-wow-lote5.html`, `heroes-wow-lote6.html`, `momentos-antojo.html`, `momentos-cena.html`, `momentos-horas.html`, `momentos-mantel.html`, `momentos-oficio.html`, `momentos-vista.html`, `momentos-volver.html` |

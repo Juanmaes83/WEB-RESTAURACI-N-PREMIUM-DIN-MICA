@@ -481,6 +481,9 @@
       .catch(() => { /* sin «Probar respuestas», el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
+    /* F57 · compras y mermas: dormida salvo COMPRAS_TEST; sin ella no se monta nada */
+    if (!papel) import('./studio-compras.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin ella, el Studio funciona igual */ });
     /* F36 · guía de servicio para el equipo: dormida salvo GUIA_SERVICIO_TEST; sin ella no se monta nada */
     if (!papel) import('./studio-guia.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
       .catch(() => { /* sin ella, el Studio funciona igual */ });
