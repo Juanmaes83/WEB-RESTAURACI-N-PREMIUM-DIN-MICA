@@ -10,6 +10,7 @@ export const R='11111111-2222-4333-8444-555555555555',R2='22222222-3333-4444-855
 export const DUENO='aaaaaaaa-0000-4000-8000-000000000001',COCINA='aaaaaaaa-0000-4000-8000-000000000004',WHSEC='whsec_ficticio';
 export const HOST='https://casa.example';
 const dias=h=>Object.fromEntries(['mon','tue','wed','thu','fri','sat','sun'].map(d=>[d,h]));
+/* abierto siempre, y con encargos para mañana: si no, a las 23 h «hoy» se queda sin franjas y las pruebas fallan según la hora */
 export const SIEMPRE=dias([['00:00','23:59'],['23:59','00:00']]);
 export const config=(o={})=>({brand:{name:'Casa Ficticia'},dishes:[
     {id:'arroz',name:'Arroz del señoret',price:'18 €',category:'Arroces',short:'Con gamba y calamar limpios, para no mancharse',image:'assets/process-story/marea/arroz-a-banda.webp'},
@@ -21,7 +22,7 @@ export const config=(o={})=>({brand:{name:'Casa Ficticia'},dishes:[
   i18n:{en:{dishes:{arroz:{name:'Seafood rice',short:'Prawn and squid, already peeled',category:'Rice'}}}},
   modules:{order:{enabled:true,output:{mode:'online'},unavailable:['fuera'],...o.order},
     ...(o.barra?{barra:{categories:o.barra}}:{}),
-    storefront:{locations:o.locations||[{id:'centro',name:'Centro',timezone:'Europe/Madrid',currency:'EUR',prepMinutes:20,slotMinutes:15,capacityPerSlot:1,hours:o.hours||SIEMPRE}],checkout:{}}}});
+    storefront:{locations:o.locations||[{id:'centro',name:'Centro',timezone:'Europe/Madrid',currency:'EUR',prepMinutes:20,slotMinutes:15,capacityPerSlot:1,preorderDays:1,hours:o.hours||SIEMPRE}],checkout:{}}}});
 
 export async function abreBase(){
   const {db,rpc}=await pgSandbox();
