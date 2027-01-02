@@ -106,6 +106,8 @@ const GUARDA=[
   {n:['fs-cierre:*'],t:['Lo que el encargado decide al cerrar el turno','What the manager decides when closing the shift'],d:CIERRA},
   {n:['fs-cuenta:*'],t:['La cuenta que estás dividiendo y los nombres que pones','The bill you are splitting and the names you type'],d:CIERRA},
   {n:['fs-mesa:*','fs-mesa-pedidos:*'],t:['Lo que pides desde la mesa','What you order from the table'],d:SIEMPRE},
+  {n:['fs-ronda:*'],t:['La llave con la que tu móvil entra en la ronda de la mesa','The key your phone uses to join the table’s round'],d:SIEMPRE},
+  {n:['fs-ronda-vista'],t:['Qué ronda de la mesa ya has visto','Which table round you have already seen'],d:CIERRA},
   {n:['food-studio.reserva.*','rubik.reservations.*','food-studio.entrada.*'],t:['Tu reserva y tu entrada','Your booking and ticket'],d:SIEMPRE},
   {n:['food-studio.espera.*'],t:['Tu sitio en la lista de espera','Your place on the waiting list'],d:SIEMPRE},
   {n:['rs-customer-session'],t:['Que has entrado en tu cuenta','That you are signed in'],d:CIERRA},
