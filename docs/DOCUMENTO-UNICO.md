@@ -22,7 +22,7 @@
 | Las 86 ideas de Bodas, una a una | 12 |
 | Qué está integrado: piedras, olas, fases, bloques, fichas y ramas | 13 |
 
-## 0. Estado vigente · 2/1/2027, 10:41 UTC
+## 0. Estado vigente · 2/1/2027, 10:50 UTC
 
 **Decisión de Juan, 2/1/2027, 10:13 CET:** no se fusiona el lote, no se aplica SQL y no se enciende nada hasta que la #542, la #545, la #546 y F54 tengan su verde oficial completo. Sustituye a cualquier OK anterior del lote. Orden: cerrar la #542 y la #545; poner al día la #543 y la #544; cerrar la #546; abrir la PR de F54 y cerrarla. Después, auditoría de Muse y confirmación de Juan.
 
@@ -59,8 +59,8 @@
 | [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542) | Terraza y tiempo (F38). Lleva dentro las anteriores de la cola | **Verde oficial completo: 327 de 327**, cabeza `3ceb15ae`. **Cerrada en borrador.** Auditoría de Muse y confirmación de Juan |
 | [#545](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/545) | Cuánta gente se espera (F59). Lleva dentro la #544 y cuatro arreglos de errores | **Verde oficial completo: 336 de 336**, cabeza `7534185d`. **Cerrada en borrador.** Juan dio el visto bueno el 2/1/2027. Auditoría de Muse y confirmación de Juan |
 | [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546) | Temperaturas y limpieza (F66). Lleva dentro la #545 | Cabeza nueva `b3c3db57`, con los arreglos de los 2 rojos de `2f7e6f66`. Batería recién empezada. Juan dio el visto bueno el 2/1/2027. Después, auditoría de Muse, confirmación y que la valide un técnico |
-| [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544) | Compras y mermas (F57). Lleva dentro la #543 y la cola de Sala | Cabeza nueva `7804b839`, al día con la #543. Batería recién empezada; la anterior estaba en verde. Juan dio el visto bueno el 2/1/2027. Auditoría de Muse y confirmación de Juan |
-| [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543) | Rondas de mesa (C47). Lleva dentro la cola de Sala, ya con la Terraza final | Cabeza nueva `0c68f126`, al día con la #542. Batería recién empezada; la anterior estaba en verde. Juan dio el visto bueno el 2/1/2027. Auditoría de Muse y confirmación de Juan |
+| [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544) | Compras y mermas (F57). Lleva dentro la #543 y la cola de Sala | Cabeza nueva `7804b839`, al día con la #543. En marcha, con [1 en rojo](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53285192165/job/165016835281), el mismo de la #543. Juan dio el visto bueno el 2/1/2027. Auditoría de Muse y confirmación de Juan |
+| [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543) | Rondas de mesa (C47). Lleva dentro la cola de Sala, ya con la Terraza final | Cabeza nueva `0c68f126`, al día con la #542. En marcha, con [1 en rojo](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53285190032/job/165016827544): pagar completo, solo entre las 11:40 y las 12:40. Se repite fuera de esa hora. Juan dio el visto bueno el 2/1/2027. Auditoría de Muse y confirmación de Juan |
 | [#537](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/537) | Cierre de #536 y #532, y repaso de Bodas. 4 de 4 en verde, cabeza `bfb5cbd8` | Auditoría de Muse y OK de Juan |
 | Registro de la noche | Este documento y el buzón, al día con cada pieza. Lleva dentro la #537: si se fusiona esta, aquella sobra | Auditoría de Muse y OK de Juan |
 | #504 | Los documentos de la web viva (C49), de Codex | **Superada, sin fusionar.** Su contenido ya está en `main`. Juan decide si se cierra |
@@ -706,6 +706,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 2/1/2027 | Error de producto en pagar completo (C10, dormida): solo salían 48 horas para elegir en total. Corregido en la rama de F54 | Sin cambios |
 | 2/1/2027 | Juan aprueba el aspecto de Rondas de mesa (C47, #543) y Compras y mermas (F57, #544), para fusionar con las mismas condiciones | Sin cambios |
 | 2/1/2027 | F59 (#545) **cerrada en borrador**: 336 de 336 en `7534185d`. #546, cabeza nueva `b3c3db57` con sus arreglos | Sin cambios |
 | 2/1/2027 | F38 (#542) **cerrada en borrador**: 327 de 327 en `3ceb15ae`. #543 y #544, al día con ella. Juan da el visto bueno a F59, F66 y F54 para fusionar, cuando se cumplan las condiciones | Sin cambios |

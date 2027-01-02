@@ -693,3 +693,14 @@ Las cinco, leídas enteras. El relevo a otra cuenta queda **aparcado hasta que J
 - Se le preguntó por el aspecto de Rondas de mesa (#543) y Compras y mermas (#544), para fusionarlas con las mismas condiciones. Respuesta: «Si, apruebo el aspecto de ambas».
 - Con esto, toda la pila, de la #535 a F54, tiene el aspecto aprobado.
 - Falta: el verde de #543, #544, #546 y F54; la auditoría de Muse de la pila y del orden; y la confirmación de Juan. No cubre SQL ni encender.
+
+## Rojo nuevo del 2/1/2027, 10:50 UTC · pagar completo, en la #543 y la #544
+
+- **Rojos:** [«pago-completo (motor-de-safari)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53285190032/job/165016827544) en la #543, `0c68f126`, y [«pago-completo (ventana-y-bolsa)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53285192165/job/165016835281) en la #544, `7804b839`. Los dos, a las 11:46 en España.
+- **Causa: un error de producto, ya en `main` desde C10 y dormido.** Al pagar, el servidor enseñaba como mucho 48 horas libres **en total**.
+  - Con un local abierto todo el día, a esa hora solo quedaban de 1 a 3 para mañana. La prueba elige la cuarta del último día, y no existía. Solo falla entre las 11:40 y las 12:40, más o menos.
+  - Con franjas cortas es peor para el cliente: cada 5 minutos, las 48 se acaban en 4 horas de servicio y a mediodía **no se podía pedir para la cena**.
+- **Arreglo, en la rama de F54, sin subir:** salen todas las horas de los días que acepta el local. Prueba nueva con franjas de 5 minutos, ocho días y las 24 horas del día. 22 de 22 en la base y 27 de 27 en la ventana, en Chromium, a la misma hora en que fallaba. Con ocho días, se ve bien a 320 px y en ordenador.
+- **#543 y #544:** no se cambia su cabeza. Se repite una vez el trabajo fallido, fuera de esa hora. El verde que salga vale para el resto; **el error solo queda corregido al llegar F54**, que va arriba en la pila.
+- La #542 y la #545 tienen el mismo código. Su verde es real, pero pasaron a otra hora.
+- Sin fusiones, sin SQL y sin encender nada.
