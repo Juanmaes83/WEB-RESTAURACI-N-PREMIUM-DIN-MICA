@@ -54,3 +54,24 @@ export function fase(a,ahora,zona){
   if(ahora<a.desde)return 'previsto';
   return (a.hasta===null?localParts(ahora,zona).date!==a.fecha:ahora>=a.hasta)?'pasado':'actual';
 }
+/* B05 · la cuenta atrás, con el día y la hora del LUGAR: quien mira desde otro país ve lo mismo que quien está allí.
+   dias → horas (el día de la fiesta, o la víspera si quedan menos de seis) → empezada → nada, desde la medianoche del lugar.
+   Sin hora, o con una que ese día no existe por el cambio de hora, se queda en «hoy». */
+const CERCA=6*3600000;
+export function zonaDe(c){return c?.zona&&validTimezone(c.zona)?c.zona:'Europe/Madrid'}
+export const hoyEn=(c,ahora)=>localParts(ahora,zonaDe(c)).date;
+/* manda lo primero que pasa: la hora de la fiesta o el primer momento del programa. Así nunca dice «empieza en» con algo ya en marcha */
+export function empieza(c,fecha){
+  const base=Date.parse(fecha+'T00:00Z'),a=c?.actos?.[0];if(!Number.isFinite(base))return null;
+  const ms=[[c?.time,0],[a?.inicio,a?.dia||0]].filter(([h])=>hora.test(h||''))
+    .map(([h,dia])=>instante(base+dia*86400000+(Number(h.slice(0,2))*60+Number(h.slice(3)))*60000,zonaDe(c))).filter(Number.isFinite);
+  return ms.length?Math.min(...ms):null;
+}
+export function cuentaAtras(c,fecha,ahora){
+  const base=Date.parse(fecha+'T00:00Z');if(!Number.isFinite(base))return null;
+  const dias=Math.round((base-Date.parse(hoyEn(c,ahora)+'T00:00Z'))/86400000),ini=empieza(c,fecha);
+  if(dias<0)return null;
+  if(ini!==null&&ini>ahora&&(dias===0||ini-ahora<CERCA)){const m=Math.ceil((ini-ahora)/60000);return {fase:'horas',horas:Math.floor(m/60),minutos:m%60}}
+  if(dias>0)return {fase:'dias',dias};
+  return {fase:ini!==null&&ini<=ahora?'empezada':'hoy'};
+}

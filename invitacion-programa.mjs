@@ -1,5 +1,5 @@
 import {h} from './celebraciones-api.mjs';
-import {fase,horario,MAX_ACTOS} from './commerce/programa-evento.mjs';
+import {cuentaAtras,empieza,fase,horario,MAX_ACTOS,zonaDe} from './commerce/programa-evento.mjs';
 
 export const avisos={
   datos:'Cada momento necesita título y hora de inicio.',
@@ -21,6 +21,24 @@ export const palabras={
   'Revisa el día y la zona horaria del evento.':'Check the event date and time zone.',
   'El programa no es válido. Revisa los horarios.':'Invalid schedule. Check the times.'
 };
+
+/* B05 · la cuenta atrás en palabras. Las mismas en la invitación y en la página de quien organiza */
+export const palabrasCuenta={'Falta 1 día':'1 day to go','Faltan {n} días':'{n} days to go','Es hoy':'It’s today',
+  'Empieza en {h} h y {m} min':'Starts in {h} h {m} min','Empieza en {h} h':'Starts in {h} h','Empieza en {m} min':'Starts in {m} min',
+  'Ya ha empezado':'It has started','La hora es la del lugar de la fiesta.':'The time shown is local to the party.'};
+export function diceCuenta(x,t){
+  if(!x)return '';
+  if(x.fase==='dias')return t(x.dias===1?'Falta 1 día':'Faltan {n} días',{n:x.dias});
+  if(x.fase==='horas')return t(x.horas&&x.minutos?'Empieza en {h} h y {m} min':x.horas?'Empieza en {h} h':'Empieza en {m} min',{h:x.horas,m:x.minutos});
+  return t(x.fase==='empezada'?'Ya ha empezado':'Es hoy');
+}
+/* se pone al día sola y sin anunciarse a cada minuto. La nota sale solo si el móvil va a otra hora que el lugar */
+export function nodoCuenta(v,fecha,t,reloj=Date.now){
+  const p=h('p',{class:'inv-faltan'}),caja=h('div',{class:'inv-cuenta'},p),ini=empieza(v,fecha),hm=zona=>new Date(ini).toLocaleString('sv-SE',{timeZone:zona});
+  if(ini!==null&&hm()!==hm(zonaDe(v)))caja.append(h('p',{class:'cb-nota','data-hora-lugar':''},t('La hora es la del lugar de la fiesta.')));
+  const pintar=()=>{const s=diceCuenta(cuentaAtras(v,fecha,reloj()),t);if(p.textContent!==s)p.textContent=s;caja.hidden=!s};
+  pintar();return {caja,pintar};
+}
 
 export function editorPrograma(D,t,actualiza,repinta){
   const items=D.actos??=[];

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {horario,fase} from '../commerce/programa-evento.mjs';
+import {cuentaAtras,empieza,horario,fase,zonaDe} from '../commerce/programa-evento.mjs';
 import {contentFrom} from '../commerce/invitacion.mjs';
 const a={id:'a',dia:0,inicio:'13:00',fin:'14:00',titulo:'Ceremonia'};
 const b={...a,id:'b',inicio:'14:00',fin:'',titulo:'Comida'};
@@ -18,3 +18,24 @@ const v=contentFrom({programa:'14:00\nComida',faq:'<script>',lacre:'oliva',inici
 assert.equal(v.open,'sobre');assert.equal(v.seal,'LM');assert.equal(v.programa,'14:00\nComida');
 assert.equal('privado' in v.actos[0],false);
 console.log('PASS Horario, fin de día, huecos, solapamiento, cambios de hora y contenido heredado');
+
+/* B05 · la cuenta atrás va con el día y la hora del lugar, no con los de quien mira */
+const c=(x,f,at)=>cuentaAtras(x,f,Date.parse(at)),can={zona:'Atlantic/Canary',time:'14:00'},mex={zona:'America/Mexico_City',time:'14:00'},mad={zona,time:'14:00'};
+assert.deepEqual(c(can,'2027-01-05','2027-01-04T23:30Z'),{fase:'dias',dias:1},'en Madrid ya es el día; en Canarias, no');
+assert.deepEqual(c(can,'2027-01-05','2027-01-05T00:00Z'),{fase:'horas',horas:14,minutos:0},'medianoche de Canarias');
+assert.deepEqual(c(mex,'2027-01-05','2027-01-05T05:59Z'),{fase:'dias',dias:1});
+assert.deepEqual(c(mex,'2027-01-05','2027-01-05T06:00Z'),{fase:'horas',horas:14,minutos:0},'medianoche de México');
+assert.deepEqual(c(mad,'2027-01-15','2027-01-05T12:00Z'),{fase:'dias',dias:10});
+assert.deepEqual(c(mad,'2027-01-05','2027-01-05T12:59:30Z'),{fase:'horas',horas:0,minutos:1},'el último minuto no es cero');
+assert.deepEqual(c(mad,'2027-01-05','2027-01-05T13:00Z'),{fase:'empezada'});
+assert.equal(c(mad,'2027-01-05','2027-01-05T23:00Z'),null,'a medianoche se retira');
+assert.deepEqual(c({zona},'2027-01-05','2027-01-05T10:00Z'),{fase:'hoy'},'sin hora');
+assert.deepEqual(c({zona,time:'00:30'},'2027-01-05','2027-01-04T22:50Z'),{fase:'horas',horas:0,minutos:40},'la víspera, si es de madrugada');
+assert.deepEqual(c({zona,actos:[a]},'2027-01-05','2027-01-05T10:00Z'),{fase:'horas',horas:2,minutos:0},'sin hora de la fiesta manda el primer momento');
+assert.deepEqual(c({...mad,actos:[{...a,inicio:'13:30'}]},'2027-01-05','2027-01-05T12:30Z'),{fase:'empezada'},'si el programa empieza antes que la hora escrita, manda el programa');
+/* la noche del cambio de hora tiene una hora menos en marzo y una más en octubre */
+assert.deepEqual(c(mad,'2027-03-28','2027-03-27T23:00Z'),{fase:'horas',horas:13,minutos:0});
+assert.deepEqual(c(mad,'2027-10-31','2027-10-30T22:00Z'),{fase:'horas',horas:15,minutos:0});
+assert.equal(empieza({zona,time:'02:30'},'2027-03-28'),null);assert.deepEqual(c({zona,time:'02:30'},'2027-03-28','2027-03-28T00:00Z'),{fase:'hoy'},'una hora que no existe no se inventa');
+assert.equal(zonaDe({zona:'Luna/Mar'}),'Europe/Madrid');assert.equal(c(mad,'','2027-01-05T10:00Z'),null);
+console.log('PASS Cuenta atrás con la hora del lugar, desde otra zona, en los cambios de hora y de madrugada');
