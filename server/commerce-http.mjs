@@ -45,6 +45,7 @@ import {extrasService,extrasEnabled} from './extras.mjs';
 import {guiaService,guiaEnabled} from './guia.mjs';
 import {comprasService,comprasEnabled} from './compras.mjs';
 import {previsionService,previsionEnabled} from './prevision.mjs';
+import {higieneService,higieneEnabled} from './higiene.mjs';
 import {recuerdo,recuerdoEnabled} from './recuerdo.mjs';
 import {terrazaService,terrazaEnabled} from './terraza.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
@@ -283,6 +284,8 @@ export async function quotes(req,res){
     if(p.body.action==='recuerdo-status')return send(res,{status:200,ok:true,enabled:recuerdoEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='recuerdo')return send(res,await recuerdo({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     /* F36 · guía de servicio para el equipo (1/1/2027): privada, se lee en /api/kitchen con sesión. Dormida salvo GUIA_SERVICIO_TEST */
+    /* F66 · temperaturas y limpieza (2/1/2027): en /api/kitchen, con sesión. Dormida salvo HIGIENE_TEST */
+    if(p.body.action==='higiene-status')return send(res,{status:200,ok:true,enabled:higieneEnabled(process.env,p.body.restaurantId)});
     /* F59 · previsión (2/1/2027): se lee en /api/kitchen, con sesión. Dormida salvo PREVISION_TEST */
     if(p.body.action==='prevision-status')return send(res,{status:200,ok:true,enabled:previsionEnabled(process.env,p.body.restaurantId)});
     /* F57 · compras y mermas (2/1/2027): se apuntan en /api/kitchen, con sesión. Dormida salvo COMPRAS_TEST */
@@ -630,6 +633,10 @@ export async function kitchen(req,res){
       return send(res,b.action==='cierre'?await c.lee(user):await c.cierra(user,b.decisions));
     }
     if(b.action==='prevision')return send(res,previsionEnabled(process.env,b.restaurantId)?await previsionService({rpc:p.rpc,restaurantId:b.restaurantId,sites}).lee(user):{status:404,ok:false,reason:'off'});   /* F59 */
+    if(['higiene','higiene-apunta','higiene-tacha','higiene-lista'].includes(b.action)){   /* F66 */
+      if(!higieneEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
+      const g=higieneService({rpc:p.rpc,restaurantId:b.restaurantId,sites});return send(res,await g[{higiene:'lee','higiene-apunta':'apunta','higiene-tacha':'tacha','higiene-lista':'lista'}[b.action]](user,b));
+    }
     if(['compras','compras-apunta','compras-quita','compras-precio'].includes(b.action)){   /* F57 */
       if(!comprasEnabled(process.env,b.restaurantId))return send(res,{status:404,ok:false,reason:'off'});
       const c=comprasService({rpc:p.rpc,restaurantId:b.restaurantId,sites});return send(res,b.action==='compras'?await c.lee(user):b.action==='compras-apunta'?await c.apunta(user,b):b.action==='compras-quita'?await c.quita(user,b):await c.precio(user,b));

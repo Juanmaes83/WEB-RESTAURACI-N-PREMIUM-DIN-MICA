@@ -484,6 +484,9 @@
     /* F59 · previsión: dormida salvo PREVISION_TEST; sin ella no se monta nada */
     if (!papel) import('./studio-prevision.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
       .catch(() => { /* sin ella, el Studio funciona igual */ });
+    /* F66 · temperaturas y limpieza: dormida salvo HIGIENE_TEST; sin ella no se monta nada */
+    if (!papel) import('./studio-higiene.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin ella, el Studio funciona igual */ });
     /* F57 · compras y mermas: dormida salvo COMPRAS_TEST; sin ella no se monta nada */
     if (!papel) import('./studio-compras.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
       .catch(() => { /* sin ella, el Studio funciona igual */ });

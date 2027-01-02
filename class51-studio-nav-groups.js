@@ -21,7 +21,7 @@
   const GROUPS=[
     ['start','Empezar',['gallery','library','project']],
     ['effects','Efectos para tu web',['hero-portada','momentos','carta-pop','carta-pantalla','katana','casa-abierta','archivo-etiquetas','motion']],
-    ['business','Tu negocio',['accesos','negocio-hoy','negocio-pedidos','negocio-reservas','negocio-llegada','negocio-prevision','negocio-terraza','negocio-mesa','negocio-clientes','negocio-mensajes','negocio-fiestas','negocio-envases','negocio-costes','negocio-compras','negocio-guia','negocio-turno','negocio-equipo']],
+    ['business','Tu negocio',['accesos','negocio-hoy','negocio-pedidos','negocio-reservas','negocio-llegada','negocio-prevision','negocio-terraza','negocio-mesa','negocio-clientes','negocio-mensajes','negocio-fiestas','negocio-envases','negocio-costes','negocio-compras','negocio-guia','negocio-higiene','negocio-turno','negocio-equipo']],
     ['sales','Comercial',['sales-tools']],
     ['brand','Tu restaurante',['brand','content','media','dishes','producers','visit','class6','seo-geo','publicar-redes','cupones','entrega','acciones','experiencias','noches','video-platos','taller']],
     ['service','Servicio',['reservations','order','beverages','operations','reviews']],
