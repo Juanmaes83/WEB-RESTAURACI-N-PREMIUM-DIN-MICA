@@ -1,0 +1,1 @@
+S=${S:-/tmp/food-studio}; cd /home/user/c48; timeout 112 node --import ./tests/support/local-resources.mjs --import ./tests/zz-safari.mjs tests/$1.mjs ${@:2} > $S/s-$1-$2.log 2>&1; echo "== $* $? $(grep -ac ^PASS $S/s-$1-$2.log)"; grep -a "Error\|^[+-] \|^'\|waiting for\|^    at.*tests/" $S/s-$1-$2.log | cut -c1-250 | head -5

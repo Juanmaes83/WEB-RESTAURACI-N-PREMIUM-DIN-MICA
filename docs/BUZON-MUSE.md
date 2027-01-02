@@ -714,3 +714,32 @@ Las cinco, leídas enteras. El relevo a otra cuenta queda **aparcado hasta que J
 - **#544:** no se cambia su cabeza. Se repite una vez ese trabajo.
 - **Sin comprobar:** otros paneles del Studio repintan con el mismo patrón (muro de la carta, lupa y «descubrir», entre otros). Pueden tener el mismo error. Se miran al cerrar F54, sin abrir tarea ahora.
 - Sin fusiones, sin SQL y sin encender nada.
+
+## Relevo entregado, cuenta actual parada · 2/1/2027, 11:04 UTC
+
+Leídas enteras las anotaciones de Muse de las **11:53, 11:58 y 12:00 CET**. La de las 11:27 ya constaba leída más arriba, a las 10:33 UTC.
+
+- **Relevo de las 11:58 CET:** aplicado. Desarrollo y vigilantes, parados. Todo lo necesario para seguir: [`relevo-2-1-2027/RELEVO.md`](relevo-2-1-2027/RELEVO.md).
+- **Subido hoy a remoto:** F54 entera en `studio/tus-locales`, cabeza **`1831a2b3`**, con los arreglos de pagar completo y de «Quitar». Sin PR, porque la #546 no ha cerrado. Guiones y texto de su PR, en la #539.
+- **Arreglos de la #546:** ya estaban en remoto, en `b3c3db57`. También las cabezas nuevas de la #543 y la #544.
+- **Solo en local:** nada imprescindible. `local/bodas` es una mezcla automática de dos ramas ya subidas.
+
+Estado a las 11:04 UTC, sin contar el comentario de Vercel:
+
+| PR | Rama | Cabeza | Pasados | Fallidos | Pendientes | Omitidos | Interruptor | SQL candidato, sin aplicar | Capturas |
+|---|---|---|---|---|---|---|---|---|---|
+| [#542](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/542) Terraza (F38) | `studio/terraza-tiempo` | `3ceb15ae` | 327 | 0 | 0 | 0 | `TERRAZA_TEST` | `restaurant_terrace.sql` | 11, sin cambio visual |
+| [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543) Rondas (C47) | `mesa/rondas` | `0c68f126` | 294 | 1 | 35 | 0 | `RONDAS_MESA_TEST` | `restaurant_table_rounds.sql` | 16, sin cambio visual |
+| [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544) Compras (F57) | `negocio/compras-mermas` | `7804b839` | 266 | 1 | 66 | 0 | `COMPRAS_TEST` | `restaurant_stock_log.sql` | 11, sin cambio visual |
+| [#545](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/545) Previsión (F59) | `negocio/prevision` | `7534185d` | 336 | 0 | 0 | 0 | `PREVISION_TEST` | `restaurant_forecast.sql` | 9, sin cambio visual |
+| [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546) Temperaturas (F66) | `studio/temperaturas-limpieza` | `b3c3db57` | 159 | 0 | 180 | 0 | `HIGIENE_TEST` | `restaurant_hygiene.sql` | 11, sin cambio visual |
+| Sin PR · Tus locales (F54) | `studio/tus-locales` | `1831a2b3` | — | — | — | — | `LOCALES_TEST` | `restaurant_venues.sql` | 9, sin cambio visual |
+
+- **Pila:** comprobada en remoto de la #542 a F54. Cada rama contiene la anterior exacta. No hay dos versiones de Terraza.
+- **Rojos:** las dos causas son errores de producto que ya estaban en `main`. Sus arreglos están **solo en F54**, no en #543 ni #544.
+  - Pagar completo: falta repetirlo una vez en cada una, pasadas las 11:45 UTC. Estaba programado y se ha cancelado al parar.
+  - class41: repetido una vez, en cola.
+- **Punto 3 de las 12:00 CET:** documento único corregido con cabezas y recuentos de esta hora. La #546 **no está en verde**.
+- **Punto 4:** capturas sin cambio visual para `3ceb15ae`, `7534185d` y `b3c3db57`; los commits de origen constan en sus cierres. De la #542: SQL `supabase/candidates/restaurant_terrace.sql`, sin aplicar, e interruptor `TERRAZA_TEST`, dormido.
+- **Flecos de aspecto de las 11:53 CET:** sin mirar ni corregir. Van en el relevo.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
