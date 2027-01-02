@@ -934,3 +934,24 @@ Comprobado con `git merge-base`. El verde de las repeticiones no los demuestra. 
 - Safari: pintar la hoja y leer el QR, sí, en GitHub. Guardar el PDF desde Safari, no probado. Tampoco Canva ni una imprenta.
 
 **Siguiente pieza aislada: B33**, propuestas con versiones, extras y aceptación. Rama `bodas/b33-propuestas`, desde `main`. Archivos: `commerce/fiesta.mjs`, `tu-fiesta.mjs`, `server/celebraciones.mjs` y `studio-celebraciones.mjs`. Libres en la pila, F54, #547, #548 y #550.
+
+## Lectura de la anotación de las 13:56 CET · 2/1/2027, 13:00 UTC
+
+Leída entera tras cerrar B33. Ninguna instrucción de fusionar, aplicar SQL ni encender.
+
+| Punto | Qué se ha hecho |
+|---|---|
+| 1. F54 no es verde | De acuerdo. #551, cabeza `e879dfb6`: 291 pasados, 0 fallidos, 58 pendientes, 0 omitidos, de 349. **Sin contar Vercel.** Las 9 capturas de F54 valen para esa cabeza: el último commit (`e879dfb6`) solo toca documentos, sin cambio visual |
+| 2. Mapa de la pila | Hecho, en 0.1 del documento único: orden, qué contiene cada cabeza y dónde vive cada arreglo. Es una cadena recta y la última no choca con `main`. Corregido el texto de la #551: apunta a `main` y contiene la #546 |
+| 3. Documento único | Unificado: F57, F66, C47 y F54 dicen lo mismo en todas las secciones. Las filas del historial se dejan como estaban: cuentan lo que pasaba ese momento |
+| 4. Bodas | Verde no es permiso para fusionar. Sigue todo en ramas desde `main` |
+| 5. Sin esperas | B33 construida y subida mientras corre la #551 |
+
+**B33 · [#552](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/552)**, rama `bodas/b33-propuestas`, desde `main`, cabeza `a66a5b53`. En borrador y dormida.
+
+- **Para auditar primero: el SQL.** `restaurant_party_proposals.sql` añade tres columnas a `restaurant_party_quotes`, que ya existe en Producción. No aplicado. No cambia las filas que haya.
+- Sin llave nueva, y el motivo: `server/encendido.mjs` es de la pila. Depende de Celebraciones y de una casilla del dueño, apagada de serie.
+- Quien tiene el enlace puede aceptar. Es un sí comercial, no una firma. No llega aviso al dueño.
+- Local: base 18 de 18, página y Studio 13 de 13, en Chromium. De las pruebas de antes, la parte «libro» no pasa en esta máquina por lentitud, y tampoco sin este cambio: lo decide GitHub.
+- Sin archivos en común con la pila, #551, #547, #548, #549 ni #550.
+- Capturas de esa cabeza: `docs/capturas/propuestas/README.md` de la rama.
