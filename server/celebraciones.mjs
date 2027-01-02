@@ -7,6 +7,7 @@
    D2 · Tu fiesta, antes de pagarla (candidata restaurant_party_quotes.sql):
      {action:'fiestaCarta'} → salas y menús publicados · {action:'fiestaCalcular', …} → importe de ahora, sin guardar
      {action:'fiestaGuardar', …} → presupuesto con caducidad · {action:'fiestaVer', id} → el guardado y si sigue vigente
+   B33 · Propuestas (candidata restaurant_party_proposals.sql; apagadas mientras el dueño no marque su casilla, modules.fiesta.propuestas): fiestaGuardar con `from` guarda otra versión · {action:'fiestaAceptar', id, total} → un sí, sin cobrar ni reservar
    C33 · La invitación en un enlace (candidata restaurant_invitations.sql, reglas en commerce/invitacion.mjs):
      {action:'invitacionVer', invitation, key?} → la invitación y la respuesta propia · {action:'invitacionResponder', invitation, key, name, coming, extra, diet, consent, picks}
      {action:'invitacionBorrar', invitation, key} → borra la respuesta propia. Quién más viene no sale nunca por aquí; de la llave solo se guarda su huella.
@@ -27,7 +28,7 @@ import {QUOTE,boardFrom,marksFrom} from '../commerce/evento.mjs';
 import {webPublica} from '../commerce/web-evento.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
 export const celebracionesEnabled=(e=process.env,id)=>moduleOn('CELEBRACIONES_TEST',id,e);
-export const ACTIONS=['hora','eventoAcceso','libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','invitacionVer','invitacionResponder','invitacionBorrar','eventoVer','eventoLlegada'];
+export const ACTIONS=['hora','eventoAcceso','libroAbrir','libroFoto','libroDedicar','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer','fiestaAceptar','invitacionVer','invitacionResponder','invitacionBorrar','eventoVer','eventoLlegada'];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,PASS=/^[A-Za-z0-9_-]{32}$/,SLOT=/^[a-z0-9]{1,12}$/,hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
 export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64url')}){
@@ -89,6 +90,7 @@ export function eventoService({rpc,quote=null}){
       return r.error?fail({early:409,expired:410,many:429}[r.error]||422,r.error):get(id,{...b,role:'door'})}
   };
 }
+const QID=/^f_[A-Za-z0-9_-]{16,40}$/;
 export function fiestaService({rpc,ejemplo=()=>false,now=()=>Date.now(),newId=()=>'f_'+randomBytes(18).toString('base64url')}){
   const party=async id=>{const c=await rpc('quotes_context',{p_restaurant:id,p_now:null});if(!c?.publication)return null;const config=projectModel.toRuntime(c.publication.snapshot).config||{};return {config,party:partyFrom(config)}};
   const brand=c=>({name:String(c.brand?.name||'').slice(0,80),color:/^#[0-9a-f]{6}$/i.test(c.brand?.accent||'')?c.brand.accent:null});
@@ -97,17 +99,25 @@ export function fiestaService({rpc,ejemplo=()=>false,now=()=>Date.now(),newId=()
     async price(id,body){const p=await party(id);if(!p?.party)return fail(404,'fiesta');const {ok,...r}=partyQuote(p.party,body);return ok?{status:200,ok:true,...r}:fail(422,r.reason,r)},
     async save(id,body){
       const p=await party(id);if(!p?.party)return fail(404,'fiesta');const r=partyQuote(p.party,body);if(!r.ok)return fail(422,r.reason,r);
-      const qid=newId(),expiresAt=new Date(now()+p.party.days*864e5).toISOString(),s=await rpc('restaurant_party_quote_save',{p_restaurant:id,p_id:qid,p_quote:r.quote,p_expires:expiresAt});
-      if(!s||s.error)return fail(s?.error==='many'?429:404,s?.error||'fiesta');return {status:201,ok:true,id:qid,quote:r.quote,expiresAt,state:'current'};
+      const qid=newId(),expiresAt=new Date(now()+p.party.days*864e5).toISOString(),from=p.party.propuestas&&body.from!=null?String(body.from):null;if(from!=null&&!QID.test(from))return fail(404,'quote');
+      const s=await rpc(from?'restaurant_party_proposal_save':'restaurant_party_quote_save',{p_restaurant:id,p_id:qid,p_quote:r.quote,p_expires:expiresAt,...(from?{p_from:from}:{})});
+      if(!s||s.error)return fail({many:429,accepted:409,versions:409}[s?.error]||404,s?.error||'fiesta');return {status:201,ok:true,id:qid,quote:r.quote,expiresAt,state:'current',...(p.party.propuestas?{version:s.version||1}:{})};
     },
     async get(id,body){
-      if(!/^f_[A-Za-z0-9_-]{16,40}$/.test(String(body.id||'')))return fail(404,'quote');const s=await rpc('restaurant_party_quote_get',{p_restaurant:id,p_id:body.id});if(!s)return fail(404,'quote');
-      const p=await party(id);return {status:200,ok:true,id:body.id,quote:s.quote,expiresAt:s.expiresAt,...standing(s,p?.party||null,now())};
+      if(!QID.test(String(body.id||'')))return fail(404,'quote');const s=await rpc('restaurant_party_quote_get',{p_restaurant:id,p_id:body.id});if(!s)return fail(404,'quote');
+      /* si el dueño apaga las propuestas, lo ya aceptado se sigue viendo. Sin la candidata puesta, esto no dice nada */
+      const p=await party(id),v=await rpc('restaurant_party_proposal_state',{p_restaurant:id,p_id:body.id}).catch(()=>null);
+      return {status:200,ok:true,id:body.id,quote:s.quote,expiresAt:s.expiresAt,...standing(s,p?.party||null,now()),...(v?{version:v.version,...(v.acceptedId===body.id?{acceptedAt:v.acceptedAt}:v.acceptedId?{other:v.acceptedId}:v.last>v.version?{newer:v.lastId}:{})}:{})};
+    },
+    /* solo se acepta lo que sigue en pie hoy, con el importe que la persona tiene delante. No cobra, no reserva y no avisa a nadie */
+    async accept(id,body){
+      const p=await party(id);if(!p?.party?.propuestas)return fail(404,'action');const s=await this.get(id,body);if(!s.ok)return s;if(s.acceptedAt)return s;if(s.other)return fail(409,'accepted');if(s.newer)return fail(409,'newer');if(s.state!=='current')return fail(409,s.state);if(body.total!==s.quote.totalMinor)return fail(409,'changed');
+      const r=await rpc('restaurant_party_proposal_accept',{p_restaurant:id,p_id:body.id,p_total:body.total});if(!r||r.error)return fail(r?.error==='quote'?404:409,r?.error||'quote');return {...s,acceptedAt:r.acceptedAt};
     }
   };
 }
 export async function celebraciones({rpc,env=process.env,now},id,body){
   const L=libroService({rpc}),F=fiestaService({rpc,ejemplo:x=>['WEB_EVENTO_TEST','CAMARA_FIESTA_TEST','VOZ_FIESTA_TEST'].every(k=>moduleOn(k,x,env))}),V=invitacionService({rpc,web:x=>moduleOn('WEB_EVENTO_TEST',x,env),medios:x=>({camera:moduleOn('CAMARA_FIESTA_TEST',x,env),voice:moduleOn('VOZ_FIESTA_TEST',x,env)}),...(now?{now}:{})}),E=eventoService({rpc,quote:(r,b)=>F.get(r,b)});
   /* B65 · qué hora es aquí, sin tocar la base: la tele y los móviles ponen su reloj con esta */
-  switch(body.action){case 'hora':return {status:200,ok:true,at:(now||Date.now)()};case 'eventoAcceso':{const m={camera:'CAMARA_FIESTA_TEST',voice:'VOZ_FIESTA_TEST'}[body.to];return m&&moduleOn('WEB_EVENTO_TEST',id,env)&&moduleOn(m,id,env)?acceso({rpc},id,body):fail(403,'pass')}case 'eventoVer':return E.get(id,body);case 'eventoLlegada':return E.arrive(id,body);case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body)}
+  switch(body.action){case 'hora':return {status:200,ok:true,at:(now||Date.now)()};case 'eventoAcceso':{const m={camera:'CAMARA_FIESTA_TEST',voice:'VOZ_FIESTA_TEST'}[body.to];return m&&moduleOn('WEB_EVENTO_TEST',id,env)&&moduleOn(m,id,env)?acceso({rpc},id,body):fail(403,'pass')}case 'eventoVer':return E.get(id,body);case 'eventoLlegada':return E.arrive(id,body);case 'invitacionVer':return V.get(id,body);case 'invitacionResponder':return V.reply(id,body);case 'invitacionBorrar':return V.forget(id,body);case 'libroAbrir':return L.open(id,body);case 'libroFoto':return L.photo(id,body);case 'libroDedicar':return L.leave(id,body);case 'fiestaCarta':return F.card(id);case 'fiestaCalcular':return F.price(id,body);case 'fiestaGuardar':return F.save(id,body);case 'fiestaVer':return F.get(id,body);case 'fiestaAceptar':return F.accept(id,body)}
 }

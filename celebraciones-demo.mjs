@@ -13,8 +13,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms)),fail=(status,reason,x={})=>({sta
 async function photo64(src){const b=await (await fetch(src)).blob(),d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});return {mime:b.type||'image/webp',data:d.slice(d.indexOf(',')+1)}}
 export function demoApi(q=new URLSearchParams(location.search)){
   const how=q.get('estado');let tries=0,until=0,opened=0;
-  const party=partyFrom({modules:{fiesta:{enabled:true,rooms:[{name:'El comedor',max:40,look:'comedor'},{name:'El salón',max:90,look:'salon'},{name:'El jardín del olivo',max:200,look:'jardin'}],days:15,min:10,contact:'fiestas@casa-aurora.example'},configurator:{enabled:true,templates:PARTY_MENU}}});
+  const party=partyFrom({modules:{fiesta:{enabled:true,rooms:[{name:'El comedor',max:40,look:'comedor'},{name:'El salón',max:90,look:'salon'},{name:'El jardín del olivo',max:200,look:'jardin'}],days:15,min:10,contact:'fiestas@casa-aurora.example',...(q.has('propuestas')?{propuestas:true,extras:[{key:'barra',name:'Barra libre, tres horas',minor:1850,per:'persona'},{key:'dj',name:'DJ de la casa',minor:45000,per:'total'},{key:'flores',name:'Flores en cada mesa',minor:32000,per:'total'}]}:{})},configurator:{enabled:true,templates:PARTY_MENU}}});
   const today=party&&q.get('precio')==='nuevo'?{...party,menus:party.menus.map(m=>({...m,baseMinor:m.baseMinor+300}))}:party,now=()=>Date.now()+(Number(q.get('dia'))||0)*864e5,saved=()=>{try{return JSON.parse(sessionStorage.getItem('fiesta-ensayo'))||{}}catch{return {}}};
+  const ver=(all,id)=>{const s=all[id],de=Object.entries(all).filter(([,x])=>x.root===s.root).sort((a,c)=>c[1].version-a[1].version),si=de.find(([,x])=>x.acceptedAt);return si&&si[0]!==id?{other:si[0]}:!si&&de[0]?.[0]!==id?{newer:de[0][0]}:{}};
   return async(action,b={})=>{
     await wait(action==='libroFoto'?60:260);if(how==='sin-red')throw new TypeError('sin red');
     if(action==='libroAbrir'){
@@ -26,8 +27,10 @@ export function demoApi(q=new URLSearchParams(location.search)){
     if(action==='libroDedicar')return how==='sin-dedicar'?fail(503,'net'):b.consent===true&&b.text&&b.author?{status:201,ok:true}:fail(422,'form');
     if(action==='fiestaCarta')return {status:200,ok:true,party:today,brand:{name:'Casa Aurora',color:'#5b2230'},ejemplo:true};
     if(action==='fiestaCalcular'){const r=partyQuote(today,b);return r.ok?{status:200,...r}:fail(422,r.reason,r)}
-    if(action==='fiestaGuardar'){const r=partyQuote(today,b);if(!r.ok)return fail(422,r.reason,r);const id='f_'+crypto.randomUUID().replace(/-/g,''),expiresAt=new Date(now()+today.days*864e5).toISOString();sessionStorage.setItem('fiesta-ensayo',JSON.stringify({...saved(),[id]:{quote:r.quote,expiresAt}}));return {status:201,ok:true,id,quote:r.quote,expiresAt,state:'current'}}
-    if(action==='fiestaVer'){const s=saved()[b.id];return s?{status:200,ok:true,id:b.id,...s,...standing(s,today,now())}:fail(404,'quote')}
+    if(action==='fiestaGuardar'){const r=partyQuote(today,b);if(!r.ok)return fail(422,r.reason,r);const id='f_'+crypto.randomUUID().replace(/-/g,''),expiresAt=new Date(now()+today.days*864e5).toISOString(),all=saved(),de=all[b.from],plus=q.has('propuestas')?{root:de?.root||id,version:de?Math.max(...Object.values(all).filter(x=>x.root===de.root).map(x=>x.version))+1:1}:{};sessionStorage.setItem('fiesta-ensayo',JSON.stringify({...all,[id]:{quote:r.quote,expiresAt,...plus}}));return {status:201,ok:true,id,quote:r.quote,expiresAt,state:'current',...plus}}
+    if(action==='fiestaVer'){const s=saved()[b.id];return s?{status:200,ok:true,id:b.id,...s,...standing(s,today,now()),...(q.has('propuestas')?ver(saved(),b.id):{})}:fail(404,'quote')}
+    /* B33 · el mismo camino que el servidor, con &propuestas */
+    if(action==='fiestaAceptar'&&q.has('propuestas')){if(how==='sin-aceptar')throw new TypeError('sin red');const all=saved(),s=all[b.id],v=s&&ver(all,b.id);if(!s)return fail(404,'quote');if(!s.acceptedAt){const st=standing(s,today,now()).state,no=v.other?'accepted':v.newer?'newer':st!=='current'?st:b.total!==s.quote.totalMinor?'changed':null;if(no)return fail(409,no);s.acceptedAt=new Date(now()).toISOString();sessionStorage.setItem('fiesta-ensayo',JSON.stringify(all))}return {status:200,ok:true,id:b.id,...s,...standing(s,today,now())}}
     return fail(404,'action');
   };
 }
