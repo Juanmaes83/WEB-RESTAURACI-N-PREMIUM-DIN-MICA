@@ -57,11 +57,15 @@ const loadTicket=api=>ticketReady??=(async()=>{
   return true;
 })().catch(()=>{ticketReady=null;return false});
 
+/* F42 · extras antes de venir (1/1/2027): debajo de la reserva, lo que quiere que le espere en la mesa. Dormido salvo EXTRAS_RESERVA_TEST */
+let extrasOn=null;
+const loadExtras=api=>extrasOn??=api({action:'extras-status'}).then(d=>d?.ok===true&&d.enabled===true?import('./extras-mesa.mjs'):(extrasOn=null,null)).catch(()=>{extrasOn=null;return null});
+
 export function start({root=document.getElementById('app'),loc=location,fetchImpl=fetch,storage=localStorage,now=()=>new Date()}={}){
   const q=new URLSearchParams(loc.search);
   const rid=/^[0-9a-f-]{36}$/i.test(q.get('r')||'')?q.get('r'):'';
   const given=(q.get('n')||'').slice(0,80),title=()=>t('Reservar mesa · {n}',{n:given||t('el restaurante')});
-  let ticket=null,draft={},view=null;
+  let ticket=null,draft={},view=null,extra=null;
   if(!rid){root.replaceChildren(h('h1',{},t('Reservar mesa')),h('p',{},t('Este enlace no es válido. Pregunta al local.')));return {ready:Promise.resolve(false)}}
   const api=body=>fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:rid,...body})})
     .then(r=>r.json().catch(()=>({ok:false,reason:'retry'})),()=>({ok:false,reason:'network'}));
@@ -163,7 +167,13 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
         h('p',{class:'note'},t('Referencia: '),h('strong',{'data-reserva-ref':''},r.ref))),
       h('p',{class:'note'},r.status==='pending'?t('Por ahora no enviamos avisos: vuelve a esta página para ver si está confirmada.'):''),
       h('div',{class:'choices'},again,other),status);
-    offerCancel(r,root.querySelector('.choices'));
+    const choices=root.querySelector('.choices'),clave=saved?.key;
+    offerCancel(r,choices);
+    /* la pieza se guarda entre repintados: cambiar de idioma o «Comprobar de nuevo» no borra lo que se está eligiendo */
+    if(clave&&['pending','confirmed'].includes(r.status)){
+      if(extra?.clave===clave){choices.before(extra.box);extra.lee()}
+      else loadExtras(api).then(async m=>{if(!m||!choices.isConnected)return;const x=await m.extras({api,key:clave});extra={clave,...x};if(choices.isConnected)choices.before(x.box)}).catch(()=>{ /* sin ella, la reserva funciona igual */ });
+    }else extra=null;
     ticket?.destroy();ticket=null;const card=root.querySelector('.card');
     const key=saved?.key;
     loadTicket(api).then(async on=>{

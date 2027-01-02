@@ -50,11 +50,13 @@ Pedidos, reservas y sala: lo de cada servicio. A todo el ancho. La vista previa 
 |---|---|---|---|
 | Pedidos y cobros | Pedidos y cobros | `negocio-pedidos` | Bandeja de pedidos, con el ritmo de la cocina y el freno a la entrada (`RITMO_COCINA_TEST`); Cobros; Repetir el último pedido (`M09_TEST`); Pagar con hora, entrega y puntos (`PAGO_COMPLETO_TEST`, en la web; su pantalla del Studio está por hacer); Parejas de productos con tu TPV (`TPV_PAREJAS_TEST`); Envío al TPV (`TPV_ENVIO_TEST`) |
 | Recogida y entrega | — (nueva, C48) | `entrega` | Locales, horario, zonas y tarifa (`ENTREGA_TEST`) |
-| Reservas · «Libro» | Reservas y espera | `negocio-reservas` | Libro de reservas (`RESERVATIONS_BOOK_TEST`); Reservas desde la web (`RESERVAS_PUBLICAS_TEST`), con el recordatorio (`RECORDATORIO_TEST`); Lista de espera (`WAITLIST_TEST`) |
+| Reservas · «Libro» | Reservas y espera | `negocio-reservas` | Libro de reservas (`RESERVATIONS_BOOK_TEST`); Reservas desde la web (`RESERVAS_PUBLICAS_TEST`), con el recordatorio (`RECORDATORIO_TEST`); Extras de las reservas (`EXTRAS_RESERVA_TEST`), también en el móvil; Lista de espera (`WAITLIST_TEST`) |
 | Reservas · Mesa al llegar | Mesa al llegar | `negocio-llegada` | La sala desde arriba: quién llega, qué mesa está libre, sentar, cambiar de mesa y liberar. Dueño y encargado; en el móvil, también atención (`MESA_AL_LLEGAR_TEST`) |
+| Reservas · Cuánta gente | Cuánta gente se espera | `negocio-prevision` | Los próximos siete días: lo reservado, lo que suele llegar después y de dónde sale. Dueño, encargado, cocina y atención. Dormida (`PREVISION_TEST`) |
+| Reservas · Terraza y tiempo | Terraza y tiempo | `negocio-terraza` | Las reservas de terraza con el tiempo de su hora, y pasarlas a una mesa libre de dentro. Dueño, encargado y atención. Dormida (`TERRAZA_TEST`) |
 | Reservas · «Plano y horarios» | Reservas | `reservations` | Zonas, mesas y tiempos |
 | Reservas · «La entrada» | Reservas, al final | `reservations, una parte` | La entrada de la reserva (`ENTRADA_CUERDA_TEST`) |
-| Sala | Mesa y sala | `negocio-mesa` | QR de cada mesa y sus avisos (`RESTAURANT_QR_TEST`); Pedir desde la mesa, si está listo (`PEDIR_MESA_TEST`); Dividir la cuenta, un botón en la pantalla de la mesa, sin nada que ajustar (`CUENTA_CLARA_TEST`); Pantalla del local y juegos para la espera (`SALA_TEST`) |
+| Sala | Mesa y sala | `negocio-mesa` | QR de cada mesa y sus avisos (`RESTAURANT_QR_TEST`); Pedir desde la mesa, si está listo (`PEDIR_MESA_TEST`); Rondas de mesa, con el máximo de bebidas de barra por persona (`RONDAS_MESA_TEST`); Dividir la cuenta, un botón en la pantalla de la mesa, sin nada que ajustar (`CUENTA_CLARA_TEST`); Pantalla del local y juegos para la espera (`SALA_TEST`) |
 | Fiestas | Fiestas | `negocio-fiestas` | Invitación en un enlace, libro de la celebración y presupuesto (`CELEBRACIONES_TEST`) |
 | Turnos y averías | Turnos | `operations` | — |
 | Turnos y averías · Cerrar el turno | Cerrar el turno | `negocio-turno` | Pedidos, reservas, avisos, espera y tareas que siguen abiertos, decididos de una vez. Dueño y encargado; también en el móvil (`CIERRE_TURNO_TEST`) |
@@ -87,7 +89,10 @@ Platos, precios, vinos y bebidas.
 | Tu tienda | Pedido, solo con la tienda abierta | `order, una parte` | Portada, carta comercial, menú combinado y tema (`TIENDA_TEST`) |
 | Bebidas | Bebidas | `beverages` | — |
 | Vinos | Bodega | `cellar` | La pared, las baldas y los vinos; El sumiller (`SUMILLER_TEST`); Tu bodega desde el móvil (`BODEGA_MOVIL_TEST`) |
+| Platos y precios · Lo que cuenta tu equipo | Guía de servicio | `negocio-guia` | Cómo se sirve cada plato, qué contar y el repaso de antes del turno. Privada: dueño, encargado y editor escriben; cocina y atención leen, en el móvil (`GUIA_SERVICIO_TEST`) |
 | Platos y precios · Lo que te deja | Costes | `negocio-costes` | Coste, receta y margen de cada plato, y la despensa. Solo el dueño (`COSTES_TEST`) |
+| Turnos y averías · Temperaturas y limpieza | Temperaturas y limpieza | `negocio-higiene` | Cada cámara con su medida, lo que toca limpiar, el mes y su hoja para imprimir. Dueño, encargado y cocina. Dormida (`HIGIENE_TEST`) |
+| Platos y precios · Lo que entra y se tira | Compras y mermas | `negocio-compras` | La compra que llega, lo que se tira y por qué, por semanas. Apuntan dueño, encargado y cocina; los euros, solo el dueño (`COMPRAS_TEST`) |
 | Envases para llevar | Envases | `negocio-envases` | Tipo, color y logotipo del envase (`CAJA_TEST`) |
 
 ### Mi web
@@ -135,7 +140,7 @@ Adornos para tu web. Con dos o tres basta.
 | Pizza: de la masa a la caja (contar cómo lo haces) | Obrador | `oven-to-box` | — |
 | Del crudo al horneado (contar cómo lo haces) | Horno | `oven-journey` | — |
 | Kebab: del asador al pan (contar cómo lo haces) | Kebab | `doner-journey` | — |
-| Tu local desde arriba (enseñar tu local) | La casa abierta | `casa-abierta` | La casa abierta (`CASA_ABIERTA_TEST`) |
+| Tu local desde arriba (enseñar tu local) | La casa abierta | `casa-abierta` | La casa abierta (`CASA_ABIERTA_TEST`), con «Siéntate y mira» en las salas que tienen mesas con foto (`VISTA_MESA_TEST`) |
 | Paseo por el local (enseñar tu local) | Visita 2.5D | `immersive-visit` | — |
 | Escenas de tu casa (dar ambiente) | Momentos | `momentos` | Las 20 escenas y la pizarra desde el móvil |
 | Cómo se mueve tu carta (dar ambiente) | Motion | `motion` | Carta apilada y comparar dos platos |
@@ -159,8 +164,9 @@ El orden nuevo no toca ninguna.
 | Grupo | Desde dónde se abren | Páginas |
 |---|---|---|
 | Las que ve tu cliente | Tu web, un QR o un mensaje | `index.html`, `reservar.html`, `espera.html`, `cuenta.html`, `q.html`, `mesa.html`, `mesa-pedir.html`, `cuenta-mesa.html`, `opinion.html`, `sumiller.html`, `tu-fiesta.html`, `configurador.html`, `seguimiento.html`, `mientras-esperas.html`, `libro.html`, `invitacion.html`, `evento.html`, `camara.html`, `voz.html`, `accion.html`, `experiencias.html`, `noches.html`, `plato.html` |
-| Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html`, `costes-ensayo.html`, `cierre-ensayo.html`, `llegada-ensayo.html`, `ritmo-ensayo.html` |
-| Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `versiones-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html`, `qr-plato-ensayo.html` |
+| Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html`, `costes-ensayo.html`, `compras-ensayo.html`, `prevision-ensayo.html`, `higiene-ensayo.html`, `cierre-ensayo.html`, `llegada-ensayo.html`, `terraza-ensayo.html`, `ritmo-ensayo.html`, `extras-ensayo.html`, `guia-ensayo.html` |
+| El recuerdo de lo que han probado | La página del QR de la mesa | `recuerdo.html`; muestra: `recuerdo-ensayo.html` (`RECUERDO_TEST`) |
+| Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `versiones-ensayo.html`, `vista-mesa-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html`, `qr-plato-ensayo.html` |
 | Catálogos de portadas y escenas | Su contenido está en Portadas de cine y en Escenas de tu casa | `heroes-wow.html`, `heroes-wow-lote2.html`, `heroes-wow-lote3.html`, `heroes-wow-lote4.html`, `heroes-wow-lote5.html`, `heroes-wow-lote6.html`, `momentos-antojo.html`, `momentos-cena.html`, `momentos-horas.html`, `momentos-mantel.html`, `momentos-oficio.html`, `momentos-vista.html`, `momentos-volver.html` |
 | Las de Food Studio | Herramientas comerciales y nuestras pruebas | `home-comercial.html`, `legal.html`, `visita.html`, `prepago.html`, `reservas.html` |
 

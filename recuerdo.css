@@ -1,0 +1,27 @@
+/* F30 · Recuerdo de la degustación. Los colores y la letra del local los pone marca-local.mjs */
+:root{color-scheme:dark;--bg:#080807;--fg:#f4efe6;--mute:#c4bcae;--line:#3a352e;--studio-ink:#f4efe6}
+.rc .idiomas{margin:0}.rc .idiomas button{border-color:var(--mute);color:var(--fg);background:transparent}.rc .idiomas button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:17px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main.rc{width:min(76rem,100%);margin:0 auto;padding:1.25rem 1rem calc(3rem + env(safe-area-inset-bottom))}
+.rc :is(h1,h2,h3,p,ul,figure){margin:0;padding:0;list-style:none}
+.rc :is(h1,h2,h3){font-family:var(--serif,"Playfair Display",Georgia,serif);font-weight:400;line-height:1.12;text-wrap:balance}
+.rc-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 20px}.rc h1{font-size:clamp(2rem,7vw,3.4rem);flex:1 1 15rem;max-width:16ch}.rc h2{font-size:1.75rem;margin-bottom:.4rem}.rc h3{font-size:1.3rem;padding:0 .15rem .7rem;color:#fffdf8}.rc ul+h3{margin-top:1.6rem}
+.rc-sub{margin-top:.6rem!important;color:var(--mute);max-width:44ch}.rc-nota{margin:1.5rem 0!important}.rc-n{font-weight:600}.rc-peq{color:var(--mute);font-size:1rem}
+.rc button{min-height:46px;padding:10px 18px;border:1px solid var(--fg);border-radius:0;background:transparent;color:var(--fg);font-family:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+.rc button.rc-ok{background:var(--mk-btn,#f4efe6);color:var(--mk-on,#111);border-color:var(--mk-btn-edge,#f4efe6)}.rc button[disabled]{opacity:.6;cursor:default}
+.rc :is(button,input,textarea,.rc-tira):focus-visible{outline:3px solid var(--mk-focus,#ffd98a);outline-offset:3px}
+.rc-todo{display:grid;gap:2.4rem;margin-top:2rem;grid-template-columns:minmax(0,1fr)}.rc-todo section+section{margin-top:2.4rem}
+.rc-g{margin-top:.9rem;padding:1.2rem .7rem 1.5rem;background:#17120d url(assets/biblioteca/momentos-horas-grupos/mantel-noche.webp) center/cover}
+.rc-g ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(118px,45%),1fr));gap:1rem .5rem}
+.rc .rc-g button{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;height:100%;padding:6px 2px;border:0;color:#fffdf8;background:transparent;text-align:center}.rc-g b{font-weight:600;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+.rc-p{position:relative;display:block;width:min(108px,86%);aspect-ratio:1;padding:5px;border-radius:50%;background:#f4efe6;box-shadow:0 8px 14px #000a;outline:0 solid #ffd98a}.rc-p>*{position:absolute;inset:5px;display:grid;place-items:center;width:calc(100% - 10px);height:calc(100% - 10px);border-radius:50%;object-fit:cover;background:#ddd4c4;color:#1d1b17;font:400 40px/1 var(--serif,"Playfair Display",Georgia,serif)}
+.rc-g button[aria-pressed=true] .rc-p{outline:4px solid #ffd98a;outline-offset:3px}.rc-g button[aria-pressed=true] .rc-p::after{content:"";position:absolute;right:-4px;top:-4px;width:34px;height:34px;border-radius:50%;background:#ffd98a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
+.rc-lo{display:grid;gap:1.1rem;margin-top:.3rem}.rc-dos{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.rc label{display:grid;gap:6px;font-weight:600;min-width:0}
+.rc :is(input,textarea){width:100%;min-width:0;min-height:48px;margin:0;padding:11px 12px;border:1px solid #8d8678;border-radius:0;background:#171512;color:var(--fg);font:inherit;font-weight:400;appearance:none}.rc textarea{resize:vertical}.rc input[hidden]{display:none}.rc ::placeholder{color:var(--mute);opacity:1}.rc-fo{display:flex;flex-wrap:wrap;gap:10px}.rc .rc-mal{padding:10px 12px;background:#fbeae8;color:#8c1d18;font-weight:600}
+.rc-tira{display:flex;gap:18px;overflow-x:auto;padding:12px 4px 18px;scroll-snap-type:x proximity}.rc figure{flex:0 0 min(300px,80%);scroll-snap-align:center}.rc canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;box-shadow:0 12px 26px #000b}.rc figcaption{display:grid;gap:8px;margin-top:10px;color:var(--mute)}
+.rc .rc-nada{margin-top:.8rem;padding:2.4rem 1.2rem;background:#f7f3ea url(assets/biblioteca/celebraciones/hoja.webp) center/340px;color:#1d1b17;font:400 1.4rem/1.35 var(--serif,"Playfair Display",Georgia,serif);text-align:center}
+.rc-pie{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.rc-pie p{flex:1 0 100%;font-weight:600}.rc-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:960px){main.rc{padding-inline:2rem}.rc-todo{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:3.5rem;align-items:start}.rc .rc-asi{position:sticky;top:1.5rem;margin:0}.rc-g{padding:1.8rem 1.5rem 2rem}}
+@media(prefers-reduced-motion:no-preference){.rc-p{transition:translate .2s}.rc-g button:hover .rc-p{translate:0 -4px}.rc figure{animation:rc-sale .4s cubic-bezier(.2,.8,.2,1) both}@keyframes rc-sale{from{opacity:.2}}}
+@media(forced-colors:active){.rc-p,.rc canvas,.rc-nada{border:1px solid}.rc-g button[aria-pressed=true] .rc-p{outline-color:Highlight}}

@@ -37,7 +37,7 @@ Está en el Studio, en **Mi carta › Platos y precios › Lo que te deja**. Ens
 - Los extras y las opciones de un plato no cuentan.
 - Si un plato tiene varios precios, se usa el más bajo. Lo dice.
 - Si se pasa de receta a coste a mano, queda el último coste calculado.
-- Las compras y las mermas del día son otra pieza (F57).
+- Las compras y las mermas del día son otra pieza: [COMPRAS-Y-MERMAS.md](COMPRAS-Y-MERMAS.md) (F57).
 
 ## Pruebas
 
