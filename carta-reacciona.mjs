@@ -80,11 +80,11 @@ export function arranca(){
     try{const r=await fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:D.documentElement.dataset.restaurantId||sitio(),action:'agotados'})});
       if(r.status===404||r.status===422){fin=true;return}
       const d=r.ok?await r.json():null;if(d?.ok!==true||!Array.isArray(d.agotados))throw new Error('agotados');fallos=0;aplica(d.agotados);
-    }catch{fallos++}finally{yendo=false;if(!fin)reloj=setTimeout(pregunta,CADA*Math.min(8,2**fallos))}
+    }catch{fallos++}finally{yendo=false;if(!fin)reloj=/* un tropiezo suelto se repite pronto: si no, un plato agotado seguiría a la venta minuto y medio más */setTimeout(pregunta,fallos===1?MINIMO:CADA*Math.min(8,2**Math.max(0,fallos-1)))}
   }
   function vigila(){
     if(vigila.ya)return;vigila.ya=true;reloj=setTimeout(pregunta,CADA);
-    D.addEventListener('visibilitychange',()=>{if(D.hidden)clearTimeout(reloj);else if(Date.now()-ultima>=MINIMO)pregunta();else reloj=setTimeout(pregunta,CADA)});
+    D.addEventListener('visibilitychange',()=>{clearTimeout(reloj);if(D.hidden)return;if(Date.now()-ultima>=MINIMO)pregunta();else reloj=setTimeout(pregunta,CADA)});
   }
   return {aplica,vigila,pregunta,otro};
 }

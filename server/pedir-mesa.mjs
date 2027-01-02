@@ -23,7 +23,7 @@ export const mesaDe=({rpc,restaurantId})=>async code=>{const r=await tableServic
 export async function publicada({rpc,restaurantId}){
   const x=await rpc('quotes_context',{p_restaurant:restaurantId,p_now:null});if(!x?.publication)return null;
   const id=x.publication.projectId||restaurantId,config=projectModel.toRuntime(x.publication.snapshot).config||{};
-  return {id,config,sites:normalizeSites(config.modules?.storefront?.locations),version:x.publication.version};
+  return {id,config,snapshot:x.publication.snapshot,sites:normalizeSites(config.modules?.storefront?.locations),version:x.publication.version};
 }
 /* lo que le falta al local para poder cobrar desde la mesa; vacío = listo */
 async function falta({rpc,restaurantId,p,cobro}){
@@ -37,7 +37,7 @@ async function falta({rpc,restaurantId,p,cobro}){
 }
 export async function pedirMesaStatus({rpc,restaurantId,cobro=false,env=process.env}){
   if(!pedirMesaEnabled(env,restaurantId))return {status:200,ok:true,enabled:false};
-  return {status:200,ok:true,enabled:true,falta:await falta({rpc,restaurantId,cobro,p:await publicada({rpc,restaurantId})})};
+  return {status:200,ok:true,enabled:true,falta:await falta({rpc,restaurantId,cobro,p:await publicada({rpc,restaurantId})}),...(moduleOn('RONDAS_MESA_TEST',restaurantId,env)?{rondas:true}:{})};
 }
 export async function mesaCarta({rpc,restaurantId,code,solo=false,cobro=false,sign=async()=>({}),now=Date.now(),env=process.env}){
   if(!pedirMesaEnabled(env,restaurantId))return off;
@@ -46,7 +46,8 @@ export async function mesaCarta({rpc,restaurantId,code,solo=false,cobro=false,si
   if((await falta({rpc,restaurantId,p,cobro})).length)return {status:200,ok:true,label:mesa.label,listo:false};   /* al cliente no se le cuenta qué falta */
   if(solo)return {status:200,ok:true,label:mesa.label,listo:true};   /* la pantalla de la mesa solo pregunta si puede ofrecerlo */
   const vuelve=enPausa(p.sites[0],now,true);   /* F39: la cocina ha parado también las mesas */
-  return {status:200,ok:true,label:mesa.label,listo:true,abierto:isOpenAt(p.sites[0],now)&&!vuelve,...(vuelve?{vuelve}:{}),...await cartaDe(p,{sign})};
+  const rondas=moduleOn('RONDAS_MESA_TEST',restaurantId,env)?{rondas:true}:{};   /* C47 */
+  return {status:200,ok:true,label:mesa.label,listo:true,...rondas,abierto:isOpenAt(p.sites[0],now)&&!vuelve,...(vuelve?{vuelve}:{}),...await cartaDe(p,{sign})};
 }
 /* la carta publicada, con precio y foto. todo:true añade lo que hoy no se puede pedir: para dividir la cuenta (F60) también vale */
 export async function cartaDe(p,{sign=async()=>({}),todo=false}={}){

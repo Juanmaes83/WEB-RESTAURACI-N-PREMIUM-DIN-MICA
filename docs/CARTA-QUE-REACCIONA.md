@@ -6,7 +6,7 @@
 
 ## Qué hace
 
-- La web abierta pregunta cada 45 segundos qué se ha acabado, solo si se está mirando. Si el servidor falla, pregunta más despacio y no toca nada.
+- La web abierta pregunta cada 45 segundos qué se ha acabado, solo si se está mirando. Si falla una vez, repite a los 10 segundos; si sigue fallando, pregunta cada vez más despacio. Nunca toca nada por un fallo.
 - La ficha de un plato agotado enseña otro con su foto, su precio y sus alérgenos. Se añade ahí mismo; si tiene tamaños, se va a su ficha para elegir.
 - Si lo que se acaba ya estaba en el pedido, sale de él y **se dice por su nombre**.
 - En el Studio, «Extras y agotados», debajo de los agotados: qué ofrecer en lugar de cada uno. El más parecido, uno concreto o ninguno.

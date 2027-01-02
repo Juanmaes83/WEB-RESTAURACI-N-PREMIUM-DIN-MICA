@@ -26,7 +26,7 @@
     const base=await url(s.foto),m=base&&await mide(base),L=listas(s,p);if(!m||!L.length)return null;
     const noche=!!s.noche,en=lang==='en',R=p.modules?.reservations,zonas=(R?.enabled===true&&R.plan?.zones)||[],P=p.modules?.fiesta,V=p.modules?.immersiveVisit?.enabled===true;
     return {casa:{ancho:m[0],alto:m[1],noche,mandos:[],vista:S=>url(S.noche&&s.noche||s.foto),camino:null},
-      salas:L.map(x=>({id:x.id,nombre:en&&x.nombreEn||x.nombre,texto:en&&x.textoEn||x.texto,aforo:x.aforo,x:x.x,y:x.y,zona:null,foto:S=>url(S.noche&&x.noche||fotoDe(x,p)),reservable:x.reservar,grupos:x.grupos&&P?.enabled===true&&!!fiesta(),visita:V&&!!escena(x,p),plano:zonas.some(z=>z.id===x.zona)?x.zona:'',escena:x.escena}))};
+      salas:L.map(x=>({id:x.id,nombre:en&&x.nombreEn||x.nombre,texto:en&&x.textoEn||x.texto,aforo:x.aforo,x:x.x,y:x.y,zona:null,foto:S=>url(S.noche&&x.noche||fotoDe(x,p)),reservable:x.reservar,grupos:x.grupos&&P?.enabled===true&&!!fiesta(),visita:V&&!!escena(x,p),plano:zonas.some(z=>z.id===x.zona)?x.zona:'',mesas:()=>zonas.some(z=>z.id===x.zona)&&!!root.RestaurantVistaMesaWeb?.mesas(x.zona).length,escena:x.escena}))};
   }
   /* Tu fiesta necesita saber de qué local es: solo se enlaza en una web publicada */
   const fiesta=()=>{const id=html.dataset.restaurantId||root.RestaurantCloudPreview?.projectId?.()||'';return /^[\w-]{6,80}$/.test(id)?`tu-fiesta.html?r=${encodeURIComponent(id)}`:''};
@@ -42,8 +42,9 @@
     const s=ajustes();if(!s.enabled||!s.foto){if(viva)quita();return}
     await files();const p=root.RestaurantStudioConfig?.snapshot?.()||{},lang=root.RestaurantIdiomas.lang(),sello=JSON.stringify([s,lang,p.modules?.immersiveVisit?.scenes,p.modules?.immersiveVisit?.enabled,p.modules?.reservations?.enabled,p.modules?.fiesta?.enabled,p.brand?.accent]);if(sello===firma&&viva?.node.isConnected)return;
     const d=await datos(s,p,lang),sitio=doc.getElementById('immersive-visit')||doc.querySelector('.ivs')||doc.getElementById('visit');quita();if(!d||!sitio)return;firma=sello;
-    viva=root.RestaurantCasaAbierta.render({...d,quieto:s.calm,reserva,visita,barras,grupos:x=>{const u=fiesta();if(u)root.open(u,'_blank','noopener')}});viva.node.id='casa-abierta';viva.node.classList.add('is-web');sitio.before(viva.node);html.dataset.casaAbierta='awake';root.casaAbierta=viva;root.ScrollTrigger?.refresh?.();
+    viva=root.RestaurantCasaAbierta.render({...d,quieto:s.calm,reserva,visita,sienta:(x,b)=>root.RestaurantVistaMesaWeb?.abre({zona:x.plano,desde:b}),barras,grupos:x=>{const u=fiesta();if(u)root.open(u,'_blank','noopener')}});viva.node.id='casa-abierta';viva.node.classList.add('is-web');sitio.before(viva.node);html.dataset.casaAbierta='awake';root.casaAbierta=viva;root.ScrollTrigger?.refresh?.();
   }).catch(e=>{console.error('[casa-abierta]',e);quita()});
-  doc.addEventListener('restaurant:config-applied',pon);js('dos-idiomas.js',()=>root.RestaurantIdiomas).then(()=>root.RestaurantIdiomas.onChange(pon));pon();
+  doc.addEventListener('restaurant:config-applied',pon);doc.addEventListener('vista-mesa:lista',()=>{firma='';pon()});   /* F63 · llega después: la sala gana su botón */
+js('dos-idiomas.js',()=>root.RestaurantIdiomas).then(()=>root.RestaurantIdiomas.onChange(pon));pon();
   root.RestaurantCasaAbiertaWeb=Object.freeze({MAX,pon,files,ajustes,datos,listas,fotoDe,url,state:()=>viva?.state()||null});
 })(window);

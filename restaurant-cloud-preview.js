@@ -481,6 +481,18 @@
       .catch(() => { /* sin «Probar respuestas», el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
+    /* F59 · previsión: dormida salvo PREVISION_TEST; sin ella no se monta nada */
+    if (!papel) import('./studio-prevision.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin ella, el Studio funciona igual */ });
+    /* F57 · compras y mermas: dormida salvo COMPRAS_TEST; sin ella no se monta nada */
+    if (!papel) import('./studio-compras.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin ella, el Studio funciona igual */ });
+    /* F36 · guía de servicio para el equipo: dormida salvo GUIA_SERVICIO_TEST; sin ella no se monta nada */
+    if (!papel) import('./studio-guia.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin ella, el Studio funciona igual */ });
+    /* F42 · extras de las reservas: dormido salvo EXTRAS_RESERVA_TEST y las reservas de la web; sin él no se monta nada */
+    if (!papel) import('./studio-extras.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin ella, el Studio funciona igual */ });
     import('./studio-waitlist.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin lista de espera, el Studio funciona igual */ });
     import('./studio-reservations.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
@@ -494,6 +506,9 @@
     import('./studio-envases.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {projectId:draft.id}); })
       .catch(() => { /* sin envases, el Studio funciona igual */ });
     /* F23 · mesa al llegar: dueño y encargado (atención, desde el móvil). Dormido salvo MESA_AL_LLEGAR_TEST; sin él no se monta nada */
+    /* F38 · terraza y tiempo: dormida salvo TERRAZA_TEST; sin ella no se monta nada */
+    if (!papel) import('./studio-terraza.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
+      .catch(() => { /* sin ella, el Studio funciona igual */ });
     if (!papel) import('./studio-llegada.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {token, projectId:draft.id}); })
       .catch(() => { /* sin ella, el Studio funciona igual */ });
     /* F24 · cerrar el turno: dueño y encargado. Dormido salvo CIERRE_TURNO_TEST; sin él no se monta nada */
