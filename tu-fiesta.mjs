@@ -95,8 +95,8 @@ const gate=k=>{$('gate').textContent=t(k);document.documentElement.dataset.celeb
       if(S.state==='idle')kids.push(h('p',{role:'status'},t('Termina de elegir el menú y aquí verás el importe.')));
       else if(S.state==='net')kids.push(h('p',{role:'status'},t('No hay conexión con el servidor. Lo que has elegido sigue aquí.')),h('button',{type:'button',class:'cb-sec',onclick:()=>ask(true)},t('Volver a intentar')));
       else kids.push(h('div',{class:'fi-ahora','aria-busy':S.state==='busy'?'true':'false'},p?rows(p):h('p',{role:'status'},t('Calculando…')),p?h('p',{class:'cb-nota'},t(party.days===1?'Precio de ahora. Guárdalo para mantenerlo un día.':'Precio de ahora. Guárdalo para mantenerlo {n} días.',{n:party.days})):null,p?h('button',{type:'button',class:'cb-main','aria-disabled':S.state==='busy'?'true':'false',onclick:e=>save(e.currentTarget)},t(next()?'Guardar como otra versión':'Guardar este presupuesto')):null))}
-    kids.push(h('p',{class:'cb-nota'},t('No es una reserva ni un pago. La fecha y la sala las confirma el restaurante.')));/* al llegar el precio se pinta de nuevo: quien va con teclado sigue en el mismo botón o enlace, y no en el principio de la página */
-    const f=document.activeElement,was=E.money.contains(f)&&f.matches('button,a')?f.textContent:'';E.money.replaceChildren(...kids);if(was)[...E.money.querySelectorAll('button,a')].find(x=>x.textContent===was)?.focus({preventScroll:true});
+    kids.push(h('p',{class:'cb-nota'},t('No es una reserva ni un pago. La fecha y la sala las confirma el restaurante.')));/* al llegar el precio se pinta de nuevo: quien va con teclado sigue en el mismo botón, enlace o pregunta, y no en el principio de la página */
+    const f=document.activeElement,was=E.money.contains(f)?f.textContent:'';E.money.replaceChildren(...kids);if(was)[...E.money.querySelectorAll('button,a,[tabindex]')].find(x=>x.textContent===was)?.focus({preventScroll:true});
   }
   function all(){
     scene?.destroy();document.title=t('Tu fiesta, antes de pagarla');if(card.brand.color)main.style.setProperty('--marca',card.brand.color);

@@ -64,7 +64,7 @@ select count(*), count(*) filter (where version = 1), count(accepted_at) from pu
 | Prueba | Resultado |
 |---|---|
 | `tests/propuestas-pg.mjs` (Postgres en memoria) | 22 de 22. Incluye fallo a mitad, aplicar dos veces y marcha atrás, comparando tabla, índices, reglas, funciones y permisos |
-| `tests/propuestas-e2e.mjs` (Chromium) | 14 de 14. Incluye que el teclado no pierde el sitio cuando llega el precio (fallo real, visto en Safari en la batería oficial) |
+| `tests/propuestas-e2e.mjs` (Chromium) | 14 de 14. Incluye que el teclado no pierde el sitio cuando llega el precio , ni en un botón ni en la pregunta de aceptar (fallo real, visto en Safari y en Chromium en la batería oficial) |
 | `tests/celebraciones-pg.mjs`, de antes | 27 de 27 |
 | `tests/celebraciones-e2e.mjs`, de antes, parte `panel` | 8 de 8 |
 | `tests/celebraciones-e2e.mjs`, de antes, parte `fiesta` | 13 de 13 |
