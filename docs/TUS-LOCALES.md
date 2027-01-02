@@ -50,3 +50,27 @@ Solo el dueño, y solo los suyos. Encargado, cocina, atención y editor no ven n
 - `tests/locales-e2e.mjs`: de 320 a 1280 px, español e inglés, letra ancha, teclado, sin red y la entrada del Studio.
 - `tests/studio-movil-e2e.mjs locales`: la entrada del móvil.
 - Sin probar: una cuenta real con varios locales y un móvil de verdad.
+
+### Studio legible, en local (2/1/2027)
+
+`tests/studio-legible-e2e.mjs`, en Chromium, sobre el código de `eac8fd63`, partida en nueve trozos. **14 de 14 en verde.** Sin cambio visual: esta prueba no cambia nada, así que no lleva capturas.
+
+| Trozo | Qué mira | Resultado |
+|---|---|---|
+| `reglas` | Apagado no descarga nada, la web no cambia, lo que escribes no se toca y no trabaja de más | 6 de 6 |
+| `1440` y `1440b` | Todo se lee y se pulsa, en 165 pantallas | 2 de 2 |
+| `390` y `390b` | Lo mismo, en el móvil | 2 de 2 |
+| `320` y `320b` | Lo mismo, en el móvil más estrecho | 2 de 2 |
+| `ingles` | Los textos largos en inglés, a 320 px | 1 de 1 |
+| `antiguo` | Con el menú de antes | 1 de 1 |
+
+## Arreglos que viven solo aquí
+
+La pila #542 a #546 está en verde, pero **no lleva estos arreglos**. Si se fusiona sin F54, los errores siguen ahí. Cada arreglo está una sola vez, en una sola cabeza.
+
+| Error | Causa | Arreglo | Cómo se demuestra |
+|---|---|---|---|
+| «Pagar completo» se queda sin horas | `commerce/locations.mjs` cortaba en 48 horas en total, no por día | `d5ef1dc0` | La prueba de pagar completo con muchas horas |
+| «Quitar» no hace nada en seis paneles del Studio | El aviso de cambio repintaba el panel entre apretar y soltar | `1831a2b3` y `eac8fd63` (`app-v4.js`) | `tests/studio-quitar-e2e.mjs` |
+| «Agotar» pierde el toque en la bandeja | La bandeja se repinta sola con el dedo puesto | `eac8fd63` (`studio-kitchen.mjs`) | `tests/agotar-al-momento-e2e.mjs`: falla sin el arreglo |
+| «La casa abierta» falla en un Mac cargado | Error de la prueba: comparaba el fotograma anterior | `eac8fd63` | Pide el fotograma otra vez y exige lo mismo |
