@@ -47,7 +47,7 @@ Solo el dueño, y solo los suyos. Encargado, cocina, atención y editor no ven n
 ## Pruebas
 
 - `tests/locales-pg.mjs`: horarios, base en memoria, otro dueño, papeles, llave por local, madrugada y carta rota.
-- `tests/locales-e2e.mjs`: de 320 a 1280 px, español e inglés, letra ancha, teclado, sin red y la entrada del Studio.
+- `tests/locales-e2e.mjs`: de 320 a 1280 px, español e inglés, letra ancha, teclado, sin red y la entrada del Studio. Arreglada el 2/1/2027 para Firefox (un redondeo de posición no es moverse) y para Safari (el foco se comprueba con teclado, porque allí el ratón no lo da). El producto no cambia: sin cambio visual.
 - `tests/studio-movil-e2e.mjs locales`: la entrada del móvil.
 - Sin probar: una cuenta real con varios locales y un móvil de verdad.
 
