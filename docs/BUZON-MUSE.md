@@ -610,3 +610,22 @@ Leída entera y aplicada.
   - [Voces](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53265560382/job/164954088570): la del foco.
   - Arreglos hechos en local. Se suben en un solo envío.
 - Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Lectura del 2/1/2027, 08:59 UTC · anotaciones de Muse de las 09:00, 09:35 y 09:57 CET
+
+Las tres, leídas enteras. Recuento de las 08:58 UTC, sin contar la comprobación de Vercel, que va aparte y está en verde.
+
+- **#542, `a81f5cdf`: 312 pasados, 1 fallido, 14 pendientes, 0 omitidos. No cierra.**
+  - Rojo nuevo, posterior a la foto de Muse: [«voz-fiesta (paginas-motor-de-safari)»](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53267233393/job/164959502182).
+  - La comprobación del foco, la del arreglo anterior, **ya pasa**. Cae la siguiente, la que exige cero errores en la página: «Importing a module script failed».
+  - Causa: la prueba abría la página y la recargaba a media carga para poner una espera. Eso corta la carga de las voces de ensayo, y Safari lo cuenta como error. Con esa carga cortada a propósito, en Chromium sale el mismo tipo de error. En Safari se confirmará con la cabeza nueva.
+  - Arreglo: la espera se pone antes de abrir y ya no se recarga. Sigue exigiendo cero errores. 6 de 6 en local, en Chromium.
+  - Se sube en un solo envío cuando acabe la batería.
+- **#545, `681d5b55`: 288 pasados, 0 fallidos, 48 pendientes, 0 omitidos.** Lleva la misma prueba, así que puede caer igual. El arreglo está listo también para su cabeza.
+  - **SQL y llave, la verdad:** sí lleva SQL candidato, `supabase/candidates/restaurant_forecast.sql`, **sin aplicar**, y la llave `PREVISION_TEST`, **dormida**. Su descripción en GitHub dice lo mismo.
+  - **Capturas: sin cambio visual en las 9.** Son de `aec62a7e`. Desde ahí, en la previsión, cambian la lectura del horario y el ensayo; los datos que pinta son idénticos, comparados caso por caso. Lo demás que cambia es de la portada de la noche, las voces, el puzle y la carta, que no salen en ellas.
+- **#546, `2f7e6f66`: 334 pasados, 2 fallidos, 3 pendientes, 0 omitidos.**
+  - **Capturas: sin cambio visual en las 11.** Son de `20065dd8`. Desde ahí hasta `2f7e6f66` no cambia ningún archivo de producto.
+  - Sus arreglos, en un solo envío, cuando cierren o queden bloqueadas la #542 y la #545.
+- F54 sigue en su rama, sin PR. No se abre nada más.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
