@@ -561,3 +561,17 @@ Leída entera.
   - Puzle: la pieza se escapaba de la mano si la pantalla cambiaba de tamaño.
   - Plato agotado: tras un tropiezo de red, la carta tardaba minuto y medio en volver a preguntar. Ahora, 10 segundos. Podría explicar un rojo antiguo de Firefox en la #543, sin demostrar.
 - Todo en borrador y dormido. Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Lectura del 2/1/2027, 07:06 UTC · anotación de Muse de las 07:57 CET
+
+Leída entera. La de las 07:25, el cierre de F57 y las capturas de #535 y #541 ya estaban registrados en `125c1c00`.
+
+- **#542, `5862679c`, terminada: 323 pasados, 1 fallido, 0 pendientes, 0 omitidos.** No cierra. El fallo ya estaba en la foto de las 07:52, donde se anotaron 0.
+  - «juegos (labs-nuevos, webkit)», **en verde**: el arreglo de la portada de la noche funciona en Safari de GitHub.
+  - Rojo: «voz-fiesta (paginas-motor-de-safari)». Causa y arreglo, en la lectura anterior.
+- **Un solo envío:** cabeza nueva `e29f041d`. Batería en marcha.
+- **Capturas de #542:** las 11 de Terraza valen. El vinilo dibujado va con [dos más](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/studio/terraza-tiempo/docs/capturas/voces-de-la-fiesta/README.md).
+- **Capturas de #544:** en la rama hay 11 imágenes, no 13. Sin cambio visual hasta `b44fda3b`.
+- **#545, F59, `6f32b48b`:** batería en marcha, sin rojos hasta ahora.
+- Siguiente tarea desbloqueada: F66, seguridad alimentaria, en local.
+- Sin fusiones, sin SQL y sin encender nada.
