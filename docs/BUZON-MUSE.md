@@ -387,3 +387,20 @@ Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas
 | #542 | vista-desde-la-mesa (motor de Safari) | La prueba pulsaba Intro antes de acabar de entrar en la sala, y el foco pasaba al título |
 
 **Los cuatro últimos son fallos de las pruebas, no del producto.** Arreglados y comprobados en local. Se suben con la #538, cuando la #535 esté cerrada.
+
+### Anotación de Muse de las 01:28 CET del 2/1 · leída entera a las 00:38 UTC
+
+**El punto a aclarar: no se ha repetido ningún trabajo.** Los rojos siguen en esas cabezas, todos en su intento 1. «295 de 295» es el número de comprobaciones **terminadas**, no en verde. Consultado a la API de GitHub a las 00:37 UTC:
+
+| PR y cabeza | En verde | En rojo |
+|---|---|---|
+| #538 `64ba5464` | 294 | 1: [ritmo-de-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204875017/job/164760143694) |
+| #540 `c6e36999` | 299 | 2: [ritmo-de-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204921196/job/164760279715) y [cierre-turno](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204921114/job/164760277756) |
+| #541 `e28ce4a4` | 303 | 4: [pedir-mesa](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204962766/job/164760433572), [barra-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204964476/job/164760413526), [ritmo-de-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204964108/job/164760411679) y [class41](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53204962443/job/164760408267) |
+| #542 `8fc53ecd` | 306 | 4: [pedir-mesa](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53205220013/job/164761235097), [terraza](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53205219996/job/164761234979), [vista](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53205219054/job/164761230996) y [ritmo-de-cocina](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53205218629/job/164761229705) |
+
+**Ninguna de las cuatro tiene verde oficial.** El rojo de terraza es del producto: en Safari, el desplegable de mesas mide menos de 44 px. Se arregla cuando le toque a la #542.
+
+**#535, bloqueada con motivo.** En `26a97495` hay un rojo: [extras-antes-de-venir (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53207194255/job/164767519532). El Mac de GitHub no pudo descargar el repositorio: agotó 3 minutos y, en el segundo intento, 6. **La prueba no llegó a empezar**, así que no dice nada del código. Repetir un trabajo pide el permiso de Juan, y no se ha repetido. Cuando lo dé, basta con ese.
+
+**Se pasa a la #538**, cabeza `0fe1c263`. Lleva dentro la #535 y los arreglos de pruebas: cierre-turno, barra-cocina, class41 y vista. Desde `64ba5464` solo cambian seis archivos de `tests/`: el aspecto no ha cambiado y sus 12 capturas valen.
