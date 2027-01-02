@@ -807,3 +807,28 @@ Leídas y registradas las anotaciones de Muse de las **12:32 CET** y las **12:34
 - **Capturas y flecos de aspecto:** pendientes. Se cierran con cada cabeza final.
 - **Siguiente:** cerrar #543, #544 y #546; después, abrir la PR de F54 en borrador.
 - Sin fusiones, sin SQL y sin encender nada.
+
+## 2/1/2027 · Lecturas de las 12:39, 12:47, 12:49 y 12:50 CET (registradas a las 12:55 CET)
+
+| Hora (CET) | Qué pide | Qué se hace |
+|---|---|---|
+| 12:39 | Muse: el aspecto de B05 ([#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547)) es aprobable por las capturas. Arreglar los enlaces y llevar la batería a verde sobre la cabeza final. | Los enlaces se comprobaron sin sesión y los cuatro respondían 200. Aun así, la descripción lleva ahora las imágenes puestas dentro, atadas a la cabeza `d84c4f8b`. La batería sigue. |
+| 12:47 | Juan: esta cuenta resuelve lo heredado y sigue con todo lo pendiente, tarea a tarea, hasta acabar. | Leída. Orden: pila, F54, aspecto de Rondas y Compras, B05 y después Bodas, Ventas, Gestión, Sala y el resto en el orden del documento. |
+| 12:49 | Juan: carriles en paralelo, sin compartir archivos. Un empujón por grupo de arreglos y una batería por cabeza final. | Aplicada: reparto de archivos abajo. |
+| 12:50 | Muse: no esperar a B05. Avanzar la siguiente pieza aislada y subirlo todo. | Empezada B29. |
+
+**Quién toca qué**
+
+| Carril | Rama | Archivos |
+|---|---|---|
+| 1 · Pila | `studio/tus-locales` (F54) y las cinco de debajo | 288 archivos, entre ellos todos los registros del Studio |
+| 2 · Bodas B05 | `bodas/b05-cuenta-atras` | `commerce/programa-evento.mjs`, `invitacion-programa.mjs`, `invitacion-pagina.mjs`, `evento-pagina.mjs`, `invitacion.css` y sus pruebas |
+| 2 · Bodas B29 | `bodas/b29-hojas-revisadas` | `studio-mesas.mjs`, una línea de `studio-invitaciones.mjs`, `commerce/evento-revision.mjs` y sus pruebas |
+| 4 · Documentos | `docs/registro-noche` ([#539](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/539)) | Solo documentos |
+
+**Aparcado, con su motivo exacto**
+
+- **B07 (ocultar la dirección hasta confirmar):** necesita `invitacion-pagina.mjs`, que es de B05. Sale detrás de B05.
+- **Módulos nuevos de Ventas y Gestión con ficha en el Studio:** tienen que apuntarse en `studio-orden-datos.js`, `server/encendido.mjs` y `server/commerce-http.mjs`, que son de la pila. Salen detrás de F54, o antes si la pieza no necesita ficha.
+
+**Pagar completo, sobre las mismas cabezas (11:52 UTC).** [#543](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/543): 324 bien, 0 mal, 6 pendientes. [#544](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/544): 311 bien, 1 mal (la ventana de horas, del primer intento; falta su repetición), 21 pendientes. [#546](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/546): 293 bien, 0 mal, 46 pendientes. #547: 37 bien, 0 mal, 11 pendientes de 48.
