@@ -382,5 +382,8 @@ Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas
 | #538 `64ba5464`, #540 `c6e36999`, #541 `e28ce4a4`, #542 `8fc53ecd` | ritmo-de-cocina (cuentas-y-servidor) | La hora. Arreglado en la #535; les llega cuando les toque |
 | #541 y #542 | pedir-mesa (servidor) | La misma: la hora |
 | #540 | cierre-turno (cuentas-y-servidor) | Azar en la prueba: busca «600» para vigilar que no salgan importes, y apareció dentro de un identificador |
-| #541 | barra-cocina (páginas y Studio) y class41 | En estudio |
-| #542 | vista-desde-la-mesa (motor de Safari) | En estudio: 20 segundos de espera agotados |
+| #541 | barra-cocina (páginas y Studio) | La prueba miraba dónde estaba el foco antes de que la bandeja acabara de repintarse |
+| #541 | class41 | La prueba escribía en el formulario antes de que este pusiera el foco en el nombre |
+| #542 | vista-desde-la-mesa (motor de Safari) | La prueba pulsaba Intro antes de acabar de entrar en la sala, y el foco pasaba al título |
+
+**Los cuatro últimos son fallos de las pruebas, no del producto.** Arreglados y comprobados en local. Se suben con la #538, cuando la #535 esté cerrada.
