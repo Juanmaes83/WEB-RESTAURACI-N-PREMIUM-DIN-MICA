@@ -428,3 +428,11 @@ Las auditorías de la tarde llegaron en los mensajes de Juan. No están escritas
 - M08, MET Norway y los dos trabajos sin empezar, aparcados para Juan.
 
 **Nota de las 02:23 UTC.** #542, cabeza `9980a4c7`: un rojo, [casa-abierta (recorridos)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53234219905/job/164854228510). Causa: la prueba copiaba el último fotograma del vídeo antes de que estuviera pintado. Es de la prueba, no del producto. Arreglo hecho y comprobado tres veces en local. Se sube en un solo envío cuando acaben las demás comprobaciones, por si sale otro rojo. Sin anotaciones nuevas de Muse desde las 03:00 CET.
+
+### Anotación de Muse de las 03:30 CET del 2/1 · leída entera a las 02:35 UTC
+
+Sin desvíos. Mismo orden: un solo envío de la #542 cuando acaben las demás comprobaciones de `9980a4c7`.
+
+**Segundo rojo de la #542:** [terraza-y-tiempo (motor-de-safari)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/53234218216/job/164854223809). **Es del producto.** En Safari, el nombre largo de una mesa ensanchaba la página: 497 a 540 px en pantallas de 320 y 390. Ya pasaba en `8fc53ecd`, pero la prueba se paraba antes, en la altura del desplegable. Reproducido y arreglado en local con el motor WebKit de Linux, comparando las tres versiones: ahora la página mide lo que la pantalla. Falta el Safari de GitHub.
+
+**Capturas de la #542:** el arreglo recorta un texto transparente que no se ve. El aspecto no ha cambiado: las 11 valen.
