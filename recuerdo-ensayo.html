@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Recuerdo de la degustación · ensayo</title>
+  <!-- F30 · ensayo con datos FICTICIOS (1/1/2027). DORMIDO: solo si recuerdo-status responde encendido (RECUERDO_TEST) -->
+  <link rel="stylesheet" href="./assets/fuentes/css/fiesta.css" />
+  <link rel="stylesheet" href="./recuerdo.css" />
+</head>
+<body>
+  <main id="app"><p role="status">…</p></main>
+  <script src="./dos-idiomas.js"></script>
+  <script type="module">
+    const I=RestaurantIdiomas,app=document.getElementById('app'),q=new URLSearchParams(location.search);I.add({'Esta página no está disponible.':'This page is not available.'});
+    const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:q.get('r')||'00000000-0000-4000-8000-000000000000',action:'recuerdo-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+    if(!on)app.firstElementChild.textContent=I.t('Esta página no está disponible.');
+    else{const [{start},{demoCall}]=await Promise.all([import('./recuerdo.mjs'),import('./recuerdo-demo.mjs')]);window.recuerdo=start({call:demoCall(q)})}
+    document.documentElement.dataset.recuerdo=on?'on':'off';
+  </script>
+</body>
+</html>

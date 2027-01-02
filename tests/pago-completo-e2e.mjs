@@ -21,6 +21,8 @@ async function abre({w=390,h=844,lines=DOS,sesion=null,lang='es',marca=MARCA,op=
 }
 const fin=async p=>{assert.deepEqual(p.mal,[]);await p.context().close()},txt=async p=>{const s=await p.locator('dialog.pc').innerText();assert.doesNotMatch(s,/\b(null|undefined|NaN)\b|\[object|\{\w+\}/,'texto roto');return s};
 const listo=p=>p.waitForSelector('[name=pc-hora]',{state:'attached'}),seguir=p=>p.click('[data-pc=seguir]'),foco=p=>p.evaluate(()=>document.activeElement.id||document.activeElement.dataset.pc||document.activeElement.className);
+/* de noche quedan pocas horas «hoy»: con el último día a la vista siempre hay de sobra */
+const otroDia=async p=>{const d=p.locator('[name=pc-dia]');if(await d.count())await d.last().check()};
 const datos=async p=>{await p.fill('#pc-name','Ana Ficticia');await p.fill('#pc-email','socia@example.invalid');await p.check('#pc-terms');await p.click('[data-pc=total]')},total=p=>p.locator('[data-oc-total]').innerText();
 const hasta3=async p=>{await listo(p);await seguir(p);await datos(p);await p.waitForSelector('[data-oc-total]')};
 const foto=async(p,k)=>{if(!FOTOS)return;await p.evaluate(async()=>{for(const i of document.images)await i.decode().catch(()=>{})});await p.waitForTimeout(600);await p.screenshot({path:`${FOTOS}/${k}.png`})};
@@ -32,7 +34,7 @@ if(parte('flujo')){
     const p=await abre({sesion:'socia',deviceScaleFactor:2});await listo(p);assert.equal(await foco(p),'pc-t');await foto(p,'1-como');
     await p.check('[name=pc-modo][value=delivery]');await seguir(p);assert.match(await txt(p),/Escribe la calle/);assert.equal(await foco(p),'pc-street');
     await p.fill('#pc-street','Calle Falsa, 2');await p.fill('#pc-postcode','28001');await seguir(p);await p.getByText('no llegamos. Puedes recogerlo').waitFor();assert.equal(await foco(p),'pc-postcode');
-    await p.fill('#pc-postcode','03001');await p.fill('#pc-floor','3.º B');await foto(p,'2-entrega');const h=p.locator('.pc-horas [name=pc-hora]').nth(3),iso=await h.getAttribute('value');await h.check();await seguir(p);
+    await p.fill('#pc-postcode','03001');await p.fill('#pc-floor','3.º B');await foto(p,'2-entrega');await otroDia(p);const h=p.locator('.pc-horas [name=pc-hora]').nth(3),iso=await h.getAttribute('value');await h.check();await seguir(p);
     await p.click('[data-pc=total]');assert.match(await txt(p),/Escribe tu nombre/);await foto(p,'3-nombre');await datos(p);await p.waitForSelector('[data-oc-total]');assert.match(await total(p),/48\s€/);
     await p.click('[data-pc=mas-puntos]');await p.getByText('Gastas 100 puntos').waitFor();assert.equal(await foco(p),'mas-puntos');await p.click('[data-pc=mas-puntos]');await p.getByText('Gastas 200 puntos').waitFor();assert.match(await total(p),/38\s€/);await foto(p,'4-total');
     assert.match(await txt(p),/Calle Falsa, 2, 3\.º B, 03001/);const antes=await B.saldo();await p.click('[data-pc=pagar]');await p.waitForURL('**/pago-ficticio*');
@@ -53,7 +55,7 @@ if(parte('casos')){
     assert.equal(await p.inputValue('#pc-name'),'Ana Ficticia');await datos(p);await p.waitForSelector('[data-oc-total]');const nota='Arroz del señoret: sin cebolla y poco hecho, por favor · Llegamos con un carrito de bebé';
     assert.equal(await p.locator('[data-pc=nota]').innerText(),nota);assert.match(await txt(p),lang==='en'?/Note for the kitchen/:/Nota para cocina/);assert.equal(await p.evaluate(()=>document.querySelector('.pc-rollo').scrollWidth<=document.querySelector('.pc-rollo').clientWidth),true);await foto(p,'nota-'+w);
     await p.click('[data-pc=pagar]');await p.waitForURL('**/pago-ficticio*');await B.cobra();assert.ok((await cocina()).some(k=>k.kitchenNote===nota));await fin(p)});
-  await ok('la hora se llena mientras tanto: se propone otra, se dice, y se puede cambiar',async()=>{await pon(sede({capacityPerSlot:1}));const p=await abre();await listo(p);const h=p.locator('.pc-horas [name=pc-hora]').nth(2),iso=await h.getAttribute('value');await h.check();await seguir(p);
+  await ok('la hora se llena mientras tanto: se propone otra, se dice, y se puede cambiar',async()=>{await pon(sede({capacityPerSlot:1}));const p=await abre();await listo(p);await otroDia(p);const h=p.locator('.pc-horas [name=pc-hora]').nth(2),iso=await h.getAttribute('value');await h.check();await seguir(p);
     const r=await B.q('create',{mode:'pickup',slot:iso,lines:[{kind:'item',id:'tarta',qty:1}],contact:{name:'Otro',email:'o@example.invalid'}});await B.q('confirm',{quoteId:r.quote.id,accept:r.quote.digest});
     await datos(p);await p.getByText('se acaba de llenar').waitFor();await p.click('[data-pc=cambia-1]');await listo(p);await fin(p);await pon()});
   await ok('algo cambia al pagar, el presupuesto caduca o la sesión se acaba: se enseña el nuevo total y no se cobra solo',async()=>{const p=await abre({sesion:'socia'});await hasta3(p);
