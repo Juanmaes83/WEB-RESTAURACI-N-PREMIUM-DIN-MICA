@@ -20,6 +20,7 @@
    "espera.html",
    "evento.html",
    "experiencias.html",
+   "extras-ensayo.html",
    "hamburguesa-ensayo.html",
    "hero-portada.html",
    "heroes-wow-lote2.html",
@@ -73,6 +74,7 @@
    "versiones-ensayo.html",
    "video-platos.html",
    "visita.html",
+   "vista-mesa-ensayo.html",
    "voz.html"
   ],
   "secciones": [
@@ -192,6 +194,7 @@
    "EQUIPO_STUDIO_TEST",
    "EQUIPO_TEST",
    "EXPERIENCIAS_TEST",
+   "EXTRAS_RESERVA_TEST",
    "FOTOS_NUBE_TEST",
    "HAMBURGUESA_TEST",
    "HEROES_WOW_TEST",
@@ -231,6 +234,7 @@
    "TPV_PAREJAS_TEST",
    "TRADUCCIONES_TEST",
    "VIDEO_PLATOS_TEST",
+   "VISTA_MESA_TEST",
    "VOZ_FIESTA_TEST",
    "VUELTA_ATRAS_TEST",
    "WAITLIST_TEST",

@@ -216,7 +216,7 @@ window.RestaurantLocal=Object.freeze({id(){
     if(cfg('modules.menuWall.enabled')===true)loadMenuWall();
     if(cfg('modules.meter.enabled')===true)loadMeter();
     if(cfg('modules.relight.enabled')===true)loadRelight();
-    if(cfg('modules.reservations.enabled')===true)loadReservations();
+    if(cfg('modules.reservations.enabled')===true){loadReservations();loadTableView()}
     if(cfg('modules.ovenToBox.enabled')===true)loadOvenToBox();
     if(cfg('modules.ovenJourney.enabled')===true)loadOvenJourney();
     if(cfg('modules.doner.enabled')===true)loadDoner();
@@ -461,6 +461,16 @@ window.RestaurantLocal=Object.freeze({id(){
     style('styles-v41.css','reservations-styles');
     await chain(['class41-reservations-model.js','class41-reservations-provider.js','class41-reservations-engine.js']);
   })().catch(e=>{reservationsPromise=null;root.dataset.reservations='error';console.error('[progressive] reservations',e)});
+  /* F63 · Vista desde la mesa (1/1/2027): las fotos de las mesas, a pantalla completa. DORMIDA: solo si hay mesas con foto y vista-mesa-status responde encendido (VISTA_MESA_TEST).
+     En localhost no se pregunta. Ver docs/VISTA-DESDE-LA-MESA.md */
+  let tableViewPromise=null;
+  const loadTableView=()=>tableViewPromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||!(cfg('modules.reservations.tables')||[]).some(t=>t?.photo))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'vista-mesa-status'})}),d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await loadReservations();style('assets/fuentes/css/playfair.css','table-view-font');style('vista-mesa.css','table-view-styles');if(!window.RestaurantIdiomas)await script('dos-idiomas.js','languagesRuntime');
+    await chain(['vista-mesa.js','vista-mesa-web.js']);
+  })().catch(e=>{tableViewPromise=null;console.error('[progressive] vista desde la mesa',e)});
   const loadReservationsStudio=()=>reservationsStudioPromise??=(async()=>{
     await loadReservations();
     await script('class41-reservations-studio.js','reservationsStudioRuntime');
