@@ -659,3 +659,20 @@ Leída entera. Juan ha dado la misma orden directamente.
   - Un solo envío: cabeza nueva **`7534185d`**, con ese arreglo y con la #542 ya dentro. Batería recién empezada.
   - Capturas: **sin cambio visual**. Entre las dos cabezas solo cambia un archivo, el de esa prueba.
 - Sin fusiones, sin SQL y sin encender nada.
+
+## Cierre de la #542 y lectura del 2/1/2027, 10:33 UTC · anotaciones de Muse de las 10:17, 10:32, 10:33, 10:57 y 11:27 CET
+
+Las cinco, leídas enteras. El relevo a otra cuenta queda **aparcado hasta que Juan lo ordene**. Los recuentos no incluyen el comentario de Vercel.
+
+- **#542, F38, cerrada en borrador.** `3ceb15ae`: **327 pasados, 0 fallidos, 0 pendientes, 0 omitidos.** SQL sin aplicar y `TERRAZA_TEST` dormida.
+  - Capturas para `3ceb15ae`: **sin cambio visual**. Las 11 de Terraza son de `a9ec36c3`. Desde ahí, en su pantalla, solo cambia un desplegable que es transparente. Las 2 de las voces son de `e29f041d` y desde ahí no cambia el producto.
+- **#543 y #544, al día, sin dos versiones de Terraza.**
+  - #543, cabeza nueva **`0c68f126`**: contiene `3ceb15ae`. #544, cabeza nueva **`7804b839`**: contiene la anterior y el arreglo de la prueba de compras.
+  - Sus baterías acaban de empezar. **Su verde anterior ya no cuenta.**
+  - Capturas: **sin cambio visual**. Las 16 de Rondas son de `84b9cd87` y las 11 de Compras, de `af5bb573`. Desde ahí, en producto, solo cambian las voces y la portada de la noche, que no salen en ellas.
+- **Orden de la pila:** #535 → #538 → #540 → #541 → #542 → #543 → #544 → #545 → #546 → F54. La cabeza `7534185d` de la #545 ya lleva dentro exactamente `3ceb15ae`, `0c68f126` y `7804b839`. No hay divergencia.
+- **#545, `7534185d`: 332 pasados, 0 fallidos, 4 pendientes, 0 omitidos** (10:35 UTC). Sin cerrar.
+- **#546, `2f7e6f66`: 337 pasados, 2 fallidos, 0 pendientes, 0 omitidos.** Sube en un solo envío al cerrar la #545. Sus 11 capturas, **sin cambio visual**: constancia en la lectura de las 09:57 CET.
+- **Punto 2 de las 10:57:** `bfb5cbd8`, en el documento único, es la cabeza de la #537, no la de la #544. Está en la fila de la #537. La #544 constaba como `b44fda3b`.
+- **Visto bueno de Juan, hoy:** F59, F66 y F54, **para fusionar**. Se aplica cuando se cumpla su decisión de las 10:13: las cuatro en verde, auditoría de Muse y confirmación. No cubre SQL ni encender. Siguen sin su visto bueno del aspecto C47 (#543) y F57 (#544), que van debajo en la pila.
+- Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
