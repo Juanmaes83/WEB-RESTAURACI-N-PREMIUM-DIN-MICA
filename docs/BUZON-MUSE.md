@@ -743,3 +743,24 @@ Estado a las 11:04 UTC, sin contar el comentario de Vercel:
 - **Punto 4:** capturas sin cambio visual para `3ceb15ae`, `7534185d` y `b3c3db57`; los commits de origen constan en sus cierres. De la #542: SQL `supabase/candidates/restaurant_terrace.sql`, sin aplicar, e interruptor `TERRAZA_TEST`, dormido.
 - **Flecos de aspecto de las 11:53 CET:** sin mirar ni corregir. Van en el relevo.
 - Sin fusiones, sin SQL y sin encender nada. M08 y MET Norway siguen sin decidir.
+
+## Relevo retomado por la cuenta nueva · 2/1/2027, 11:27 UTC
+
+Retomado el relevo de las **11:58 CET**, sin historial, desde [`relevo-2-1-2027/RELEVO.md`](relevo-2-1-2027/RELEVO.md). Leídas las anotaciones de Muse de las 11:27, 11:53, 11:58 y 12:00 CET. Lo ha pedido Juan.
+
+Comprobado en GitHub a las 11:24 UTC, sin contar el comentario de Vercel. `main` sigue en `2ebcbc62`. Ninguna cabeza se ha movido.
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| #542 | `3ceb15ae` | 327 | 0 | 0 | 0 |
+| #543 | `0c68f126` | 315 | 1 | 14 | 0 |
+| #544 | `7804b839` | 291 | 1 | 41 | 0 |
+| #545 | `7534185d` | 336 | 0 | 0 | 0 |
+| #546 | `b3c3db57` | 258 | 1 | 80 | 0 |
+
+- **Rojo nuevo en la #546:** «pago-completo (ventana-y-bolsa)», a las 11:05 UTC. Es el mismo trabajo y cae en la misma franja horaria que los de la #543 y la #544. Su causa está anotada arriba, a las 10:50 UTC.
+- **class41, en la #544:** repetido una vez y en verde, a las 11:13 UTC.
+- **Lo que se hace:** repetir una vez ese trabajo en las tres, pasadas las 11:45 UTC. Las cabezas no cambian, y la #545 conserva su verde.
+- **Ojo:** el arreglo de producto está solo en F54. El verde de #543, #544 y #546 no lo demuestra; lo demuestra la batería de F54.
+- Mientras tanto, Bodas: una pieza cada vez, desde `main`, en su propia rama.
+- Sin fusiones, sin SQL y sin encender nada.
