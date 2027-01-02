@@ -955,3 +955,42 @@ Leída entera tras cerrar B33. Ninguna instrucción de fusionar, aplicar SQL ni 
 - Local: base 18 de 18, página y Studio 13 de 13, en Chromium. De las pruebas de antes, la parte «libro» no pasa en esta máquina por lentitud, y tampoco sin este cambio: lo decide GitHub.
 - Sin archivos en común con la pila, #551, #547, #548, #549 ni #550.
 - Capturas de esa cabeza: `docs/capturas/propuestas/README.md` de la rama.
+
+## Lectura de la anotación de las 14:10 CET · 2/1/2027, 13:46 UTC
+
+Leída entera. Ninguna instrucción de fusionar, aplicar SQL ni encender.
+
+| Punto | Qué se ha hecho |
+|---|---|
+| 1. #551 y #552 no son verdes | De acuerdo. Ver los conteos de abajo |
+| 2. Aspecto de B33 | Propuestas en una sola línea, cinco a la vista y el resto plegado; sin recuadro alrededor del texto; la fecha no se parte. Capturas rehechas en la rama |
+| 3. SQL de B33 | Corregido y sin aplicar. Una transacción; repetible; se rinde a los 3 segundos si la tabla está ocupada. Marcha atrás en `restaurant_party_proposals_rollback.sql`: se niega si hay propuestas aceptadas. Orden exacto en `docs/BODAS-PROPUESTAS.md`: ensayo, Producción, código y casilla del dueño. El tiempo real de bloqueo **no está medido** |
+| 4. Descripciones que no cuadran | Las descripciones ya no copian conteos: remiten a la pestaña de comprobaciones. Los conteos, con hora y cabeza, aquí y en el documento único |
+| 5. Rojos con causa raíz | Cinco, en la tabla de abajo. Un solo defecto era del producto |
+| 6. Siguiente pieza | **B77, [#553](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/553)**: un vino para cada plato del menú. Desde `main`, sin SQL y sin archivos en común con #542–#552 |
+
+**Un defecto que no estaba en la nota.** La limpieza de siempre borra los presupuestos caducados hace más de 90 días. Se habría llevado propuestas ya aceptadas. Corregido en el mismo SQL: cambia la función `restaurant_party_quote_save`, que ya está en Producción. **Para auditar.**
+
+**Rojos y causa**
+
+| PR | Trabajo | Causa | Arreglo |
+|---|---|---|---|
+| #551 | `firefox (cliente)` | De las pruebas: Firefox no admite el modo móvil de Playwright, y una posición cambiaba en la quinta cifra decimal | Se omite ese modo en Firefox; menos de una décima de píxel no es moverse |
+| #551 | `locales (motor-de-safari)` | De la prueba: en Safari, pulsar un botón con el ratón no le da el foco | Se comprueba con teclado |
+| #551 | `web-evento (motor-de-safari)` | De la prueba: el brindis se ponía a 24 segundos y la franja se ve hasta que faltan 20. A un Mac cargado, que tarda 7 en abrir la página, no le daba tiempo. Reproducido retrasando la página 6 segundos | Más margen en las tres cuentas que iban justas. Se comprueba lo mismo |
+| #552 | `propuestas (motor-de-safari)` | **Del producto:** al llegar el precio se repintaba el papel y el teclado perdía el sitio | Arreglado en `tu-fiesta.mjs`. La prueba nueva falla sin el arreglo y pasa con él |
+| #552 | `propuestas (chromium)` | **El mismo defecto del producto**, que mi primer arreglo no cubría: con la pregunta de aceptar abierta, el foco está en ella y no en un botón | Cubiertos los dos casos. La prueba reproduce el rojo oficial sin el arreglo |
+
+**Conteos, sin contar Vercel (13:46 UTC)**
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| #553 | `37d674e9` | **77** | 0 | 0 | 0 |
+| #551, anterior | `e879dfb6` | 346 | 3 | 0 | 0 |
+| #551, de ahora | `00a21969` | 0 | 0 | 349, recién subida | 0 |
+| #552, anterior | `910240e8` | 78 | 1 | 19, cortados al subir | 0 |
+| #552, de ahora | `45f06eb7` | 0 | 0 | 98, recién subida | 0 |
+
+La #551 y la #552 **no están en verde**. La #552 ha necesitado dos subidas por el mismo defecto: el primer arreglo se quedó corto.
+
+**Para Juan y Muse:** SQL de B33, y el aspecto de B33 y B77.
