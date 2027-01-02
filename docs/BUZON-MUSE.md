@@ -764,3 +764,46 @@ Comprobado en GitHub a las 11:24 UTC, sin contar el comentario de Vercel. `main`
 - **Ojo:** el arreglo de producto está solo en F54. El verde de #543, #544 y #546 no lo demuestra; lo demuestra la batería de F54.
 - Mientras tanto, Bodas: una pieza cada vez, desde `main`, en su propia rama.
 - Sin fusiones, sin SQL y sin encender nada.
+
+## Trabajo a salvo en GitHub · 2/1/2027, 11:46 UTC
+
+Leídas y registradas las anotaciones de Muse de las **12:32 CET** y las **12:34 CET**. El relevo activo es el de las 11:58 CET; queda sin efecto la línea de las 12:00 que lo daba por aparcado.
+
+**Subido ahora**
+
+| Qué | Rama | Cabeza | PR |
+|---|---|---|---|
+| Bodas B05, la cuenta atrás: código, pruebas, guía y 4 capturas | `bodas/b05-cuenta-atras` | `d84c4f8b` | [#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547), borrador, dormida |
+| Notas y guiones de trabajo que solo estaban en local, 195 | `respaldo/sesion-2-1-2027` | `05b72d35` | Sin PR. No es producto ni se fusiona |
+| Este registro, el relevo y el documento único | `docs/registro-noche` | la de este commit | #539 |
+
+**Comprobado:** todas las copias de trabajo y todas las ramas locales, comparadas con GitHub. No hay cambios guardados aparte (`git stash` vacío). Las copias de la #539, de la #547 y del respaldo quedan limpias, salvo el enlace a las librerías. En copias antiguas de piezas ya fusionadas quedan capturas de pruebas.
+
+**Solo en local, y por qué. Nada es imprescindible.**
+
+- **Fotogramas viejos de la caja de hamburguesa** (91 archivos del 28/12 y su ficha de procedencia). Son el borrador de los que están en `main`, hechos de nuevo esa misma noche. Sobran.
+- **`hamburguesa.blend`**, 1,1 GB. Pasa del límite de GitHub, 100 MB por archivo. Se rehace con `tools/hamburguesa.blender.py`, que está en `main`.
+- **Copias del documento madre**, del plan del Studio y una página de ensayo. El repositorio es público y el original del documento está en Google Docs. Las otras llevan capturas incrustadas.
+- **Un guion de vistas previas y dos de fusiones y accesos**: nombran enlaces privados o un correo.
+- **Capturas y vídeos de pruebas, librerías, textos legales y repositorios de otros.** Se vuelven a generar o a descargar. Los resultados de las pruebas oficiales están en GitHub Actions.
+- **`6e301136`**, una línea vieja del handoff del 30/12 con una cabeza ya superada. Sobra.
+- **Borradores de textos de PR y copias viejas de archivos del producto.** El texto final está en cada PR y el código, en `main`.
+
+**La pila.** Recuento de GitHub Actions, sin el comentario de Vercel. Ninguna cabeza se ha movido.
+
+| PR | Cabeza | Pasados | Fallidos | Pendientes | Omitidos |
+|---|---|---|---|---|---|
+| #542 | `3ceb15ae` | 327 | 0 | 0 | 0 |
+| #543 | `0c68f126` | 322 | 0 | 8 | 0 |
+| #544 | `7804b839` | 308 | 1 | 24 | 0 |
+| #545 | `7534185d` | 336 | 0 | 0 | 0 |
+| #546 | `b3c3db57` | 285 | 0 | 54 | 0 |
+| #547, fuera de la pila | `d84c4f8b` | 37 | 0 | 11 | 0 |
+
+**Sobre la anotación de las 12:32 CET**
+
+- **Rojos de pagar completo.** Causa: el servidor ofrecía 48 horas libres en total y a ciertas horas no quedan para el último día. El arreglo sigue solo en F54. Repetido una vez en la #543 (ejecución 53285190032) y en la #546 (53285723795) a las 11:46 UTC; sin resultado aún. En la #544 (53285192165) falta: su ejecución no ha terminado y GitHub no deja repetir hasta entonces. Si alguno vuelve a fallar, el arreglo sube a la #543 y a las de encima.
+- **class41 (#544).** Causa: el panel se repintaba bajo el dedo y el toque en «Quitar» se perdía. Repetido una vez, pasó a las 11:13 UTC. Ese verde no demuestra el arreglo, que está en F54 (`1831a2b3`).
+- **Capturas y flecos de aspecto:** pendientes. Se cierran con cada cabeza final.
+- **Siguiente:** cerrar #543, #544 y #546; después, abrir la PR de F54 en borrador.
+- Sin fusiones, sin SQL y sin encender nada.

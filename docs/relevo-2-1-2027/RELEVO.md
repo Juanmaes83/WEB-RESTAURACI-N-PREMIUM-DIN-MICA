@@ -1,5 +1,7 @@
 # Relevo del 2/1/2027, 11:04 UTC
 
+> **Retomado el 2/1/2027, 11:27 UTC, por la cuenta nueva.** Lo de abajo es la foto de las 11:04 UTC, salvo «Qué queda solo en local». El estado al día está en [`DOCUMENTO-UNICO.md`](../DOCUMENTO-UNICO.md), apartado 0, y al final de [`BUZON-MUSE.md`](../BUZON-MUSE.md).
+
 La cuenta anterior está **parada**. Esto basta para seguir sin su historial. Lee también [`DOCUMENTO-UNICO.md`](../DOCUMENTO-UNICO.md), el final de [`BUZON-MUSE.md`](../BUZON-MUSE.md) y el final del documento madre, que Juan te pasa aparte.
 
 ## Límites
@@ -80,11 +82,20 @@ Son de #543 y #544. **No se han mirado ni corregido**; no se sabe aún cuáles s
 
 ## Qué queda solo en local
 
-**Nada imprescindible.**
+**Nada imprescindible.** Comprobado de nuevo por la cuenta nueva a las 11:46 UTC.
 
-- Todas las ramas de trabajo están en remoto. Los guiones útiles, en [`guiones/`](guiones/).
-- Queda en local `local/bodas` (`57d00494`): una mezcla automática de dos ramas que ya están en GitHub, sin ningún cambio propio. No hace falta. Se rehace uniendo `06e70736` y `d7da9007`.
-- Las imágenes y registros sueltos de pruebas se pierden con la máquina. No hacen falta.
+- Subido: Bodas B05 en `bodas/b05-cuenta-atras` (`d84c4f8b`, [#547](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/547)) y las notas y guiones sueltos en `respaldo/sesion-2-1-2027` (`05b72d35`).
+- De la cuenta anterior queda `local/bodas` (`57d00494`): una mezcla automática de dos ramas ya subidas. No hace falta. Se rehace uniendo `06e70736` y `d7da9007`.
+
+No se suben:
+
+- **Fotogramas viejos de la caja de hamburguesa** (91 archivos del 28/12 y su ficha de procedencia). Son el borrador de los que están en `main`, hechos de nuevo esa misma noche. Sobran.
+- **`hamburguesa.blend`**, 1,1 GB. Pasa del límite de GitHub, 100 MB por archivo. Se rehace con `tools/hamburguesa.blender.py`, que está en `main`.
+- **Copias del documento madre**, del plan del Studio y una página de ensayo. El repositorio es público y el original del documento está en Google Docs. Las otras llevan capturas incrustadas.
+- **Un guion de vistas previas y dos de fusiones y accesos**: nombran enlaces privados o un correo.
+- **Capturas y vídeos de pruebas, librerías, textos legales y repositorios de otros.** Se vuelven a generar o a descargar. Los resultados de las pruebas oficiales están en GitHub Actions.
+- **`6e301136`**, una línea vieja del handoff del 30/12 con una cabeza ya superada. Sobra.
+- **Borradores de textos de PR y copias viejas de archivos del producto.** El texto final está en cada PR y el código, en `main`.
 
 ## Guiones
 
